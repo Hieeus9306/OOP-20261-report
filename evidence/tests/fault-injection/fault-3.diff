@@ -1,0 +1,13 @@
+diff --git a/src/GoatDuel.Cards/Decks/DeckValidator.cs b/src/GoatDuel.Cards/Decks/DeckValidator.cs
+index 5976bda..0fe9b1a 100644
+--- a/src/GoatDuel.Cards/Decks/DeckValidator.cs
++++ b/src/GoatDuel.Cards/Decks/DeckValidator.cs
+@@ -29,7 +29,7 @@ public sealed class DeckValidator : IDeckValidator
+     {
+         var violations = new List<DeckViolation>();
+         int count = deck.Main.Count;
+-        if (count < config.MinMainDeck)
++        if (count < (config.MinMainDeck - 10))
+             violations.Add(new DeckViolation("DECK_TOO_SMALL", $"Main Deck has {count} cards, at least {config.MinMainDeck} required."));
+         if (count > config.MaxMainDeck)
+             violations.Add(new DeckViolation("DECK_TOO_LARGE", $"Main Deck has {count} cards, at most {config.MaxMainDeck} allowed."));

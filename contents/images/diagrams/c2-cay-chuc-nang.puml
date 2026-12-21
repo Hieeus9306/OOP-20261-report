@@ -1,0 +1,21 @@
+@startwbs
+!theme plain
+skinparam monochrome true
+* Goat Duel Simulator
+** Điều hướng\nvà hệ thống
+***< Thiết lập\ncài đặt trò chơi
+***< Chọn chế độ,\ndeck và mức AI
+** Duel
+***< Bắt đầu duel
+***< Thực hiện lượt đấu
+***< Kích hoạt effect\nvà dựng chain
+***< Resolve chain
+***< Kết thúc duel\nvà xem kết quả
+** Lưu trữ\nvà thống kê
+***< Tạm dừng, lưu\nvà tiếp tục duel
+***< Xem thống kê trận
+** Mở rộng
+***< Xây dựng và\nkiểm tra deck
+***< Tạo hoặc tham gia\nphòng Online
+***< Xem Replay
+@endwbs

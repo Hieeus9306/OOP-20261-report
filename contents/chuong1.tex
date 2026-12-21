@@ -1,0 +1,286 @@
+% !TeX root = chuong1.tex
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\FloatBarrier
+\section{Khảo sát và đặc tả trò chơi}\label{ch:1}
+
+%==================================================================
+\FloatBarrier
+\subsection{Tổng quan trò chơi}\label{sec:c1-tongquan}
+
+Goat Format là thể thức Yu-Gi-Oh! Trading Card Game dùng card pool và banlist tháng 4/2005~\cite{goatbasic}. Mỗi duel có hai bên, khởi đầu với 8000 điểm sinh mệnh (Life Points, LP); đối thủ là trí tuệ nhân tạo (Artificial Intelligence, AI) hoặc người chơi khác.
+
+\FloatBarrier
+\begin{longtable}{@{}L{1.8cm}L{6.5cm}L{6.7cm}@{}}
+
+\toprule
+\textbf{Câu hỏi} & \textbf{Trả lời cho Goat Format} & \textbf{Yêu cầu đặt ra cho hệ thống}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Câu hỏi} & \textbf{Trả lời cho Goat Format} & \textbf{Yêu cầu đặt ra cho hệ thống}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Bộ câu hỏi 4W + 1H cho Goat Format}\phantomsection\label{tab:c1-4w1h}\\
+\endlastfoot
+WHO & Người chơi đấu với AI mức Dễ, Vừa, Khó hoặc với một người chơi khác qua mạng; có thể chỉ xem hai AI đấu nhau. & Nhiều loại đối thủ nhưng dùng chung một bộ luật.\\
+\addlinespace[3pt]
+WHAT & Duel theo luật và banlist tháng 4/2005. Thắng khi LP đối thủ về 0, đối thủ hết bài để rút, đối thủ đầu hàng hoặc một điều kiện thắng đặc biệt thỏa mãn. & Có bộ luật Goat Format cho duel hai bên, kể cả luật chain, và kiểm tra deck theo banlist.\\
+\addlinespace[3pt]
+WHERE & Menu chính, trình dựng deck, màn hình chọn duel, phòng Online, sân duel, màn hình kết quả, Replay, thống kê và cài đặt. & Nhiều màn hình có luồng điều hướng; giao diện chỉ hiển thị trạng thái.\\
+\addlinespace[3pt]
+WHEN & Duel diễn ra theo lượt và phase; effect kích hoạt theo thứ tự chain và thời điểm xảy ra sự kiện. & Mô hình lượt, phase, cửa sổ phản hồi và thứ tự resolve.\\
+\addlinespace[3pt]
+HOW & Ứng dụng C\#/.NET với giao diện Godot, điều khiển bằng chuột; card lưu trong SQLite, effect chạy bằng script Lua; deck, bản lưu, Replay và cấu hình dùng JSON; hai máy nối với nhau qua TCP. & Tách luật khỏi giao diện; nạp dữ liệu ngoài; lưu và phát lại duel; đồng bộ qua mạng.\\
+\end{longtable}
+
+Thiết kế trò chơi gồm:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Mục tiêu:} Đưa LP đối thủ về 0, khiến đối thủ hết bài để rút, nhận đầu hàng hoặc đạt điều kiện thắng riêng của card.
+  \item \textbf{Đối thủ:} AI ba mức Dễ, Vừa, Khó hoặc người chơi trong phòng Online tối đa hai người.
+  \item \textbf{Điều khiển:} Chuột chọn card, hành động và vị trí; Space chuyển phase hoặc nhường quyền phản hồi (Pass); Esc tạm dừng; chuột phải hủy chọn mục tiêu.
+  \item \textbf{Tương tác:} Người chơi chọn thứ tự Summon, tấn công và effect; chế độ hỏi chain cho phép luôn hỏi, chỉ hỏi khi có phản hồi hợp lệ hoặc tự bỏ qua. Sự kiện được hiển thị lần lượt.
+\end{itemize}
+
+Thuật ngữ:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Monster, Spell, Trap:} Ba loại card. Monster có chỉ số tấn công (Attack, ATK) và phòng thủ (Defense, DEF); Spell và Trap tạo effect khi được kích hoạt.
+  \item \textbf{Main Deck, Fusion Deck:} Main Deck là bộ bài rút trong duel. Fusion Deck (Extra Deck) chứa các Monster Fusion, chỉ được đưa lên sân bằng effect Fusion.
+  \item \textbf{Summon, Set:} Summon đặt Monster lên sân ngửa ở tư thế tấn công; Set đặt Monster úp ở tư thế phòng thủ, hoặc đặt Spell, Trap úp.
+  \item \textbf{Tribute:} Hy sinh Monster của mình trên sân để Summon Monster có cấp (Level) cao.
+  \item \textbf{Effect, chain:} Effect là hiệu ứng của card. Chain là chuỗi kích hoạt effect nối tiếp nhau, mỗi lần kích hoạt tạo một mắt xích (chain link).
+  \item \textbf{Hand, Graveyard, Banished:} Hand là các card đang cầm trên tay; Graveyard là nơi chứa card đã dùng hoặc bị phá; Banished là nơi chứa card bị loại khỏi duel.
+\end{itemize}
+
+Mỗi bên có năm Monster Zone, năm Spell/Trap Zone, một Field Zone và các vùng Deck, Fusion Deck, Graveyard, Banished, Hand (Hình~\ref{fig:c1-san-duel}).
+Sơ đồ nhìn từ phía người chơi; mỗi hàng Monster Zone và Spell/Trap Zone được gom thành một khối gồm năm ô.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.95\textwidth,height=.36\textheight,keepaspectratio]{images/diagrams/c1-san-duel}
+  \caption{Bố cục sân duel Goat Format}\label{fig:c1-san-duel}
+\end{figure}
+
+%==================================================================
+\FloatBarrier
+\subsection{Luật chơi và vòng lặp lượt}\label{sec:c1-luat}
+
+%------------------------------------------------------------------
+\FloatBarrier
+\subsubsection{Vòng lặp lượt và thứ tự phase}\label{sec:c1-turnloop}
+
+Mỗi vòng duel nhận hành động, kiểm tra luật, cập nhật trạng thái rồi hiển thị kết quả (Hình~\ref{fig:c1-turn-loop}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.55\textwidth,height=.32\textheight,keepaspectratio]{images/diagrams/c1-turn-loop}
+  \caption{Vòng lặp lượt Input, Update, Render}\label{fig:c1-turn-loop}
+\end{figure}
+
+Người chơi, AI, Online và Replay dùng chung một đường kiểm tra luật; chỉ khác cách cung cấp hành động.
+
+Mỗi lượt đi qua sáu phase theo thứ tự ở Hình~\ref{fig:c1-chuoi-phase}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/diagrams/c1-chuoi-phase}
+  \caption{Chuỗi phase của một lượt}\label{fig:c1-chuoi-phase}
+\end{figure}
+
+\FloatBarrier
+\begin{longtable}{@{}L{1.7cm}L{8.6cm}L{4.8cm}@{}}
+
+\toprule
+\textbf{Phase} & \textbf{Hành động được phép} & \textbf{Điều kiện sang phase sau}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Phase} & \textbf{Hành động được phép} & \textbf{Điều kiện sang phase sau}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Hành động được phép và điều kiện sang phase sau}\phantomsection\label{tab:c1-phase}\\
+\endlastfoot
+Draw & Bên đang đi lượt rút một card; hai bên có thể kích hoạt effect có Spell Speed từ 2 trở lên (xem Mục~I.\ref{sec:c1-chain}). & Tự động sang Standby sau khi rút và xử lý phản hồi.\\
+Standby & Xử lý các effect đến hạn ở phase này. & Tự động sang Main 1.\\
+Main 1 & Summon, Set, Flip Summon, đổi tư thế, đặt hoặc kích hoạt Spell/Trap, dùng effect của Monster. & Sang Battle (trừ lượt đầu) hoặc sang End.\\
+Battle & Gồm bốn bước: Start Step, Battle Step (tuyên bố tấn công), Damage Step và End Step. & Sang Main 2 hoặc End.\\
+Main 2 & Như Main 1, không có thêm lượt Normal Summon nếu đã dùng ở Main 1. & Sang End.\\
+End & Bỏ bớt card nếu tay quá 6 card; các effect có thời hạn ``đến hết lượt'' hết hiệu lực. & Chuyển lượt cho đối thủ.\\
+\end{longtable}
+
+Draw và Standby tự chuyển khi không còn phản hồi; Battle và Main 2 có thể bỏ qua. Flip Summon là lật Monster úp, Quick-Play Spell có thể dùng ở lượt đối thủ.
+
+%------------------------------------------------------------------
+\FloatBarrier
+\subsubsection{Luật theo tình huống}\label{sec:c1-luat-tinhhuong}
+
+Luật được gán mã R-xx để truy vết. Bảng~\ref{tab:c1-luat} tóm tắt luật chuẩn bị, lượt, triệu hồi, battle và kết thúc; bản đầy đủ ở Phụ lục~B.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{0.9cm}L{2.3cm}L{3.7cm}L{4.2cm}L{3.0cm}@{}}
+
+\toprule
+\textbf{Mã} & \textbf{Tình huống} & \textbf{Điều kiện / ruling} & \textbf{Xử lý} & \textbf{Trạng thái sau}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mã} & \textbf{Tình huống} & \textbf{Điều kiện / ruling} & \textbf{Xử lý} & \textbf{Trạng thái sau}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Luật theo tình huống (bản tóm tắt)}\phantomsection\label{tab:c1-luat}\\
+\endlastfoot
+R-01 & Kiểm tra deck & Main Deck 40 đến 60 card; Fusion Deck tối đa 15 card; Monster Fusion chỉ ở Fusion Deck. & Từ chối deck vi phạm trước khi tạo duel. & Deck hợp lệ, hoặc duel không bắt đầu.\\
+R-02 & Số bản và banlist & Tối đa 3 bản mỗi card; Forbidden 0, Limited 1, Semi-Limited 2 bản. & Tính chung các bản cùng tên; từ chối deck vượt giới hạn. & Deck hợp lệ, hoặc duel không bắt đầu.\\
+\addlinespace[3pt]
+R-03 & Khởi đầu duel & Mỗi bên có 8000 LP. & Xáo Main Deck, mỗi bên rút 5 card. & Mỗi bên có 5 card trên tay.\\
+R-04 & Lượt đầu tiên & Bên đi trước vẫn rút bài ở Draw Phase; không được tấn công. & Rút 1 card; không có lựa chọn vào Battle Phase. & Tay có 6 card; Main 1 sang thẳng End.\\
+R-05 & Thứ tự phase & Draw, Standby, Main 1, Battle, Main 2, End. & Chỉ cho chuyển sang phase kế tiếp hợp lệ; Battle và Main 2 có thể bỏ qua. & Phase mới; không quay lại phase trước.\\
+R-06 & End Phase, tay quá giới hạn & Tay có hơn 6 card. & Bên đi lượt bỏ card vào Graveyard đến khi còn 6; việc bỏ card không tạo chain, nhưng Trigger của card bị bỏ tạo chain mới ngay trong End Phase~\cite{goatbasic}. & Chuyển lượt sau khi chain đó (nếu có) resolve xong.\\
+\addlinespace[3pt]
+R-07 & Normal Summon, Set & Một lần mỗi lượt, trong Main Phase; Monster Level 1 đến 4 không cần Tribute. & Đặt Monster ngửa tấn công (Summon) hoặc úp phòng thủ (Set). & Card rời tay vào Monster Zone.\\
+R-08 & Tribute & Monster Level 5 đến 6 cần 1 Tribute; Level 7 trở lên cần 2. & Hy sinh Monster của mình rồi đặt Monster mới. & Tribute vào Graveyard; Monster mới trên sân.\\
+R-09 & Flip Summon, đổi tư thế & Monster không được đặt trong lượt này, chưa đổi tư thế và chưa tấn công. & Lật ngửa tấn công, hoặc đổi giữa tấn công và phòng thủ. & Tư thế mới; không đổi lại trong lượt.\\
+R-10 & Sức chứa zone & Monster Zone 5, Spell/Trap Zone 5, Field Zone 1. & Không đặt thêm card khi zone đã đầy. & Zone giữ nguyên.\\
+R-11 & Field Spell & Chỉ một Field Spell ngửa hoạt động trên sân. & Field Spell mới thay lá cũ; lá cũ bị phá. & Một Field Spell ngửa còn lại.\\
+R-12 & Spell/Trap úp & Trap và Quick-Play Spell chưa kích hoạt được trong lượt vừa Set. & Không cho kích hoạt trong lượt đó. & Card vẫn úp, chờ lượt sau.\\
+\addlinespace[3pt]
+R-13 & Tuyên bố tấn công & Chỉ Monster ngửa tư thế tấn công; mỗi Monster tấn công một lần mỗi lượt. & Chọn Monster đối thủ làm mục tiêu, hoặc tấn công trực tiếp khi sân đối thủ không có Monster. & Đòn tấn công được tuyên bố.\\
+R-14 & Replay (tuyên bố tấn công lại) & Số Monster của đối thủ thay đổi sau khi tuyên bố tấn công. & Bên tấn công chọn mục tiêu mới hoặc hủy đòn. & Hủy đòn vẫn tính là đã tấn công.\\
+R-15 & Damage Step & Gồm sáu bước nhỏ (substep)~\cite{goatbasic}; chỉ một số loại effect được kích hoạt. & Chỉ effect Counter Trap, đổi ATK/DEF hoặc ghi rõ thời điểm mới kích hoạt được. & Monster thua vào Graveyard ở bước cuối.\\
+R-16 & Sát thương chiến đấu & So ATK của Monster tấn công với ATK hoặc DEF của mục tiêu. & Tấn công Monster tư thế tấn công: ATK thấp hơn bị phá và chủ nó mất phần chênh lệch; ATK bằng nhau thì cả hai bị phá, không ai mất LP. Tấn công Monster tư thế phòng thủ: ATK lớn hơn DEF thì mục tiêu bị phá, không mất LP; ATK nhỏ hơn DEF thì bên tấn công mất phần chênh lệch; bằng nhau thì không ai bị phá. & LP và các zone được cập nhật.\\
+\addlinespace[3pt]
+R-17 & LP về 0 & LP của một bên về 0. & Bên đó thua; cả hai bên về 0 cùng lúc thì hòa. & Duel kết thúc.\\
+R-18 & Hết bài khi rút & Phải rút nhưng Main Deck không còn card. & Bên đó thua ngay. & Duel kết thúc.\\
+R-19 & Đầu hàng & Người chơi chọn đầu hàng. & Tính thua cho bên đầu hàng. & Duel kết thúc.\\
+R-20 & Điều kiện thắng đặc biệt & Card ghi điều kiện thắng riêng, như tập đủ Exodia. & Bên thỏa điều kiện thắng ngay. & Duel kết thúc.\\
+\end{longtable}
+\endgroup
+
+%------------------------------------------------------------------
+\FloatBarrier
+\subsubsection{Luật chain theo ruling Goat Format}\label{sec:c1-chain}
+
+Chain được dựng xong trước khi resolve bất kỳ mắt xích nào.
+
+Spell Speed là tốc độ effect, có ba mức: 1 gồm Spell không phải Quick-Play, Flip Effect và Trigger Effect (tự kích hoạt khi có sự kiện); 2 gồm Quick-Play Spell, Trap không phải Counter Trap và Quick Effect của Monster; 3 chỉ gồm Counter Trap. Quy tắc chain:
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{R-21 Dựng trước, resolve sau:} Mỗi mắt xích được thêm vào chain, rồi bên đối diện có quyền phản hồi. Chain chỉ bắt đầu resolve khi cả hai bên liên tiếp không phản hồi thêm.
+  \item \textbf{R-22 Resolve ngược:} Mắt xích cuối cùng được resolve trước, rồi lùi dần về mắt xích đầu tiên.
+  \item \textbf{R-23 Spell Speed:} Mắt xích đầu có Spell Speed từ 1 trở lên; mắt xích sau phải có Spell Speed từ 2 trở lên và không nhỏ hơn mắt xích liền trước. Counter Trap chỉ bị chain bằng Counter Trap khác.
+  \item \textbf{R-24 Trigger phát sinh khi đang resolve:} Effect phát sinh trong lúc chain đang resolve không chen vào chain đó. Sau khi chain kết thúc, các effect cùng thời điểm được xếp vào chain mới theo thứ tự Simultaneous Effects Go On Chain (SEGOC): effect bắt buộc của bên đi lượt, effect bắt buộc của đối thủ, effect tùy chọn của bên đi lượt, rồi effect tùy chọn của đối thủ~\cite{goatbasic}.
+  \item \textbf{R-25 Missing the timing:} Effect tùy chọn dạng ``khi \ldots{} bạn có thể \ldots{}'' bị lỡ thời điểm kích hoạt nếu sự kiện kích hoạt không phải việc cuối cùng xảy ra. Effect bắt buộc không bị lỡ thời điểm.
+\end{enumerate}
+
+Chain ở Hình~\ref{fig:c1-chain-3} gồm Heavy Storm (Speed 1), Mystical Space Typhoon (Speed 2) và Solemn Judgment (Speed 3), resolve theo thứ tự 3--2--1.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.72\textwidth,height=.35\textheight,keepaspectratio]{images/diagrams/c1-chain-3}
+  \caption{Thứ tự dựng và resolve một chain ba mắt xích}\label{fig:c1-chain-3}
+\end{figure}
+
+\textbf{R-26 Cost và effect:} Cost trả khi kích hoạt và không được hoàn lại khi effect bị phủ nhận. \textbf{R-27 Card rời sân:} Kết quả resolve phụ thuộc ruling từng card~\cite{goatrul}:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Điều kiện chỉ kiểm khi kích hoạt:} Effect vẫn resolve đầy đủ dù card nguồn đã rời sân. Inferno Fire Blast chỉ cần Red-Eyes B. Dragon trên sân lúc kích hoạt; Bait Doll vẫn được xáo về Deck dù mục tiêu đã rời sân.
+  \item \textbf{Effect liên tục cần card còn ngửa trên sân:} Card rời sân thì effect không còn áp dụng. Fiend Skull Dragon chỉ phủ nhận Flip Effect khi nó còn ngửa trên sân tại lúc Flip Effect resolve.
+  \item \textbf{Effect tùy chọn của card rời sân giữa chain:} Effect bị lỡ thời điểm theo R-25. Mokey Mokey King chỉ kích hoạt được khi việc rời sân là hành động cuối cùng của chain.
+\end{itemize}
+
+Các yêu cầu xử lý luật:
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Một bộ điều phối luật duy nhất:} Mọi hành động, dù đến từ người chơi, AI, đối thủ Online hay Replay, đều qua một bộ điều phối luật để kiểm tra hợp lệ.
+  \item \textbf{Giao diện chỉ hiển thị:} Giao diện hiển thị trạng thái và chuyển lựa chọn của người chơi cho bộ điều phối, không tự quyết định luật.
+  \item \textbf{Một vòng lặp lượt:} Toàn duel chỉ có một vòng lặp lượt, dùng chung cho mọi chế độ chơi.
+\end{enumerate}
+
+%==================================================================
+\FloatBarrier
+\subsection{Chế độ chơi, phạm vi và dữ liệu}\label{sec:c1-chedo}
+
+Năm chế độ dùng chung luật, khác ở đối thủ, cách chọn nước đi và deck (Bảng~\ref{tab:c1-chedo}). Online là đấu người với người (Player versus Player, PvP).
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{1.1cm}L{2.3cm}L{5.0cm}L{2.7cm}L{3.6cm}@{}}
+
+\toprule
+\textbf{Mã} & \textbf{Tên} & \textbf{Điểm khác biệt về lối chơi} & \textbf{Đối thủ} & \textbf{Deck và điều kiện}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mã} & \textbf{Tên} & \textbf{Điểm khác biệt về lối chơi} & \textbf{Đối thủ} & \textbf{Deck và điều kiện}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Các chế độ chơi}\phantomsection\label{tab:c1-chedo}\\
+\endlastfoot
+CD-01 & Người đấu AI mức Dễ & AI chọn ngẫu nhiên trong các nước đi hợp lý, sau khi loại các nước hiển nhiên xấu. & AI mức Dễ & Người chơi chọn deck của mình và deck của AI, chọn đi trước hoặc sau.\\
+CD-02 & Người đấu AI mức Vừa & AI chọn nước đi cải thiện thế bàn nhiều nhất ở thời điểm hiện tại (tham lam một bước). & AI mức Vừa & Như CD-01.\\
+CD-03 & Người đấu AI mức Khó & AI xem trước nhiều nước đi rồi mới chọn. & AI mức Khó & Như CD-01.\\
+CD-04 & Xem AI đấu AI & Không có người chơi; có tạm dừng, bước từng nước, chỉnh tốc độ và hiển thị bài của cả hai bên. & Hai AI, mỗi bên một mức & Chọn deck và mức AI cho từng bên.\\
+CD-05 & Online PvP hai người & Đối thủ là người thật trên máy khác trong phòng riêng, vào bằng mã phòng. & Người chơi khác & Mỗi người chọn deck của mình; hạt giống chung quyết định người đi trước.\\
+\end{longtable}
+\endgroup
+
+Phạm vi:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Trong phạm vi:} Một bộ luật Goat Format dùng chung cho mọi chế độ; card pool theo danh sách 2005 cùng banlist tháng 4/2005; dữ liệu card và effect lấy từ card database và thư viện script có sẵn của cộng đồng~\cite{babelcdb,cardscripts}; Online trong phòng riêng, vào bằng mã phòng, tối đa hai người.
+  \item \textbf{Deck mẫu:} Card pool có thêm Exarion Universe, Generation Shift, Next to be Lost và Ancient Gear để phục vụ các deck mẫu.
+
+
+\end{itemize}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{2.6cm}L{8.0cm}L{5.0cm}@{}}
+
+\toprule
+\textbf{Loại} & \textbf{Nội dung} & \textbf{Dùng ở chức năng}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Loại} & \textbf{Nội dung} & \textbf{Dùng ở chức năng}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Tài nguyên và dữ liệu của trò chơi}\phantomsection\label{tab:c1-dulieu}\\
+\endlastfoot
+Card database & Cơ sở dữ liệu card SQLite của Project Ignis BabelCDB~\cite{babelcdb}, cố định theo revision, tự tải về khi thiếu. & Danh mục card, dựng deck, hiển thị card.\\
+Card pool & Tổng 1703 card, gồm bốn card ngoài Goat phục vụ deck mẫu. & Giới hạn card dùng được.\\
+Effect và script & Mô tả effect dạng dữ liệu cho một phần card; script Lua của Project Ignis CardScripts~\cite{cardscripts}, cố định theo revision, cùng các script điều chỉnh theo ruling Goat. & Kích hoạt và resolve effect.\\
+Banlist & Danh sách giới hạn TCG tháng 4/2005: 17 card Forbidden, 41 card Limited, 15 card Semi-Limited. & Kiểm tra deck.\\
+Deck & 64 deck mẫu và các deck người chơi tự lưu. & Dựng deck, chọn deck cho duel.\\
+Cấu hình luật duel & LP ban đầu, số card tay đầu, giới hạn tay, kích thước deck, số bản tối đa, luật lượt đầu. & Thiết lập duel.\\
+Cấu hình AI & Trọng số đánh giá thế bàn và gợi ý theo từng card. & AI ba mức.\\
+Save & Bản lưu tự động của ván đấu với AI: hạt giống, hai deck và chuỗi hành động. & Tiếp tục duel.\\
+Replay & Bản ghi ván gần nhất cùng cấu trúc với Save. & Xem Replay.\\
+Thống kê & Danh sách kết quả từng ván: chế độ, đối thủ, thắng hoặc thua, lý do, số lượt. & Xem thống kê.\\
+Cài đặt & Tên người chơi, tốc độ AI, âm lượng, toàn màn hình, thư mục ảnh, cổng Online, deck gần nhất, chế độ hỏi chain. & Cài đặt, khởi động.\\
+Âm thanh & Mười hiệu ứng âm thanh tổng hợp bằng chương trình. & Phản hồi thao tác và kết quả duel.\\
+Ảnh card & Đọc từ thư mục ảnh do người chơi chỉ định; dùng khung hiển thị khi cần. & Hiển thị card.\\
+\end{longtable}
+\endgroup
+
+\FloatBarrier
+\end{document}

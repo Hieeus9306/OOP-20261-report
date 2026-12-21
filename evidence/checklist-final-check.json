@@ -1,0 +1,13 @@
+{
+  "pages": 130,
+  "pdf_sha256": "e5fab74135b0f3dc144596966c2f1967a40613184cf8a1604510ca88f96adc5f",
+  "criteria": 20,
+  "assignment_references": 18,
+  "tv_placeholders": 0,
+  "evidence_format": "Citations only; no feature, result or quota descriptions.",
+  "verified_git_links": 35,
+  "assignment_table_number": "3",
+  "assignment_printed_page": 4,
+  "pdf_audit": "agent-work/reviews/concise/audit.json",
+  "independent_review": "agent-work/reviews/checklist-evidence-final.md"
+}

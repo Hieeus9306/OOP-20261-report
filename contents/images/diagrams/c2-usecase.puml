@@ -1,0 +1,68 @@
+' Topology source; explicit layout: c2-usecase.drawio.
+' Export figure: python agent-work/tools/draw_usecase_layout.py
+@startuml
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam nodesep 14
+skinparam ranksep 30
+skinparam defaultFontSize 12
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+top to bottom direction
+actor "Người chơi" as P
+rectangle "«actor»\nAI" as AI
+actor "Đối thủ\nOnline" as O
+rectangle "Goat Duel Simulator" {
+  usecase "UC-01\nXây dựng và\nkiểm tra deck" as UC01
+  usecase "UC-02\nThiết lập cài đặt\ntrò chơi" as UC02
+  usecase "UC-03\nChọn chế độ, deck\nvà mức AI" as UC03
+  usecase "UC-04\nTạo hoặc tham gia\nphòng Online" as UC04
+  usecase "UC-05\nBắt đầu duel" as UC05
+  usecase "UC-06\nThực hiện lượt đấu" as UC06
+  usecase "UC-07\nKích hoạt effect\nvà dựng chain" as UC07
+  usecase "UC-08\nResolve chain" as UC08
+  usecase "UC-09\nKết thúc duel và\nxem kết quả" as UC09
+  usecase "UC-10\nTạm dừng, lưu và\ntiếp tục duel" as UC10
+  usecase "UC-11\nXem Replay" as UC11
+  usecase "UC-12\nXem thống kê trận" as UC12
+}
+P -- UC01
+P -- UC02
+P -- UC03
+P -- UC04
+P -- UC05
+P -- UC06
+P -- UC07
+P -- UC08
+P -- UC09
+P -- UC10
+P -- UC11
+P -- UC12
+UC05 -- AI
+UC06 -- AI
+UC07 -- AI
+UC08 -- AI
+UC04 -- O
+UC05 -- O
+UC06 -- O
+UC07 -- O
+UC08 -- O
+UC01 -[hidden]right- UC02
+UC03 -[hidden]right- UC04
+UC05 -[hidden]right- UC06
+UC07 -[hidden]right- UC08
+UC09 -[hidden]right- UC10
+UC11 -[hidden]right- UC12
+UC01 -[hidden]down- UC03
+UC03 -[hidden]down- UC05
+UC05 -[hidden]down- UC07
+UC07 -[hidden]down- UC09
+UC09 -[hidden]down- UC11
+UC02 -[hidden]down- UC04
+UC04 -[hidden]down- UC06
+UC06 -[hidden]down- UC08
+UC08 -[hidden]down- UC10
+UC10 -[hidden]down- UC12
+@enduml

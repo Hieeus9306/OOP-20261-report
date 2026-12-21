@@ -1,0 +1,634 @@
+testName,outcome,duration_ms
+GoatDuel.Tests.Integration.SummonLockIntegrationTests.LastWarrior_DestroysOtherOwnMonstersAndLocksSummonsUntilRemoved,Passed,486.8
+"GoatDuel.Tests.Integration.SharedLuaSupportTests.SharedLua_ResolvesCounterTrapAndArchetypeFilter(sourceName: ""Magic Drain"", otherName: ""Dian Keto the Cure Master"", discardSpell: True)",Passed,11810.6
+"GoatDuel.Tests.Integration.AttackRedirectIntegrationTests.HandMirror_ReplacesABookOfMoonTargetOnlyWithAnotherFaceUpMonster(name: ""Shift"", replacementIsFaceUp: True)",Passed,938.9
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheLowLifePlan_IsActiveOnlyWhileMyKeyCardIsUsable(keyZone: Hand, active: True)",Passed,0.6
+GoatDuel.Tests.Integration.SpellTargetNegationIntegrationTests.GoraTurtle_NegatesTheOpponentsTargetedContinuousTrapWithoutDestroyingIt,Passed,413.9
+GoatDuel.Tests.Integration.PlayerEffectIntegrationTests.WildNaturesRelease_AddsDefenseToAttack_ThenDestroysTheBeastInTheEndPhase,Passed,16394.1
+GoatDuel.Tests.Integration.LingeringEffectIntegrationTests.MindControl_StolenMonsterCannotAttackOrBeTributed_AndReturnsAtTheEndPhase,Passed,474.6
+GoatDuel.Tests.TV2.AiDecisionTests.Medium_OutOfTime_AnswersItsOwnPromptWithTheFirstOptionOnly,Passed,6.3
+"GoatDuel.Tests.TV2.OnlineProtocolTests.RoomCode_Parsing_ValidatesAlphabetAndLength(input: ""ABCDE"", shouldThrow: True)",Passed,0.3
+GoatDuel.Tests.Integration.SharedGateSmokeTests.FakeTrap_ChainedToATyphoonOnAnotherSetTrap_IsDestroyedInItsPlace,Passed,14295.5
+"GoatDuel.Tests.Integration.DeckSummonProcedureTests.MetalForm_RequiresTheEquippedTributeAndCanOnlySummonFromDeck(evolvedName: ""Metalzoa"", baseName: ""Zoa"", drawn: True)",Passed,353.1
+"GoatDuel.Tests.Integration.PositionEffectIntegrationTests.BattlePositionEffects_ChangeOnlyMonstersMatchingTheirFilters(effectName: ""Windstorm of Etaqua"", opponentFaceUp: True, takeControl: False)",Passed,33338.2
+GoatDuel.Tests.Integration.CardPoolAcceptanceTests.CardPool_ValidatesAtLeast800DeckEntriesAndSummonsEveryLegalNormalMonster,Passed,81471.3
+GoatDuel.Tests.TV1.ValueObjectTests.PlayerId_ValidIndex_CreatesWithCorrectOpponent(index: 1),Passed,0.4
+GoatDuel.Tests.TV2.AiHeuristicTests.SpellSet_PenalizesSettingANormalSpell,Passed,1.1
+GoatDuel.Tests.Integration.BattlePermissionIntegrationTests.InabaWhiteRabbit_AttacksOnlyDirectlyAndReturnsAtEndPhase,Passed,466.6
+"GoatDuel.Tests.TV1.DomainEventVisitorTests.Accept_RoutesEventToItsOwnVisitMethod(domainEvent: CardDrawn { TrackForRules = True, ChangesBoard = False, TriggerSignals = GoatDuel.Domain.Events.TriggerSignal[], SimultaneityKey = CardDrawn, Reason = 0, ChainMember = , ChainKind = Draw, ChainEventPlayer = P1, ChainEventValue = 0, Activity = None, ActivityPlayer = , ActivityCard = , Card = #1, Player = P1 }, expected: ""CardDrawn"")",Passed,0.5
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_MyDeckBelowTheThreshold_CostsTheSquareOfTheMissingCards(deck: 0, missing: 8)",Passed,0.2
+GoatDuel.Tests.Integration.CardPoolAcceptanceTests.PinnedCardPool_Loads1703DistinctCardIdsIntoCatalog,Passed,617.7
+GoatDuel.Tests.Integration.InsectQueenIntegrationTests.InsectQueen_PaysOneTributePerAttackAndCreatesOneTokenPerDefeatedMonsterAtEndPhase,Passed,998.8
+GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.ChainBurst_DamagesThePlayerWhoActivatedATrap_ButNotForItsOwnActivation,Passed,30401.0
+GoatDuel.Tests.Integration.EquipControlIntegrationTests.BrainJacker_DestroyedByBattleDoesNotOfferItsFlipEffect,Passed,10907.9
+GoatDuel.Tests.Integration.EquipTransferIntegrationTests.CollectedPower_ChoosesOneLegalUnionAndDestroysTheOther,Passed,783.6
+"GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: ""Chaos Emperor Dragon - Envoy of the End"", first: Light, second: Dark)",Failed,1.0
+GoatDuel.Tests.Integration.PersistenceReplayTests.Restore_RejectsTamperedCommandLog,Passed,3.2
+"GoatDuel.Tests.Integration.PositionEffectIntegrationTests.BattlePositionEffects_ChangeOnlyMonstersMatchingTheirFilters(effectName: ""Desert Sunlight"", opponentFaceUp: False, takeControl: False)",Passed,26777.0
+GoatDuel.Tests.TV2.BoardEvaluatorTests.Evaluate_LossResult_ReturnsNegativeWinScore,Passed,7.0
+GoatDuel.Tests.Integration.OnlineAndDeterminismIntegrationTests.StateHasher_DifferentLP_ProducesDifferentHash,Passed,21.8
+GoatDuel.Tests.Integration.DefenderTargetIntegrationTests.LegendaryFisherman_WithUmiAloneAllowsADirectAttackAndIgnoresSpells(umiActive: True),Passed,9501.5
+"GoatDuel.Tests.TV1.SeededRandomTests.SeededRandom_NextInvalidRange_ThrowsArgumentOutOfRange(min: 10, max: 5)",Passed,0.9
+GoatDuel.Tests.Integration.SharedGateSmokeTests.Prohibition_DeclaringAMonsterInHand_StopsItFromBeingSummonedOrSet,Passed,14082.1
+GoatDuel.Tests.Integration.DuelEngineFlowTests.Unsubscribe_RemovesOnlyTheRequestedEventHandlers,Passed,62.5
+"GoatDuel.Tests.Integration.SummonLockIntegrationTests.JamBreedingMachine_RestrictsOnlyItsControllerAndMultipleCopiesPreventTokenSummons(twoCopies: True, tokens: 0)",Passed,533.1
+"GoatDuel.Tests.TV1.ValueObjectTests.LifePoints_NegativeInput_ClampsToZero(input: -2147483648, expected: 0)",Passed,4.9
+GoatDuel.Tests.Integration.BattleMechanicsIntegrationTests.BattleDestruction_WaitsForFlipTriggerBeforeSendingDefenderToGraveyard,Passed,189.6
+GoatDuel.Tests.Integration.MissingApiIntegrationTests.SpellStoppingStatute_NegatesAndDestroysAContinuousSpellActivation,Passed,389.6
+GoatDuel.Tests.Integration.SpellTrapRestrictionIntegrationTests.ForcedCeasefire_DiscardsAChosenCardAndBlocksNewTrapsUntilTheTurnEnds,Passed,13860.1
+GoatDuel.Tests.Integration.MissingApiIntegrationTests.MusteringOfTheDarkScorpions_SummonsDifferentlyNamedDarkScorpionsWithDonZaloog,Passed,725.1
+"GoatDuel.Tests.TV1.DomainEventVisitorTests.Accept_RoutesEventToItsOwnVisitMethod(domainEvent: MonsterSummoned { TrackForRules = True, ChangesBoard = True, TriggerSignals = GoatDuel.Domain.Events.TriggerSignal[], SimultaneityKey = MonsterSummoned, Reason = 0, ChainMember = , ChainKind = NormalSummoned, ChainEventPlayer = , ChainEventValue = 0, Activity = None, ActivityPlayer = P1, ActivityCard = #1, Card = #1, CardName = X, Player = P1, Position = FaceUpAttack, Kind = Normal, SummoningPlayer =  }, expected: ""MonsterSummoned"")",Passed,1.6
+"GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.SpellCounterMonster_GainsOneCounter_OnlyForASpellActivatedWhileItIsFaceUp(name: ""Skilled White Magician"")",Passed,33649.9
+GoatDuel.Tests.Integration.PersistenceReplayTests.Statistics_AppendAndReload_PreservesBothMatchRecords,Passed,102.9
+GoatDuel.Tests.TV2.BoardEvaluatorTests.Evaluate_HigherLPThanOpponent_ReturnsPositiveScore,Passed,3.9
+"GoatDuel.Tests.TV2.AiHeuristicTests.SpellSet_LeavesCardsThatAreMeantToBeSetAlone(type: Trap, subType: Normal)",Passed,0.1
+GoatDuel.Tests.Integration.RegressionTests.Regression_Chain_PopLast_ReturnsLastAdded_NotFirstAdded,Passed,45.4
+GoatDuel.Tests.Integration.BattleMechanicsIntegrationTests.Replay_AfterOpponentSummonsMonster_OffersRetargetOrCallOffWithoutSecondAttack,Passed,97.3
+"GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.SpiritMonster_ReturnsToTheHandInTheEndPhaseOfTheTurnItWasNormalSummoned(name: ""Yamata Dragon"")",Passed,29340.8
+GoatDuel.Tests.Integration.TokenIntegrationTests.CreateToken_SummonsTheTokenAndDestroyingItRemovesItFromPlay,Passed,2688.2
+GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_CountsATokenAsAFractionOfACard,Passed,2.0
+GoatDuel.Tests.Integration.EquippedUnionIntegrationTests.UnionRider_CapturesAnOpposingUnionWithoutItsBonusAndFormationUnionDetachesIt,Passed,15838.2
+GoatDuel.Tests.Integration.PlayerEffectIntegrationTests.StrayLambs_SummonsTwoDefenseTokens_AndLocksSummonsForTheRestOfTheTurn,Passed,25340.4
+"GoatDuel.Tests.Integration.HandVisibilityIntegrationTests.HandAura_ExposesOnlyTheAffectedHandsWhileItIsFaceUp(name: ""Ceremonial Bell"", ownHand: True, opponentHand: True)",Passed,534.2
+GoatDuel.Tests.TV1.DuelEngineFactoryTests.Create_BothDecksValid_ValidatesEachDeckAgainstSetupConfigAndBuildsEngineForThatSetup,Passed,59.0
+GoatDuel.Tests.Integration.FieldAdjustmentIntegrationTests.Kotodama_DestroysOnlyTheLaterFaceUpCopy,Passed,10251.5
+GoatDuel.Tests.Integration.CounterCardIntegrationTests.MonsterReturnTriggers_CountASimultaneousBounceOnce_AndDiscardFromTheReturnedMonstersController,Passed,19857.9
+GoatDuel.Tests.Integration.EventPacingTests.IsShuffle_IsTrueOnlyForCardShuffled,Passed,59.6
+GoatDuel.Tests.TV2.AiHeuristicTests.MonsterSummon_IgnoresOpponentMonstersNotInFaceUpAttack(position: FaceUpDefense),Passed,0.6
+"GoatDuel.Tests.Integration.RegressionTests.Regression_RoomCode_ForbidsAmbiguousCharacters(code: ""AB1CEF"")",Passed,0.4
+GoatDuel.Tests.Integration.ActionMenuModelTests.CancelOrNewRequest_DropsOldSlotAndVariantChoices,Passed,10.8
+"GoatDuel.Tests.Integration.RemainOnFieldIntegrationTests.EquipTrap_GoesToGraveyardWhenNegatedOrItsTargetTurnsFaceDown(name: ""Blast with Chain"", responseName: ""Royal Decree"")",Passed,501.0
+GoatDuel.Tests.TV2.LockstepSequencerTests.LockstepSequencer_Next_IncrementsCurrentByOne,Passed,0.5
+GoatDuel.Tests.Integration.SummonLockIntegrationTests.CaveDragon_CannotAttackAlone,Passed,213.8
+GoatDuel.Tests.Integration.PersistenceReplayTests.Restore_RejectsTamperedStateHash,Passed,4.4
+GoatDuel.Tests.Integration.SpellTrapRestrictionIntegrationTests.RoyalCommand_FlipSummonSucceedsButItsFlipEffectDoesNotResolve,Passed,13639.5
+GoatDuel.Tests.Integration.PlayerEffectIntegrationTests.Scapegoat_SummonsFourDefenseSheep_ThatCannotBeTributed_AndLocksSummonsThisTurn,Passed,33736.2
+GoatDuel.Tests.Integration.BattlePermissionIntegrationTests.AsuraPriest_AttacksEachMonsterOnceAndReturnsToHand(firstTargetSurvives: False),Passed,1088.8
+GoatDuel.Tests.Integration.MissingApiIntegrationTests.SerialSpell_DiscardsTheHandAndCopiesTheNormalSpell,Passed,282.2
+"GoatDuel.Tests.Integration.FieldAdjustmentIntegrationTests.SealingTalisman_SealsTheNamedCardTypeUntilSealmasterIsTributed(name: ""Talisman of Spell Sealing"", sealedName: ""Umi"")",Passed,9269.1
+GoatDuel.Tests.TV1.FlagEffectStateTests.PlayerPhaseFlag_ExpiresAfterConfiguredPhaseOccurrences,Passed,1.1
+"GoatDuel.Tests.Integration.PositionEffectIntegrationTests.BattlePositionEffects_ChangeOnlyMonstersMatchingTheirFilters(effectName: ""Block Attack"", opponentFaceUp: False, takeControl: False)",Passed,23816.3
+"GoatDuel.Tests.Integration.LinkedControlIntegrationTests.Charmer_TakesMatchingMonsterUntilSourceIsSet(id: 74364659, attribute: Water)",Passed,9947.1
+GoatDuel.Tests.Integration.PossessedDarkSoulIntegrationTests.PossessedDarkSoul_CannotActivateAgainstOnlyAFaceDownMonster,Passed,14439.4
+GoatDuel.Tests.Integration.FieldAdjustmentIntegrationTests.BurningLand_DestroysTheSetFieldSpellOnActivationAndLeavesLaterFieldsAlone,Passed,10386.7
+GoatDuel.Tests.Integration.SharedGateSmokeTests.EmbodimentOfApophis_Activated_BecomesA1600AttackMonsterUntilItLeavesTheField,Passed,36008.5
+GoatDuel.Tests.Integration.SummonLockIntegrationTests.MaskOfRestrict_BlocksTributeSummonAndLuaTributeCostUntilDestroyed,Passed,357.3
+GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.CestusOfDagla_EquippedFairyGainsAttackAndItsBattleDamageIsRecovered,Passed,12103.4
+GoatDuel.Tests.Integration.MirageKnightIntegrationTests.DarkFlareKnight_ProtectsLifePointsAndSummonsMirageKnightToBattleAndBanish,Passed,735.8
+GoatDuel.Tests.Integration.RemainOnFieldIntegrationTests.BlastWithChain_OnlyTriggersWhenDestroyedWhileEquipped(destroyEquip: False),Passed,427.8
+GoatDuel.Tests.Integration.DefenderTargetIntegrationTests.PatricianOfDarkness_GivesTheDefenderOnlyLegalTargetsAndResolvesTheirChoice,Passed,10655.6
+GoatDuel.Tests.Integration.MissingApiIntegrationTests.BubonicVermin_FlipSummonsAnotherCopyFromTheDeckFaceDown,Passed,328.7
+GoatDuel.Tests.TV2.AiHeuristicTests.SpellSet_IgnoresActivatingANormalSpell,Passed,0.4
+GoatDuel.Tests.Integration.BattlePermissionIntegrationTests.TotalDefenseShogun_ChangesPositionWithoutAChainAndAttacksUsingAttack(flipSummon: True),Passed,376.9
+GoatDuel.Tests.Integration.DuelRuleFlowTests.SetMonster_UsesNormalSummonAndStartsFaceDown,Passed,9.6
+GoatDuel.Tests.Integration.CounterCardIntegrationTests.MillenniumScorpion_GainsAttackOnlyWhenItDestroysAnOpposingMonsterByBattle,Passed,35252.3
+GoatDuel.Tests.TV2.AiDecisionTests.Medium_DoesNotAttackIntoAStrongerMonster_WhenItsOwnPriorityComesFirst,Passed,3.7
+GoatDuel.Tests.Integration.DuelRuleFlowTests.SpecialSummon_OffersOnlyProcedureApprovedSlotsAfterPreparation_AndForkMatches,Passed,365.5
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_DoesNotWasteACardOnTheOpponentsTurn_ToHideTheOpponentsMainPhase,Passed,92.2
+GoatDuel.Tests.Integration.PlayerEffectIntegrationTests.Scapegoat_ChainedAsSecondLink_DependsOnSummonsDeclaredThisTurn(summonFirst: False),Passed,22317.1
+"GoatDuel.Tests.Integration.PositionEffectIntegrationTests.BattlePositionEffects_ChangeOnlyMonstersMatchingTheirFilters(effectName: ""Ryu-Kishin Clown"", opponentFaceUp: True, takeControl: False)",Passed,26406.0
+GoatDuel.Tests.Integration.SummonLockIntegrationTests.Fusilier_TributeFreeSummonOrSetUsesHalfStatsUntilReset(set: True),Passed,496.5
+"GoatDuel.Tests.Integration.FusionIntegrationTests.Fusionist_RequiresNamedMaterialsOrOneSubstitute(materials: ""one substitute"", haveBoth: True, returnCard: null)",Passed,38283.3
+GoatDuel.Tests.Integration.OnlineAiBehaviorTests.EasyAndMedium_SelectDifferentActionsFromSameLegalChoices,Passed,10.1
+GoatDuel.Tests.Integration.BattlePermissionIntegrationTests.TheDarkDoor_AllowsRepeatedAttacksOnlyForTheFirstAttacker,Passed,490.7
+GoatDuel.Tests.TV1.ValueObjectTests.PlayerId_OutOfRangeIndex_ThrowsIllegalActionException(badIndex: 2),Passed,0.3
+GoatDuel.Tests.Integration.SummonLockIntegrationTests.LegendaryOcean_AllowsATributeFreeWaterSummonAndBoostsItWhileActive,Passed,341.3
+"GoatDuel.Tests.TV2.AiHeuristicTests.AttackOrder_WeakestAttackerOrNoSetCardOrSingleAttacker_IsNotPenalized(attack: 2500, others: [1400], setCards: 0)",Passed,3.1
+"GoatDuel.Tests.Integration.NegationLockIntegrationTests.AttackLock_OpponentMonsterCannotDeclareAnAttack(name: ""Gravity Bind"", kind: ""level4"")",Passed,25690.0
+"GoatDuel.Tests.Integration.BattlePositionIntegrationTests.BattleDestroyingEffect_UsesPositionBeforeTheDefenderWasFlipped(attackerName: ""Legacy Hunter"", faceDown: False)",Passed,12257.8
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheDeckRacePlan_ScoresMyDeckLeadOverTheOpponent(myDeck: 20, opponentDeck: 15, lead: 5)",Passed,0.1
+GoatDuel.Tests.Integration.NegationLockIntegrationTests.Jinzo_SummonedUnderGravityBind_NegatesItAndCanAttack,Passed,11403.4
+GoatDuel.Tests.Integration.CounterCardIntegrationTests.BalloonLizard_CountsItsOwnStandby_AndDamagesThePlayerWhoDestroyedIt,Passed,21337.4
+GoatDuel.Tests.Integration.PersistenceReplayTests.SaveLoad_RestoresDuelAfterCommand_WithSameZonesAndHash,Passed,17.7
+GoatDuel.Tests.TV1.BanlistTests.Banlist_UnknownCard_ReturnsUnlimited,Passed,23.4
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheLowLifePlan_IsActiveOnlyWhileMyKeyCardIsUsable(keyZone: Deck, active: False)",Passed,0.5
+GoatDuel.Tests.Integration.EventPacingTests.For_OpponentSetsSpellFromHand_WaitsAtLeastOpponentSetDelay,Passed,1.0
+"GoatDuel.Tests.Integration.NegationLockIntegrationTests.Archfiend_PaysMaintenanceInItsControllersStandbyPhase(name: ""Skull Archfiend of Lightning"")",Passed,25642.5
+GoatDuel.Tests.Integration.DelayedScriptRegistrationIntegrationTests.ReturnOfTheDoomed_OnlyReturnsAMonsterDestroyedInBattleThisTurn(battleDestroyed: False),Passed,360.0
+"GoatDuel.Tests.TV1.ValueObjectTests.LifePoints_NegativeInput_ClampsToZero(input: -8000, expected: 0)",Passed,0.0
+GoatDuel.Tests.Integration.DelayedScriptRegistrationIntegrationTests.Kiseitai_OnlyRecoversDuringTheOpponentsStandbyWhileEquipped(removeEquip: True),Passed,991.4
+"GoatDuel.Tests.TV2.AiHeuristicTests.MonsterSummon_AllowsSummoningWhenNoFaceUpAttackerIsStronger(attack: 1900, opponentAttack: 1800)",Passed,12.5
+GoatDuel.Tests.TV1.ValueObjectTests.DuelConfig_Validate_ThrowsWhenStartingLifePointsNotPositive(lp: -2147483648),Passed,0.9
+"GoatDuel.Tests.Integration.MissingApiIntegrationTests.FlipSearcher_PlacesTheChosenCardOnTopOfTheDeck(name: ""A Cat of Ill Omen"", searchedName: ""Magical Thorn"")",Passed,484.1
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_DoesNotStallWithAUselessMove_ToKeepTheOpponentsTurnOutOfSight,Passed,3.4
+"GoatDuel.Tests.Integration.EyesRestrictIntegrationTests.Relinquished_CapturesTheEnemyAndReflectsDamageOnlyWithBattleSubstitution(hidden: False, defend: False)",Passed,726.1
+GoatDuel.Tests.Integration.SummonLockIntegrationTests.LevelConversionLab_CarriesTheReducedLevelThroughSummonUntilEndPhase,Passed,361.9
+"GoatDuel.Tests.Integration.AttackRedirectIntegrationTests.ContinuousTrap_RedirectsOnlyAnEligibleAttackToThePlayer(name: ""Astral Barrier"", toon: False, canRedirect: True)",Passed,823.1
+GoatDuel.Tests.Integration.RemainOnFieldIntegrationTests.Metalmorph_AddsHalfTheOpposingMonstersAttackOnlyWhenAttacking(equippedAttacks: False),Passed,337.7
+GoatDuel.Tests.Integration.NegationLockIntegrationTests.MaraudingCaptain_OpponentCannotTargetOtherFaceUpWarrior,Passed,10506.8
+GoatDuel.Tests.Integration.PossessedDarkSoulIntegrationTests.PossessedDarkSoul_WithOneFreeZoneTakesTheChosenMonsterAndDestroysTheOtherEligibleMonsters,Passed,12854.8
+GoatDuel.Tests.Integration.CounterCardIntegrationTests.PitchBlackPowerStone_TransfersOneCounterPerOwnTurn_AndSelfDestructsWhenEmpty,Passed,121069.4
+GoatDuel.Tests.Integration.LingeringEffectIntegrationTests.SecretPassToTheTreasures_LetsTheTargetAttackDirectly_UntilTheEndPhase,Passed,368.7
+GoatDuel.Tests.Integration.CounterCardIntegrationTests.TowerOfBabel_DestroysOnFourthCounter_AndOnlyDamagesForAResolvedSpell(fourthFromMonster: True),Passed,19488.8
+GoatDuel.Tests.Integration.SharedLuaSupportTests.CoinAnnouncement_OppositeChoicesUseSameTossAcrossFork,Passed,12592.1
+"GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.SpiritMonster_ReturnsToTheHandInTheEndPhaseOfTheTurnItWasNormalSummoned(name: ""Otohime"")",Passed,19948.4
+GoatDuel.Tests.Integration.AttackRedirectIntegrationTests.JamDefender_RedirectsToADifferentRevivalJamThatCanReturnNextStandby(controlsJam: False),Passed,719.4
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_StillPrefersTheBetterBoard_WhenTheOpponentsNextTurnLooksLethalEitherWay,Passed,3.6
+"GoatDuel.Tests.Integration.NegationLockIntegrationTests.BattleActivationLock_OpponentCannotActivateMirrorForceAgainstItsAttack(name: ""Ancient Gear Soldier"")",Passed,18520.5
+GoatDuel.Tests.Integration.ActionMenuModelTests.MenuFor_OffersOnlyCardActions_WhenSummonAndSpellChoicesHaveManySlots,Passed,371.4
+"GoatDuel.Tests.Integration.SharedGateSmokeTests.SimultaneousDamageCard_AppliesBothLifePointChanges(name: ""Tremendous Fire"", ownLife: 7500, opponentLife: 7000)",Passed,14253.6
+GoatDuel.Tests.Integration.AiActionGroupingTests.IgnoringSlot_KeepsOnePlacementPerCardAndActionKind_ForRealEngineActions,Passed,43560.3
+"GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.BattleDamageTrap_TriggersWhenAMonsterAttacksDirectly(name: ""Des Counterblow"")",Passed,14786.0
+GoatDuel.Tests.TV1.ValueObjectTests.LifePoints_SubtractBeyondZero_ClampsToZero,Passed,0.7
+"GoatDuel.Tests.Integration.MissingApiIntegrationTests.TributeSelf_RetrievesAMonsterDestroyedByBattleThisTurn(name: ""The Forgiving Maiden"", destination: Hand)",Passed,347.6
+GoatDuel.Tests.Integration.PersistenceReplayTests.SaveLoad_SourceDeckMutationAfterStart_DoesNotChangeRecordedSetup,Passed,26.2
+"GoatDuel.Tests.Integration.OriginalToonIntegrationTests.OriginalToon_TributesForSummonAndPaysToAttackUntilToonWorldIsDestroyed(name: ""Toon Summoned Skull"", tributes: 1)",Passed,750.9
+GoatDuel.Tests.Integration.SharedGateSmokeTests.DoubleTributeMonster_AloneTributesForALightMonster_ButNotForADarkOne,Passed,12524.1
+GoatDuel.Tests.Integration.SharedGateSmokeTests.BanisherOfTheLight_OnTheField_BanishesAResolvedSpellInsteadOfSendingItToTheGraveyard,Passed,10905.5
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_DoesNotChangeAPosition_ThatLeavesTheBoardScoreUnchanged,Passed,2.2
+GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_AnExodiaPieceOnTheField_DoesNotCountTowardTheSet,Passed,0.7
+GoatDuel.Tests.Integration.MissingApiIntegrationTests.UltraEvolutionPill_TributesAReptileToSummonADinosaurFromTheHand,Passed,344.2
+"GoatDuel.Tests.Integration.RitualIntegrationTests.StandardRitual_RequiresEnoughTributeLevelsAndCommitsProperSummon(spellName: ""Black Luster Ritual"", monsterName: ""Black Luster Soldier"", level: 1, canSummon: False)",Passed,23593.5
+GoatDuel.Tests.TV1.BanlistTests.Banlist_Empty_AlwaysReturnsUnlimited,Passed,0.3
+GoatDuel.Tests.Integration.MissingApiIntegrationTests.ShareThePain_EachPlayerTributesAMonster,Passed,805.9
+"GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.TributeProcedure_TributesTheThreeNamedMonsters(name: ""Red-Eyes Darkness Dragon"", pieces: [""Red-Eyes Black Dragon""])",Failed,1.0
+"GoatDuel.Tests.Integration.HandVisibilityIntegrationTests.HandAura_ExposesOnlyTheAffectedHandsWhileItIsFaceUp(name: ""Respect Play"", ownHand: True, opponentHand: False)",Passed,571.4
+"GoatDuel.Tests.Integration.ContinuousEventIntegrationTests.FieldContinuousToGraveCard_IsAdmittedThroughTheSharedLuaGate(name: ""Skull Invitation"")",Passed,20201.5
+GoatDuel.Tests.Integration.ContinuousEventIntegrationTests.FieldContinuousToGrave_RunsOnceWithoutChain_WhenAResolvedSpellIsSentToTheGraveyard,Passed,1386.8
+"GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.EffectFusion_IsFusionSummonedFromTheNamedMaterials(name: ""Elemental HERO Flame Wingman"", materialNames: [""Elemental HERO Avian"", ""Elemental HERO Burstinatrix""])",Failed,1.0
+GoatDuel.Tests.TV1.DuelStateTests.DuelState_Created_BothPlayersHaveCorrectLifePoints,Passed,0.6
+GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheDeckRacePlan_RunsWhileIOwnTheKeyCardAnywhere(keyZone: Graveyard),Passed,0.5
+GoatDuel.Tests.Integration.TokenIntegrationTests.Token_LeavingTheField_GoesOutOfPlayInsteadOfTheGraveyard,Passed,1.9
+GoatDuel.Tests.Integration.SpellTrapRestrictionIntegrationTests.ColdWave_RequiresFirstMainPhaseActionAndLocksBothPlayersThroughTheOpponentsTurn,Passed,13701.0
+"GoatDuel.Tests.Integration.PositionEffectIntegrationTests.BattlePositionEffects_ChangeOnlyMonstersMatchingTheirFilters(effectName: ""Block Attack"", opponentFaceUp: True, takeControl: False)",Passed,19387.6
+"GoatDuel.Tests.Integration.RegressionTests.Regression_RoomCode_ForbidsAmbiguousCharacters(code: ""ABC0EF"")",Passed,1106.2
+"GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.SpiritMonster_ReturnsToTheHandInTheEndPhaseOfTheTurnItWasNormalSummoned(name: ""Dark Dust Spirit"")",Passed,15490.0
+GoatDuel.Tests.Integration.MultiAttributeIntegrationTests.Doriado_RitualSummonSuppliesFourAttributesUnlessItsAttributeIsReplaced(changeAttribute: False),Passed,846.1
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_DoesNotLetTheOpponentActivateACardItCannotSee,Passed,8.7
+"GoatDuel.Tests.Integration.RitualIntegrationTests.StandardRitual_RequiresEnoughTributeLevelsAndCommitsProperSummon(spellName: ""Contract with the Abyss"", monsterName: ""Hungry Burger"", level: 3, canSummon: True)",Passed,17807.8
+GoatDuel.Tests.Integration.OnlineAiBehaviorTests.HostAndGuest_ExchangeMatchingSetupThroughTransport,Passed,2709.3
+"GoatDuel.Tests.Integration.RitualIntegrationTests.StandardRitual_RequiresEnoughTributeLevelsAndCommitsProperSummon(spellName: ""Black Luster Ritual"", monsterName: ""Black Luster Soldier"", level: 4, canSummon: True)",Passed,181984.6
+"GoatDuel.Tests.Integration.BattlePositionIntegrationTests.BattleDestroyingEffect_UsesPositionBeforeTheDefenderWasFlipped(attackerName: ""Legacy Hunter"", faceDown: True)",Passed,12805.3
+GoatDuel.Tests.TV1.ValueObjectTests.PlayerId_OutOfRangeIndex_ThrowsIllegalActionException(badIndex: -2147483648),Passed,0.3
+"GoatDuel.Tests.TV2.AiHeuristicTests.CardHint_WithACompanion_AppliesOnlyWhileTheCompanionIsOnMyField(companion: InHand, expected: 0)",Passed,0.1
+GoatDuel.Tests.Integration.CounterCardIntegrationTests.BalloonLizard_LosesItsCountersUnderSkillDrain_AndDoesNotDamageWhenDestroyedWithNoCounters,Passed,30500.6
+"GoatDuel.Tests.Integration.NegationLockIntegrationTests.AttackLock_OpponentMonsterCannotDeclareAnAttack(name: ""Gora Turtle"", kind: ""atk1900"")",Passed,22386.7
+GoatDuel.Tests.Integration.ActionMenuModelTests.ChoosePlacement_ShowsOneActionThenRequiresClickedLegalSlot,Passed,44.9
+"GoatDuel.Tests.TV2.OnlineProtocolTests.RoomCode_Parsing_ValidatesAlphabetAndLength(input: ""abcdef"", shouldThrow: False)",Passed,4.1
+"GoatDuel.Tests.Integration.SharedLuaSupportTests.SharedLua_ResolvesCounterTrapAndArchetypeFilter(sourceName: ""Magic Drain"", otherName: ""Dian Keto the Cure Master"", discardSpell: False)",Passed,16130.6
+GoatDuel.Tests.TV1.DuelStateTests.DuelState_CreateCard_PlacesCardInCorrectZone,Passed,26.6
+"GoatDuel.Tests.TV2.AiHeuristicTests.MonsterSummon_AllowsSummoningWhenNoFaceUpAttackerIsStronger(attack: 1900, opponentAttack: 1900)",Passed,1.0
+GoatDuel.Tests.Integration.BattlePermissionIntegrationTests.TotalDefenseShogun_ChangesPositionWithoutAChainAndAttacksUsingAttack(flipSummon: False),Passed,325.8
+GoatDuel.Tests.Integration.AlternateWinIntegrationTests.Exodia_ResolvesOpeningHandsTogether(bothPlayers: False),Passed,194.7
+GoatDuel.Tests.Integration.LinkedSummonIntegrationTests.ArchlordZerato_TributesFaceUpZera_AndChecksSanctuaryOnResolution(keepSanctuary: False),Passed,497.6
+GoatDuel.Tests.Integration.SharedGateSmokeTests.EveryAdmittedEquipSpell_EquipsASummonedNormalMonster,Passed,173107.8
+"GoatDuel.Tests.Integration.PositionEffectIntegrationTests.BattlePositionEffects_ChangeOnlyMonstersMatchingTheirFilters(effectName: ""Windstorm of Etaqua"", opponentFaceUp: False, takeControl: False)",Passed,16042.4
+GoatDuel.Tests.Integration.ActionMenuModelTests.ChoosePlacement_OneLegalSlotStillWaitsForClick_AndRejectsOtherSlots,Passed,1861.6
+"GoatDuel.Tests.Integration.RemainOnFieldIntegrationTests.EquipTrap_GoesToGraveyardWhenNegatedOrItsTargetTurnsFaceDown(name: ""Blast with Chain"", responseName: ""Book of Moon"")",Passed,503.5
+"GoatDuel.Tests.TV2.AiHeuristicTests.SpellSet_LeavesCardsThatAreMeantToBeSetAlone(type: Spell, subType: QuickPlay)",Passed,0.8
+GoatDuel.Tests.Integration.PriorityWindowIntegrationTests.ChainOwner_CanAddSecondLinkAfterOpponentPasses,Passed,147.2
+"GoatDuel.Tests.Integration.ContinuousEventIntegrationTests.FieldContinuousToGraveCard_IsAdmittedThroughTheSharedLuaGate(name: ""Fatal Abacus"")",Passed,12406.0
+GoatDuel.Tests.Integration.AlternateWinIntegrationTests.Exodia_ResolvesOpeningHandsTogether(bothPlayers: True),Passed,213.6
+"GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.EffectFusion_IsFusionSummonedFromTheNamedMaterials(name: ""Dark Blade the Dragon Knight"", materialNames: [""Dark Blade"", ""King of the Swamp""])",Failed,1.0
+"GoatDuel.Tests.Integration.BattlePositionIntegrationTests.BattleDestroyingEffect_UsesPositionBeforeTheDefenderWasFlipped(attackerName: ""Shinato, King of a Higher Plane"", faceDown: False)",Passed,13918.3
+GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.BlessingsOfTheNile_GainsLifeWhenAnOpponentEffectDiscardsFromYourHand,Passed,21950.4
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_MyDeckBelowTheThreshold_CostsTheSquareOfTheMissingCards(deck: 8, missing: 0)",Passed,0.1
+"GoatDuel.Tests.Integration.MothSummonIntegrationTests.Moth_WaitsForItsOwnTurnThresholdAndTributesTheEquippedPetitMoth(name: ""Great Moth"", ownTurns: 4)",Passed,694.4
+"GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.SpiritMonster_ReturnsToTheHandInTheEndPhaseOfTheTurnItWasNormalSummoned(name: ""Tsukuyomi"")",Passed,16058.9
+"GoatDuel.Tests.Integration.MissingApiIntegrationTests.FlipSearcher_PlacesTheChosenCardOnTopOfTheDeck(name: ""An Owl of Luck"", searchedName: ""Mountain"")",Passed,432.4
+GoatDuel.Tests.TV2.DeckValidatorTests.Validate_ValidDeck40Cards_ReturnsNoViolations,Passed,3.2
+"GoatDuel.Tests.Integration.NegationLockIntegrationTests.BattleActivationLock_OpponentCannotActivateMirrorForceAgainstItsAttack(name: ""Pitch-Black Warwolf"")",Passed,20041.4
+GoatDuel.Tests.Integration.SharedGateSmokeTests.BaitDoll_OnASetJarOfGreed_AppliesItsEffectForItsControllerAndReturnsToTheDeck,Passed,120981.6
+GoatDuel.Tests.Integration.SaveLoadIntegrationTests.Load_MalformedJson_ThrowsSaveCorruptedException,Passed,20.6
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheLowLifePlan_IsActiveOnlyWhileMyKeyCardIsUsable(keyZone: Graveyard, active: False)",Passed,0.1
+GoatDuel.Tests.Integration.BattlePermissionIntegrationTests.AsuraPriest_AttacksEachMonsterOnceAndReturnsToHand(firstTargetSurvives: True),Passed,529.2
+GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.InfernalFlameEmperor_IsTributeSummoned,Failed,1.0
+GoatDuel.Tests.Integration.NegationLockIntegrationTests.AmazonessTiger_GainsAttackAndCanItselfBeAttacked,Passed,28877.4
+"GoatDuel.Tests.Integration.SharedLuaSupportTests.MyBodyAsAShield_RespondsOnlyToAnnouncedMonsterDestruction(opponentSpell: ""Mystical Space Typhoon"", canRespond: False)",Passed,12236.0
+GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_MyOwnLifeAboveTheThreshold_AlsoCountsAtTheReducedWeight,Passed,0.4
+"GoatDuel.Tests.TV2.AiHeuristicTests.AttackOrder_WeakestAttackerOrNoSetCardOrSingleAttacker_IsNotPenalized(attack: 1400, others: [2500], setCards: 1)",Passed,0.1
+"GoatDuel.Tests.TV1.DomainEventVisitorTests.Accept_RoutesEventToItsOwnVisitMethod(domainEvent: CardMoved { TrackForRules = True, ChangesBoard = True, TriggerSignals = GoatDuel.Domain.Events.TriggerSignal[], SimultaneityKey = moved:Graveyard, Reason = 0, ChainMember = , ChainKind = SentToGraveyard, ChainEventPlayer = , ChainEventValue = 0, Activity = None, ActivityPlayer = , ActivityCard = , Card = #1, CardName = X, Owner = P1, From = Hand, To = Graveyard, Hidden = False, AfterResolution = False }, expected: ""CardMoved"")",Passed,2.1
+GoatDuel.Tests.Integration.DuelRuleFlowTests.UnknownActionKey_IsRejectedWithoutChangingStateOrLog,Passed,2.9
+"GoatDuel.Tests.Integration.LinkedControlIntegrationTests.Charmer_TakesMatchingMonsterUntilSourceIsSet(id: 37744402, attribute: Wind)",Passed,10210.0
+"GoatDuel.Tests.Integration.SharedLuaSupportTests.SharedLua_ResolvesCounterTrapAndArchetypeFilter(sourceName: ""Gravekeeper's Spy"", otherName: ""Gravekeeper's Guard"", discardSpell: False)",Passed,21475.9
+GoatDuel.Tests.Integration.MissingApiIntegrationTests.AltarForTribute_GainsTheSentMonstersPrintedAttack,Passed,349.6
+"GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: ""Inferno"", first: Fire, second: Fire)",Failed,1.0
+GoatDuel.Tests.Integration.SpecialWinIntegrationTests.ExodiaContinuousToHand_WinsAsSoonAsTheFifthPieceArrives,Passed,466.8
+GoatDuel.Tests.Integration.FieldAdjustmentIntegrationTests.Kotodama_ResetsItsRememberedMonstersWhenSkillDrainDisablesIt,Passed,8932.2
+GoatDuel.Tests.TV1.ValueObjectTests.DuelConfig_Validate_ThrowsWhenDeckLimitsInverted,Passed,2.1
+GoatDuel.Tests.Integration.OnlineAiBehaviorTests.Hard_AnticipatesOpponentReply_WhileMediumPrefersImmediateGain,Passed,61.2
+GoatDuel.Tests.TV2.DeckValidatorTests.Validate_DeckWith61Cards_ReturnsDeckTooLarge,Passed,149.5
+"GoatDuel.Tests.Integration.RemainOnFieldIntegrationTests.EquipTrap_StaysOnTheFieldOnlyWithALegalMonster(name: ""Metalmorph"", boost: 300)",Passed,338.7
+"GoatDuel.Tests.TV2.AiHeuristicTests.CardHint_WithACompanion_AppliesOnlyWhileTheCompanionIsOnMyField(companion: FaceDownOnMyField, expected: 400)",Passed,0.6
+"GoatDuel.Tests.Integration.SummonLockIntegrationTests.JamBreedingMachine_RestrictsOnlyItsControllerAndMultipleCopiesPreventTokenSummons(twoCopies: False, tokens: 1)",Passed,508.6
+GoatDuel.Tests.Integration.AiActionGroupingTests.PlayOpponentTurnOnBoard_AttacksDirectlyWithTheVisibleMonster_InARealDuel,Passed,163037.2
+"GoatDuel.Tests.Integration.OriginalToonIntegrationTests.OriginalToon_TributesForSummonAndPaysToAttackUntilToonWorldIsDestroyed(name: ""Manga Ryu-Ran"", tributes: 2)",Passed,843.8
+GoatDuel.Tests.Integration.EventPacingTests.For_ViewerSetsSpellFromHand_UsesCardEventDelay,Passed,1.8
+GoatDuel.Tests.Integration.EquipTransferIntegrationTests.SwordHunter_EquipsItsBattleVictimOnlyAtTheEndOfBattleWithASpellTrapSlot(full: False),Passed,545.3
+"GoatDuel.Tests.Integration.CounterCardIntegrationTests.ImmortalOfThunder_TracksFlipThroughTheMoveToGraveyard(flip: False, expectedLife: 8000)",Passed,35440.3
+GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheOpponentsExodiaPieces_CountAgainstMe,Passed,0.5
+GoatDuel.Tests.Integration.SharedGateSmokeTests.SpatialCollapse_WithFiveSpellTrapCards_LeavesNoMonsterZoneForItsController,Passed,13497.8
+"GoatDuel.Tests.Integration.LinkedControlIntegrationTests.Charmer_ResolvesWithoutTouchingADifferentAttribute(id: 759393, attribute: Fire)",Passed,8943.4
+"GoatDuel.Tests.Integration.LinkedControlIntegrationTests.Charmer_TakesMatchingMonsterUntilSourceIsSet(id: 37970940, attribute: Earth)",Passed,10273.1
+GoatDuel.Tests.Integration.FieldAdjustmentIntegrationTests.FinalAttackOrders_LeavesSetMonstersHiddenAndAppliesBeforeBattleDamage,Passed,13874.1
+"GoatDuel.Tests.Integration.ExtraAttackIntegrationTests.ExtraAttack_RequiresBattlePhaseAndExpiresAtEndOfTurn(name: ""Gray Wing"")",Passed,579.7
+"GoatDuel.Tests.Integration.MissingApiIntegrationTests.TributeSelf_RetrievesAMonsterDestroyedByBattleThisTurn(name: ""Lady Panther"", destination: Deck)",Passed,380.7
+"GoatDuel.Tests.Integration.LingeringEffectIntegrationTests.StatBoostUntilTheEndPhase_ChangesTheOwnMonster_ThenWearsOff(name: ""Reinforcements"", attackGain: 500, defenseGain: 0)",Passed,613.7
+"GoatDuel.Tests.TV2.AiHeuristicTests.CardHint_WithACompanion_AppliesOnlyWhileTheCompanionIsOnMyField(companion: FaceUpOnOpponentsField, expected: 0)",Passed,1.4
+GoatDuel.Tests.Integration.SaveLoadIntegrationTests.SaveLoad_RoundTrip_RestoresAllFields,Passed,548.8
+"GoatDuel.Tests.Integration.MovementEventIntegrationTests.RuleDraw_OpensTheMatchingResponseBeforeStandby(eventCode: ""EVENT_TO_HAND"")",Passed,3817.2
+GoatDuel.Tests.Integration.DamageCalculationIntegrationTests.NutrientZ_CannotActivateWhenItsOwnerAttacksIntoABiggerMonster,Passed,14067.1
+GoatDuel.Tests.Integration.PlayerEffectIntegrationTests.BurstStream_DestroysOpponentMonsters_AndBlueEyesCannotAttackThatTurn,Passed,28352.8
+"GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.SpellCounterMonster_GainsOneCounter_OnlyForASpellActivatedWhileItIsFaceUp(name: ""Skilled Dark Magician"")",Passed,29353.2
+GoatDuel.Tests.Integration.SaveLoadIntegrationTests.Load_MissingVersionField_ThrowsSaveCorruptedException,Passed,25.5
+"GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.EffectFusion_IsFusionSummonedFromTheNamedMaterials(name: ""Mokey Mokey King"", materialNames: [""Mokey Mokey"", ""Mokey Mokey"", ""Mokey Mokey""])",Failed,1.0
+GoatDuel.Tests.Integration.SharedLuaSupportTests.FieldStatModifier_AppliesOnlyToMatchingPositionAndSurvivesFork,Passed,12808.0
+GoatDuel.Tests.Integration.SpellTargetNegationIntegrationTests.GoraTurtle_OpposingEquipStaysAttachedAndTakesControlOnlyWhenTurtleIsNegated,Passed,949.1
+GoatDuel.Tests.Integration.SharedGateSmokeTests.ShieldAndSword_Resolved_SwapsTheOriginalAttackAndDefenseOfFaceUpMonsters,Passed,489844.3
+GoatDuel.Tests.Integration.DuelEngineFlowTests.Start_PublishesOneHiddenShuffleEventPerDeckCard_AndOneMovePerDraw,Passed,108.4
+GoatDuel.Tests.Integration.SummonLockIntegrationTests.RareMetalDragon_CannotBeNormalSummonedOrSetButCanBeSpecialSummonedByAnEffect,Passed,333.2
+GoatDuel.Tests.Integration.BattlePermissionIntegrationTests.BerserkGorilla_RequiresBattlePhaseAndAttacksWhenLegal(gravityBind: True),Passed,380.8
+GoatDuel.Tests.Integration.ControlIntegrationTests.Rafflesia_TakesFaceUpMonsterUntilEndPhase(opposingFaceUp: False),Passed,29393.5
+GoatDuel.Tests.Integration.SharedGateSmokeTests.SecretOfTheBandit_TargetMonsterDealsBattleDamage_SendsACardFromTheOpponentsHandToTheGraveyard,Passed,10130.8
+GoatDuel.Tests.TV1.DeckListInvariantTests.DeckList_CopiesMainAndExtraWithoutChangingOrderOrCopies,Passed,7.7
+"GoatDuel.Tests.Integration.HandVisibilityIntegrationTests.HandAura_ExposesOnlyTheAffectedHandsWhileItIsFaceUp(name: ""Mind on Air"", ownHand: False, opponentHand: True)",Passed,650.4
+"GoatDuel.Tests.Integration.EquippedUnionIntegrationTests.EquippedBeast_DestroysOnlyTheSpellTrapWithTheRequiredVisibility(unionName: ""Burning Beast"", partnerName: ""Freezing Beast"", faceUp: True)",Passed,12148.3
+GoatDuel.Tests.TV2.DeckValidatorTests.Validate_FusionMonsterInMainDeck_ReturnsFusionInMain,Passed,6.1
+GoatDuel.Tests.Integration.DuelEngineFlowTests.UnsubscribeAllHandler_CanRemoveTypedHandlerBeforeTheSameEvent,Passed,2.9
+GoatDuel.Tests.TV1.DuelStateTests.DuelState_MoveCard_RemovesFromOldZoneAndAddsToNew,Passed,4.3
+GoatDuel.Tests.Integration.MissingApiIntegrationTests.CyberStein_PaysLifePointsAndSummonsAFusionMonsterFromTheExtraDeck,Passed,498.3
+GoatDuel.Tests.Integration.DelayedScriptRegistrationIntegrationTests.SummonerOfIllusions_NeedsAnotherMonsterAndDestroysItsFusionAtEndPhase(withTribute: False),Passed,482.8
+GoatDuel.Tests.Integration.DuelRuleFlowTests.FirstTurn_BattleIsUnavailable_AndEndAdvancesToOpponentMainPhase,Passed,3.8
+GoatDuel.Tests.Integration.MissingApiIntegrationTests.GiftOfTheMartyr_AddsTheSentMonstersPrintedAttackToTheTarget,Passed,429.0
+GoatDuel.Tests.Integration.BattleMechanicsIntegrationTests.ScriptedStatChange_UsesDamageStepPropertyOnlyBeforeCalculation,Passed,635.0
+"GoatDuel.Tests.Integration.AttackRedirectIntegrationTests.HandMirror_ReplacesABookOfMoonTargetOnlyWithAnotherFaceUpMonster(name: ""Fairy's Hand Mirror"", replacementIsFaceUp: False)",Passed,467.7
+GoatDuel.Tests.Integration.CrossModuleIntegrationTests.DuelState_Clone_IsIndependentFromOriginal,Passed,20.7
+GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.ShareThePain_EachPlayerTributesAMonster,Failed,1.0
+GoatDuel.Tests.Integration.MothSummonIntegrationTests.Cocoon_DestroyedAsAnEquipSpellRestoresPetitMothsStatsAndPreventsTheSummon,Passed,1184.6
+"GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.BattleDamageTrap_TriggersWhenAMonsterAttacksDirectly(name: ""Begone, Knave!"")",Passed,11894.7
+GoatDuel.Tests.Integration.MissingApiIntegrationTests.SpellPurification_DestroysFaceUpContinuousSpells_AndNubianGuardReturnsOneFromTheGraveyard,Passed,617.5
+GoatDuel.Tests.TV1.BanlistTests.Banlist_ForbiddenCard_ReturnsZeroCopies,Passed,0.9
+"GoatDuel.Tests.TV2.AiHeuristicTests.AttackOrder_WeakestAttackerOrNoSetCardOrSingleAttacker_IsNotPenalized(attack: 1400, others: [1400], setCards: 1)",Passed,17.8
+GoatDuel.Tests.Integration.CardPoolAcceptanceTests.ForbiddenCard_RemainsInCatalog_AndDeckValidatorExplainsBanlist,Passed,333.2
+GoatDuel.Tests.Integration.NegationLockIntegrationTests.ImperialOrder_NegatesSpellsAndCostsLifePointsEachStandbyPhase,Failed,10196.2
+GoatDuel.Tests.Integration.CounterCardIntegrationTests.SoulResurrection_RevivesANormalMonster_AndDestroysTheOtherCardInTheLink(destroyTrap: True),Passed,14228.7
+GoatDuel.Tests.Integration.PlayerEffectIntegrationTests.InfernoFireBlast_BurnsForRedEyesAttack_AndRedEyesCannotAttackThatTurn,Passed,30640.2
+GoatDuel.Tests.Integration.LinkedControlIntegrationTests.InvitationToADarkSleep_StopsTheChosenSetMonsterUntilInvitationIsSet,Passed,13018.9
+GoatDuel.Tests.TV2.DeckValidatorTests.Validate_UnknownCard_ReturnsUnknownCardViolation,Passed,89.4
+GoatDuel.Tests.Integration.MissingApiIntegrationTests.JadeInsectWhistle_OpponentPlacesAnInsectOnTopOfTheirDeck,Passed,363.2
+GoatDuel.Tests.Integration.CounterCardIntegrationTests.BalloonLizard_DamagesTheAttackingPlayerOnceAfterBattleDestruction,Passed,17847.1
+GoatDuel.Tests.Integration.CounterCardIntegrationTests.MucusYolk_AttacksDirectlyThroughAMonster_AndGainsAttackAtItsNextStandbyOnlyAfterDamage,Passed,50974.4
+GoatDuel.Tests.Integration.NegationLockIntegrationTests.SpellCanceller_FaceUp_SpellsCannotBeActivated,Passed,9630.1
+GoatDuel.Tests.TV1.ChainTests.Chain_Empty_MinimumSpeedIsOne,Passed,3.1
+GoatDuel.Tests.TV1.DuelStateTests.DuelState_StartTurn_ResetsNormalSummonForNewTurnPlayer,Passed,0.6
+"GoatDuel.Tests.Integration.CountLimitIntegrationTests.LuaCountLimit_ResetsAtItsDeclaredBoundary(shared: True, manual: False, flags: 0)",Passed,1624.3
+GoatDuel.Tests.Integration.OnlineAiBehaviorTests.PeerLink_WhenThePeerSendsNothing_ReportsTheConnectionLostAfterTheTimeout,Passed,1348.9
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_RanksRootBeamWithHeuristics_SoAPenalizedActionCannotCrowdOutTheRest,Passed,2.8
+"GoatDuel.Tests.Integration.EquipControlIntegrationTests.EquipControl_TakesOpponentMonsterAppliesStandbyEffectAndReturnsOnRemoval(name: ""Falling Down"", lifeChange: -800)",Passed,12238.1
+GoatDuel.Tests.TV2.CardCatalogTests.Catalog_Get_ThrowsCardDataExceptionForMissingId,Passed,54.4
+"GoatDuel.Tests.Integration.PositionEffectIntegrationTests.BattlePositionEffects_ChangeOnlyMonstersMatchingTheirFilters(effectName: ""Enemy Controller"", opponentFaceUp: True, takeControl: True)",Passed,27125.8
+GoatDuel.Tests.Integration.SummonLockIntegrationTests.Fusilier_TributeFreeSummonOrSetUsesHalfStatsUntilReset(set: False),Passed,571.1
+GoatDuel.Tests.Integration.SpellTargetNegationIntegrationTests.RodOfSilence_DestroyingPreviousEquipsLeavesItsDefenseBonusAndNegatesNewSpells,Passed,559.3
+"GoatDuel.Tests.TV1.SeededRandomTests.SeededRandom_NextInvalidRange_ThrowsArgumentOutOfRange(min: 5, max: 5)",Passed,2.3
+GoatDuel.Tests.Integration.DamageCalculationIntegrationTests.Kuriboh_DiscardsDuringCalculationAndPreventsDamageButNotDestruction,Passed,10226.2
+"GoatDuel.Tests.Integration.LingeringEffectIntegrationTests.StatBoostUntilTheEndPhase_ChangesTheOwnMonster_ThenWearsOff(name: ""Rush Recklessly"", attackGain: 700, defenseGain: 0)",Passed,441.9
+"GoatDuel.Tests.Integration.KishidoSpiritIntegrationTests.KishidoSpirit_ProtectsEqualAttackDefendersButAllowsPiercingDamage(defenderName: ""Luster Dragon"", finalZone: MonsterZone)",Passed,675.9
+"GoatDuel.Tests.TV2.AiHeuristicTests.SpellSet_LeavesCardsThatAreMeantToBeSetAlone(type: Trap, subType: Counter)",Passed,0.4
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_DoesNotAttackIntoAStrongerMonster_WhenTheSearchStopsMidBattle,Passed,13.4
+GoatDuel.Tests.TV1.ExceptionTreeTests.EngineInvariantException_IsCaughtByGoatDuelExceptionHandler,Passed,5.9
+GoatDuel.Tests.Integration.SharedGateSmokeTests.DoubleSpell_CopyingPotOfGreedInTheOpponentsGraveyard_DrawsTwoCards,Passed,39756.5
+GoatDuel.Tests.Integration.EquipTransferIntegrationTests.SwordHunter_EquipsItsBattleVictimOnlyAtTheEndOfBattleWithASpellTrapSlot(full: True),Passed,1239.0
+"GoatDuel.Tests.Integration.NegationLockIntegrationTests.Archfiend_PaysMaintenanceInItsControllersStandbyPhase(name: ""Darkbishop Archfiend"")",Passed,25460.5
+GoatDuel.Tests.TV2.AiControllerTests.RequestCommand_WhenTheSameCardIsTheOnlyChoice_StillPicksIt,Passed,644.2
+"GoatDuel.Tests.Integration.SharedGateSmokeTests.SimultaneousDamageCard_AppliesBothLifePointChanges(name: ""Goblin Thief"", ownLife: 8500, opponentLife: 7500)",Passed,18743.5
+GoatDuel.Tests.TV1.ChainTests.Chain_NegateByNumber_MarksLinkNegated,Passed,2.9
+GoatDuel.Tests.Integration.FieldAdjustmentIntegrationTests.TornadoWall_StopsDirectDamageAndDestroysItselfWhenUmiIsReplaced,Passed,15598.8
+GoatDuel.Tests.Integration.OnlineAndDeterminismIntegrationTests.LockstepSequencer_RejectsStaleMessage_ProtectsCorrectTurnOrder,Passed,1.1
+GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheDeckRacePlan_RunsWhileIOwnTheKeyCardAnywhere(keyZone: Deck),Passed,0.7
+"GoatDuel.Tests.Integration.DeckSummonProcedureTests.MetalForm_RequiresTheEquippedTributeAndCanOnlySummonFromDeck(evolvedName: ""Metalzoa"", baseName: ""Zoa"", drawn: False)",Passed,556.8
+"GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: ""Garuda the Wind Spirit"", first: Wind, second: Wind)",Failed,1.0
+"GoatDuel.Tests.Integration.MissingApiIntegrationTests.EternalRest_DestroysOnlyEquippedMonsters(name: ""Eternal Rest"")",Passed,409.1
+GoatDuel.Tests.Integration.PersistenceReplayTests.Statistics_MalformedFile_ThrowsWithoutOverwritingIt,Passed,71.7
+GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.Greed_DamagesInTheEndPhaseForEachCardDrawnByAnEffect_ButNotForTheNormalDraw,Passed,14081.8
+GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.NinjitsuArtOfTransformation_SummonsABeast_ThatIsDestroyedWhenTheTrapLeavesTheField,Passed,11671.9
+"GoatDuel.Tests.TV1.DomainEventVisitorTests.Accept_RoutesEventToItsOwnVisitMethod(domainEvent: MonsterSummonAttempted { TrackForRules = True, ChangesBoard = True, TriggerSignals = GoatDuel.Domain.Events.TriggerSignal[], SimultaneityKey = MonsterSummonAttempted, Reason = 0, ChainMember = , ChainKind = SummonAttempted, ChainEventPlayer = , ChainEventValue = 0, Activity = None, ActivityPlayer = P1, ActivityCard = #1, Card = #1, CardName = X, Player = P1, Position = FaceUpAttack, Kind = Special }, expected: ""MonsterSummonAttempted"")",Passed,1.5
+"GoatDuel.Tests.TV1.DomainEventVisitorTests.Accept_RoutesEventToItsOwnVisitMethod(domainEvent: TurnStarted { TrackForRules = True, ChangesBoard = False, TriggerSignals = GoatDuel.Domain.Events.TriggerSignal[], SimultaneityKey = TurnStarted, Reason = 0, ChainMember = , ChainKind = , ChainEventPlayer = , ChainEventValue = 0, Activity = None, ActivityPlayer = , ActivityCard = , Turn = 1, Player = P1 }, expected: ""Other"")",Passed,26.3
+GoatDuel.Tests.Integration.MirageKnightIntegrationTests.MirageKnight_CannotBeSelectedByPrematureBurial,Passed,914.9
+"GoatDuel.Tests.Integration.AttackRedirectIntegrationTests.ContinuousTrap_RedirectsOnlyAnEligibleAttackToThePlayer(name: ""Toon Defense"", toon: True, canRedirect: True)",Passed,600.0
+GoatDuel.Tests.Integration.OnlineAndDeterminismIntegrationTests.StateHasher_SameState_ProducesSameHash,Passed,1.0
+"GoatDuel.Tests.Integration.PositionEffectIntegrationTests.BattlePositionEffects_ChangeOnlyMonstersMatchingTheirFilters(effectName: ""Earthquake"", opponentFaceUp: True, takeControl: False)",Passed,25663.7
+"GoatDuel.Tests.TV2.OnlineProtocolTests.RoomCode_Parsing_ValidatesAlphabetAndLength(input: ""AB0DEF"", shouldThrow: True)",Passed,2.2
+GoatDuel.Tests.Integration.MissingApiIntegrationTests.Earthshaker_DestroysTheAttributeTheOpponentPicksFromTwoDeclared,Passed,509.4
+GoatDuel.Tests.Integration.FlagEffectIntegrationTests.DesLacooda_UsesPersistentFlagToLimitSetEffectUntilEndPhase,Passed,14940.3
+GoatDuel.Tests.Integration.CrossModuleIntegrationTests.AIStrategy_ReceivesDecisionRequestFromEngine_WithoutCast,Passed,99.4
+"GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.TributeProcedure_TributesTheThreeNamedMonsters(name: ""Gate Guardian"", pieces: [""Sanga of the Thunder"", ""Kazejin"", ""Suijin""])",Failed,1.0
+GoatDuel.Tests.Integration.EquipControlIntegrationTests.SnatchSteal_CannotTakeSetOpponentMonsterAndKeepsControlWhenItsTargetIsSetAfterResolution,Passed,10920.3
+"GoatDuel.Tests.Integration.RegressionTests.Regression_RoomCode_ForbidsAmbiguousCharacters(code: ""ABOCEF"")",Passed,1.1
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_OpponentLifeAboveTheThreshold_CountsAtTheReducedWeight(before: 8000, after: 9000, expectedFactor: 0.29999999999999999)",Passed,0.2
+GoatDuel.Tests.Integration.SharedGateSmokeTests.RemoveBrainwashing_Activated_ReturnsATakenMonsterToItsOwner,Passed,13859.5
+GoatDuel.Tests.Integration.ControlIntegrationTests.MushroomMan_PermanentlyChangesControllerAndDamagesNewControllerInStandby,Passed,21928.5
+GoatDuel.Tests.Integration.DuelEngineFlowTests.Start_DrawsOpeningHand_AndForkPreservesState,Passed,4.2
+GoatDuel.Tests.Integration.SummonLockIntegrationTests.FiendSkullDragon_NegatesAFlipAndTargetedTrapButFallsToNonTargetingDestruction,Passed,488.0
+GoatDuel.Tests.Integration.PersistenceReplayTests.ReplayController_CanReplaySameRecordingTwiceWithFreshQueue,Passed,13.6
+GoatDuel.Tests.Integration.SharedGateSmokeTests.LastWill_OwnMonsterSentToTheGraveyardAfterwards_SpecialSummonsAMonsterFromTheDeck,Passed,17719.8
+GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.RoyalMagicalLibrary_RemovesThreeCountersToDraw,Passed,120771.8
+GoatDuel.Tests.Integration.LingeringEffectIntegrationTests.GoddessOfWhim_CoinSetsTheFinalAttack_UntilTheEndPhase,Passed,467.2
+GoatDuel.Tests.Integration.EventPacingTests.For_DrawEvents_AreMarkedAsDrawingButOtherMovesAreNot,Passed,4.7
+GoatDuel.Tests.Integration.SummonLockIntegrationTests.CostDown_DoesNotReduceAMonsterTwiceWhenItEnteredTheHandEarlierInTheChain,Passed,495.6
+"GoatDuel.Tests.Integration.AttackRedirectIntegrationTests.HandMirror_ReplacesABookOfMoonTargetOnlyWithAnotherFaceUpMonster(name: ""Fairy's Hand Mirror"", replacementIsFaceUp: True)",Passed,1103.1
+"GoatDuel.Tests.Integration.EquipControlIntegrationTests.EquipControl_TakesOpponentMonsterAppliesStandbyEffectAndReturnsOnRemoval(name: ""Brain Jacker"", lifeChange: 500)",Passed,210871.4
+GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.DDAssailant_DestroyedByAnOpponentsAttacker_BanishesTheAttacker,Passed,12982.4
+GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheOpponentsKeyCard_DoesNotStartMyPlan,Passed,0.5
+GoatDuel.Tests.Integration.LingeringEffectIntegrationTests.MultiplicationOfAnts_TokensCannotBeTributedForATributeSummon,Passed,352.0
+GoatDuel.Tests.TV1.ChainTests.Chain_PopLastEmpty_ThrowsIllegalActionException,Passed,2.2
+GoatDuel.Tests.Integration.NegationLockIntegrationTests.VilepawnArchfiend_TargetedByOpponentSpell_RollsAndResolvesConsistently,Passed,12245.8
+GoatDuel.Tests.Integration.HandVisibilityIntegrationTests.HeartOfTheUnderdog_RevealsTwoNormalDrawsAndStopsAtTheSpell,Passed,365.9
+GoatDuel.Tests.Integration.DefenderTargetIntegrationTests.RingOfMagnetism_RequiresItsEquippedMonstersEvenForADirectAttacker(ringCount: 1),Passed,8954.7
+GoatDuel.Tests.Integration.NegationLockIntegrationTests.JowgenTheSpiritualist_FaceUp_CallOfTheHauntedCannotBeActivated,Passed,8726.7
+GoatDuel.Tests.Integration.CountLimitIntegrationTests.Chiron_PaysCostDestroysTargetAndCannotActivateTwice,Passed,70770.9
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_DoesNotStall_ToKeepTheOpponentsFreePriorityWindowOutOfSight,Passed,3.1
+"GoatDuel.Tests.Integration.NegationLockIntegrationTests.AttackLock_OpponentMonsterCannotDeclareAnAttack(name: ""Big-Tusked Mammoth"", kind: ""level4"")",Passed,29431.1
+"GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.EffectFusion_IsFusionSummonedFromTheNamedMaterials(name: ""Dark Paladin"", materialNames: [""Dark Magician"", ""Buster Blader""])",Failed,1.0
+GoatDuel.Tests.Integration.SpellTrapRestrictionIntegrationTests.AntiSpellFragrance_AllowsAnOlderSetFieldSpellButMakesNewSpellsWait,Passed,13180.8
+GoatDuel.Tests.Integration.SummonLockIntegrationTests.Demotion_AllowsOnlyTheEquippedMonsterToAttackUnderGravityBind,Passed,294.2
+GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.SolemnWishes_GainsLifeOncePerDrawAction,Passed,13332.8
+GoatDuel.Tests.Integration.SharedGateSmokeTests.MagicalHats_ActivatedInTheOpponentsBattlePhase_SetsTwoDeckSpellsAsFaceDownMonsters,Passed,27370.5
+GoatDuel.Tests.Integration.PlayerEffectIntegrationTests.RecklessGreed_DrawsTwo_ThenSkipsTheNextTwoDrawPhases,Passed,20494.7
+GoatDuel.Tests.Integration.MultiAttributeIntegrationTests.Doriado_RitualSummonSuppliesFourAttributesUnlessItsAttributeIsReplaced(changeAttribute: True),Passed,1014.1
+"GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.BattleDamageTrap_TriggersWhenAMonsterAttacksDirectly(name: ""Robbin' Goblin"")",Passed,13648.9
+GoatDuel.Tests.TV2.CardCatalogTests.Catalog_Contains_ReturnsFalseForMissingCard,Passed,1.0
+GoatDuel.Tests.Integration.NegationLockIntegrationTests.MessengerOfPeace_BlocksStrongAttackersAndAsksForMaintenance(pay: True),Passed,10418.2
+"GoatDuel.Tests.Integration.MothSummonIntegrationTests.Moth_WaitsForItsOwnTurnThresholdAndTributesTheEquippedPetitMoth(name: ""Perfectly Ultimate Great Moth"", ownTurns: 6)",Passed,598.0
+"GoatDuel.Tests.Integration.MissingApiIntegrationTests.EternalRest_DestroysOnlyEquippedMonsters(name: ""Really Eternal Rest"")",Passed,412.3
+GoatDuel.Tests.Integration.DefenderTargetIntegrationTests.LegendaryFisherman_WithUmiAloneAllowsADirectAttackAndIgnoresSpells(umiActive: False),Passed,9884.5
+"GoatDuel.Tests.Integration.EquippedUnionIntegrationTests.EquippedUnion_ResolvesOnlyWhenTheEquippedMonsterDestroysItsOpponent(unionName: ""Zombie Tiger"", partnerName: ""Decayed Commander"", destroys: False)",Passed,11519.4
+GoatDuel.Tests.Integration.PlayerEffectIntegrationTests.NonAggressionArea_StopsTheOpponentFromSummoningDuringItsNextTurn,Passed,25533.1
+GoatDuel.Tests.Integration.CounterCardIntegrationTests.PitchBlackPowerStone_ReceivesInitialCountersWhenRoyalDecreeNegatesTrapEffects,Passed,489729.0
+GoatDuel.Tests.Integration.PersistenceReplayTests.Restore_RejectsDifferentCompatibilityFingerprint,Passed,2.9
+GoatDuel.Tests.Integration.SpellTrapRestrictionIntegrationTests.InvaderOfDarkness_BlocksOnlyOpposingQuickPlayActivationsWhileItRemainsOnTheField,Passed,14368.8
+GoatDuel.Tests.TV1.BanlistTests.Banlist_LimitedCard_ReturnsOneAllowed,Passed,0.3
+"GoatDuel.Tests.Integration.FusionIntegrationTests.Fusionist_RequiresNamedMaterialsOrOneSubstitute(materials: ""named"", haveBoth: True, returnCard: ""Compulsory Evacuation Device"")",Passed,14855.1
+GoatDuel.Tests.Integration.MissingApiIntegrationTests.RoyalSurrender_NegatesAndDestroysAContinuousTrapActivation,Passed,497.1
+GoatDuel.Tests.Integration.SummonLockIntegrationTests.CostDown_ReducesOpeningAndNewlyDrawnMonstersUntilEndPhase,Passed,403.1
+GoatDuel.Tests.Integration.CardPoolAcceptanceTests.RealNormalMonsterDeck_ValidatesAndResolvesSummonThroughDuel,Passed,524.5
+"GoatDuel.Tests.Integration.LingeringEffectIntegrationTests.StatBoostUntilTheEndPhase_ChangesTheOwnMonster_ThenWearsOff(name: ""Castle Walls"", attackGain: 0, defenseGain: 500)",Passed,477.8
+GoatDuel.Tests.Integration.BattlePermissionIntegrationTests.BerserkGorilla_SurvivesUntilDamageCalculationThenDestroysItself,Passed,411.3
+GoatDuel.Tests.Integration.FieldAdjustmentIntegrationTests.ThunderNyanNyan_SurvivesWithLightMonstersUntilANonLightMonsterIsSummoned,Passed,14482.6
+"GoatDuel.Tests.TV2.AiHeuristicTests.CardHint_IgnoresOtherCardsAndOtherActions(cardId: 70368879, kind: SetSpellTrap)",Passed,1.5
+GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.CursedSeal_NegatesASpell_AndThatSpellCannotBeActivatedAgain,Passed,14310.3
+GoatDuel.Tests.Integration.RemainOnFieldIntegrationTests.DifferentDimensionCapsule_ReturnsTheSelectedCardOnlyAfterTwoOwnStandbyPhases(destroyCapsule: True),Passed,501.8
+GoatDuel.Tests.TV2.OnlineProtocolTests.NetMessage_SerializeDeserialize_RoundTripPreservesData,Passed,0.8
+GoatDuel.Tests.TV2.BoardEvaluatorTests.AIStrategies_ThreeLevels_HaveDifferentDifficultyEnums,Passed,8.5
+"GoatDuel.Tests.Integration.KishidoSpiritIntegrationTests.KishidoSpirit_ProtectsEqualAttackDefendersButAllowsPiercingDamage(defenderName: ""7 Colored Fish"", finalZone: Graveyard)",Passed,507.6
+"GoatDuel.Tests.Integration.SharedLuaSupportTests.MyBodyAsAShield_RespondsOnlyToAnnouncedMonsterDestruction(opponentSpell: ""Fissure"", canRespond: True)",Passed,12249.5
+"GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: ""Soul of Purity and Light"", first: Light, second: Light)",Failed,1.0
+GoatDuel.Tests.Integration.DelayedPhaseIntegrationTests.ReturnFromTheDifferentDimension_DoesNothingInTheEndPhase_WhenItsMonstersAlreadyLeft,Passed,489571.4
+GoatDuel.Tests.TV1.ValueObjectTests.PlayerId_ValidIndex_CreatesWithCorrectOpponent(index: 0),Passed,0.4
+GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.CoffinSeller_DamagesWhenRobbinGoblinDiscardsAnOpponentMonster,Passed,23459.0
+GoatDuel.Tests.Integration.SharedGateSmokeTests.MoistureCreature_TributeSummonedWithThreeMonsters_DestroysTheOpponentsSpellsAndTraps,Passed,19674.3
+GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.MirrorWall_HalvesTheAttackersAttack_ForTheDirectAttackDamage,Passed,41770.2
+GoatDuel.Tests.TV1.DuelEngineFactoryTests.Create_SecondDeckHasViolation_ThrowsWithThatViolationAndNeverReadsCatalog,Passed,69.4
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_WithTheLowLifePlansKeyCardInHand_CountsMyLifeAboveTheTargetAgainstMe(myLife: 3000, aboveTarget: 2000)",Passed,0.6
+GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.SpiritMonster_FlipSummoned_ReturnsToTheHandInTheEndPhase,Passed,25694.8
+"GoatDuel.Tests.Integration.RemainOnFieldIntegrationTests.EquipTrap_GoesToGraveyardWhenNegatedOrItsTargetTurnsFaceDown(name: ""Metalmorph"", responseName: ""Book of Moon"")",Passed,477.2
+GoatDuel.Tests.Integration.SharedGateSmokeTests.ChainEnergy_FaceUp_ChargesFiveHundredLifePointsForANormalSummonFromTheHand,Passed,15342.1
+GoatDuel.Tests.Integration.MissingApiIntegrationTests.Metamorphosis_TributesAMonsterForAFusionMonsterOfTheSameLevel,Passed,565.1
+GoatDuel.Tests.Integration.OnlineAiBehaviorTests.HostSession_WhenTheLocalPlayerQuits_TellsTheGuestItLeft,Failed,3557.1
+GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.LegendaryFlameLord_RitualSummonedByIncandescentOrdeal_GainsASpellCounter,Passed,13191.2
+GoatDuel.Tests.Integration.NegationLockIntegrationTests.Hieracosphinx_OpponentCannotTargetFaceDownDefenseMonster,Passed,11299.2
+GoatDuel.Tests.Integration.SharedGateSmokeTests.DeckDevastationVirus_Activated_DestroysWeakMonstersInHandAndTheOpponentsNextDraw,Passed,12219.8
+GoatDuel.Tests.TV2.AiDecisionTests.Medium_AnswersItsOwnTargetPromptBeforeScoringAnActivation,Passed,14.5
+"GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.BattleDamageTrap_TriggersWhenAMonsterAttacksDirectly(name: ""Robbin' Zombie"")",Passed,12250.5
+GoatDuel.Tests.Integration.DuelRuleFlowTests.BattleToEnd_EntersMain2BeforeEnd_AndForkMatches,Passed,51.6
+"GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.SpiritMonster_ReturnsToTheHandInTheEndPhaseOfTheTurnItWasNormalSummoned(name: ""Fushi No Tori"")",Passed,31217.4
+GoatDuel.Tests.Integration.HandVisibilityIntegrationTests.ChainDestruction_DestroysMatchingHiddenCopiesAndLeavesSummonedMonster,Passed,370.6
+"GoatDuel.Tests.Integration.NegationLockIntegrationTests.BattleActivationLock_OpponentCannotActivateMirrorForceAgainstItsAttack(name: ""Mirage Dragon"")",Passed,18195.8
+"GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: ""The Rock Spirit"", first: Earth, second: Earth)",Failed,1.0
+GoatDuel.Tests.Integration.FusionIntegrationTests.KingOfTheSwamp_CanDiscardItselfToFindPolymerization,Passed,12634.1
+"GoatDuel.Tests.Integration.DeckSummonProcedureTests.MetalForm_RequiresTheEquippedTributeAndCanOnlySummonFromDeck(evolvedName: ""Red-Eyes Black Metal Dragon"", baseName: ""Red-Eyes Black Dragon"", drawn: False)",Passed,495.0
+GoatDuel.Tests.Integration.ControlIntegrationTests.ReturningControl_ReopensNewlyAvailableEndPhaseEffect,Passed,24427.1
+GoatDuel.Tests.Integration.DelayedScriptRegistrationIntegrationTests.ReturnOfTheDoomed_OnlyReturnsAMonsterDestroyedInBattleThisTurn(battleDestroyed: True),Passed,1148.4
+"GoatDuel.Tests.Integration.SharedGateSmokeTests.ChainScopedDamageTrap_ChainedToHinotama_ChangesWhoTakesItsDamage(trap: ""Trap of Board Eraser"", playerOneLife: 8000, playerTwoLife: 8000)",Passed,11890.3
+GoatDuel.Tests.Integration.DelayedPhaseIntegrationTests.ReturnFromTheDifferentDimension_SummonsBanishedMonsters_ThenBanishesThemInTheEndPhase,Passed,40535.2
+"GoatDuel.Tests.TV2.AiHeuristicTests.CardHint_WithACompanion_AppliesOnlyWhileTheCompanionIsOnMyField(companion: FaceUpOnMyField, expected: 400)",Passed,0.2
+GoatDuel.Tests.TV2.DeckValidatorTests.Validate_DeckWith39Cards_ReturnsDeckTooSmall,Passed,2.9
+GoatDuel.Tests.TV2.AiDecisionTests.Medium_DoesNotChangeAPosition_ThatLeavesTheBoardScoreUnchanged,Passed,1.7
+"GoatDuel.Tests.Integration.NegationLockIntegrationTests.AttackLock_OpponentMonsterCannotDeclareAnAttack(name: ""Vengeful Bog Spirit"", kind: ""level4"")",Passed,33850.9
+GoatDuel.Tests.Integration.NegationLockIntegrationTests.SkillDrain_AppliedBeforeJinzo_NegatesJinzoSoTrapsStillWork,Passed,9786.5
+"GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.SpellCounterMonster_GainsOneCounter_OnlyForASpellActivatedWhileItIsFaceUp(name: ""Blast Magician"")",Passed,32987.3
+"GoatDuel.Tests.Integration.EventPacingTests.For_AiOnlyEvent_UsesAtLeastMinimumDelay(configured: 801, expected: 801)",Passed,0.7
+GoatDuel.Tests.Integration.OnlineAiBehaviorTests.Host_RejectsGuestWithDifferentFingerprint,Passed,225.5
+"GoatDuel.Tests.Integration.ExtraAttackIntegrationTests.ExtraAttack_RequiresBattlePhaseAndExpiresAtEndOfTurn(name: ""Double Attack"")",Passed,892.5
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_AnswersItsOwnTargetPromptBeforeScoringAnActivation,Passed,7.8
+"GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.EffectFusion_IsFusionSummonedFromTheNamedMaterials(name: ""Gatling Dragon"", materialNames: [""Barrel Dragon"", ""Blowback Dragon""])",Failed,1.0
+GoatDuel.Tests.Integration.SummonLockIntegrationTests.KingOfTheSkullServants_UpdatesItsAttackAndBanishesAServantToReviveAfterBattle,Passed,327.7
+"GoatDuel.Tests.TV2.AiHeuristicTests.AttackOrder_WeakestAttackerOrNoSetCardOrSingleAttacker_IsNotPenalized(attack: 2500, others: [], setCards: 1)",Passed,0.2
+GoatDuel.Tests.Integration.SharedGateSmokeTests.SpiritReaper_TargetedByASpell_IsDestroyedWhenTheSpellResolves,Passed,14186.0
+"GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.SpellCounterMonster_GainsOneCounter_OnlyForASpellActivatedWhileItIsFaceUp(name: ""Royal Magical Library"")",Passed,34040.4
+"GoatDuel.Tests.Integration.EyesRestrictIntegrationTests.Relinquished_CapturesTheEnemyAndReflectsDamageOnlyWithBattleSubstitution(hidden: True, defend: False)",Passed,596.8
+"GoatDuel.Tests.Integration.RemainOnFieldIntegrationTests.EquipTrap_GoesToGraveyardWhenNegatedOrItsTargetTurnsFaceDown(name: ""Metalmorph"", responseName: ""Royal Decree"")",Passed,557.9
+GoatDuel.Tests.TV2.AiDecisionTests.Medium_FinishesALongPromptChainBeforeScoring,Passed,3.3
+GoatDuel.Tests.Integration.SharedLuaSupportTests.NeedleWorm_SendsExactlyTheTopFiveCardsToGraveyard,Passed,17917.1
+GoatDuel.Tests.Integration.CounterCardIntegrationTests.TowerOfBabel_DestroysOnFourthCounter_AndOnlyDamagesForAResolvedSpell(fourthFromMonster: False),Passed,27528.6
+"GoatDuel.Tests.TV2.AiHeuristicTests.CardHint_IgnoresOtherCardsAndOtherActions(cardId: 12345678, kind: Activate)",Passed,11.8
+"GoatDuel.Tests.Integration.FusionIntegrationTests.Fusionist_RequiresNamedMaterialsOrOneSubstitute(materials: ""two substitutes"", haveBoth: False, returnCard: null)",Passed,31864.1
+GoatDuel.Tests.Integration.CounterCardIntegrationTests.MagicalMarionette_GainsAttackFromSpells_AndPaysTwoCountersToDestroyAMonster,Passed,51549.0
+GoatDuel.Tests.Integration.EquipControlIntegrationTests.FallingDown_DestroysItselfWithoutAnArchfiendAndLeavesOpponentInControl,Passed,11927.2
+"GoatDuel.Tests.Integration.MovementEventIntegrationTests.RuleDraw_OpensTheMatchingResponseBeforeStandby(eventCode: ""EVENT_DRAW"")",Passed,3591.7
+GoatDuel.Tests.Integration.LingeringEffectIntegrationTests.DeltaAttacker_LetsThreeSameNamedNormalMonstersAttackDirectly,Passed,459.4
+"GoatDuel.Tests.Integration.RitualIntegrationTests.StandardRitual_RequiresEnoughTributeLevelsAndCommitsProperSummon(spellName: ""Contract with the Abyss"", monsterName: ""Black Luster Soldier"", level: 4, canSummon: False)",Passed,42158.2
+GoatDuel.Tests.TV2.DeckValidatorTests.Validate_ForbiddenCard_ReturnsBannedViolation,Passed,2.8
+GoatDuel.Tests.TV2.AiHeuristicTests.CardHint_IgnoresActionsWithoutASourceCard,Passed,0.6
+"GoatDuel.Tests.Integration.EquippedUnionIntegrationTests.EquippedUnion_ResolvesOnlyWhenTheEquippedMonsterDestroysItsOpponent(unionName: ""Des Dendle"", partnerName: ""Vampiric Orchis"", destroys: True)",Passed,10950.6
+"GoatDuel.Tests.Integration.OriginalToonIntegrationTests.OriginalToon_TributesForSummonAndPaysToAttackUntilToonWorldIsDestroyed(name: ""Blue-Eyes Toon Dragon"", tributes: 2)",Passed,838.5
+"GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.TributeProcedure_TributesTheThreeNamedMonsters(name: ""Ocean Dragon Lord - Neo-Daedalus"", pieces: [""Levia-Dragon - Daedalus""])",Failed,1.0
+GoatDuel.Tests.TV2.BoardEvaluatorTests.Evaluate_WinResult_ReturnsWinScore,Passed,1.6
+GoatDuel.Tests.TV2.OnlineProtocolTests.Deserialize_MalformedJson_ThrowsProtocolException,Passed,7.6
+GoatDuel.Tests.Integration.RemainOnFieldIntegrationTests.Metalmorph_AddsHalfTheOpposingMonstersAttackOnlyWhenAttacking(equippedAttacks: True),Passed,377.1
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_MyDeckBelowTheThreshold_CostsTheSquareOfTheMissingCards(deck: 5, missing: 3)",Passed,0.6
+GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.PoisonFangs_AddsDamageWhenABeastInflictsBattleDamage,Passed,27674.6
+GoatDuel.Tests.Integration.ExodiaChainTimingIntegrationTests.Exodia_WinsAfterJarOfGreedBeforeCardDestructionResolves,Passed,364.0
+GoatDuel.Tests.Integration.SummonLockIntegrationTests.CaveDragon_CanBeSetWithAnotherMonsterButRequiresAnAdditionalDragonToAttack,Passed,358.4
+GoatDuel.Tests.Integration.DefenderTargetIntegrationTests.AbsoluteEnd_ConvertsTheDeclaredAttackIntoDirectDamageWithoutABattleReplay,Passed,10258.6
+GoatDuel.Tests.Integration.FieldAdjustmentIntegrationTests.LevelLimitAreaB_ChangesOnlyFaceUpHighLevelMonstersAndFollowsResolutionOrder,Passed,18647.0
+GoatDuel.Tests.Integration.SummonLockIntegrationTests.SwiftGaia_OnlyUsesItsTributeFreeNormalSummonWhenItIsTheLastCardInHand,Passed,513.9
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_ExodiaPiecesInHand_ScoreTheSquareOfTheDistinctPieces(pieces: 4, squared: 16)",Passed,0.9
+GoatDuel.Tests.Integration.HandVisibilityIntegrationTests.MindHaxorz_PaysLifeAndRevealsOnlyOpponentsHiddenCards,Passed,393.8
+GoatDuel.Tests.Integration.MissingApiIntegrationTests.MaliceDispersion_DestroysFaceUpContinuousTraps,Passed,383.8
+GoatDuel.Tests.Integration.MissingApiIntegrationTests.RouletteBarrel_DestroysAFaceUpMonsterWithTheChosenDieResultAsLevel,Passed,444.9
+GoatDuel.Tests.TV2.OnlineProtocolTests.Deserialize_HelloMissingProtocolVersion_ThrowsProtocolException,Passed,1.8
+GoatDuel.Tests.Integration.CounterCardIntegrationTests.SoulResurrection_RevivesANormalMonster_AndDestroysTheOtherCardInTheLink(destroyTrap: False),Passed,27318.8
+GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheOpponentsThinDeck_CountsForMe,Passed,0.5
+"GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: ""Gigantes"", first: Earth, second: Earth)",Failed,1.0
+GoatDuel.Tests.Integration.AttackRedirectIntegrationTests.FiendsHandMirror_RedirectsMysticalSpaceTyphoonToAnotherSetSpellTrap,Passed,655.4
+GoatDuel.Tests.Integration.ActionMenuModelTests.ChoosePlacement_TributeThenFreedSlotUsesMatchingLegalCommand,Passed,102.6
+GoatDuel.Tests.Integration.LinkedSummonIntegrationTests.ArchlordZerato_TributesFaceUpZera_AndChecksSanctuaryOnResolution(keepSanctuary: True),Passed,698.3
+GoatDuel.Tests.Integration.DuelRuleFlowTests.SpellTrapPlacement_ChosenRightmostSlotSurvivesClone_AndOccupiedSlotIsNotOffered,Passed,8.9
+GoatDuel.Tests.Integration.ExodiaChainTimingIntegrationTests.Exodia_DoesNotWinMidwayThroughGracefulCharity,Passed,341.8
+GoatDuel.Tests.TV1.ValueObjectTests.PlayerId_OutOfRangeIndex_ThrowsIllegalActionException(badIndex: 2147483647),Passed,3.1
+GoatDuel.Tests.TV1.ValueObjectTests.DuelConfig_Validate_ThrowsWhenStartingLifePointsNotPositive(lp: -1),Passed,0.8
+GoatDuel.Tests.Integration.PositionEffectIntegrationTests.AttackerSetFaceDownInBattle_CannotFlipSummonInMainPhaseTwo,Passed,16214.5
+GoatDuel.Tests.Integration.DuelEngineFlowTests.Submit_BeforeStart_RejectsAction,Passed,3.0
+"GoatDuel.Tests.Integration.LinkedControlIntegrationTests.Charmer_ResolvesWithoutTouchingADifferentAttribute(id: 37744402, attribute: Wind)",Passed,9987.1
+GoatDuel.Tests.Integration.PlayerEffectIntegrationTests.ThreateningRoar_PreventsTheOpponentFromDeclaringAttacks,Passed,18973.7
+GoatDuel.Tests.Integration.AttackRedirectIntegrationTests.Shift_CanRedirectAnAttackToAFaceDownMonster,Passed,734.1
+GoatDuel.Tests.Integration.OnlineAiBehaviorTests.GuestSession_WhenTheHostLeavesWhileTheGuestIsThinking_EndsWithTheGuestWinningBySurrender,Passed,4330.1
+GoatDuel.Tests.Integration.AlternateWinIntegrationTests.Exodia_WinsWhenTheFifthPieceIsDrawn,Passed,274.6
+GoatDuel.Tests.Integration.DefenderTargetIntegrationTests.RingOfMagnetism_RequiresItsEquippedMonstersEvenForADirectAttacker(ringCount: 2),Passed,10637.3
+GoatDuel.Tests.Integration.HandVisibilityIntegrationTests.ChainDestruction_DestroysOtherCopiesInTheFusionDeck,Passed,377.3
+"GoatDuel.Tests.Integration.LingeringEffectIntegrationTests.StatBoostUntilTheEndPhase_ChangesTheOwnMonster_ThenWearsOff(name: ""Pyramid Energy"", attackGain: 200, defenseGain: 0)",Passed,1018.1
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_WithTheLowLifePlansKeyCardInHand_CountsMyLifeAboveTheTargetAgainstMe(myLife: 500, aboveTarget: 0)",Passed,0.7
+GoatDuel.Tests.Integration.LinkedSummonIntegrationTests.FiendMegacyber_UsesTheTwoMonsterDifferenceWithoutTributing,Passed,348.8
+GoatDuel.Tests.Integration.NegationLockIntegrationTests.Jinzo_FaceUp_TrapsCannotBeActivated,Passed,10848.7
+GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.BigShieldGardna_FaceDown_NegatesASpellThatTargetsIt,Passed,489837.9
+GoatDuel.Tests.Integration.BattleMechanicsIntegrationTests.DamageStep_OffersStatChangeBeforeCalculationButNotDuringCalculation,Passed,128.1
+GoatDuel.Tests.Integration.SpecialWinIntegrationTests.DuelWin_EndsDuelWithTheDeclaredWinnerAndReason_AndReplays,Passed,1387.4
+GoatDuel.Tests.Integration.PlayerEffectIntegrationTests.Scapegoat_ChainedAsSecondLink_DependsOnSummonsDeclaredThisTurn(summonFirst: True),Passed,26154.7
+"GoatDuel.Tests.Integration.SpellTargetNegationIntegrationTests.SpellTargetNegation_StopsAnEquipSpellButNotFissure(name: ""Ryu Senshi"")",Passed,390.3
+GoatDuel.Tests.Integration.FieldAdjustmentIntegrationTests.DragonCaptureJar_DisablesManualPositionChangesOnlyForFaceUpDragons,Passed,10334.0
+GoatDuel.Tests.TV1.DuelStateTests.DuelState_UseNormalSummonTwice_ThrowsIllegalActionException,Passed,148.9
+GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.UltraEvolutionPill_TributesAReptileForADinosaurFromTheHand,Failed,1.0
+GoatDuel.Tests.Integration.FieldAdjustmentIntegrationTests.InsectPrincess_ForcesOnlyOpposingInsectsAndGainsAttackForDestroyingOne,Passed,11122.9
+GoatDuel.Tests.TV2.AiHeuristicTests.AttackOrder_IgnoresMyDefensePositionMonsters,Passed,0.6
+GoatDuel.Tests.Integration.PlayerEffectIntegrationTests.StrayLambs_CannotBeActivatedAfterANormalSummonThisTurn,Passed,29073.8
+"GoatDuel.Tests.Integration.EquippedUnionIntegrationTests.EquippedUnion_ResolvesOnlyWhenTheEquippedMonsterDestroysItsOpponent(unionName: ""Des Dendle"", partnerName: ""Vampiric Orchis"", destroys: False)",Passed,10859.9
+"GoatDuel.Tests.Integration.SharedGateSmokeTests.SimultaneousDamageCard_AppliesBothLifePointChanges(name: ""Destruction Ring"", ownLife: 7000, opponentLife: 7000)",Passed,14478.7
+GoatDuel.Tests.Integration.DuelRuleFlowTests.NormalSummon_LeavesHand_UsesOncePerTurn_AndForkMatches,Passed,11.4
+GoatDuel.Tests.Integration.DuelRuleFlowTests.MonsterPlacement_ChosenRightmostSlotRemainsEmptyOnLeft_AndForkMatches(kind: NormalSummon),Passed,2.0
+GoatDuel.Tests.TV2.AiControllerTests.RequestCommand_RightAfterPickingACard_DoesNotPickTheSameCardAgain,Passed,691.8
+GoatDuel.Tests.Integration.LingeringEffectIntegrationTests.JowlsOfDarkDemise_StolenMonsterAttacksDirectlyPastTheOpponentsMonsters,Passed,355.8
+GoatDuel.Tests.Integration.NegationLockIntegrationTests.BottomlessShiftingSand_DestroysStrongestMonsterAtOpponentsEndPhase,Passed,18627.7
+GoatDuel.Tests.Integration.DelayedScriptRegistrationIntegrationTests.Kiseitai_OnlyRecoversDuringTheOpponentsStandbyWhileEquipped(removeEquip: False),Passed,1448.8
+GoatDuel.Tests.Integration.CrossModuleIntegrationTests.DeckValidator_AcceptsDuelConfigFromTV1_WithoutDowncast,Passed,48.6
+GoatDuel.Tests.Integration.SpellTargetNegationIntegrationTests.ChainLinkAdded_ForATargetedEquipSpell_NamesTheActivatedCardAndItsTarget,Passed,303.5
+GoatDuel.Tests.Integration.OnlineAiBehaviorTests.Room_DropsAConnectionThatNeverSaysHello_AndAcceptsTheNextGuest,Passed,1171.9
+GoatDuel.Tests.TV2.AiHeuristicTests.AttackOrder_IntoASetCard_PenalizesTheStrongerAttackerByTheGapToTheWeakest,Passed,0.5
+GoatDuel.Tests.Integration.PlayerEffectIntegrationTests.Waboku_ProtectsMonstersAndLifePointsFromTheOpponentsAttack,Passed,17971.8
+GoatDuel.Tests.TV2.AiDecisionTests.Medium_AddsHeuristicAdjustmentsToItsScores,Passed,1.9
+GoatDuel.Tests.Integration.EquipTransferIntegrationTests.CollectedPower_TransfersCompatibleOpponentEquipAndDestroysIncompatibleEquip(targetGradius: False),Passed,582.1
+"GoatDuel.Tests.Integration.AttackRedirectIntegrationTests.ContinuousTrap_RedirectsOnlyAnEligibleAttackToThePlayer(name: ""Toon Defense"", toon: False, canRedirect: False)",Passed,656.3
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheDeckRacePlan_ScoresMyDeckLeadOverTheOpponent(myDeck: 15, opponentDeck: 15, lead: 0)",Passed,1.1
+"GoatDuel.Tests.Integration.CountLimitIntegrationTests.LuaCountLimit_ResetsAtItsDeclaredBoundary(shared: True, manual: False, flags: 8)",Passed,1589.3
+"GoatDuel.Tests.Integration.CountLimitIntegrationTests.LuaCountLimit_ResetsAtItsDeclaredBoundary(shared: True, manual: False, flags: 2)",Passed,1357.0
+"GoatDuel.Tests.TV2.OnlineProtocolTests.RoomCode_Parsing_ValidatesAlphabetAndLength(input: ""ABCDEF"", shouldThrow: False)",Passed,2.7
+"GoatDuel.Tests.Integration.LinkedControlIntegrationTests.Charmer_ResolvesWithoutTouchingADifferentAttribute(id: 37970940, attribute: Earth)",Passed,9278.2
+GoatDuel.Tests.TV2.DeckValidatorTests.Validate_TwoCopiesOfLimitedCard_ReturnsTooManyCopies,Passed,12.1
+GoatDuel.Tests.Integration.NegationLockIntegrationTests.EmperorsHoliday_FaceUp_NegatesEquipSpellBonus,Passed,9283.7
+GoatDuel.Tests.TV1.SeededRandomTests.SeededRandom_SameSeed_ProducesSameSequence,Passed,87.1
+GoatDuel.Tests.Integration.NegationLockIntegrationTests.MessengerOfPeace_BlocksStrongAttackersAndAsksForMaintenance(pay: False),Passed,10821.8
+GoatDuel.Tests.TV1.FlagEffectStateTests.CardFlag_StandardMoveReset_ExpiresWhenSentToGraveyard,Passed,4.6
+"GoatDuel.Tests.Integration.EventPacingTests.For_AiOnlyEvent_UsesAtLeastMinimumDelay(configured: 0, expected: 800)",Passed,6.7
+GoatDuel.Tests.Integration.MissingApiIntegrationTests.EnchantingFittingRoom_SummonsTheRevealedLowLevelNormalMonsters,Passed,314.3
+GoatDuel.Tests.TV1.SeededRandomTests.Shuffler_Shuffle_OutputIsPermutationOfInput,Passed,1855.7
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_OpponentLifeAboveTheThreshold_CountsAtTheReducedWeight(before: 3500, after: 4500, expectedFactor: 0.65000000000000002)",Passed,20.8
+GoatDuel.Tests.Integration.DarkNecrofearIntegrationTests.DarkNecrofear_CannotBeNormalSummonedOrUseItsProcedureWithTooFewFiends,Passed,187921.6
+GoatDuel.Tests.TV1.ValueObjectTests.PlayerId_OutOfRangeIndex_ThrowsIllegalActionException(badIndex: -1),Passed,0.9
+"GoatDuel.Tests.TV1.DomainEventVisitorTests.Accept_RoutesEventToItsOwnVisitMethod(domainEvent: CardShuffled { TrackForRules = False, ChangesBoard = False, TriggerSignals = GoatDuel.Domain.Events.TriggerSignal[], SimultaneityKey = CardShuffled, Reason = 0, ChainMember = , ChainKind = , ChainEventPlayer = , ChainEventValue = 0, Activity = None, ActivityPlayer = , ActivityCard = , Card = #1, Player = P1, Zone = Deck, Number = 1, Total = 1 }, expected: ""CardShuffled"")",Passed,16.2
+"GoatDuel.Tests.Integration.LinkedControlIntegrationTests.Charmer_TakesMatchingMonsterUntilSourceIsSet(id: 759393, attribute: Fire)",Passed,11424.8
+GoatDuel.Tests.Integration.OnlineAiBehaviorTests.Handshake_WithAnOddSeed_SeatsTheGuestAsPlayerOneSoTheGuestGoesFirst,Passed,4980.4
+"GoatDuel.Tests.Integration.CountLimitIntegrationTests.LuaCountLimit_ResetsAtItsDeclaredBoundary(shared: False, manual: False, flags: 0)",Passed,1566.9
+GoatDuel.Tests.Integration.LinkedControlIntegrationTests.InvitationToADarkSleep_ResolvesWithoutATargetWhenOpponentHasNoMonster,Passed,13443.9
+GoatDuel.Tests.Integration.FaceDownBanishIntegrationTests.DuelRemoveFaceDown_PreservesHiddenPositionAndReason_AndReplays,Passed,6217.5
+"GoatDuel.Tests.Integration.PositionEffectIntegrationTests.BattlePositionEffects_ChangeOnlyMonstersMatchingTheirFilters(effectName: ""Enemy Controller"", opponentFaceUp: True, takeControl: False)",Passed,20021.5
+"GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.EffectFusion_IsFusionSummonedFromTheNamedMaterials(name: ""Elemental HERO Thunder Giant"", materialNames: [""Elemental HERO Sparkman"", ""Elemental HERO Clayman""])",Failed,1.0
+GoatDuel.Tests.Integration.SummonLockIntegrationTests.FairyOfTheSpring_ReturnsTheEquipButPreventsActivationFromHandOrSetThatTurn,Passed,479.9
+GoatDuel.Tests.Integration.DuelRuleFlowTests.EndHandLimitDiscard_RecordsRuleAndDiscardReasonsWithoutStartingAChain,Passed,4.4
+"GoatDuel.Tests.Integration.NegationLockIntegrationTests.Archfiend_PaysMaintenanceInItsControllersStandbyPhase(name: ""Vilepawn Archfiend"")",Passed,27007.1
+GoatDuel.Tests.TV1.FlagEffectStateTests.CardFlags_CountLabelsAndExplicitReset_AreStatefulAndForkSafe,Passed,15.6
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_OpponentLifeAboveTheThreshold_CountsAtTheReducedWeight(before: 3000, after: 4000, expectedFactor: 1)",Passed,0.5
+GoatDuel.Tests.Integration.LingeringStatLayerTests.FinalAttack_OverridesBaseAndAdditions_AndOnlyTheBaseOutlivesTheEndPhase,Passed,3616.4
+"GoatDuel.Tests.Integration.RemainOnFieldIntegrationTests.EquipTrap_StaysOnTheFieldOnlyWithALegalMonster(name: ""Blast with Chain"", boost: 500)",Passed,231.6
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheDeckRacePlan_ScoresMyDeckLeadOverTheOpponent(myDeck: 10, opponentDeck: 15, lead: -5)",Passed,15.3
+"GoatDuel.Tests.Integration.FusionIntegrationTests.Fusionist_RequiresNamedMaterialsOrOneSubstitute(materials: ""missing"", haveBoth: False, returnCard: null)",Passed,32229.1
+"GoatDuel.Tests.TV2.OnlineProtocolTests.RoomCode_Parsing_ValidatesAlphabetAndLength(input: ""ABCDEFG"", shouldThrow: True)",Passed,0.3
+GoatDuel.Tests.Integration.SpellTargetNegationIntegrationTests.DarkBalter_PaysLifeToNegateANormalSpellAndThenNegatesABattleVictim,Passed,443.8
+"GoatDuel.Tests.Integration.EquippedUnionIntegrationTests.EquippedUnion_ResolvesOnlyWhenTheEquippedMonsterDestroysItsOpponent(unionName: ""Zombie Tiger"", partnerName: ""Decayed Commander"", destroys: True)",Passed,13927.6
+GoatDuel.Tests.Integration.SharedGateSmokeTests.MagicReflector_OnAContinuousSpell_TakesOffItsCounterInsteadOfTheSpellBeingDestroyed,Passed,12876.1
+GoatDuel.Tests.TV2.AiHeuristicTests.CardHint_AddsTheBonusForTheListedCardAndAction,Passed,3.5
+"GoatDuel.Tests.Integration.PositionEffectIntegrationTests.BattlePositionEffects_ChangeOnlyMonstersMatchingTheirFilters(effectName: ""Bite Shoes"", opponentFaceUp: True, takeControl: False)",Passed,19634.7
+GoatDuel.Tests.Integration.FieldAdjustmentIntegrationTests.LevelLimitAreaB_LeavesMobiusOptionalSummonTriggerAvailableAfterForcingDefense,Passed,9706.0
+"GoatDuel.Tests.Integration.CounterCardIntegrationTests.ImmortalOfThunder_TracksFlipThroughTheMoveToGraveyard(flip: True, expectedLife: 6000)",Passed,36753.1
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheLowLifePlan_IsActiveOnlyWhileMyKeyCardIsUsable(keyZone: SpellTrapZone, active: True)",Passed,0.1
+GoatDuel.Tests.Integration.PersistenceReplayTests.SaveLoad_RestoresChosenMonsterZoneSlot,Passed,118.8
+GoatDuel.Tests.Integration.SpellTrapRestrictionIntegrationTests.Timidity_ProtectsSetSpellTrapsOnlyUntilTheOpponentsEndPhase,Passed,12202.2
+"GoatDuel.Tests.Integration.EyesRestrictIntegrationTests.Relinquished_CapturesTheEnemyAndReflectsDamageOnlyWithBattleSubstitution(hidden: False, defend: True)",Passed,693.0
+"GoatDuel.Tests.Integration.AlternateWinIntegrationTests.FinalCountdown_WinsAtTheEndOfTheTwentiethCountedTurn(advance: True, lastTurn: 19)",Passed,735.5
+GoatDuel.Tests.Integration.EventPacingTests.For_ViewerNormalSummonsFaceUp_DoesNotWait,Passed,1.4
+"GoatDuel.Tests.Integration.EquipControlIntegrationTests.EquipControl_TakesOpponentMonsterAppliesStandbyEffectAndReturnsOnRemoval(name: ""Snatch Steal"", lifeChange: 1000)",Passed,11887.0
+GoatDuel.Tests.Integration.DamageCalculationIntegrationTests.CatsEarTribe_SetsOnlyItsAttackerToTwoHundredDuringCombat,Passed,17568.9
+GoatDuel.Tests.TV2.AiHeuristicTests.MonsterSummon_IgnoresOpponentMonstersNotInFaceUpAttack(position: FaceDownDefense),Passed,0.5
+GoatDuel.Tests.Integration.AttackRedirectIntegrationTests.JamDefender_RedirectsToADifferentRevivalJamThatCanReturnNextStandby(controlsJam: True),Passed,1165.3
+"GoatDuel.Tests.Integration.FieldAdjustmentIntegrationTests.SealingTalisman_SealsTheNamedCardTypeUntilSealmasterIsTributed(name: ""Talisman of Trap Sealing"", sealedName: ""Waboku"")",Passed,10056.4
+GoatDuel.Tests.Integration.DuelEngineFlowTests.Unsubscribe_DuringPublication_DoesNotInterruptOtherHandlers,Passed,2.4
+GoatDuel.Tests.Integration.NegationLockIntegrationTests.RoyalDecree_FaceUp_ActivatedTrapResolvesWithoutEffect,Passed,10766.7
+GoatDuel.Tests.Integration.SpellTargetNegationIntegrationTests.FrontierWiseman_DestroysAnEquipSpellAlreadyTargetingAControlledWarrior,Passed,479.6
+"GoatDuel.Tests.Integration.FusionIntegrationTests.Fusionist_RequiresNamedMaterialsOrOneSubstitute(materials: ""named"", haveBoth: True, returnCard: ""Back to Square One"")",Passed,33533.3
+"GoatDuel.Tests.Integration.NegationLockIntegrationTests.AttackLock_OpponentMonsterCannotDeclareAnAttack(name: ""Insect Barrier"", kind: ""insect"")",Passed,22581.0
+GoatDuel.Tests.Integration.LingeringStatLayerTests.DamageCalculationReset_RemovesTheEffectAfterCalculation_AndDamageStepResetWhenTheStepEnds,Passed,9.4
+"GoatDuel.Tests.Integration.EquippedUnionIntegrationTests.EquippedBeast_DestroysOnlyTheSpellTrapWithTheRequiredVisibility(unionName: ""Freezing Beast"", partnerName: ""Burning Beast"", faceUp: False)",Passed,11618.9
+GoatDuel.Tests.TV2.CardCatalogTests.Catalog_DuplicateCardId_ThrowsCardDataException,Passed,1.6
+GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.CurseOfDarkness_DamagesThePlayerWhoActivatedASpell,Passed,44117.5
+GoatDuel.Tests.Integration.PriorityWindowIntegrationTests.DrawAndStandbyWindows_AutoPassThePlayerWithoutFastActions,Passed,3.7
+GoatDuel.Tests.TV1.ChainTests.Chain_AfterSpeedTwo_MinimumNextSpeedIsTwo,Passed,1.0
+GoatDuel.Tests.Integration.MissingApiIntegrationTests.DrillBug_InflictsBattleDamageAndFindsNoParasiteToPlace,Passed,229.5
+GoatDuel.Tests.TV1.ChainTests.Chain_PopLast_ReturnsLastLinkAndRemovesIt,Passed,3.2
+GoatDuel.Tests.Integration.EyesRestrictIntegrationTests.ThousandEyesRestrict_FusesFromTheExtraDeckAndPreventsOtherMonstersAttackingOrChangingPosition,Passed,637.0
+GoatDuel.Tests.Integration.SummonLockIntegrationTests.UltimateObedientFiend_CannotAttackWithCardsInHandButNegatesARecklessAttacker,Passed,404.4
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_AddsHeuristicAdjustmentsToItsRootScores,Passed,16.5
+GoatDuel.Tests.Integration.SharedLuaSupportTests.SolemnJudgment_UsesCommittedChainCountWhenNegatingSummon,Passed,12223.4
+GoatDuel.Tests.TV2.AiDecisionTests.Medium_ScoresEveryBranchAtTheEndOfTheTurn,Passed,14.8
+GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.MustBeSpecialSummonedMonster_IsNotARevivalTarget,Failed,1.0
+GoatDuel.Tests.Integration.DelayedScriptRegistrationIntegrationTests.SummonerOfIllusions_NeedsAnotherMonsterAndDestroysItsFusionAtEndPhase(withTribute: True),Passed,774.6
+"GoatDuel.Tests.Integration.RitualIntegrationTests.StandardRitual_RequiresEnoughTributeLevelsAndCommitsProperSummon(spellName: ""Hamburger Recipe"", monsterName: ""Hungry Burger"", level: 4, canSummon: True)",Passed,17557.0
+"GoatDuel.Tests.Integration.ContinuousEventIntegrationTests.FieldContinuousToGraveCard_IsAdmittedThroughTheSharedLuaGate(name: ""Magical Thorn"")",Passed,191240.6
+"GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: ""Spirit of Flames"", first: Fire, second: Fire)",Failed,1.0
+"GoatDuel.Tests.Integration.RitualIntegrationTests.StandardRitual_RequiresEnoughTributeLevelsAndCommitsProperSummon(spellName: ""Contract with the Abyss"", monsterName: ""Hungry Burger"", level: 4, canSummon: False)",Passed,17398.0
+GoatDuel.Tests.Integration.MissingApiIntegrationTests.AbyssalDesignator_OpponentSendsAMonsterOfTheDeclaredTypeAndAttribute,Passed,414.6
+GoatDuel.Tests.Integration.MissingApiIntegrationTests.CoachGoblin_ReturnsANormalMonsterToTheDeckBottomAndDraws,Passed,193.1
+GoatDuel.Tests.Integration.SharedGateSmokeTests.CurseOfFiend_SetOnTheField_CanBeActivatedInItsControllersNextStandbyPhase,Passed,9596.9
+GoatDuel.Tests.Integration.SharedGateSmokeTests.UltimateOffering_PayingAfterTheNormalSummon_GrantsOneMoreNormalSummon,Passed,38546.0
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_ExodiaPiecesInHand_ScoreTheSquareOfTheDistinctPieces(pieces: 1, squared: 1)",Passed,5.1
+GoatDuel.Tests.TV2.AiHeuristicTests.MonsterSummon_PenalizesSummoningIntoAStrongerFaceUpAttacker,Passed,0.5
+GoatDuel.Tests.TV1.FlagEffectStateTests.ChainFlag_ExpiresWhenResponseWindowCloses,Passed,1.4
+GoatDuel.Tests.TV1.ValueObjectTests.DuelConfig_Validate_ThrowsWhenStartingLifePointsNotPositive(lp: 0),Passed,0.2
+GoatDuel.Tests.Integration.MissingApiIntegrationTests.MahaVailo_Gains500AttackPerEquipCard,Passed,300.4
+GoatDuel.Tests.Integration.ControlIntegrationTests.Rafflesia_TakesFaceUpMonsterUntilEndPhase(opposingFaceUp: True),Passed,37192.0
+"GoatDuel.Tests.Integration.RegressionTests.Regression_RoomCode_ForbidsAmbiguousCharacters(code: ""ABICEF"")",Passed,0.4
+GoatDuel.Tests.TV2.BoardEvaluatorTests.ActionBias_Surrender_ReturnsNegativeWinScore,Passed,0.3
+GoatDuel.Tests.Integration.ActionMenuModelTests.ChoosePlacement_TargetThenSlotKeepsExactLegalActivation,Passed,1.5
+GoatDuel.Tests.TV2.AiDecisionTests.Medium_WithTimeLeft_TriesEveryAnswerToItsOwnPrompt,Passed,7.5
+GoatDuel.Tests.Integration.ActionMenuModelTests.ChoosePlacement_HidesLegacyAutomaticActionWhenSlotChoicesExist,Passed,7.0
+"GoatDuel.Tests.TV2.AiHeuristicTests.CardHint_WithACompanion_AppliesOnlyWhileTheCompanionIsOnMyField(companion: Missing, expected: 0)",Passed,2.2
+"GoatDuel.Tests.Integration.BattlePositionIntegrationTests.BattleDestroyingEffect_UsesPositionBeforeTheDefenderWasFlipped(attackerName: ""Shinato, King of a Higher Plane"", faceDown: True)",Passed,14218.0
+"GoatDuel.Tests.Integration.CountLimitIntegrationTests.LuaCountLimit_ResetsAtItsDeclaredBoundary(shared: True, manual: True, flags: 0)",Passed,1450.1
+GoatDuel.Tests.Integration.SharedGateSmokeTests.StatueOfTheWicked_DestroyedWhileSet_SummonsAWickedToken,Passed,11662.2
+GoatDuel.Tests.Integration.RegressionTests.Regression_LifePoints_NegativeValueClampsToZero_NotNegative,Passed,3.9
+GoatDuel.Tests.TV1.DuelStateTests.DuelState_SetPhase_UpdatesCurrentPhase,Passed,1.2
+"GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: ""Silpheed"", first: Wind, second: Wind)",Failed,1.0
+"GoatDuel.Tests.Integration.OriginalToonIntegrationTests.OriginalToon_TributesForSummonAndPaysToAttackUntilToonWorldIsDestroyed(name: ""Toon Mermaid"", tributes: 0)",Passed,650.5
+GoatDuel.Tests.Integration.BattlePermissionIntegrationTests.BerserkGorilla_RequiresBattlePhaseAndAttacksWhenLegal(gravityBind: False),Passed,383.6
+GoatDuel.Tests.Integration.DarkNecrofearIntegrationTests.DarkNecrofear_BanishesThreeFiendsAndTakesControlAtEndPhaseAfterOpposingDestruction,Passed,13131.6
+GoatDuel.Tests.Integration.DuelEngineFlowTests.Submit_OtherPlayersAction_RejectsWithoutChangingState,Passed,34.6
+GoatDuel.Tests.TV2.CardCatalogTests.Catalog_Contains_ReturnsTrueForLoadedCard,Passed,1.2
+GoatDuel.Tests.Integration.SharedLuaSupportTests.DarkCoffin_DiscardResolvesAfterDestroyingSetTrap,Passed,12018.4
+GoatDuel.Tests.Integration.SaveLoadIntegrationTests.Load_NonExistentSlot_ThrowsSaveCorruptedException,Passed,31.3
+"GoatDuel.Tests.Integration.DamageCalculationIntegrationTests.NutrientZ_RecoversBeforeSufficientDamageInOneAttack(name: ""Luster Dragon"", eligible: False)",Passed,10821.9
+"GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.TributeProcedure_TributesTheThreeNamedMonsters(name: ""Valkyrion the Magna Warrior"", pieces: [""Alpha The Magnet Warrior"", ""Beta The Magnet Warrior"", ""Gamma The Magnet Warrior""])",Failed,1.0
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_MyDeckBelowTheThreshold_CostsTheSquareOfTheMissingCards(deck: 20, missing: 0)",Passed,0.8
+GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.SpellAbsorption_GainsLifeForAnotherSpell_ButNotForItsOwnActivation,Passed,25310.9
+GoatDuel.Tests.TV1.ChainTests.Chain_AddLinkWithLowerSpeed_ThrowsInvalidChainLinkException,Passed,9.4
+"GoatDuel.Tests.Integration.AlternateWinIntegrationTests.FinalCountdown_WinsAtTheEndOfTheTwentiethCountedTurn(advance: False, lastTurn: 20)",Passed,460.5
+GoatDuel.Tests.Integration.OnlineAiBehaviorTests.Room_AfterAGuestWithTheWrongCode_StaysOpenAndAcceptsTheNextGuest,Passed,2644.8
+GoatDuel.Tests.Integration.MissingApiIntegrationTests.TribeInfectingVirus_DestroysFaceUpMonstersOfTheDeclaredType,Passed,369.5
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_WithTheLowLifePlansKeyCardInHand_CountsMyLifeAboveTheTargetAgainstMe(myLife: 1000, aboveTarget: 0)",Passed,0.1
+GoatDuel.Tests.Integration.LingeringEffectIntegrationTests.CurseOfAnubis_ZeroesBaseDefenseAndLocksThePosition_UntilTheEndPhase,Passed,609.9
+"GoatDuel.Tests.Integration.LinkedControlIntegrationTests.Charmer_ResolvesWithoutTouchingADifferentAttribute(id: 74364659, attribute: Water)",Passed,9800.8
+"GoatDuel.Tests.TV1.DomainEventVisitorTests.Accept_RoutesEventToItsOwnVisitMethod(domainEvent: CardDestroyed { TrackForRules = True, ChangesBoard = True, TriggerSignals = System.Collections.Generic.List`1[GoatDuel.Domain.Events.TriggerSignal], SimultaneityKey = CardDestroyed, Reason = 0, ChainMember = , ChainKind = SentToGraveyard, ChainEventPlayer = , ChainEventValue = 0, Activity = None, ActivityPlayer = , ActivityCard = , Card = #1, CardName = X, Owner = P1, ByBattle = False, Destination = Graveyard }, expected: ""CardDestroyed"")",Passed,0.9
+GoatDuel.Tests.Integration.ChainEventHandlerIntegrationTests.Backfire_DamagesTheOpponentWhenAFireMonsterYouControlIsDestroyed,Passed,30032.8
+GoatDuel.Tests.Integration.RemainOnFieldIntegrationTests.BlastWithChain_OnlyTriggersWhenDestroyedWhileEquipped(destroyEquip: True),Passed,535.5
+"GoatDuel.Tests.TV1.ValueObjectTests.LifePoints_NegativeInput_ClampsToZero(input: -1, expected: 0)",Passed,0.6
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_PlaysTheOpponentsVisibleAttacksBeforeScoringTheEndOfItsTurn,Passed,7.2
+GoatDuel.Tests.Integration.DuelRuleFlowTests.MonsterPlacement_ChosenRightmostSlotRemainsEmptyOnLeft_AndForkMatches(kind: SetMonster),Passed,43.9
+"GoatDuel.Tests.Integration.MothSummonIntegrationTests.Moth_WaitsForItsOwnTurnThresholdAndTributesTheEquippedPetitMoth(name: ""Larvae Moth"", ownTurns: 2)",Passed,452.1
+"GoatDuel.Tests.Integration.SharedGateSmokeTests.ChainScopedDamageTrap_ChainedToHinotama_ChangesWhoTakesItsDamage(trap: ""Barrel Behind the Door"", playerOneLife: 7500, playerTwoLife: 8000)",Passed,13179.5
+"GoatDuel.Tests.Integration.DeckSummonProcedureTests.MetalForm_RequiresTheEquippedTributeAndCanOnlySummonFromDeck(evolvedName: ""Red-Eyes Black Metal Dragon"", baseName: ""Red-Eyes Black Dragon"", drawn: True)",Passed,309.0
+"GoatDuel.Tests.Integration.HandVisibilityIntegrationTests.HandAura_ExposesOnlyTheAffectedHandsWhileItIsFaceUp(name: ""The Eye of Truth"", ownHand: False, opponentHand: True)",Passed,859.1
+GoatDuel.Tests.Integration.PlayerEffectIntegrationTests.Scapegoat_ChainedToTheOpponentsCard_IsRefusedAfterASummonThisTurn,Passed,25203.9
+"GoatDuel.Tests.Integration.SpellTargetNegationIntegrationTests.SpellTargetNegation_StopsAnEquipSpellButNotFissure(name: ""Frontier Wiseman"")",Passed,617.3
+GoatDuel.Tests.TV2.LockstepSequencerTests.LockstepSequencer_IsStale_ReturnsTrueForOutdatedSeq,Passed,0.7
+GoatDuel.Tests.Integration.MissingApiIntegrationTests.DarkScorpionChick_LooksAtTheOpponentsTopCardAndMayPutItOnTheBottom,Passed,386.0
+GoatDuel.Tests.TV1.DeckListInvariantTests.DeckList_ExposedListsAndWithReplacementCannotMutateItsCards,Passed,10.6
+GoatDuel.Tests.Integration.EquipTransferIntegrationTests.CollectedPower_TransfersCompatibleOpponentEquipAndDestroysIncompatibleEquip(targetGradius: True),Passed,520.7
+GoatDuel.Tests.Integration.PriorityWindowIntegrationTests.EndWindow_CompletesBeforeNextTurnStarts,Passed,6.8
+"GoatDuel.Tests.Integration.DamageCalculationIntegrationTests.NutrientZ_RecoversBeforeSufficientDamageInOneAttack(name: ""Goblin Attack Force"", eligible: True)",Passed,15168.9
+GoatDuel.Tests.Integration.RemainOnFieldIntegrationTests.DifferentDimensionCapsule_ReturnsTheSelectedCardOnlyAfterTwoOwnStandbyPhases(destroyCapsule: False),Passed,624.2

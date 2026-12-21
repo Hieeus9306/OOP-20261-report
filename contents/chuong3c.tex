@@ -1,0 +1,308 @@
+% !TeX root = chuong3c.tex
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\FloatBarrier
+\subsection{Thiết kế dữ liệu, Save/Load và Replay}\label{sec:c3-dulieu}
+
+Card, banlist, effect và cấu hình duel được lưu ngoài mã nguồn; thay dữ liệu trong phạm vi API hiện có không cần biên dịch lại.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{2.8cm}L{2.3cm}L{6.1cm}L{4.0cm}@{}}
+
+\toprule
+\textbf{Loại dữ liệu} & \textbf{Định dạng} & \textbf{Nội dung} & \textbf{Lớp miền tương ứng}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Loại dữ liệu} & \textbf{Định dạng} & \textbf{Nội dung} & \textbf{Lớp miền tương ứng}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Danh mục dữ liệu ngoài}\phantomsection\label{tab:c3-schema}\\
+\endlastfoot
+Card database & SQLite, mở chỉ đọc & Mã, loại, ATK, DEF, Level, chủng tộc, thuộc tính, tên và mô tả của card & \texttt{Card\-Definition}\\
+Card pool & JSON & Tên các card được chơi trong Goat Format, kèm mã script nếu có & \texttt{Card\-Definition} (lọc), \texttt{ICard\-Catalog}\\
+Ánh xạ effect & JSON & Effect khai báo theo tên card: Spell Speed, thời điểm, đối tượng, chuỗi thao tác, chi phí; Continuous Effect của quái thú & \texttt{Effect\-Definition}, \texttt{Operation\-Spec}, \texttt{Continuous\-Ability\-Spec}\\
+Script effect & Lua & Effect và thủ tục triệu hồi của từng card, cố định theo một phiên bản thư viện & Nạp qua \texttt{IScript\-Runtime\-Factory}, nối với card bằng mã script\\
+Banlist & JSON & Tên card theo ba nhóm Forbidden, Limited, Semi-Limited & \texttt{Banlist}\\
+Deck & JSON & Tên deck, Main Deck và Fusion Deck (mã card và số bản) & \texttt{DeckList}\\
+Cấu hình luật & JSON & LP đầu, số card tay đầu, giới hạn tay, cỡ Main Deck, số bản tối đa, cờ lượt đầu & \texttt{DuelConfig}\\
+Cấu hình AI & JSON & Trọng số đánh giá bàn đấu, kế hoạch thắng, gợi ý theo từng card (Mục~II.\ref{sec:c2-ai3muc}) & \texttt{Evaluation\-Weights}, \texttt{CardHint\-Set}\\
+Save và Replay & JSON & Setup, nhật ký command, hash trạng thái, dấu vân tay dữ liệu & \texttt{SaveGame}, \texttt{DuelSetupDto}\\
+Thống kê & JSON & Một bản ghi cho mỗi ván đã chơi & \texttt{MatchRecord}\\
+Cài đặt người chơi & JSON & Tên, tốc độ AI, âm lượng, toàn màn hình, thư mục ảnh card, cổng Online & \texttt{UserSettings}\\
+\end{longtable}
+\endgroup
+
+Card dùng SQLite; effect dùng JSON hoặc Lua; dữ liệu người chơi dùng JSON. Các lớp lưu trữ cài interface của Domain (\texttt{ICard\allowbreak{}Data\allowbreak{}Source}, \texttt{IDeck\allowbreak{}Repository}, \texttt{ISaveStorage}, \texttt{IStatistics\allowbreak{}Repository}), tách luật, Cards và AI khỏi định dạng tệp. Tên card trong pool, effect hoặc banlist không có trong database gây \texttt{Card\allowbreak{}Data\allowbreak{}Exception} khi nạp.
+
+\texttt{Sqlite\allowbreak{}Card\allowbreak{}Data\allowbreak{}Source} dựng \texttt{Card\allowbreak{}Definition} từ database, lọc theo card pool và ghép effect theo tên.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{2.5cm}L{6.0cm}L{6.9cm}@{}}
+
+\toprule
+\textbf{Bản ghi} & \textbf{Nhóm dữ liệu} & \textbf{Kiểm tra và đặc tả đầy đủ}\\
+\midrule\endfirsthead
+\toprule\textbf{Bản ghi} & \textbf{Nhóm dữ liệu} & \textbf{Kiểm tra và đặc tả đầy đủ}\\\midrule\endhead
+\bottomrule
+\caption{Dữ liệu chính của card và bản ghi khôi phục}\phantomsection\label{tab:c3-card}\label{tab:c3-savegame}\label{tab:c3-setup}\\
+\endlastfoot
+\texttt{Card\allowbreak{}Definition} & Định danh, loại, chỉ số, tên/mô tả, effect JSON, script và mã bản in & Tên không rỗng; Level 1--12 với Monster; ATK/DEF không âm. Trường và kiểu: Bảng~\ref{tab:app-card}, \ref{tab:app-effect}.\\
+\texttt{SaveGame} & Version, Mode, Difficulty, Setup, Commands, StateHash, thời điểm, ghế người chơi và dấu vân tay & Nạp kiểm hình dạng; Restorer nhận v5/v6, bắt buộc dấu vân tay trùng ở cả hai và so hash sau phát lại. Chi tiết: Bảng~\ref{tab:app-save}.\\
+\texttt{DuelSetupDto} & Tên và mã card của hai Main/Fusion Deck, seed, cấu hình luật & Deck hợp lệ trước khi tạo engine; seed không âm; ngưỡng cấu hình hợp lệ. Chi tiết: Bảng~\ref{tab:app-setup}, \ref{tab:app-config}.\\
+\end{longtable}\endgroup
+
+\texttt{Card\allowbreak{}Definition} là dữ liệu tĩnh dùng chung; trạng thái từng lá nằm ở \texttt{CardInstance}. Constructor ném \texttt{Card\allowbreak{}Data\allowbreak{}Exception} khi tên rỗng, Level của Monster ngoài 1--12 hoặc ATK/DEF âm.
+
+\textbf{Đổi schema.} Save chỉ lưu mã card, nên thay trường của card thường không đổi cấu trúc Save; thay dữ liệu vẫn có thể làm dấu vân tay tương thích khác.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{3.6cm}L{7.6cm}L{4.2cm}@{}}
+
+\toprule
+\textbf{Thay đổi} & \textbf{Lớp và module bị ảnh hưởng} & \textbf{Không bị ảnh hưởng}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Thay đổi} & \textbf{Lớp và module bị ảnh hưởng} & \textbf{Không bị ảnh hưởng}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Phạm vi ảnh hưởng khi đổi schema}\phantomsection\label{tab:c3-schema-anhhuong}\\
+\endlastfoot
+Thêm trường vào \texttt{Card\allowbreak{}Definition} & Domain (định nghĩa), \texttt{Sqlite\-CardData\-Source} (gán giá trị), module luật hoặc AI nếu dùng trường mới & \texttt{SaveGame}, \texttt{NetMessage}\\
+Đổi ngưỡng trong \texttt{DuelConfig} & Domain; \texttt{DeckValidator} và module luật đọc ngưỡng; \texttt{DuelSetupDto} mang \texttt{Config} nên Save và thông điệp \texttt{welcome} đổi theo & AI\\
+Đổi cấu trúc \texttt{SaveGame} hoặc \texttt{DuelSetupDto} & \texttt{Json\allowbreak{}Save\allowbreak{}Storage}, \texttt{DuelRestorer}, \texttt{Game\allowbreak{}Services.\allowbreak{}To\allowbreak{}Save}; thông điệp \texttt{welcome} của Online nhúng \texttt{DuelSetupDto}; phải tăng \texttt{Version} và có thể cả \texttt{Protocol\allowbreak{}Version} & Cards, AI\\
+Đổi dữ liệu card, effect, banlist hoặc script & Không đổi mã nguồn (đổi hằng phiên bản luật \texttt{RulesRevision} thì sửa mã), nhưng dấu vân tay dữ liệu đổi nên Save cũ và phòng Online dùng dữ liệu khác bị từ chối & Cấu trúc các lớp\\
+Thêm loại command hoặc đổi quy ước \texttt{Key} & Nhật ký command của Save và Replay, thông điệp \texttt{command} và \texttt{sequenced} của Online; nhật ký cũ mất khả năng phát lại & Giao diện\\
+\end{longtable}
+\endgroup
+
+Save, Replay và Online dùng chung \texttt{Key} để định danh command. Continue và bắt tay Online kiểm dấu vân tay dữ liệu.
+
+\textbf{Save dùng chung.} \texttt{SaveGame} ở Domain lưu \texttt{Setup} (hai deck, seed, cấu hình), log command đã chấp nhận và \texttt{StateHash}; không chép trực tiếp tay bài, zone hay chain. Engine tất định dựng lại trạng thái bằng cách phát log từ đầu, rồi Restore so hash với bản lưu.
+
+\texttt{Key} xác định một hành động trong tập lệnh hợp lệ tại thời điểm đó. \texttt{DuelSetupDto} là dạng phẳng của \texttt{DuelSetup} để ghi JSON.
+
+\textbf{Ghi và nạp.} \texttt{Json\allowbreak{}Save\allowbreak{}Storage} dùng \texttt{Atomic\allowbreak{}File\allowbreak{}Writer} ghi tệp tạm rồi thay bản cũ. JSON sai, thiếu trường bắt buộc hoặc slot không tồn tại gây \texttt{Save\allowbreak{}Corrupted\allowbreak{}Exception}, được \texttt{ScreenRouter} hiển thị. \texttt{DuelRestorer} chỉ nhận v6 (hash hiện hành) và v5 (hash cũ), đều phải có dấu vân tay không rỗng, khớp dữ liệu hiện tại.
+
+\textbf{Continue:}
+
+\begin{enumerate}[leftmargin=*]
+  \item Đọc slot \texttt{autosave}, kiểm hình dạng bản ghi.
+  \item Kiểm phiên bản và dấu vân tay theo điều kiện trên.
+  \item Tạo engine từ \texttt{Setup} qua \texttt{IDuel\allowbreak{}Engine\allowbreak{}Factory.\allowbreak{}Create}, rồi \texttt{Start}.
+  \item \sloppy Tìm từng \texttt{Key} trong \texttt{Pending\allowbreak{}Decision} và gọi \texttt{Submit}; khóa thiếu hoặc command bị từ chối gây \texttt{Save\allowbreak{}Corrupted\allowbreak{}Exception}.
+  \item So \texttt{StateHash}; lệch hash gây \texttt{Save\allowbreak{}Corrupted\allowbreak{}Exception}. Engine khôi phục lỗi được giải phóng.
+  \item Nếu chưa có kết quả, dựng lại phiên đấu AI; nếu đã kết thúc, không tiếp tục ván.
+\end{enumerate}
+
+\textbf{Autosave.} Chỉ ván người đấu AI ghi slot \texttt{autosave} sau mỗi command được chấp nhận, kể cả trạng thái cuối. Save and Quit to Menu chỉ dừng ván vì đã lưu tự động.
+
+\textbf{Replay.} Ván kết thúc ở chế độ AI, AI đấu AI hoặc Online ghi \texttt{SaveGame} vào \texttt{last\_replay}. Engine mới chạy lại \texttt{Setup}; hai \texttt{Replay\allowbreak{}Controller} dùng chung hàng đợi \texttt{Key}, đưa lệnh qua \texttt{DuelSession}. \texttt{Paced\allowbreak{}Controller} và \texttt{Playback\allowbreak{}Control} hỗ trợ tạm dừng, bước từng command và đổi độ trễ; cả hai tay bài đều hiện. Replay lưu command, không lưu event hiển thị.
+
+Bản ghi ván gần nhất được lưu trong \texttt{last\_replay}; command được kiểm tra qua danh sách hành động hợp lệ khi phát lại.
+
+\textbf{Dữ liệu người chơi.} Deck, cài đặt và thống kê nằm trong thư mục người dùng, tách khỏi dữ liệu cài sẵn.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{3.0cm}L{6.6cm}L{5.8cm}@{}}
+
+\toprule
+\textbf{Bản ghi} & \textbf{Trường chính} & \textbf{Nơi lưu và cách ghi}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Bản ghi} & \textbf{Trường chính} & \textbf{Nơi lưu và cách ghi}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Bản ghi dữ liệu người chơi}\phantomsection\label{tab:c3-nguoichoi}\\
+\endlastfoot
+Deck & Tên deck; danh sách Main Deck và Fusion Deck, mỗi phần tử gồm mã card và số bản & Một bản ghi mỗi deck do \texttt{Json\allowbreak{}Deck\allowbreak{}Repository} quản lý; lần chạy đầu sao chép các deck mẫu cài sẵn sang thư mục người dùng\\
+\texttt{MatchRecord} & \texttt{Mode}, \texttt{Opponent}, \texttt{Won}, \texttt{Draw}, \texttt{Reason} (\texttt{DuelEndReason}), \texttt{Turns} & Một danh sách duy nhất do \texttt{Json\allowbreak{}Statistics\allowbreak{}Repository} giữ; \texttt{Append} đọc toàn bộ, thêm một bản ghi rồi ghi nguyên tử\\
+\texttt{UserSettings} & \texttt{PlayerName}, \texttt{AiDelayMs}, \texttt{Fullscreen}, \texttt{MasterVolume}, \texttt{Card\allowbreak{}Image\allowbreak{}Folder}, \texttt{LastDeck}, \texttt{OnlinePort}, \texttt{ChainMode} & Một bản ghi do \texttt{User\allowbreak{}Settings\allowbreak{}Store} ghi nguyên tử; thiếu bản ghi thì dùng giá trị mặc định\\
+\end{longtable}
+\endgroup
+
+Ván kết thúc thêm \texttt{MatchRecord}, trừ lỗi nội bộ script hoặc tính toàn vẹn. Thống kê hỏng gây \texttt{Card\allowbreak{}Data\allowbreak{}Exception} và được giữ nguyên; \texttt{Statistics\allowbreak{}Screen} đọc dữ liệu để tính tỷ lệ thắng.
+
+\FloatBarrier
+\subsection{Thiết kế đồng bộ Online PvP}\label{sec:c3-online}
+
+\textbf{Mô hình Online.} Hai máy chạy engine từ cùng \texttt{DuelSetup}. Trong duel, hai bên trao đổi \texttt{Key} và hash thay vì truyền toàn trạng thái. Host dùng \texttt{Lockstep\allowbreak{}Sequencer} đánh số command đã chấp nhận; guest chỉ áp dụng command được đánh số (host-authoritative lockstep).
+
+\texttt{TcpTransport} cài \texttt{ITransport}; thông điệp JSON có tiền tố độ dài 4 byte, tối đa 1 MiB, độ dài sai gây \texttt{Protocol\allowbreak{}Exception}. Phòng tối đa hai người; mã gồm 6 ký tự từ bảng 32 ký tự không có I, O, 0, 1. Guest nhập địa chỉ host và mã phòng; cổng mặc định 7777, đổi được trong Settings. Trạng thái phòng ở SD-04 được mô hình hóa từ luồng điều khiển.
+
+Guest gửi \texttt{hello} gồm mã phòng, Main/Fusion Deck, protocol và dấu vân tay. Host kiểm loại thông điệp, protocol 6, mã, dấu vân tay và tính hợp lệ của cả hai deck; sai thì \texttt{reject}, phòng vẫn mở với mã cũ. Hợp lệ thì host gửi \texttt{welcome} gồm setup, dấu vân tay và ghế guest; seed chẵn cho host ghế One đi trước, seed lẻ cho ghế Two. Guest kiểm lại protocol, dấu vân tay, ghế và deck của mình, tạo engine rồi hai bên \texttt{Start}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.95\textwidth,height=.76\textheight,keepaspectratio]{images/diagrams/c3-online-dongbo}
+  \caption{Sequence đồng bộ một command của guest}\label{fig:c3-online-dongbo}
+\end{figure}
+
+Guest gửi \texttt{command} kèm số thứ tự đã áp dụng; host chấp nhận rồi cấp \texttt{Seq}, gửi \texttt{sequenced} cùng hash. Guest áp dụng và so hash; lệnh host bỏ qua bước gửi \texttt{command}.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{2.5cm}L{3.7cm}L{4.5cm}L{4.7cm}@{}}
+
+\toprule
+\textbf{Loại lớp} & \textbf{Tên lớp} & \textbf{Vai trò} & \textbf{Method tham gia}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Loại lớp} & \textbf{Tên lớp} & \textbf{Vai trò} & \textbf{Method tham gia}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Các lớp tham gia đồng bộ Online}\phantomsection\label{tab:c3-online-lop}\\
+\endlastfoot
+Giao diện & \texttt{OnlineScreen} & Tạo phòng, vào phòng, dựng các đối tượng Online và khởi động màn hình duel & \texttt{CreateRoom}, \texttt{JoinRoom}\\
+Phòng, phiên & \texttt{OnlineRoom}, \texttt{Online\-HostSession}, \texttt{Online\-GuestSession} & Chờ guest, bắt tay, chạy vòng đồng bộ của host và của guest & \texttt{Wait\allowbreak{}For\allowbreak{}Guest\allowbreak{}Async}, \texttt{Accept\allowbreak{}Guest\allowbreak{}Async}, \texttt{JoinAsync}, \texttt{RunAsync}\\
+Liên kết & \texttt{PeerLink} & Đọc thông điệp ở luồng nền vào hàng đợi, gửi ping, phát hiện mất kết nối, gửi \texttt{leave} & \texttt{SendAsync}, \texttt{ReceiveAsync}, \texttt{LeaveAsync}\\
+Đồng bộ & \texttt{Lockstep\-Sequencer} & Đánh số command của host và nhận biết command lỗi thời & \texttt{Next}, \texttt{IsStale}\\
+Giao thức & \texttt{NetMessage}, \texttt{MessageTypes}, \texttt{JsonMessage\-Serializer} & Cấu trúc và mã hóa thông điệp & \texttt{Serialize}, \texttt{Deserialize}\\
+Mã phòng & \texttt{RoomCode} & Mã phòng 6 ký tự, kiểm bảng ký tự và độ dài & \texttt{Generate}\\
+Cổng mạng & \texttt{ITransport}, \texttt{TcpTransport} & Gửi và nhận chuỗi, đóng khung TCP & \texttt{SendAsync}, \texttt{ReceiveAsync}\\
+Module luật & \texttt{IDuelEngine} & Nhận command, trả kết quả và hash trạng thái & \texttt{Start}, \texttt{Submit}, \texttt{ComputeHash}\\
+\end{longtable}
+\endgroup
+
+Quan hệ giữa các lớp:
+
+\begin{itemize}[leftmargin=*]
+  \item \texttt{Online\allowbreak{}Host\allowbreak{}Session} $\rightarrow$ \texttt{PeerLink}: gửi/nhận (Association).
+  \item \texttt{Online\allowbreak{}Host\allowbreak{}Session} $\rightarrow$ \texttt{Lockstep\allowbreak{}Sequencer}: sở hữu bộ đánh số (Composition).
+  \item Các phiên Online $\rightarrow$ \texttt{IDuelEngine}: Submit và lấy hash (Dependency qua interface Domain).
+  \item \texttt{PeerLink} $\rightarrow$ \texttt{ITransport}: truyền chuỗi, không phụ thuộc TCP (Association, DIP).
+\end{itemize}
+
+Mọi thông điệp dùng \texttt{NetMessage} JSON với \texttt{Protocol\allowbreak{}Version} hiện hành.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{1.9cm}L{2.1cm}L{5.4cm}L{6.0cm}@{}}
+
+\toprule
+\textbf{Loại} & \textbf{Hướng} & \textbf{Trường chính} & \textbf{Khi nào gửi}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Loại} & \textbf{Hướng} & \textbf{Trường chính} & \textbf{Khi nào gửi}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Các loại thông điệp Online}\phantomsection\label{tab:c3-online-msg}\\
+\endlastfoot
+\texttt{hello} & Guest $\rightarrow$ host & \texttt{RoomCode}, \texttt{DeckName}, \texttt{Deck}, \texttt{Extra}, \texttt{Compatibility\-Fingerprint} & Ngay khi guest vào phòng\\
+\texttt{welcome} & Host $\rightarrow$ guest & \texttt{Setup}, \texttt{Compatibility\-Fingerprint}, \texttt{GuestSeat} & Sau khi host chấp nhận \texttt{hello}\\
+\texttt{reject} & Host $\rightarrow$ guest & \texttt{Reason}; trong ván thêm \texttt{Seq} hiện tại và \texttt{Key} & Bắt tay lỗi; command lỗi thời, sai lượt hoặc không hợp lệ; engine từ chối command của guest\\
+\texttt{command} & Guest $\rightarrow$ host & \texttt{Seq} (số thứ tự cuối guest đã áp dụng), \texttt{Key} & Sau khi người chơi guest chọn hành động\\
+\texttt{sequenced} & Host $\rightarrow$ guest & \texttt{Seq}, \texttt{Key}, \texttt{Hash} & Sau mỗi command host đã chấp nhận, của host hoặc của guest\\
+\texttt{ping} & Hai chiều & Không có & Mỗi 3 giây; chỉ để bên kia biết kết nối còn sống\\
+\texttt{leave} & Hai chiều & Không có & Khi người chơi thoát ván\\
+\end{longtable}
+\endgroup
+
+Quy tắc đồng bộ và nhánh lỗi:
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Thứ tự:} chỉ host cấp \texttt{Seq}, tăng từng đơn vị.
+  \item \textbf{Lệnh sai:} \texttt{Seq} khác số hiện tại hoặc \texttt{Key} ngoài tập lệnh hợp lệ của người quyết định bị \texttt{reject}; guest hỏi lại người chơi.
+  \item \textbf{Submit thất bại:} host gửi \texttt{reject}, không cấp số.
+  \item \textbf{Gửi lặp:} guest bỏ \texttt{sequenced} có \texttt{Seq} không lớn hơn số đã áp dụng.
+  \item \textbf{Lệch trạng thái:} \texttt{Seq} nhảy cóc, khóa không tìm thấy, guest bị engine từ chối lệnh hoặc hash khác đều gây \texttt{Desync\allowbreak{}Exception}, dừng ván.
+  \item \textbf{Mất kết nối:} ping mỗi 3 s; im lặng 15 s thành \texttt{TimedOut}, đóng kết nối thành \texttt{Disconnected}; phiên đấu ném \texttt{Connection\allowbreak{}Lost\allowbreak{}Exception}.
+  \item \textbf{Rời ván:} \texttt{LeaveAsync} gửi \texttt{leave}, chờ tối đa 1 s; bên nhận kết thúc với \texttt{Left}, thắng do đối thủ đầu hàng.
+\end{enumerate}
+
+
+
+\FloatBarrier
+\subsection{Thiết kế giao diện và luồng màn hình}\label{sec:c3-ui}
+
+Giao diện hiển thị state/event và trả command hợp lệ về Core; không tự quyết định luật.
+
+Các lớp \texttt{Screen} dựng node bằng mã; \texttt{ScreenRouter} quản lý ngăn xếp, \texttt{GameApp} cấp dịch vụ. \texttt{DuelScreen} đăng ký \texttt{IDuel\allowbreak{}Event\allowbreak{}Stream} rồi hủy khi đóng. Menu lệnh chỉ lọc/nhóm \texttt{Decision\allowbreak{}Request.\allowbreak{}Legal\allowbreak{}Actions} bằng \texttt{Action\allowbreak{}Menu\allowbreak{}Model}, không phụ thuộc Godot. \texttt{Presented\allowbreak{}Board} cập nhật theo event đã trình chiếu để hoạt ảnh theo kịp trạng thái hiển thị.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.6533\textwidth,height=.60\textheight,keepaspectratio]{images/diagrams/c3-luong-man-hinh}
+  \caption{Luồng màn hình của giao diện}\label{fig:c3-luong-man-hinh}
+\end{figure}
+
+Sơ đồ chia thành ba phần; các nút cùng tên ở các phần chỉ cùng một màn hình. Continue Duel và Watch Last Replay mở thẳng \texttt{DuelScreen}, không qua \texttt{NewDuelScreen}. Replay biểu diễn chế độ phát lại của \texttt{DuelScreen}, không phải lớp màn hình riêng.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{2.6cm}L{1.6cm}L{6.0cm}L{5.0cm}@{}}
+
+\toprule
+\textbf{Màn hình} & \textbf{UC} & \textbf{Thông tin hiển thị} & \textbf{Dữ liệu hoặc event nhận từ Core}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Màn hình} & \textbf{UC} & \textbf{Thông tin hiển thị} & \textbf{Dữ liệu hoặc event nhận từ Core}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Màn hình, UC và dữ liệu nhận từ Core}\phantomsection\label{tab:c3-man-hinh}\\
+\endlastfoot
+\texttt{MainMenu\-Screen} & UC-03 & Các nút chọn chế độ; Continue Duel và Watch Last Replay chỉ bật khi có ván dở hoặc có replay; chân trang ghi phiên bản và số card được hỗ trợ & \texttt{ISaveStorage}, \texttt{ICardCatalog}; không nhận event\\
+\texttt{NewDuel\-Screen} & UC-03 & Chọn deck cho mỗi bên và mức AI (Easy, Medium, Hard) cho bên AI, hoặc cho cả hai bên khi xem AI đấu AI; tùy chọn đi trước ở ván đấu với AI; trạng thái kiểm deck; nút Start bị khóa khi deck sai & \texttt{IDeck\allowbreak{}Repository}, \texttt{IDeck\allowbreak{}Validator}; không nhận event\\
+\texttt{DeckBuilder\-Screen} & UC-01 & Kho card với bộ lọc (loại, thuộc tính, chủng tộc, Level, ATK, DEF, banlist), chi tiết card, deck đang dựng và lỗi kiểm deck & \texttt{ICardCatalog}, \texttt{IDeck\allowbreak{}Validator}, \texttt{IDeck\allowbreak{}Repository}; không nhận event\\
+\texttt{Settings\-Screen} & UC-02 & Tên, tốc độ AI, âm lượng, toàn màn hình, thư mục ảnh card, cổng Online, tải lại card database và script & \texttt{User\allowbreak{}Settings\allowbreak{}Store}, \texttt{ICard\allowbreak{}Database\allowbreak{}Fetcher}, \texttt{IScript\allowbreak{}Library\allowbreak{}Fetcher}; không nhận event\\
+\texttt{Online\-Screen} & UC-04 & Hai tab Create Room và Join Room; mã phòng, địa chỉ LAN, trạng thái chờ hoặc kết nối & \texttt{OnlineRoom}, \texttt{Online\allowbreak{}Guest\allowbreak{}Session}; event C\# \texttt{GuestRejected}, \texttt{Rejected}\\
+\texttt{DuelScreen} & UC-05 đến UC-08, UC-11 & Sân hai bên, LP, phase, chain, log, thông tin card, menu lệnh; thanh phát lại khi xem AI hoặc Replay & \texttt{IDuel\allowbreak{}Event\allowbreak{}Stream}, các event được trình chiếu: \texttt{PhaseChanged}, \texttt{Chain\allowbreak{}Link\allowbreak{}Added}, \texttt{Chain\allowbreak{}Link\allowbreak{}Resolved}, \texttt{Attack\allowbreak{}Declared}, \texttt{TurnStarted}, \texttt{Monster\allowbreak{}Summoned}, \texttt{CardDestroyed}, \texttt{Life\allowbreak{}Points\allowbreak{}Changed}; \texttt{Decision\allowbreak{}Request}\\
+\texttt{Pause\-Overlay} & UC-09, UC-10 & Continue; Surrender (khi có người chơi); Save and Quit to Menu (chỉ ván đấu với AI); Quit to Menu & Không nhận event; điều khiển \texttt{DuelScreen}\\
+\texttt{Result\-Screen} & UC-09, UC-11 & Kết quả và lý do, số lượt, LP cuối, số command, chế độ; nút Rematch (không có ở Online và Replay), Watch Replay, Back to Menu & \texttt{DuelResult}, \texttt{CommandLog}\\
+\texttt{Statistics\-Screen} & UC-12 & Số ván, tỷ lệ thắng, chuỗi thắng hiện tại, ván dài nhất, bảng theo chế độ, 20 ván gần nhất & \texttt{IStatistics\allowbreak{}Repository}; không nhận event\\
+\end{longtable}
+\endgroup
+
+Có tám lớp màn hình và \texttt{PauseOverlay}. Chỉ \texttt{DuelScreen} nhận event Core; các màn khác đọc dữ liệu khi mở.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=.52\textheight,keepaspectratio]{images/diagrams/c3-wf-duel}
+  \caption{Wireframe màn Duel}\label{fig:c3-wf-duel}
+\end{figure}
+
+Thành phần HUD:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{\texttt{TopBar}:} LP, số lượt và chỉ báo đối thủ đang chọn; LP chuyển động khi thay đổi.
+  \item \textbf{\texttt{PhaseBar}:} DP, SP, M1, BP, M2, EP; chỉ phase có lệnh hợp lệ bấm được.
+  \item \textbf{\texttt{BoardSideView}:} năm ô Monster, năm Spell/Trap, Field, Fusion Deck, Banished, Graveyard, Deck và tay bài; sân đối thủ xoay 180 độ.
+  \item \textbf{\texttt{DuelLogView}:} log bên cạnh tab thông tin card.
+  \item \textbf{Menu lệnh:} hành động hợp lệ của card; Pass và Chain (On, Off, Always) ở cột trái.
+  \item \textbf{\texttt{PlaybackBar}:} chỉ cho AI đấu AI/Replay; Pause, Continue, Step và độ trễ 0--2000 ms.
+\end{itemize}
+
+\texttt{Chain\allowbreak{}Prompt\allowbreak{}Dialog} hỏi phản hồi chain; \texttt{Card\allowbreak{}Picker\allowbreak{}Dialog} xem/chọn card. \texttt{Duel\allowbreak{}Choice\allowbreak{}Dialog} phủ vùng sân để chọn danh sách, giữ cột trái dùng được; có lọc danh sách dài và chỉ phát kết quả một lần trước khi giải phóng.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.95\textwidth,height=.45\textheight,keepaspectratio]{images/diagrams/c3-wf-khac}
+  \caption{Wireframe các màn Main Menu, New Duel, Deck Builder và Online}\label{fig:c3-wf-khac}
+\end{figure}
+
+Nhãn wireframe đã dịch sang tiếng Việt; giao diện thật dùng tiếng Anh. Settings, Statistics và Result không được vẽ riêng.
+
+\texttt{SfxPlayer} tổng hợp mười SFX: Click, Summon, Activate, Chain, Attack, Damage, Destroy, Turn, Win, Lose; âm lượng theo \texttt{User\allowbreak{}Settings.\allowbreak{}Master\allowbreak{}Volume}.
+
+\FloatBarrier
+\end{document}

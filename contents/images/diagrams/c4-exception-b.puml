@@ -1,0 +1,28 @@
+@startuml c4-exception-b
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam nodesep 18
+skinparam ranksep 24
+skinparam defaultFontSize 12
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+hide members
+class Exception
+abstract class GoatDuelException
+abstract class NetworkException
+class ConnectionLostException
+class OpponentLeftException
+class ProtocolException
+class DesyncException
+GoatDuelException -up-|> Exception
+NetworkException -up-|> GoatDuelException
+ConnectionLostException -up-|> NetworkException
+OpponentLeftException -up-|> NetworkException
+ProtocolException -up-|> NetworkException
+DesyncException -up-|> NetworkException
+ConnectionLostException -[hidden]right- OpponentLeftException
+ProtocolException -[hidden]right- DesyncException
+ConnectionLostException -[hidden]down- ProtocolException
+@enduml

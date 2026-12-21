@@ -1,0 +1,648 @@
+% !TeX root = chuong2a.tex
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\FloatBarrier
+\section{Phân tích trò chơi}\label{ch:2}
+
+%==================================================================
+\FloatBarrier
+\subsection{Cây chức năng và Use Case}\label{sec:c2-uc}
+
+Hệ thống có 12 ca sử dụng (Use Case, UC), chia theo ba giai đoạn: chuẩn bị, trong duel và sau duel.
+
+%------------------------------------------------------------------
+\FloatBarrier
+\subsubsection{Cây chức năng và sơ đồ Use Case}\label{sec:c2-uc-tong}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.95\textwidth,height=.40\textheight,keepaspectratio]{images/diagrams/c2-cay-chuc-nang}
+  \caption{Cây chức năng của sản phẩm}\label{fig:c2-cay-chuc-nang}
+\end{figure}
+
+Bốn nhóm chức năng (Hình~\ref{fig:c2-cay-chuc-nang}):
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Điều hướng và hệ thống:} Thiết lập cài đặt (UC-02) và chọn chế độ, deck, mức AI (UC-03); mọi chức năng khác được mở từ menu chính.
+  \item \textbf{Duel:} Bắt đầu duel, thực hiện lượt đấu, kích hoạt effect và dựng chain, resolve chain, kết thúc duel (UC-05 đến UC-09).
+  \item \textbf{Lưu trữ và thống kê:} Tạm dừng, lưu và tiếp tục duel (UC-10); xem thống kê trận (UC-12).
+  \item \textbf{Mở rộng:} Dựng deck (UC-01), Online PvP (UC-04) và Replay (UC-11). Chế độ xem AI đấu AI được chọn trong UC-03.
+\end{itemize}
+
+Ba tác nhân là Người chơi, AI và Đối thủ Online (Hình~\ref{fig:c2-usecase}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.98\textwidth,height=.84\textheight,keepaspectratio]{images/diagrams/c2-usecase}
+  \caption{Sơ đồ Use Case tổng}\label{fig:c2-usecase}
+\end{figure}
+
+Người chơi tham gia mọi UC; AI và Đối thủ Online tham gia UC-05 đến UC-08. Đối thủ Online còn tham gia kết nối phòng ở UC-04. Danh sách UC ở Bảng~\ref{tab:c2-uc}.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{1.1cm}L{4.3cm}L{2.0cm}L{3.9cm}L{3.5cm}@{}}
+
+\toprule
+\textbf{Mã} & \textbf{Tên} & \textbf{Giai đoạn} & \textbf{Tác nhân} & \textbf{Chế độ}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mã} & \textbf{Tên} & \textbf{Giai đoạn} & \textbf{Tác nhân} & \textbf{Chế độ}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Danh sách Use Case}\phantomsection\label{tab:c2-uc}\\
+\endlastfoot
+UC-01 & Xây dựng và kiểm tra deck & Chuẩn bị & Người chơi & CD-01 đến CD-05\\
+UC-02 & Thiết lập cài đặt trò chơi & Chuẩn bị & Người chơi & CD-01 đến CD-05\\
+UC-03 & Chọn chế độ, deck và mức AI & Chuẩn bị & Người chơi & CD-01 đến CD-04\\
+UC-04 & Tạo hoặc tham gia phòng Online & Chuẩn bị & Người chơi, Đối thủ Online & CD-05\\
+UC-05 & Bắt đầu duel & Trong duel & Người chơi, AI, Đối thủ Online & CD-01 đến CD-05\\
+UC-06 & Thực hiện lượt đấu & Trong duel & Người chơi, AI, Đối thủ Online & CD-01 đến CD-05\\
+UC-07 & Kích hoạt effect và dựng chain & Trong duel & Người chơi, AI, Đối thủ Online & CD-01 đến CD-05\\
+UC-08 & Resolve chain & Trong duel & Người chơi, AI, Đối thủ Online & CD-01 đến CD-05\\
+UC-09 & Kết thúc duel và xem kết quả & Trong và sau duel & Người chơi & CD-01 đến CD-05\\
+UC-10 & Tạm dừng, lưu và tiếp tục duel & Sau duel & Người chơi & CD-01 đến CD-03\\
+UC-11 & Xem Replay & Sau duel & Người chơi & CD-01 đến CD-05\\
+UC-12 & Xem thống kê trận & Sau duel & Người chơi & CD-01 đến CD-03, CD-05\\
+\end{longtable}
+\endgroup
+
+UC-04 và UC-07 đi qua cả hai module. Ở UC-07, module luật dựng chain, người chơi hoặc AI/Online phản hồi, chain resolve ngược rồi phát sự kiện cập nhật giao diện.
+
+%------------------------------------------------------------------
+\FloatBarrier
+\subsubsection{Đặc tả Use Case chuẩn bị duel}\label{sec:c2-uc-chuanbi}
+
+UC-01 đến UC-04 tạo cấu hình đầu vào: deck hợp lệ, mức AI hoặc phòng Online và cài đặt người chơi. Ngoại lệ dùng mã luật R-xx ở Mục~I.\ref{sec:c1-luat-tinhhuong}.
+
+\begingroup
+\small
+\FloatBarrier
+\begin{longtable}{@{}L{2.6cm}L{13.3cm}@{}}
+
+\toprule
+\textbf{Mục} & \textbf{Nội dung}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mục} & \textbf{Nội dung (tiếp)}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Đặc tả UC-01 Xây dựng và kiểm tra deck}\phantomsection\label{tab:uc01}\\
+\endlastfoot
+Mã và tên & UC-01 --- Xây dựng và kiểm tra deck\\
+\addlinespace[3pt]
+Tác nhân & Người chơi.\\
+\addlinespace[3pt]
+Mô tả & Người chơi tạo, mở, sửa, lưu hoặc xóa deck bằng Deck Builder; hệ thống kiểm tra deck theo luật Goat sau mỗi thay đổi và hiển thị kết quả.\\
+\addlinespace[3pt]
+Tiền điều kiện & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item Dữ liệu card đã được nạp.
+  \item Người chơi đang ở menu chính.
+\end{itemize}\\
+\addlinespace[3pt]
+Luồng chính & \begin{enumerate}[leftmargin=1.3em,nosep,topsep=0pt]
+  \item Người chơi mở Deck Builder; hệ thống nạp deck dùng gần nhất và danh sách card.
+  \item Người chơi lọc card theo loại, thuộc tính, chủng, trạng thái giới hạn, chữ trong tên và sắp xếp; hệ thống hiển thị chi tiết card đang chọn.
+  \item Người chơi thêm card vào Main Deck hoặc Fusion Deck, bỏ card ra, hoặc đổi vị trí card trong deck.
+  \item Hệ thống cập nhật số card, thống kê theo loại và kết quả kiểm tra deck sau mỗi thay đổi.
+  \item Người chơi nhập tên deck và lưu; hệ thống ghi deck vào thư mục dữ liệu của người chơi.
+\end{enumerate}\\
+\addlinespace[3pt]
+Luồng ngoại lệ & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item \textbf{Card bị cấm hoặc quá số bản:} Hệ thống từ chối thêm và nêu lý do (R-02).
+  \item \textbf{Deck đã đầy:} Hệ thống từ chối thêm card vào Main Deck hoặc Fusion Deck khi đạt kích thước tối đa (R-01).
+  \item \textbf{Deck chưa hợp lệ khi lưu:} Hệ thống vẫn lưu, báo số lỗi và đánh dấu deck không dùng được cho duel (R-01, R-02).
+  \item \textbf{Tên rỗng hoặc trùng:} Hệ thống yêu cầu nhập tên, hoặc hỏi xác nhận ghi đè.
+  \item \textbf{Thay đổi chưa lưu:} Hệ thống hỏi xác nhận trước khi bỏ thay đổi, xóa deck hoặc rời màn hình.
+  \item \textbf{Card ngoài danh mục Goat:} Hệ thống hiển thị card dạng không xác định để người chơi gỡ ra.
+\end{itemize}\\
+\addlinespace[3pt]
+Kết quả & Deck được lưu cùng trạng thái hợp lệ hoặc danh sách lỗi.\\
+\end{longtable}
+\endgroup
+
+\begingroup
+\small
+\FloatBarrier
+\begin{longtable}{@{}L{2.6cm}L{13.3cm}@{}}
+
+\toprule
+\textbf{Mục} & \textbf{Nội dung}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mục} & \textbf{Nội dung (tiếp)}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Đặc tả UC-02 Thiết lập cài đặt trò chơi}\phantomsection\label{tab:uc02}\\
+\endlastfoot
+Mã và tên & UC-02 --- Thiết lập cài đặt trò chơi\\
+\addlinespace[3pt]
+Tác nhân & Người chơi.\\
+\addlinespace[3pt]
+Mô tả & Người chơi đổi tên hiển thị, tốc độ AI và Replay, âm lượng, chế độ toàn màn hình, thư mục ảnh card, cổng Online mặc định, và tải lại dữ liệu card hoặc script.\\
+\addlinespace[3pt]
+Tiền điều kiện & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item Người chơi đang ở menu chính.
+\end{itemize}\\
+\addlinespace[3pt]
+Luồng chính & \begin{enumerate}[leftmargin=1.3em,nosep,topsep=0pt]
+  \item Người chơi mở Settings; hệ thống hiển thị giá trị hiện tại.
+  \item Người chơi chỉnh các trường; với âm lượng, người chơi có thể nghe thử.
+  \item Người chơi bấm Save; hệ thống lưu cài đặt và áp dụng ngay chế độ toàn màn hình, âm lượng và thư mục ảnh.
+  \item Khi cần, người chơi bấm tải hoặc sửa dữ liệu card, hoặc dữ liệu script; hệ thống tải bản cố định theo revision, kiểm tra mã băm rồi ghi vào thư mục dữ liệu và yêu cầu khởi động lại game.
+\end{enumerate}\\
+\addlinespace[3pt]
+Luồng ngoại lệ & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item \textbf{Thay đổi chưa lưu:} Hệ thống hiển thị trạng thái chưa lưu và hỏi xác nhận khi người chơi quay lại.
+  \item \textbf{Tải dữ liệu thất bại:} Hệ thống hiển thị lý do lỗi và giữ nguyên dữ liệu cũ.
+  \item \textbf{Không mở được thư mục người dùng:} Hệ thống hiển thị đường dẫn để người chơi mở thủ công.
+  \item \textbf{Khôi phục mặc định:} Hệ thống đặt lại các trường về giá trị mặc định nhưng chưa lưu cho đến khi người chơi bấm Save.
+\end{itemize}\\
+\addlinespace[3pt]
+Kết quả & Cài đặt được lưu và dùng cho các lần chạy sau.\\
+\end{longtable}
+\endgroup
+
+\begingroup
+\small
+\FloatBarrier
+\begin{longtable}{@{}L{2.6cm}L{13.3cm}@{}}
+
+\toprule
+\textbf{Mục} & \textbf{Nội dung}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mục} & \textbf{Nội dung (tiếp)}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Đặc tả UC-03 Chọn chế độ, deck và mức AI}\phantomsection\label{tab:uc03}\\
+\endlastfoot
+Mã và tên & UC-03 --- Chọn chế độ, deck và mức AI\\
+\addlinespace[3pt]
+Tác nhân & Người chơi.\\
+\addlinespace[3pt]
+Mô tả & Người chơi chọn đấu với AI hoặc xem AI đấu AI, chọn deck và mức AI; hệ thống kiểm tra deck trước khi cho bắt đầu.\\
+\addlinespace[3pt]
+Tiền điều kiện & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item Có ít nhất một deck, từ UC-01 hoặc deck mẫu.
+\end{itemize}\\
+\addlinespace[3pt]
+Luồng chính & \begin{enumerate}[leftmargin=1.3em,nosep,topsep=0pt]
+  \item Người chơi chọn Play vs AI (CD-01 đến CD-03) hoặc Watch AI Duel (CD-04) ở menu chính.
+  \item Hệ thống hiển thị danh sách deck và kết quả kiểm tra deck cho từng bên.
+  \item Với Play vs AI, người chơi chọn deck của mình, deck của AI, mức Dễ, Vừa hoặc Khó và đi trước hay đi sau. Với Watch AI Duel, người chơi chọn deck và mức AI cho cả hai bên.
+  \item Hệ thống hiển thị mô tả ngắn của mức AI đang chọn.
+  \item Khi cả hai deck hợp lệ, hệ thống bật nút Start; người chơi bấm Start và UC-05 bắt đầu.
+\end{enumerate}\\
+\addlinespace[3pt]
+Luồng ngoại lệ & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item \textbf{Deck không hợp lệ:} Hệ thống liệt kê các vi phạm và khóa nút Start (R-01, R-02).
+  \item \textbf{Chưa có deck:} Hệ thống nhắc tạo deck ở Deck Builder.
+  \item \textbf{Không đọc được deck:} Hệ thống hiển thị lỗi đọc deck.
+\end{itemize}\\
+\addlinespace[3pt]
+Kết quả & Cấu hình duel gồm hai deck, mức AI và người đi trước sẵn sàng; deck của người chơi được ghi nhớ cho lần sau.\\
+\end{longtable}
+\endgroup
+
+\begingroup
+\small
+\FloatBarrier
+\begin{longtable}{@{}L{2.6cm}L{13.3cm}@{}}
+
+\toprule
+\textbf{Mục} & \textbf{Nội dung}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mục} & \textbf{Nội dung (tiếp)}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Đặc tả UC-04 Tạo hoặc tham gia phòng Online}\phantomsection\label{tab:uc04}\\
+\endlastfoot
+Mã và tên & UC-04 --- Tạo hoặc tham gia phòng Online (xuyên module)\\
+\addlinespace[3pt]
+Tác nhân & Người chơi, Đối thủ Online.\\
+\addlinespace[3pt]
+Mô tả & Một người chơi (chủ phòng) tạo phòng; người còn lại nhập địa chỉ máy chủ, cổng và mã phòng để tham gia. Hai máy kiểm tra tính tương thích trước khi duel.\\
+\addlinespace[3pt]
+Tiền điều kiện & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item Mỗi bên có một deck hợp lệ.
+  \item Hai máy dùng cùng dữ liệu card, script và phiên bản luật.
+  \item Hai máy nối được với nhau qua mạng nội bộ hoặc qua cổng đã mở.
+\end{itemize}\\
+\addlinespace[3pt]
+Luồng chính & \begin{enumerate}[leftmargin=1.3em,nosep,topsep=0pt]
+  \item Chủ phòng chọn deck và cổng rồi bấm Create Room; hệ thống sinh mã phòng, mở cổng chờ và hiển thị mã cùng địa chỉ của máy.
+  \item Chủ phòng gửi mã phòng và địa chỉ cho đối thủ ngoài ứng dụng.
+  \item Người tham gia chọn deck, nhập địa chỉ máy chủ, cổng và mã phòng rồi bấm Join Room.
+  \item Máy chủ phòng kiểm tra yêu cầu tham gia: phiên bản giao thức, mã phòng, độ tương thích dữ liệu và luật, và hai deck.
+  \item Máy chủ phòng xác định người đi trước từ hạt giống chung và gửi cấu hình duel; máy tham gia kiểm tra lại cấu hình này.
+  \item Hệ thống bắt đầu duel (UC-05).
+\end{enumerate}\\
+\addlinespace[3pt]
+Luồng ngoại lệ & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item \textbf{Mã phòng, phiên bản hoặc dữ liệu không khớp, deck sai:} Máy chủ phòng từ chối kết nối đó, nêu lý do và tiếp tục chờ (R-01, R-02).
+  \item \textbf{Không mở được cổng:} Hệ thống báo cổng không mở được, có thể đang bị dùng.
+  \item \textbf{Máy chủ không trả lời kịp:} Người tham gia nhận thông báo kiểm tra địa chỉ, cổng và mã phòng.
+  \item \textbf{Chủ phòng hủy:} Hệ thống đóng phòng và đóng cổng.
+  \item \textbf{Chưa có deck hoặc deck sai:} Hệ thống không cho tạo hay tham gia phòng.
+\end{itemize}\\
+\addlinespace[3pt]
+Kết quả & Hai máy có cùng cấu hình duel gồm hai deck, hạt giống và ghế ngồi, sẵn sàng bắt đầu duel.\\
+\end{longtable}
+\endgroup
+
+%------------------------------------------------------------------
+\FloatBarrier
+\subsubsection{Đặc tả Use Case trong duel}\label{sec:c2-uc-duel}
+
+\begingroup
+\small
+\FloatBarrier
+\begin{longtable}{@{}L{2.6cm}L{13.3cm}@{}}
+
+\toprule
+\textbf{Mục} & \textbf{Nội dung}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mục} & \textbf{Nội dung (tiếp)}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Đặc tả UC-05 Bắt đầu duel}\phantomsection\label{tab:uc05}\\
+\endlastfoot
+Mã và tên & UC-05 --- Bắt đầu duel\\
+\addlinespace[3pt]
+Tác nhân & Người chơi, AI, Đối thủ Online.\\
+\addlinespace[3pt]
+Mô tả & Hệ thống dựng duel từ cấu hình đã chọn rồi chạy vòng lặp lượt cho đến khi có kết quả.\\
+\addlinespace[3pt]
+Tiền điều kiện & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item Cấu hình duel đã sẵn sàng từ UC-03 hoặc UC-04; hoặc duel được khôi phục từ UC-10, hoặc phát lại từ UC-11.
+\end{itemize}\\
+\addlinespace[3pt]
+Luồng chính & \begin{enumerate}[leftmargin=1.3em,nosep,topsep=0pt]
+  \item Hệ thống kiểm tra lại cấu hình luật và cả hai deck (R-01, R-02).
+  \item Hệ thống tạo trạng thái duel: xáo Main Deck bằng hạt giống, mỗi bên có 8000 LP và rút tay đầu (R-03).
+  \item Hệ thống gán nguồn hành động cho từng bên: người chơi, AI, đối thủ Online hoặc Replay.
+  \item Hệ thống mở màn hình duel và bắt đầu lượt đầu ở Draw Phase (R-04).
+  \item Hệ thống lặp: hỏi bên đang quyết định, nhận hành động, kiểm tra hợp lệ, cập nhật trạng thái và thông báo cho giao diện, cho đến khi duel kết thúc (UC-06 đến UC-09).
+\end{enumerate}\\
+\addlinespace[3pt]
+Luồng ngoại lệ & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item \textbf{Deck không hợp lệ hoặc có card chưa được hỗ trợ:} Hệ thống không dựng duel và báo vi phạm (R-01, R-02).
+  \item \textbf{Dữ liệu card hoặc script thiếu hay hỏng:} Hệ thống báo lỗi dữ liệu và không bắt đầu duel.
+\end{itemize}\\
+\addlinespace[3pt]
+Kết quả & Duel đang ở Draw Phase của lượt đầu; bên đi trước chờ quyết định.\\
+\end{longtable}
+\endgroup
+
+\begingroup
+\small
+\FloatBarrier
+\begin{longtable}{@{}L{2.6cm}L{13.3cm}@{}}
+
+\toprule
+\textbf{Mục} & \textbf{Nội dung}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mục} & \textbf{Nội dung (tiếp)}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Đặc tả UC-06 Thực hiện lượt đấu}\phantomsection\label{tab:uc06}\\
+\endlastfoot
+Mã và tên & UC-06 --- Thực hiện lượt đấu\\
+\addlinespace[3pt]
+Tác nhân & Người chơi, AI, Đối thủ Online.\\
+\addlinespace[3pt]
+Mô tả & Bên đang quyết định chọn từng hành động hợp lệ: Summon hoặc Set, Flip Summon, đổi tư thế, đặt Spell hoặc Trap, tấn công và chuyển phase.\\
+\addlinespace[3pt]
+Tiền điều kiện & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item Duel đang chạy và đến lượt quyết định của bên đó (UC-05).
+\end{itemize}\\
+\addlinespace[3pt]
+Luồng chính & \begin{enumerate}[leftmargin=1.3em,nosep,topsep=0pt]
+  \item Hệ thống tính danh sách hành động hợp lệ của phase hiện tại và đưa cho bên đang quyết định; giao diện đánh dấu các card có hành động.
+  \item Người chơi bấm một card; hệ thống hiện menu các hành động hợp lệ của card đó. AI và đối thủ Online chọn trong cùng danh sách.
+  \item Người chơi chọn hành động, rồi chọn Tribute, mục tiêu hoặc ô trên sân khi cần.
+  \item Hệ thống kiểm tra hành động còn nằm trong danh sách hợp lệ, thực hiện, cập nhật trạng thái duel; giao diện trình chiếu lần lượt các sự kiện.
+  \item Người chơi chuyển phase bằng thanh phase hoặc phím Space; ở Battle Phase, người chơi chọn Monster tấn công và mục tiêu hoặc tấn công trực tiếp, hệ thống xử lý Damage Step.
+  \item Ở End Phase, nếu tay quá giới hạn, bên đi lượt chọn card bỏ; hệ thống chuyển lượt cho bên kia rồi lặp lại từ bước 1.
+\end{enumerate}\\
+\addlinespace[3pt]
+Luồng ngoại lệ & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item \textbf{Hành động ngoài danh sách hoặc không đúng lượt:} Hệ thống từ chối, trạng thái duel không đổi (R-05, R-07).
+  \item \textbf{Lượt đầu tiên:} Không có lựa chọn vào Battle Phase (R-04).
+  \item \textbf{Đã dùng lượt Normal Summon hoặc zone đầy:} Card không còn hành động đặt tương ứng (R-07, R-10).
+  \item \textbf{Số Monster đối thủ đổi sau khi tuyên bố tấn công:} Hệ thống cho chọn lại mục tiêu hoặc hủy đòn (R-14).
+  \item \textbf{Online, máy chủ phòng từ chối hành động:} Hệ thống thông báo lý do và hỏi lại người chơi.
+\end{itemize}\\
+\addlinespace[3pt]
+Kết quả & Trạng thái duel sau hành động, hoặc lượt được chuyển cho đối thủ.\\
+\end{longtable}
+\endgroup
+
+\begingroup
+\small
+\FloatBarrier
+\begin{longtable}{@{}L{2.6cm}L{13.3cm}@{}}
+
+\toprule
+\textbf{Mục} & \textbf{Nội dung}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mục} & \textbf{Nội dung (tiếp)}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Đặc tả UC-07 Kích hoạt effect và dựng chain}\phantomsection\label{tab:uc07}\\
+\endlastfoot
+Mã và tên & UC-07 --- Kích hoạt effect và dựng chain (xuyên module)\\
+\addlinespace[3pt]
+Tác nhân & Người chơi, AI, Đối thủ Online.\\
+\addlinespace[3pt]
+Mô tả & Một bên kích hoạt effect của card; mỗi mắt xích mở cho bên đối diện cơ hội phản hồi cho đến khi hai bên cùng không phản hồi.\\
+\addlinespace[3pt]
+Tiền điều kiện & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item Duel đang chạy; card có effect kích hoạt được theo phase, Spell Speed và điều kiện kích hoạt.
+\end{itemize}\\
+\addlinespace[3pt]
+Luồng chính & \begin{enumerate}[leftmargin=1.3em,nosep,topsep=0pt]
+  \item Người chơi chọn hành động kích hoạt trên một card hợp lệ; nếu effect có cost, mục tiêu hoặc câu hỏi, người chơi trả cost và trả lời.
+  \item Hệ thống kiểm tra Spell Speed so với mắt xích trước rồi thêm mắt xích mới vào chain (R-21, R-23).
+  \item Hệ thống mở cửa sổ phản hồi cho bên đối diện; với người chơi, hộp thoại Chain? hỏi có kích hoạt card để phản hồi hay không, tùy chế độ hỏi chain đã chọn.
+  \item AI chọn trong danh sách hợp lệ theo chiến lược của mức đã chọn; đối thủ Online gửi lựa chọn qua mạng và máy chủ phòng xác nhận.
+  \item Nếu bên đối diện kích hoạt, luồng quay lại bước 2 cho mắt xích kế tiếp; nếu một bên nhường, quyền phản hồi chuyển cho bên kia.
+  \item Khi hai bên nhường liên tiếp, chain được resolve (UC-08).
+\end{enumerate}\\
+\addlinespace[3pt]
+Luồng ngoại lệ & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item \textbf{Spell Speed thấp hơn mắt xích trước:} Card không có hành động kích hoạt trong danh sách hợp lệ (R-23).
+  \item \textbf{Trap hoặc Quick-Play Spell vừa Set trong lượt:} Không kích hoạt được (R-12).
+  \item \textbf{Không trả được cost hoặc không có mục tiêu hợp lệ:} Hệ thống không đưa hành động kích hoạt vào danh sách.
+  \item \textbf{Effect bị phủ nhận:} Cost đã trả không được hoàn lại (R-26).
+  \item \textbf{Trigger phát sinh khi đang resolve:} Hệ thống chờ chain kết thúc rồi xếp theo SEGOC (R-24); effect tùy chọn bị lỡ thời điểm không kích hoạt được (R-25).
+  \item \textbf{Chế độ hỏi chain tắt:} Hệ thống tự nhường quyền phản hồi.
+\end{itemize}\\
+\addlinespace[3pt]
+Kết quả & Chain có ít nhất một mắt xích chờ resolve, hoặc việc kích hoạt bị từ chối.\\
+\end{longtable}
+\endgroup
+
+\begingroup
+\small
+\FloatBarrier
+\begin{longtable}{@{}L{2.6cm}L{13.3cm}@{}}
+
+\toprule
+\textbf{Mục} & \textbf{Nội dung}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mục} & \textbf{Nội dung (tiếp)}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Đặc tả UC-08 Resolve chain}\phantomsection\label{tab:uc08}\\
+\endlastfoot
+Mã và tên & UC-08 --- Resolve chain\\
+\addlinespace[3pt]
+Tác nhân & Người chơi, AI, Đối thủ Online.\\
+\addlinespace[3pt]
+Mô tả & Hệ thống resolve các mắt xích từ cuối về đầu, áp dụng effect và kiểm tra điều kiện thắng thua; người chơi, AI hoặc đối thủ Online trả lời các câu hỏi của effect.\\
+\addlinespace[3pt]
+Tiền điều kiện & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item Chain có ít nhất một mắt xích và hai bên đã nhường liên tiếp (UC-07).
+\end{itemize}\\
+\addlinespace[3pt]
+Luồng chính & \begin{enumerate}[leftmargin=1.3em,nosep,topsep=0pt]
+  \item Hệ thống lấy mắt xích cuối cùng của chain (R-22).
+  \item Hệ thống kiểm tra mắt xích có bị phủ nhận không, rồi thực hiện effect; nếu effect cần chọn card hoặc trả lời, bên điều khiển trả lời qua hộp thoại.
+  \item Hệ thống cập nhật trạng thái duel (LP, vị trí card), phát sự kiện cho giao diện và kiểm tra thắng thua (R-17).
+  \item Hệ thống lặp từ bước 1 cho đến khi chain rỗng.
+  \item Hệ thống đưa Spell và Trap thường đã resolve vào Graveyard; card Continuous và Field ở lại sân.
+  \item Hệ thống xếp các Trigger tích lũy vào chain mới theo SEGOC (R-24); nếu không có, quyền chơi trả về bên đang ở phase hiện tại.
+\end{enumerate}\\
+\addlinespace[3pt]
+Luồng ngoại lệ & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item \textbf{Mắt xích bị phủ nhận:} Hệ thống bỏ qua effect của mắt xích đó.
+  \item \textbf{Card nguồn hoặc mục tiêu đã rời sân:} Hệ thống xử lý theo ruling của từng card (R-27).
+  \item \textbf{LP về 0 giữa chain:} Duel kết thúc ngay sau mắt xích đó (R-17).
+  \item \textbf{Script của card lỗi:} Duel kết thúc với lý do lỗi nội bộ và không ghi thống kê.
+\end{itemize}\\
+\addlinespace[3pt]
+Kết quả & Chain rỗng và trạng thái duel được cập nhật, hoặc duel đã kết thúc.\\
+\end{longtable}
+\endgroup
+
+\begingroup
+\small
+\FloatBarrier
+\begin{longtable}{@{}L{2.6cm}L{13.3cm}@{}}
+
+\toprule
+\textbf{Mục} & \textbf{Nội dung}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mục} & \textbf{Nội dung (tiếp)}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Đặc tả UC-09 Kết thúc duel và xem kết quả}\phantomsection\label{tab:uc09}\\
+\endlastfoot
+Mã và tên & UC-09 --- Kết thúc duel và xem kết quả\\
+\addlinespace[3pt]
+Tác nhân & Người chơi.\\
+\addlinespace[3pt]
+Mô tả & Duel kết thúc khi một điều kiện thắng thua xảy ra; hệ thống hiển thị kết quả và ghi bản phát lại cùng thống kê.\\
+\addlinespace[3pt]
+Tiền điều kiện & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item Duel đang chạy (UC-05).
+\end{itemize}\\
+\addlinespace[3pt]
+Luồng chính & \begin{enumerate}[leftmargin=1.3em,nosep,topsep=0pt]
+  \item Hệ thống phát hiện điều kiện kết thúc: LP về 0, hết bài khi rút, đầu hàng hoặc điều kiện thắng đặc biệt (R-17 đến R-20) và ghi kết quả đúng một lần.
+  \item Hệ thống dừng vòng lặp lượt và thông báo cho giao diện.
+  \item Hệ thống lưu bản ghi ván gần nhất để phát lại; với ván đấu AI và ván Online, hệ thống thêm một bản ghi thống kê.
+  \item Màn hình kết quả hiển thị thắng, thua hoặc hòa, lý do, số lượt, LP cuối của hai bên, số lệnh và chế độ chơi.
+  \item Người chơi chọn Rematch (nếu có), Watch Replay (UC-11) hoặc Back to Menu.
+\end{enumerate}\\
+\addlinespace[3pt]
+Luồng ngoại lệ & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item \textbf{Đầu hàng:} Người chơi mở menu tạm dừng bằng phím Esc, chọn Surrender và xác nhận; hệ thống tính thua (R-19).
+  \item \textbf{Cả hai LP về 0 cùng lúc:} Kết quả là hòa (R-17).
+  \item \textbf{Lỗi nội bộ của duel:} Màn hình hiển thị lỗi và hệ thống không ghi thống kê.
+  \item \textbf{Đối thủ Online rời phòng:} Người còn lại thắng do đối thủ đầu hàng. \textbf{Mất kết nối:} Duel dừng và hệ thống báo lỗi kết nối.
+\end{itemize}\\
+\addlinespace[3pt]
+Kết quả & Ván có kết quả, bản ghi thống kê (trừ ván xem AI đấu AI) và bản phát lại ván gần nhất.\\
+\end{longtable}
+\endgroup
+
+%------------------------------------------------------------------
+\FloatBarrier
+\subsubsection{Đặc tả Use Case sau duel}\label{sec:c2-uc-sau}
+
+\begingroup
+\small
+\FloatBarrier
+\begin{longtable}{@{}L{2.6cm}L{13.3cm}@{}}
+
+\toprule
+\textbf{Mục} & \textbf{Nội dung}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mục} & \textbf{Nội dung (tiếp)}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Đặc tả UC-10 Tạm dừng, lưu và tiếp tục duel}\phantomsection\label{tab:uc10}\\
+\endlastfoot
+Mã và tên & UC-10 --- Tạm dừng, lưu và tiếp tục duel\\
+\addlinespace[3pt]
+Tác nhân & Người chơi.\\
+\addlinespace[3pt]
+Mô tả & Ván đấu với AI được lưu tự động sau mỗi hành động được chấp nhận; người chơi tạm dừng, thoát về menu và tiếp tục ván sau đó.\\
+\addlinespace[3pt]
+Tiền điều kiện & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item Một duel Play vs AI đang chạy hoặc đã dừng dở (CD-01 đến CD-03).
+\end{itemize}\\
+\addlinespace[3pt]
+Luồng chính & \begin{enumerate}[leftmargin=1.3em,nosep,topsep=0pt]
+  \item Người chơi nhấn phím Esc; hệ thống mở menu tạm dừng gồm Continue, Surrender, Save and Quit to Menu và Quit to Menu.
+  \item Người chơi chọn Save and Quit to Menu hoặc Quit to Menu; hệ thống dừng duel và trở về menu, bản lưu tự động đã phản ánh hành động cuối cùng.
+  \item Hệ thống chỉ bật nút Continue Duel ở menu chính khi có ván dở.
+  \item Người chơi bấm Continue Duel; hệ thống nạp bản lưu, kiểm tra phiên bản và độ tương thích dữ liệu, dựng lại duel bằng cách chạy lại các hành động đã ghi rồi so khớp mã băm trạng thái.
+  \item Hệ thống mở màn hình duel tại đúng vị trí đã dừng.
+\end{enumerate}\\
+\addlinespace[3pt]
+Luồng ngoại lệ & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item \textbf{Không có ván dở:} Nút Continue Duel bị khóa hoặc hệ thống thông báo không có ván để tiếp tục.
+  \item \textbf{Bản lưu hỏng, bị sửa hoặc khác phiên bản, khác dữ liệu:} Hệ thống từ chối nạp và hiển thị lỗi.
+  \item \textbf{Ván đã kết thúc:} Hệ thống không tiếp tục ván đó.
+\end{itemize}\\
+\addlinespace[3pt]
+Kết quả & Duel tiếp tục từ trạng thái đã lưu.\\
+\end{longtable}
+\endgroup
+
+\begingroup
+\small
+\FloatBarrier
+\begin{longtable}{@{}L{2.6cm}L{13.3cm}@{}}
+
+\toprule
+\textbf{Mục} & \textbf{Nội dung}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mục} & \textbf{Nội dung (tiếp)}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Đặc tả UC-11 Xem Replay}\phantomsection\label{tab:uc11}\\
+\endlastfoot
+Mã và tên & UC-11 --- Xem Replay\\
+\addlinespace[3pt]
+Tác nhân & Người chơi.\\
+\addlinespace[3pt]
+Mô tả & Người chơi xem lại ván gần nhất được phát lại từ hạt giống và chuỗi hành động đã ghi, với bài của cả hai bên được hiển thị.\\
+\addlinespace[3pt]
+Tiền điều kiện & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item Đã có bản ghi của ván gần nhất (UC-09).
+\end{itemize}\\
+\addlinespace[3pt]
+Luồng chính & \begin{enumerate}[leftmargin=1.3em,nosep,topsep=0pt]
+  \item Người chơi chọn Watch Last Replay ở menu chính hoặc Watch Replay ở màn hình kết quả.
+  \item Hệ thống nạp bản ghi và dựng lại duel từ hạt giống cùng hai deck.
+  \item Hệ thống cấp các hành động đã ghi lần lượt cho hai bên thay cho người chơi hoặc AI.
+  \item Màn hình duel hiển thị bài của cả hai bên cùng thanh điều khiển gồm tạm dừng, tiếp tục, bước từng nước và chỉnh độ trễ.
+  \item Khi hết hành động đã ghi, Replay dừng ở kết quả cuối của ván.
+\end{enumerate}\\
+\addlinespace[3pt]
+Luồng ngoại lệ & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item \textbf{Chưa có ván để phát lại:} Hệ thống thông báo chưa có ván nào.
+  \item \textbf{Bản ghi hỏng hoặc không hợp lệ:} Hệ thống báo lỗi và dừng phát lại.
+\end{itemize}\\
+\addlinespace[3pt]
+Kết quả & Người chơi xem lại ván; Replay không ghi thống kê và không thay bản lưu.\\
+\end{longtable}
+\endgroup
+
+\begingroup
+\small
+\FloatBarrier
+\begin{longtable}{@{}L{2.6cm}L{13.3cm}@{}}
+
+\toprule
+\textbf{Mục} & \textbf{Nội dung}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mục} & \textbf{Nội dung (tiếp)}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Đặc tả UC-12 Xem thống kê trận}\phantomsection\label{tab:uc12}\\
+\endlastfoot
+Mã và tên & UC-12 --- Xem thống kê trận\\
+\addlinespace[3pt]
+Tác nhân & Người chơi.\\
+\addlinespace[3pt]
+Mô tả & Người chơi xem tổng hợp kết quả các ván đã chơi với AI và các ván Online.\\
+\addlinespace[3pt]
+Tiền điều kiện & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item Người chơi đang ở menu chính.
+\end{itemize}\\
+\addlinespace[3pt]
+Luồng chính & \begin{enumerate}[leftmargin=1.3em,nosep,topsep=0pt]
+  \item Người chơi mở Statistics từ menu chính.
+  \item Hệ thống đọc danh sách bản ghi trận đã lưu (UC-09).
+  \item Hệ thống hiển thị số ván, tỉ lệ thắng, chuỗi thắng hiện tại và ván dài nhất.
+  \item Hệ thống hiển thị bảng theo chế độ (số ván, thắng, hòa, thua, tỉ lệ thắng, số lượt trung bình) cùng thanh tỉ lệ thắng theo chế độ.
+  \item Hệ thống liệt kê 20 ván gần nhất kèm đối thủ, kết quả và lý do kết thúc.
+\end{enumerate}\\
+\addlinespace[3pt]
+Luồng ngoại lệ & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
+  \item \textbf{Chưa có ván nào:} Hệ thống hiển thị lời mời chơi một ván với AI.
+  \item \textbf{Tệp thống kê hỏng:} Hệ thống báo lỗi và không ghi đè tệp.
+\end{itemize}\\
+\addlinespace[3pt]
+Kết quả & Người chơi xem được thống kê; UC này chỉ đọc dữ liệu.\\
+\end{longtable}
+\endgroup
+
+\FloatBarrier
+\end{document}

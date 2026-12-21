@@ -1,0 +1,43 @@
+@startuml
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam style strictuml
+hide circle
+!pragma useVerticalIf on
+skinparam classAttributeIconSize 0
+start
+if (Có câu hỏi script đang chờ?) then ([có])
+  :Sinh lệnh trả lời câu hỏi:
+  PickCard, FinishPick, AnswerYesNo, ChooseOption;
+elseif (Cửa sổ xếp Trigger đang mở?) then ([có])
+  :Lấy quyết định xếp Trigger
+  (TriggerWindow.PlacementDecision);
+elseif (Đòn tấn công cần Replay?) then ([có])
+  :Sinh CallOffAttack, các ReplayAttack
+  còn hợp lệ và Surrender;
+elseif (End Phase, chain rỗng, không có cửa sổ phản hồi\nvà tay vượt giới hạn?) then ([có])
+  :Sinh Discard cho từng card trên tay;
+elseif (Cửa sổ phản hồi đang mở?) then ([có])
+  :Sinh PassPriority, Activations đủ chi phí,
+  EventResponses và Surrender
+  cho người giữ quyền ưu tiên;
+else ([không])
+  :Sinh MainPhaseActions nếu phase cho phép hành động chính,
+  Attacks nếu phase cho phép tấn công, và Activations;
+  :Lấy các phase kế tiếp từ trạng thái phase hiện tại
+  (lượt đầu không có Battle);
+  if (Main1 có Battle và có quái buộc tấn công?) then ([có])
+    :Chỉ giữ phase Battle;
+  else ([không])
+  endif
+  if (Có quái buộc tấn công chưa tấn công?) then ([có])
+  else ([không])
+    :Sinh NextPhase tới các phase kế tiếp;
+  endif
+  :Sinh Surrender cho người đến lượt;
+endif
+:Trả Decision gồm người quyết định,
+lời nhắc và danh sách lệnh hợp lệ;
+stop
+@enduml

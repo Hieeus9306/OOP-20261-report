@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+|Người chơi A|
+start
+:Kích hoạt Chain Link 1:
+Heavy Storm, Spell Speed 1;
+|Người chơi B|
+:Kích hoạt Chain Link 2:
+Mystical Space Typhoon, Spell Speed 2;
+|Người chơi A|
+:Kích hoạt Chain Link 3:
+Solemn Judgment, Spell Speed 3;
+:Resolve Chain Link 3:
+Solemn Judgment;
+|Người chơi B|
+:Resolve Chain Link 2:
+Mystical Space Typhoon;
+|Người chơi A|
+:Resolve Chain Link 1:
+Heavy Storm;
+stop
+@enduml

@@ -1,0 +1,38 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GoatDuel.Domain -> D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\src\GoatDuel.Domain\bin\Debug\net10.0\GoatDuel.Domain.dll
+  GoatDuel.Infrastructure -> D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\src\GoatDuel.Infrastructure\bin\Debug\net10.0\GoatDuel.Infrastructure.dll
+  GoatDuel.AI -> D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\src\GoatDuel.AI\bin\Debug\net10.0\GoatDuel.AI.dll
+  GoatDuel.Cards -> D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\src\GoatDuel.Cards\bin\Debug\net10.0\GoatDuel.Cards.dll
+  GoatDuel.Online -> D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\src\GoatDuel.Online\bin\Debug\net10.0\GoatDuel.Online.dll
+  GoatDuel.Scripting -> D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\src\GoatDuel.Scripting\bin\Debug\net10.0\GoatDuel.Scripting.dll
+  GoatDuel.Duel -> D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\src\GoatDuel.Duel\bin\Debug\net10.0\GoatDuel.Duel.dll
+  GoatDuel.Composition -> D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\src\GoatDuel.Composition\bin\Debug\net10.0\GoatDuel.Composition.dll
+  GoatDuel.Tests -> D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\tests\GoatDuel.Tests\bin\Debug\net10.0\GoatDuel.Tests.dll
+Test run for D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\tests\GoatDuel.Tests\bin\Debug\net10.0\GoatDuel.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:02.10]     GoatDuel.Tests.TV2.DeckValidatorTests.Validate_DeckWith39Cards_ReturnsDeckTooSmall [FAIL]
+  Failed GoatDuel.Tests.TV2.DeckValidatorTests.Validate_DeckWith39Cards_ReturnsDeckTooSmall [266 ms]
+  Error Message:
+   Expected violations 
+{
+    GoatDuel.Domain.Decks.DeckViolation
+    {
+        Code = "TOO_MANY_COPIES", 
+        Message = "MonsterA: 39 cards with the same name, allowed 3."
+    }
+} to have an item matching (v.Code == "DECK_TOO_SMALL").
+  Stack Trace:
+     at FluentAssertions.Execution.XUnit2TestFramework.Throw(String message)
+   at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+   at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)
+   at FluentAssertions.Collections.GenericCollectionAssertions`3.Contain(Expression`1 predicate, String because, Object[] becauseArgs)
+   at GoatDuel.Tests.TV2.DeckValidatorTests.Validate_DeckWith39Cards_ReturnsDeckTooSmall() in D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\tests\GoatDuel.Tests\TV2\TV2_Cards_AI_Online_Tests.cs:line 123
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+Results File: D:\StudyMaterials\OOP\FinalTermProject\Report\Báo cáo\evidence\tests\fault-injection\trx\fault-3.trx
+
+Failed!  - Failed:     1, Passed:    43, Skipped:     0, Total:    44, Duration: 4 m 51 s - GoatDuel.Tests.dll (net10.0)

@@ -1,0 +1,38 @@
+@startuml pat07-observer
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam nodesep 18
+skinparam ranksep 24
+skinparam defaultFontSize 12
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+top to bottom direction
+hide empty members
+interface "IDuelEventStream" as IDuelEventStream <<interface>> {
+  +Subscribe<TEvent>(handler : Action<TEvent>)
+  +SubscribeAll(handler : Action<DomainEvent>)
+  +Unsubscribe<TEvent>(handler : Action<TEvent>)
+  +UnsubscribeAll(handler : Action<DomainEvent>)
+}
+class "DuelEngine" as DuelEngine {
+  -_handlers : Dictionary<Type, List<Delegate>>
+  -_allHandlers : List<Action<DomainEvent>>
+  -Publish() : IReadOnlyList<DomainEvent>
+}
+interface "IDuelEngine" as IDuelEngine <<interface>> {
+  +Events : IDuelEventStream {readOnly}
+}
+abstract class "DomainEvent" as DomainEvent
+class "DuelScreen" as DuelScreen {
+  -OnEvent(domainEvent : DomainEvent)
+}
+
+DuelEngine .up.|> IDuelEventStream
+DuelEngine .up.|> IDuelEngine
+IDuelEngine "1" -right-> "1" IDuelEventStream
+IDuelEventStream .down.> DomainEvent
+DuelScreen .up.> IDuelEventStream
+DuelScreen .right.> DomainEvent
+@enduml

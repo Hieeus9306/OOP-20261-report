@@ -1,0 +1,61 @@
+@startuml c3-class-card-ai-online
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+top to bottom direction
+skinparam nodesep 18
+skinparam ranksep 24
+skinparam defaultFontSize 12
+hide empty members
+
+  interface "IPlayerController" as IPlayerController <<interface>> {
+    +Name : string {readOnly}
+  }
+  class "DecisionRequest" as DecisionRequest {
+    +Player : PlayerId {readOnly}
+  }
+  interface "IAIStrategy" as IAIStrategy <<interface>> {
+    +Level : Difficulty {readOnly}
+  }
+  interface "ITransport" as ITransport <<interface>>
+  interface "ICardCatalog" as ICardCatalog <<interface>> {
+    +Get(id : CardId) : CardDefinition
+  }
+  class "AIController" as AIController {
+    +Name : string {readOnly}
+  }
+  class "GreedyUtilityStrategy" as GreedyUtilityStrategy {
+    +Level : Difficulty {readOnly}
+  }
+  class "CardCatalog" as CardCatalog {
+    +Get(id : CardId) : CardDefinition
+  }
+  class "PeerLink" as PeerLink {
+    +End : PeerLinkEnd? {readOnly}
+  }
+  class "OnlineHostSession" as OnlineHostSession {
+    +LocalPlayer : PlayerId {readOnly}
+  }
+  class "TcpTransport" as TcpTransport
+AIController .up.|> IPlayerController
+GreedyUtilityStrategy .up.|> IAIStrategy
+CardCatalog .up.|> ICardCatalog
+TcpTransport .up.|> ITransport
+AIController "1" -right-> "1" IAIStrategy
+PeerLink "1" -up-> "1" ITransport
+OnlineHostSession "1" -up-> "1" PeerLink
+IAIStrategy .up.> DecisionRequest
+IPlayerController -[hidden]right- DecisionRequest
+IPlayerController -[hidden]down- AIController
+AIController -[hidden]right- IAIStrategy
+AIController -[hidden]down- GreedyUtilityStrategy
+GreedyUtilityStrategy -[hidden]right- ITransport
+GreedyUtilityStrategy -[hidden]down- PeerLink
+PeerLink -[hidden]right- TcpTransport
+PeerLink -[hidden]down- OnlineHostSession
+OnlineHostSession -[hidden]right- ICardCatalog
+OnlineHostSession -[hidden]down- CardCatalog
+@enduml

@@ -1,0 +1,361 @@
+% !TeX root = chuong3a.tex
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\FloatBarrier
+\section{Thiết kế hệ thống}\label{ch:3}
+\emergencystretch=4em
+
+%==================================================================
+\FloatBarrier
+\subsection{Kiến trúc tổng thể và phân chia module}\label{sec:c3-kientruc}
+
+Hệ thống gồm Core, Infrastructure, Composition và Presentation (Godot, Console). Core gồm Domain, module luật duel (Duel) và module card/AI/Online (Cards, Scripting, AI, Online); các package Core chỉ tham chiếu Domain.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.98\textwidth,height=.58\textheight,keepaspectratio]{images/diagrams/c3-package}
+  \caption{Sơ đồ package của hệ thống}\label{fig:c3-package}
+\end{figure}
+
+Domain chứa mô hình miền, command, event, exception và interface hợp đồng. Infrastructure hiện thực các hợp đồng bằng SQLite, JSON và TCP theo hướng đảo ngược phụ thuộc (Dependency Inversion), kiểu Ports and Adapters. \texttt{GameServices} ở Composition nối các lớp cụ thể; Godot và Console gửi command, hiển thị state và event.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{2.6cm}L{7.8cm}L{5.0cm}@{}}
+
+\toprule
+\textbf{Package} & \textbf{Trách nhiệm} & \textbf{Phụ thuộc vào}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Package} & \textbf{Trách nhiệm} & \textbf{Phụ thuộc vào}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Trách nhiệm và phụ thuộc của các package}\phantomsection\label{tab:c3-package}\\
+\endlastfoot
+Domain & Mô hình miền, command, event, exception và interface hợp đồng & ---\\
+Duel & Lượt, phase, hành động hợp lệ, battle, chain, thắng/thua, khôi phục duel & Domain\\
+Cards & Catalog card, kiểm tra deck theo banlist, thao tác effect & Domain\\
+Scripting & Nạp và chạy script Lua của card; cổng nối script với engine & Domain; thư viện KeraLua\\
+AI & Đánh giá bàn đấu, chọn hành động theo ba mức & Domain\\
+Online & Giao thức, phiên host/guest, đồng bộ thứ tự command & Domain\\
+Infrastructure & Đọc SQLite, lưu JSON, kết nối TCP, tải card database và thư viện script & Domain; thư viện Microsoft.Data.Sqlite\\
+Composition & Khởi tạo lớp cụ thể và nối dependency tại \texttt{GameServices} & Domain, Duel, Cards, Scripting, AI, Online, Infrastructure\\
+Godot & Giao diện đồ họa; gửi command, hiển thị state và event & Composition; Godot SDK\\
+Console & Chương trình console chạy duel không cần đồ họa & Composition\\
+\end{longtable}
+\endgroup
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Core chỉ phụ thuộc Domain:} Mỗi package Duel, Cards, Scripting, AI và Online chỉ tham chiếu Domain; không package Core nào tham chiếu Godot, Console, Infrastructure hay Composition.
+  \item \textbf{Không có phụ thuộc vòng:} Domain không tham chiếu package nào; mọi mũi tên khác hướng về Domain hoặc hướng ra từ Composition và Presentation.
+  \item \textbf{Lõi chạy không cần giao diện:} Console chạy duel bằng cùng \texttt{DuelSession} với giao diện đồ họa, nên luật không phụ thuộc Godot.
+  \item \textbf{Ngoại lệ Scripting:} Scripting dùng thư viện KeraLua để chạy Lua, nên Core không độc lập với mọi thư viện ngoài. Ngoại lệ này nằm gọn trong Scripting: module luật chỉ biết \texttt{IScript\allowbreak{}Runtime\allowbreak{}Factory} và \texttt{IScript\allowbreak{}Runtime} của Domain.
+\end{itemize}
+
+Phần Online được khởi tạo qua \texttt{OnlineScreen} và \texttt{OnlineRoom}: \texttt{OnlineScreen} tạo \texttt{OnlineRoom}, \texttt{PeerLink}, \texttt{Online\allowbreak{}Guest\allowbreak{}Session} và gọi \texttt{TcpTransport}; \texttt{OnlineRoom} tạo \texttt{Online\allowbreak{}Host\allowbreak{}Session}.
+
+Hai module không tham chiếu nhau, chỉ giao tiếp qua interface trong Domain.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{4.6cm}L{5.4cm}L{5.4cm}@{}}
+
+\toprule
+\textbf{Interface (Domain)} & \textbf{Hiện thực bởi} & \textbf{Dùng bởi}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Interface (Domain)} & \textbf{Hiện thực bởi} & \textbf{Dùng bởi}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Interface hợp đồng ở ranh giới giữa các package}\phantomsection\label{tab:c3-hopdong}\\
+\endlastfoot
+\texttt{IDuelEngine}, \texttt{IDuel\allowbreak{}Simulator}, \texttt{IDuel\-EventStream} & \texttt{DuelEngine} (Duel) & \texttt{DuelSession}, phiên Online, chiến lược AI (qua \texttt{IDuel\allowbreak{}Simulator}), giao diện\\
+\texttt{IPlayer\allowbreak{}Controller} & \texttt{AIController} (AI), \texttt{Replay\allowbreak{}Controller} (Duel), \texttt{Gui\allowbreak{}Human\allowbreak{}Controller} (Godot) & \texttt{DuelSession}, phiên Online\\
+\texttt{ICardCatalog}, \texttt{IEffect\allowbreak{}Provider}, \texttt{IDeck\allowbreak{}Validator} & \texttt{CardCatalog}, \texttt{Effect\allowbreak{}Provider}, \texttt{DeckValidator} (Cards) & \texttt{DuelEngine}, \texttt{Duel\allowbreak{}Engine\allowbreak{}Factory}, phiên Online\\
+\texttt{IScript\allowbreak{}Runtime\allowbreak{}Factory}, \texttt{IScript\allowbreak{}Runtime} & \texttt{Script\allowbreak{}Runtime\allowbreak{}Factory}, \texttt{ScriptRuntime} (Scripting) & \texttt{DuelEngine}\\
+\texttt{IScript\allowbreak{}Duel\allowbreak{}Port} & \texttt{Script\allowbreak{}Duel\allowbreak{}Port} (Duel) & \texttt{ScriptRuntime} (Scripting)\\
+\texttt{ITransport} & \texttt{TcpTransport} (Infrastructure) & \texttt{PeerLink} (Online)\\
+\texttt{IDeck\allowbreak{}Repository}, \texttt{ISaveStorage}, \texttt{IStatistics\-Repository} & \texttt{Json\allowbreak{}Deck\allowbreak{}Repository}, \texttt{Json\allowbreak{}Save\allowbreak{}Storage}, \texttt{Json\allowbreak{}Statistics\allowbreak{}Repository} (Infrastructure) & Giao diện, qua \texttt{GameServices}\\
+\end{longtable}
+\endgroup
+
+AI dùng \texttt{IDuel\allowbreak{}Simulator} và \texttt{Decision\allowbreak{}Request} để thử trên bản sao, nên đổi chiến thuật không sửa module luật. Ngược lại, \texttt{DuelEngine} chỉ biết \texttt{ICardCatalog}, \texttt{IEffect\allowbreak{}Provider} và \texttt{IScript\allowbreak{}Runtime\allowbreak{}Factory}, nên đổi cách nạp card hay chạy script không đổi lớp luật. Phần lớn lớp Duel là \texttt{internal}; các lớp công khai gồm \texttt{DuelEngine}, \texttt{Duel\allowbreak{}Engine\allowbreak{}Factory}, \texttt{DuelRestorer}, \texttt{Replay\allowbreak{}Controller} và \texttt{DuelSession}.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{4.0cm}L{5.8cm}L{5.0cm}@{}}
+
+\toprule
+\textbf{Thay đổi luật} & \textbf{Package, lớp bị ảnh hưởng} & \textbf{Package không bị ảnh hưởng}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Thay đổi luật} & \textbf{Package, lớp bị ảnh hưởng} & \textbf{Package không bị ảnh hưởng}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Phạm vi ảnh hưởng khi đổi luật}\phantomsection\label{tab:c3-phamvi}\\
+\endlastfoot
+Điều kiện vào Battle Phase & Duel: \texttt{TurnManager}, \texttt{Action\allowbreak{}Generator} & Cards, Scripting, AI, Online, Infrastructure, Godot, Console\\
+Thứ tự xếp Trigger, missing the timing & Duel: \texttt{TriggerWindow}, \texttt{Trigger\allowbreak{}Collector} & Cards, Scripting, AI, Online, Infrastructure, Godot, Console\\
+Điều kiện thắng, thua & Duel: \texttt{Win\allowbreak{}Condition\allowbreak{}Checker} & Cards, Scripting, AI, Online, Infrastructure, Godot, Console\\
+Quy tắc Spell Speed của chain & Domain: \texttt{Chain}; Duel: \texttt{ChainResolver}, \texttt{Action\allowbreak{}Generator} & Cards, Scripting, AI, Online, Infrastructure, Godot, Console\\
+Giới hạn deck, banlist & Cards: \texttt{DeckValidator}; tệp dữ liệu banlist & Duel, Scripting, AI, Godot, Console\\
+Hành vi effect của một card & Script Lua của card; Scripting chỉ khi cần thêm hàm API cho script & Duel, Cards, AI, Online, Godot, Console\\
+\end{longtable}
+\endgroup
+
+Luật tập trung trong Duel nên phần lớn thay đổi không ảnh hưởng giao diện và hạ tầng. Riêng \texttt{Chain} nằm trong Domain: đổi chữ ký công khai buộc các package phụ thuộc biên dịch lại, còn đổi thân method không đổi hợp đồng.
+
+%==================================================================
+\clearpage
+\subsection{Class Diagram tổng}\label{sec:c3-class}
+
+Dấu \texttt{\textasciitilde} trước tên lớp trong sơ đồ đánh dấu lớp \texttt{internal} của C\#.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.72\textwidth]{images/diagrams/c3-class-tong-a}\par\vspace{8pt}
+  \includegraphics[width=.72\textwidth]{images/diagrams/c3-class-tong-b}
+  \caption{Sơ đồ lớp tổng của hệ thống}\label{fig:c3-class-tong}
+\end{figure}
+\clearpage
+
+\begin{figure}[H]
+  \ContinuedFloat
+  \centering
+  \includegraphics[width=.72\textwidth]{images/diagrams/c3-class-tong-c}\par\vspace{8pt}
+  \includegraphics[width=.72\textwidth]{images/diagrams/c3-class-tong-d}
+  \caption[]{Sơ đồ lớp tổng của hệ thống (tiếp)}
+  \par\smallskip{\footnotesize Tên lớp lặp lại ở các nhóm chỉ cùng một lớp; giữ nguyên ký hiệu quan hệ UML.}
+\end{figure}
+\clearpage
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.95\textwidth,height=.80\textheight,keepaspectratio]{images/diagrams/c3-class-duel}
+  \caption{Sơ đồ lớp của module luật duel}\label{fig:c3-class-duel}
+\end{figure}
+
+\texttt{DuelEngine} sở hữu \texttt{DuelContext}; context sở hữu \texttt{ChainResolver} và \texttt{TurnManager}; \texttt{TurnManager} giữ sáu \texttt{IPhaseState}. Command nội bộ kế thừa \texttt{Duel\allowbreak{}Command\allowbreak{}Base}, còn bên ngoài chỉ thấy \texttt{IDuelCommand}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.95\textwidth,height=.55\textheight,keepaspectratio]{images/diagrams/c3-class-card-ai-online}
+  \caption{Sơ đồ lớp của module card, AI và Online}\label{fig:c3-class-card-ai-online}
+\end{figure}
+
+\texttt{AIController} hiện thực \texttt{IPlayer\allowbreak{}Controller} và giữ \texttt{IAIStrategy}; \texttt{CardCatalog} hiện thực \texttt{ICardCatalog}; \texttt{PeerLink} dùng \texttt{ITransport}. Các lớp này nối với module luật qua hợp đồng Domain.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{2.4cm}L{5.6cm}L{4.6cm}L{2.4cm}@{}}
+
+\toprule
+\textbf{Quan hệ} & \textbf{Cặp lớp} & \textbf{Ý nghĩa} & \textbf{Multiplicity}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Quan hệ} & \textbf{Cặp lớp} & \textbf{Ý nghĩa} & \textbf{Multiplicity}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Các quan hệ trong sơ đồ lớp tổng}\phantomsection\label{tab:c3-quanhe}\\
+\endlastfoot
+Inheritance & \texttt{Pass\allowbreak{}Priority\allowbreak{}Command} $\to$ \texttt{Duel\allowbreak{}Command\allowbreak{}Base}; \texttt{IExecutable\allowbreak{}Command} $\to$ \texttt{IDuelCommand} & Command cụ thể dùng chung \texttt{Key}, \texttt{Player}; interface nội bộ mở rộng interface công khai & ---\\
+Realization & \texttt{DuelEngine} $\to$ \texttt{IDuelEngine}; \texttt{Draw\allowbreak{}Phase\allowbreak{}State} $\to$ \texttt{IPhaseState}; \texttt{Duel\allowbreak{}Command\allowbreak{}Base} $\to$ \texttt{IExecutable\allowbreak{}Command} & Lớp cụ thể thực hiện hợp đồng & ---\\
+Realization & \texttt{AIController} $\to$ \texttt{IPlayer\allowbreak{}Controller}; \texttt{Greedy\allowbreak{}Utility\allowbreak{}Strategy} $\to$ \texttt{IAIStrategy}; \texttt{CardCatalog} $\to$ \texttt{ICardCatalog} & Lớp của module card/AI/Online thực hiện interface Domain & ---\\
+Realization & \texttt{TcpTransport} $\to$ \texttt{ITransport} & Lớp của Infrastructure thực hiện interface Domain & ---\\
+Composition & \texttt{DuelState} $\blacklozenge$ \texttt{Chain} & \texttt{Chain} do \texttt{DuelState} tạo và hủy cùng nó & 1 -- 1\\
+Composition & \texttt{DuelEngine} $\blacklozenge$ \texttt{DuelContext}; \texttt{DuelContext} $\blacklozenge$ \texttt{ChainResolver}, \texttt{TurnManager} & Thành phần luật do \texttt{DuelContext} dựng, không dùng ngoài ván & 1 -- 1\\
+Composition & \texttt{TurnManager} $\blacklozenge$ \texttt{IPhaseState} & Sáu trạng thái phase dựng trong constructor & 1 -- 6\\
+Aggregation & \texttt{DuelSession} $\lozenge$ \texttt{IPlayer\allowbreak{}Controller} & Hai controller tạo ngoài phiên, truyền vào constructor & 1 -- 2\\
+Aggregation & \texttt{Decision\allowbreak{}Request} $\lozenge$ \texttt{IDuelCommand} & Danh sách lệnh hợp lệ; lệnh còn được engine giữ độc lập & 1 -- 0..*\\
+Association & \texttt{AIController} $\to$ \texttt{IAIStrategy}; \texttt{PeerLink} $\to$ \texttt{ITransport}; \texttt{Online\allowbreak{}Host\allowbreak{}Session} $\to$ \texttt{PeerLink}; \texttt{DuelEngine} $\to$ \texttt{ICardCatalog}; \texttt{DuelSession} $\to$ \texttt{IDuelEngine} & Chiến lược, đường truyền, kết nối, danh mục card và engine được giữ làm trường & 1 -- 1\\
+Dependency & \texttt{IAIStrategy} $\dashrightarrow$ \texttt{Decision\allowbreak{}Request} & \texttt{Choose} nhận \texttt{Decision\allowbreak{}Request} làm tham số, không giữ lại & ---\\
+\end{longtable}
+\endgroup
+
+Composition biểu diễn quyền sở hữu vòng đời: \texttt{DuelContext} tự dựng các thành phần luật, \texttt{TurnManager} tự dựng sáu state. Aggregation dùng cho đối tượng được tạo bên ngoài và có vòng đời độc lập: controller được truyền vào \texttt{DuelSession}; các command trong \texttt{Decision\allowbreak{}Request} vẫn do engine giữ trong danh sách hợp lệ.
+
+Interface xác định hợp đồng giữa package và cho phép thay hiện thực; \texttt{IPhaseState} cũng không cần mã dùng chung. Nhóm command dùng abstract class \texttt{Duel\allowbreak{}Command\allowbreak{}Base} để chia sẻ \texttt{Key} tất định và mô tả, còn từng lớp cài \texttt{Execute}. Tách \texttt{IExecutable\allowbreak{}Command} (internal) khỏi \texttt{IDuelCommand} (public) ngăn bên ngoài module luật tự thực thi lệnh.
+
+%==================================================================
+\FloatBarrier
+\subsection{Sơ đồ động}\label{sec:c3-sd}
+
+\begin{table}[H]
+\centering\small
+
+\begin{tabular}{@{}L{1.6cm}L{2.6cm}L{8.6cm}L{2.0cm}@{}}
+\toprule
+\textbf{Mã SD} & \textbf{Loại} & \textbf{Luồng} & \textbf{UC}\\
+\midrule
+SD-01 & State Machine & Lượt và phase của một người chơi & UC-06\\
+SD-02 & Sequence & Kích hoạt effect và phản hồi chain, xuyên module & UC-07\\
+SD-03 & Sequence & Resolve chain & UC-08\\
+SD-04 & State Machine & Phòng và phiên Online & UC-04\\
+\bottomrule
+\end{tabular}
+\caption{Tổng hợp sơ đồ động}\label{tab:c3-sd}
+\end{table}
+
+%------------------------------------------------------------------
+\FloatBarrier
+\subsubsection{Máy trạng thái lượt và phase (SD-01)}\label{sec:c3-sd01}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.94\textwidth,height=.63\textheight,keepaspectratio]{images/diagrams/sd01-luot-phase}
+  \caption{Máy trạng thái lượt và phase (SD-01)}\label{fig:sd01-luot-phase}
+\end{figure}
+
+\texttt{TurnManager} chọn lớp \texttt{IPhaseState} theo phase; \texttt{Main\allowbreak{}Phase\allowbreak{}State} dùng cho cả \texttt{Main1} và \texttt{Main2}:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{\texttt{Draw}:} Người chơi của lượt rút một card (bỏ qua ở lượt 1 nếu \texttt{Duel\allowbreak{}Config.\allowbreak{}First\allowbreak{}Turn\allowbreak{}Draws} tắt); hệ thống mở cửa sổ Trigger rồi cửa sổ ưu tiên của phase. Khi xử lý xong, chuyển sang \texttt{Standby}.
+  \item \textbf{\texttt{Standby}:} Hệ thống thu các Trigger của Standby Phase; không còn Trigger chờ thì chuyển sang \texttt{Main1}.
+  \item \textbf{\texttt{Main1}:} Phase cho phép Normal Summon, Set và kích hoạt effect. Chuyển sang \texttt{Battle} khi guard \texttt{Can\allowbreak{}Conduct\allowbreak{}Battle} đúng, hoặc sang \texttt{End} khi bỏ Battle và không còn quái buộc tấn công.
+  \item \textbf{\texttt{Battle}:} Phase cho phép tuyên bố tấn công. Trạng thái giữ nguyên khi còn quái buộc tấn công (\texttt{MustAttack}) chưa tấn công; khi hết đòn bắt buộc, chuyển sang \texttt{Main2} hoặc \texttt{End}.
+  \item \textbf{\texttt{Main2}:} Giống \texttt{Main1} nhưng không có tấn công; chuyển sang \texttt{End}.
+  \item \textbf{\texttt{End}:} Hệ thống xử lý Trigger của End Phase. Nếu số card trên tay vượt \texttt{Duel\allowbreak{}Config.\allowbreak{}Hand\allowbreak{}Limit} (\texttt{Cards\allowbreak{}Over\allowbreak{}Hand\allowbreak{}Limit} lớn hơn 0), trạng thái chờ lệnh bỏ bài; khi tay hợp lệ, \texttt{Turn\allowbreak{}Manager.\allowbreak{}Try\allowbreak{}Finish\allowbreak{}Turn} gọi \texttt{BeginTurn} cho đối thủ.
+\end{itemize}
+
+Duel kết thúc ở mọi phase khi \texttt{Win\allowbreak{}Condition\allowbreak{}Checker} ghi nhận LP về 0, hết deck hoặc đầu hàng. Ngoài các nhánh trong sơ đồ, \texttt{EnterPhase} bỏ qua Draw/Battle bị effect liên tục cấm; \texttt{BeginTurn} bỏ lượt bị cấm và chuyển sang đối thủ.
+
+Các chuyển trạng thái sau bị chặn:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Vào \texttt{Battle} ở lượt 1:} \texttt{Can\allowbreak{}Conduct\allowbreak{}Battle} sai khi \texttt{TurnNumber} bằng 1 và \texttt{First\allowbreak{}Turn\allowbreak{}Can\allowbreak{}Attack} tắt, hoặc khi hiệu ứng liên tục cấm vào Battle Phase; \texttt{Main1} chỉ còn đường sang \texttt{End}.
+  \item \textbf{Rời \texttt{Main1} sang \texttt{End} khi có quái buộc tấn công:} \texttt{Action\allowbreak{}Generator} chỉ còn \texttt{Battle} trong danh sách phase kế tiếp.
+  \item \textbf{Rời \texttt{Battle} khi còn quái buộc tấn công chưa tấn công:} \texttt{Action\allowbreak{}Generator} không đưa \texttt{Next\allowbreak{}Phase\allowbreak{}Command} vào danh sách hợp lệ.
+  \item \textbf{Kết thúc lượt khi tay vượt giới hạn:} \texttt{TryFinishTurn} dừng lại cho tới khi đủ lệnh bỏ bài.
+  \item \textbf{Chuyển lùi hoặc đổi phase khi chain đang mở:} \texttt{NextPhases} của mỗi trạng thái không chứa phase đứng trước, và khi cửa sổ phản hồi mở, danh sách hợp lệ chỉ gồm \texttt{Pass\allowbreak{}Priority\allowbreak{}Command}, lệnh phản hồi và đầu hàng. \texttt{Duel\allowbreak{}Engine.\allowbreak{}Submit} từ chối mọi lệnh ngoài danh sách (INV-02, xem Mục~II.\ref{sec:c2-mien}).
+\end{itemize}
+
+%------------------------------------------------------------------
+\FloatBarrier
+\subsubsection{Tuần tự kích hoạt effect và phản hồi chain (SD-02)}\label{sec:c3-sd02}
+
+\texttt{Duel\allowbreak{}Session.\allowbreak{}Run\allowbreak{}Async} lấy lệnh qua \texttt{IPlayer\allowbreak{}Controller}; AI chọn bằng \texttt{IAIStrategy.\allowbreak{}Choose}. \texttt{Duel\allowbreak{}Engine.\allowbreak{}Submit} kiểm lệnh thuộc danh sách hợp lệ của đúng người quyết định rồi thực thi \texttt{Activate\allowbreak{}Script\allowbreak{}Effect\allowbreak{}Command}. \texttt{Chain\allowbreak{}Resolver.\allowbreak{}Activate\allowbreak{}Scripted} gọi \texttt{IScript\allowbreak{}Runtime.\allowbreak{}Begin\allowbreak{}Activation} để kiểm điều kiện, trả cost và chọn target, kiểm Spell Speed rồi thêm mắt xích bằng \texttt{Add\allowbreak{}Scripted\allowbreak{}Link}. Sau mỗi mắt xích, đối thủ được phản hồi; hai lần Pass liên tiếp chuyển sang resolve.
+
+Spell Speed được bảo vệ ở ba lớp:
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Danh sách hợp lệ:} \texttt{Action\allowbreak{}Generator} chỉ sinh hành động hợp lệ, nên lệnh ngoài danh sách bị \texttt{Duel\allowbreak{}Engine.\allowbreak{}Submit} trả \texttt{Command\allowbreak{}Result.\allowbreak{}Reject} trước khi \texttt{Execute} (INV-02).
+  \item \textbf{Kiểm tra lúc kích hoạt:} Khi script khai báo tốc độ mắt xích thấp hơn \texttt{Minimum\allowbreak{}Next\allowbreak{}Speed}, \texttt{Chain\allowbreak{}Resolver.\allowbreak{}Activate\allowbreak{}Scripted} ném \texttt{Script\allowbreak{}Exception}; \texttt{Submit} bắt ngoại lệ này, khôi phục từ command log và trả \texttt{Reject} kèm tên card.
+  \item \textbf{Chốt bất biến:} \texttt{Chain.\allowbreak{}Add\allowbreak{}Scripted\allowbreak{}Link} ném \texttt{Invalid\allowbreak{}Chain\allowbreak{}Link\allowbreak{}Exception} nếu Spell Speed vẫn vi phạm (INV-03); \texttt{Submit} không bắt ngoại lệ này.
+\end{enumerate}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1\textwidth,height=.76\textheight,keepaspectratio]{images/diagrams/sd02-kich-hoat-chain}
+  \caption{Sơ đồ tuần tự kích hoạt effect và phản hồi chain (SD-02)}\label{fig:sd02-kich-hoat-chain}
+\end{figure}
+
+\texttt{DuelSession}, \texttt{DuelEngine} và \texttt{ChainResolver} điều phối luật; \texttt{Chain} thuộc Domain. Nguồn lệnh và runtime script nối với luồng này qua các hợp đồng Domain.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{2.8cm}L{4.4cm}L{4.6cm}L{3.6cm}@{}}
+
+\toprule
+\textbf{Loại lớp} & \textbf{Tên lớp} & \textbf{Vai trò} & \textbf{Method tham gia}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Loại lớp} & \textbf{Tên lớp} & \textbf{Vai trò} & \textbf{Method tham gia}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Các lớp tham gia SD-02}\phantomsection\label{tab:c3-sd02-lop}\\
+\endlastfoot
+Vòng lặp lượt & \texttt{DuelSession} & Hỏi controller, nộp lệnh & \texttt{RunAsync}\\
+Interface nguồn lệnh & \texttt{IPlayer\allowbreak{}Controller} (\texttt{AIController}) & Trả một lệnh cho yêu cầu quyết định & \texttt{Request\-CommandAsync}\\
+Interface script & \texttt{IScript\allowbreak{}Runtime} & Chạy điều kiện, cost và target của effect & \texttt{Begin\allowbreak{}Activation}\\
+Điểm vào của module luật & \texttt{DuelEngine} & Kiểm tra lệnh, thực thi, phát event & \texttt{Submit}\\
+Lệnh & \texttt{ActivateScript\-EffectCommand} & Chuyển lệnh kích hoạt vào chain & \texttt{Execute}\\
+Thành phần luật & \texttt{ChainResolver} & Kiểm tra điều kiện kích hoạt, thêm mắt xích & \texttt{Activate\allowbreak{}Scripted}\\
+Entity & \texttt{Chain} & Giữ các \texttt{ChainLink} theo thứ tự dựng & \texttt{Minimum\allowbreak{}Next\allowbreak{}Speed}, \texttt{Add\allowbreak{}Scripted\allowbreak{}Link}\\
+\end{longtable}
+\endgroup
+
+Trong Online, \texttt{Online\allowbreak{}Host\allowbreak{}Session} và \texttt{Online\allowbreak{}Guest\allowbreak{}Session} thay vòng lặp của \texttt{DuelSession}: lệnh cục bộ qua \texttt{IPlayer\allowbreak{}Controller}, lệnh từ xa qua \texttt{PeerLink}.
+
+%------------------------------------------------------------------
+\FloatBarrier
+\subsubsection{Tuần tự resolve chain (SD-03)}\label{sec:c3-sd03}
+
+\texttt{Pass\allowbreak{}Priority\allowbreak{}Command} gọi \texttt{Chain\allowbreak{}Resolver.\allowbreak{}Pass}: lần Pass đầu chuyển quyền phản hồi; hai lần liên tiếp resolve chain từ cuối về đầu bằng \texttt{Chain.PopLast}. Mắt xích đã bị vô hiệu bỏ qua \texttt{Begin\allowbreak{}Resolution} nhưng vẫn hoàn tất; \texttt{Negated\allowbreak{}On\allowbreak{}Resolution} dành cho vô hiệu phát sinh lúc resolve, như handler script hoặc lá nguồn bị vô hiệu effect. Engine còn kiểm tra lá nguồn rời chỗ kích hoạt trước khi chạy effect. Với ví dụ Heavy Storm--Mystical Space Typhoon--Solemn Judgment, Solemn Judgment resolve trước và vô hiệu Mystical Space Typhoon; Heavy Storm vẫn resolve. Sau lệnh, \texttt{Trigger\allowbreak{}Window.\allowbreak{}After\allowbreak{}Action} xếp Trigger hợp lệ thành chain mới theo SEGOC và loại Trigger lỡ thời điểm.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1\textwidth,height=.76\textheight,keepaspectratio]{images/diagrams/sd03-resolve-chain}
+  \caption{Sơ đồ tuần tự resolve chain (SD-03)}\label{fig:sd03-resolve-chain}
+\end{figure}
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{2.8cm}L{4.4cm}L{4.6cm}L{3.6cm}@{}}
+
+\toprule
+\textbf{Loại lớp} & \textbf{Tên lớp} & \textbf{Vai trò} & \textbf{Method tham gia}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Loại lớp} & \textbf{Tên lớp} & \textbf{Vai trò} & \textbf{Method tham gia}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Các lớp tham gia SD-03}\phantomsection\label{tab:c3-sd03-lop}\\
+\endlastfoot
+Vòng lặp lượt & \texttt{DuelSession} & Nộp lệnh Pass & \texttt{RunAsync}\\
+Điểm vào của module luật & \texttt{DuelEngine} & Kiểm tra, thực thi lệnh, mở cửa sổ Trigger & \texttt{Submit}\\
+Lệnh & \texttt{Pass\allowbreak{}Priority\allowbreak{}Command} & Chuyển việc Pass cho \texttt{ChainResolver} & \texttt{Execute}\\
+Thành phần luật & \texttt{ChainResolver} & Đếm Pass liên tiếp, resolve chain ngược & \texttt{Pass}, \texttt{ResolveChain}, \texttt{BeginLink}, \texttt{CompleteLink}\\
+Entity & \texttt{Chain} & Lấy mắt xích cuối & \texttt{PopLast}\\
+Interface script & \texttt{IScript\allowbreak{}Runtime} & Chạy phần resolve của effect & \texttt{Begin\allowbreak{}Resolution}\\
+Cửa sổ Trigger & \texttt{TriggerWindow} & Xếp Trigger theo SEGOC, loại Trigger lỡ thời điểm & \texttt{AfterAction}, \texttt{TryOpen}\\
+\end{longtable}
+\endgroup
+
+%------------------------------------------------------------------
+\FloatBarrier
+\subsubsection{Máy trạng thái phòng Online (SD-04)}\label{sec:c3-sd04}
+
+Máy trạng thái phòng Online được mô hình hóa từ luồng của \texttt{OnlineScreen}, \texttt{OnlineRoom}, các session và \texttt{PeerLink}; \texttt{PeerLinkEnd} phân biệt \texttt{Left}, \texttt{TimedOut}, \texttt{Disconnected}. Chủ phòng và khách có hai luồng riêng.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.94\textwidth,height=.62\textheight,keepaspectratio]{images/diagrams/sd04-phong-online}
+  \caption{Máy trạng thái phòng Online (SD-04)}\label{fig:sd04-phong-online}
+\end{figure}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Chủ phòng -- \texttt{Nhàn rỗi}:} Tạo phòng để chuyển sang \texttt{Chờ khách}.
+  \item \textbf{\texttt{Chờ khách}:} \texttt{OnlineRoom} mở listener và chờ kết nối; có kết nối đến thì chuyển sang \texttt{Bắt tay}; hủy phòng thì sang \texttt{Kết thúc}.
+  \item \textbf{\texttt{Bắt tay}:} Chủ phòng kiểm thông điệp hello của khách trong tối đa 10 giây. Khách bị từ chối (sai mã phòng, khác phiên bản giao thức hoặc dữ liệu, deck không hợp lệ, quá hạn) thì quay lại \texttt{Chờ khách} với cùng mã phòng; hợp lệ thì gửi welcome và chuyển sang \texttt{Đang chơi}.
+  \item \textbf{\texttt{Đang chơi}:} \texttt{Online\allowbreak{}Host\allowbreak{}Session.\allowbreak{}Run\allowbreak{}Async} chạy vòng duel; kết thúc khi có kết quả duel, đối thủ rời, quá thời gian chờ, mất kết nối hoặc \texttt{Desync\allowbreak{}Exception}.
+\end{itemize}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Khách -- \texttt{Nhàn rỗi}:} Nhập mã phòng để chuyển sang \texttt{Đang kết nối}.
+  \item \textbf{\texttt{Đang kết nối}:} Mở kết nối TCP tới chủ phòng; thành công thì chuyển sang \texttt{Vào phòng}.
+  \item \textbf{\texttt{Vào phòng}:} Khách gửi hello và chờ welcome trong tối đa 15 giây. Welcome hợp lệ (phiên bản, dữ liệu, ghế, deck khớp) thì chuyển sang \texttt{Đang chơi}; bị từ chối hoặc quá hạn thì sang \texttt{Kết thúc}.
+  \item \textbf{\texttt{Đang chơi}:} \texttt{Online\allowbreak{}Guest\allowbreak{}Session.\allowbreak{}Run\allowbreak{}Async} áp dụng lần lượt từng lệnh do chủ phòng đánh số; kết thúc theo các điều kiện giống chủ phòng.
+\end{itemize}
+
+Mất kết nối giữa ván kết thúc phiên bằng ngoại lệ. Chủ phòng bị từ chối bắt tay quay lại trạng thái chờ khách.
+
+\FloatBarrier
+\end{document}

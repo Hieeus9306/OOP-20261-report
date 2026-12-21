@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+start
+:Kích hoạt effect đầu tiên: thêm Chain Link,
+mở cửa sổ phản hồi (Activate, ActivateScripted);
+repeat
+  :Nhận lệnh của người giữ quyền ưu tiên;
+  if (Lệnh là Pass?) then ([Pass])
+    :Ghi nhận Pass (RecordPass);
+  else ([kích hoạt effect])
+    if (Spell Speed >= MinimumNextSpeed?) then ([hợp lệ])
+      :Thêm Chain Link (AddScriptedLink)
+      và mở cửa sổ phản hồi cho người chơi đối diện;
+    else ([không hợp lệ])
+      :Từ chối lệnh, DuelState không đổi;
+    endif
+  endif
+repeat while (Chưa có hai Pass liên tiếp?) is ([chưa]) not ([đã có])
+:Bắt đầu resolve chain (ResolveChain);
+stop
+@enduml

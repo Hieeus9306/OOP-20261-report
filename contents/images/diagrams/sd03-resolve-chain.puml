@@ -1,0 +1,60 @@
+@startuml sd03-resolve-chain
+!theme plain
+skinparam monochrome true
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 12
+skinparam sequenceMessageAlign center
+hide footbox
+participant ": DuelSession" as DS
+participant ": DuelEngine" as DE
+participant ": PassPriorityCommand" as CMD
+participant ": ChainResolver" as CR
+participant ": Chain" as CH
+participant ": IScriptRuntime" as SR
+participant ": TriggerWindow" as TW
+DS -> DE : Submit(command)
+activate DE
+DE -> CMD : Execute(ctx)
+activate CMD
+CMD -> CR : Pass(player)
+activate CR
+alt mới một bên Pass (ConsecutivePasses + 1 < 2)
+  CR --> CMD : quyền phản hồi chuyển sang đối thủ
+else hai bên Pass liên tiếp
+  CR -> CR : ResolveChain(resolvedLink)
+  loop Chain còn mắt xích (resolve từ cuối về đầu)
+    CR -> CH : PopLast()
+    CH --> CR : ChainLink
+    CR -> CR : NegatedOnResolution(link)
+    CR -> CR : BeginLink(link, applies)
+    alt effect áp dụng (Solemn Judgment, Heavy Storm)
+      CR -> SR : BeginResolution(linkNumber)
+      SR --> CR : ScriptStep
+    else bị vô hiệu (Mystical Space Typhoon)
+      CR --> CR : bỏ qua effect của mắt xích
+    end
+    CR -> CR : CompleteLink(link, applied)
+  end
+end
+CR --> CMD
+deactivate CR
+CMD --> DE
+deactivate CMD
+DE -> TW : AfterAction()
+activate TW
+alt Chain rỗng, không có cửa sổ phản hồi
+  TW -> TW : TryOpen()
+  alt còn Trigger, không lỡ thời điểm (SEGOC)
+    ref over DS, DE, CR : SD-02
+  else missing the timing hoặc hết Trigger
+    TW --> DE
+  end
+else chain chưa kết thúc
+  TW --> DE
+end
+deactivate TW
+DE --> DS : CommandResult.Accept(events)
+deactivate DE
+@enduml

@@ -1,0 +1,28 @@
+% Section-opening pages use a compact chapter number within the title banner.
+% Keep running headers on ordinary pages, and retain the footer on openings.
+\makeatletter
+\newcommand{\reportsectionbanner}[1]{%
+  \thispagestyle{plain}%
+  \begin{tikzpicture}[overlay, remember picture]
+    \fill[\@usecolor, fill opacity=0.2]
+      (current page.north west) rectangle ++(\paperwidth,-0.1\paperheight);
+    \ifodd\value{page}
+      \node[xshift=0.075\paperwidth,yshift=-0.1\paperheight,
+        right,rectangle,rounded corners=10pt,fill=\@usecolor,
+        inner sep=10pt] at (current page.north west)
+        {\color{white}#1};
+    \else
+      \node[xshift=-0.075\paperwidth,yshift=-0.1\paperheight,
+        left,rectangle,rounded corners=10pt,fill=\@usecolor,
+        inner sep=10pt] at (current page.north east)
+        {\color{white}#1};
+    \fi
+  \end{tikzpicture}%
+}
+\titleformat{\section}
+  {\ttfamily\Huge\bfseries}{}{0pt}
+  {\reportsectionbanner{\thesection\enspace #1}}[\vspace{30pt}]
+\titleformat{name=\section,numberless}
+  {\ttfamily\Huge\bfseries}{}{0pt}
+  {\reportsectionbanner{#1}}[\vspace{30pt}]
+\makeatother

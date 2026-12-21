@@ -1,0 +1,415 @@
+% !TeX root = chuong4a.tex
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\FloatBarrier
+\section{Cài đặt}\label{ch:4}
+\emergencystretch=4em
+
+%==================================================================
+\FloatBarrier
+\subsection{Tổ chức mã nguồn theo thiết kế}\label{sec:c4-tochuc}
+
+%------------------------------------------------------------------
+\FloatBarrier
+\subsubsection{Cấu trúc solution theo kiến trúc tầng}\label{sec:c4-solution}
+
+Solution \texttt{Goat\allowbreak Duel\allowbreak Simulator.\allowbreak sln} có 10 project ở \texttt{src/}, một project test ở \texttt{tests/}; \texttt{data/} chứa dữ liệu chạy và \texttt{docs/} chứa tài liệu.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.83\textwidth,height=.51\textheight,keepaspectratio]{images/diagrams/c4-cay-solution}
+  \caption{Cây thư mục solution}\label{fig:c4-cay-solution}
+\end{figure}
+
+Namespace theo \texttt{Goat\allowbreak Duel.\allowbreak <Project>.\allowbreak <thư mục con>}; riêng Godot dùng \texttt{GoatDuel.Gui}.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{2.5cm}L{3.5cm}L{3.6cm}L{5.5cm}@{}}
+
+\toprule
+\textbf{Package} & \textbf{Project} & \textbf{Namespace gốc} & \textbf{Thư mục con chính}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Package} & \textbf{Project} & \textbf{Namespace gốc} & \textbf{Thư mục con chính}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Package, project và namespace}\phantomsection\label{tab:c4-package}\\
+\endlastfoot
+Domain & \texttt{GoatDuel.\allowbreak Domain} & \texttt{GoatDuel.\allowbreak Domain} & \texttt{Cards}, \texttt{Chains}, \texttt{Commands}, \texttt{Contracts}, \texttt{Decks}, \texttt{Determinism}, \texttt{Duel}, \texttt{Events}, \texttt{Exceptions}, \texttt{Results}, \texttt{Scripting}, \texttt{Setup}, \texttt{Turn}\\
+Duel & \texttt{GoatDuel.\allowbreak Duel} & \texttt{GoatDuel.\allowbreak Duel} & \texttt{Engine}, \texttt{Phases}, \texttt{Rules}, \texttt{Battle}, \texttt{Chaining}, \texttt{Triggers}, \texttt{Commands}, \texttt{Session}\\
+Cards & \texttt{GoatDuel.\allowbreak Cards} & \texttt{GoatDuel.\allowbreak Cards} & \texttt{Catalog}, \texttt{Decks}, \texttt{Effects}, \texttt{Operations}, \texttt{Continuous}\\
+Scripting & \texttt{GoatDuel.\allowbreak Scripting} & \texttt{GoatDuel.\allowbreak Scripting} & \texttt{Runtime}, \texttt{Api}, \texttt{Binding}, \texttt{Coverage}\\
+AI & \texttt{GoatDuel.\allowbreak AI} & \texttt{GoatDuel.\allowbreak AI} & \texttt{Strategies}, \texttt{Heuristics}, \texttt{Evaluation}\\
+Online & \texttt{GoatDuel.\allowbreak Online} & \texttt{GoatDuel.\allowbreak Online} & \texttt{Protocol}, \texttt{Rooms}, \texttt{Sessions}\\
+Infrastructure & \texttt{GoatDuel.\allowbreak Infrastructure} & \texttt{GoatDuel.\allowbreak Infrastructure} & \texttt{Data}, \texttt{Config}, \texttt{Persistence}, \texttt{Network}\\
+Composition & \texttt{GoatDuel.\allowbreak Composition} & \texttt{GoatDuel.\allowbreak Composition} & Không có thư mục con: \texttt{GameServices}, \texttt{User\allowbreak Settings\allowbreak Store}\\
+Godot & \texttt{GoatDuel.\allowbreak Godot} & \texttt{GoatDuel.\allowbreak Gui} & \texttt{Screens}, \texttt{Ui}, \texttt{Controllers}, \texttt{Core}, \texttt{Audio}\\
+Console & \texttt{GoatDuel.\allowbreak Console} & \texttt{GoatDuel.\allowbreak Console} & Một tệp \texttt{Program.cs}\\
+\end{longtable}
+\endgroup
+
+\texttt{Project\allowbreak{}Reference} giữ đồ thị phụ thuộc không chu trình: Domain độc lập; Duel, Cards, AI, Online, Infrastructure chỉ tham chiếu Domain; Scripting thêm KeraLua. Composition nối các project này; Godot/Console tham chiếu Composition. Thư viện ngoài nằm ở Infrastructure (SQLite), Scripting (KeraLua) và Godot (Godot .NET SDK). Test tham chiếu Domain, Duel, Cards, AI, Online, Infrastructure và Composition.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{3.6cm}L{2.9cm}L{3.6cm}L{5.0cm}@{}}
+
+\toprule
+\textbf{Công nghệ} & \textbf{Phiên bản} & \textbf{Dùng ở project} & \textbf{Mục đích}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Công nghệ} & \textbf{Phiên bản} & \textbf{Dùng ở project} & \textbf{Mục đích}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Công nghệ và thư viện sử dụng}\phantomsection\label{tab:c4-congnghe}\\
+\endlastfoot
+C\# trên .NET & \texttt{net10.0}, \texttt{Lang\allowbreak Version latest}, \texttt{Nullable}, \texttt{Implicit\allowbreak{}Usings}, \texttt{Treat\allowbreak Warnings\allowbreak As\allowbreak Errors} bật & Mọi project (khai báo chung trong \texttt{Directory.\allowbreak Build.\allowbreak props}) & Ngôn ngữ và nền chạy; cảnh báo biên dịch bị coi là lỗi\\
+Godot .NET SDK & 4.7.2 & \texttt{GoatDuel.\allowbreak Godot} & Giao diện đồ họa\\
+KeraLua & 1.4.11 & \texttt{GoatDuel.\allowbreak Scripting} & Cầu nối tới Lua, chạy script effect của card\\
+Microsoft.Data.Sqlite & 10.0.15 & \texttt{GoatDuel.\allowbreak Infrastructure} & Đọc card database \texttt{cards.cdb}\\
+System.Text.Json & Thư viện chuẩn của .NET & Infrastructure, Online, Composition & Deck, Save, thống kê, cấu hình, thông điệp mạng\\
+System.Net.Sockets & Thư viện chuẩn của .NET & \texttt{GoatDuel.\allowbreak Infrastructure}, chủ yếu \texttt{TcpTransport}; \texttt{OnlineScreen} (Godot) cũng dùng & Kết nối TCP giữa hai người chơi\\
+xUnit & 2.9.2 (runner 2.8.2, Test SDK 17.11.1) & \texttt{GoatDuel.\allowbreak Tests} & Khung kiểm thử\\
+NSubstitute & 5.1.0 & \texttt{GoatDuel.\allowbreak Tests} & Đối tượng giả cho dependency\\
+FluentAssertions & 7.0.0 & \texttt{GoatDuel.\allowbreak Tests} & Cú pháp khẳng định kết quả\\
+.NET CLI, MSBuild, NuGet & Theo SDK .NET 10 & Toàn solution & Biên dịch, khôi phục gói, chạy test\\
+\end{longtable}
+\endgroup
+
+\texttt{GameServices} nạp card database BabelCDB, thư viện CardScripts (đều cố định commit) và JSON trong \texttt{data/} một lần khi khởi tạo.
+
+%------------------------------------------------------------------
+\FloatBarrier
+\subsubsection{Hiện thực các phần tử thiết kế}\label{sec:c4-hienthuc}
+
+Godot chỉ có cảnh \texttt{Main.tscn}; các màn hình C\# dựng node bằng mã, do \texttt{ScreenRouter} quản lý. Các UC duel cục bộ dùng chung \texttt{Duel\allowbreak{}Session.\allowbreak{}Run\allowbreak{}Async}; Online dùng các phiên riêng.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\FloatBarrier
+\begin{longtable}{@{}L{1.3cm}L{3.7cm}L{5.8cm}L{4.8cm}@{}}
+
+\toprule
+\textbf{UC} & \textbf{Màn hình (namespace \texttt{Goat\allowbreak Duel.\allowbreak Gui.\allowbreak Screens})} & \textbf{Lớp, method xử lý} & \textbf{Dữ liệu dùng}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{UC} & \textbf{Màn hình} & \textbf{Lớp, method xử lý} & \textbf{Dữ liệu dùng}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Use Case và nơi hiện thực}\phantomsection\label{tab:c4-uc}\\
+\endlastfoot
+UC-01 & \texttt{DeckBuilder.\allowbreak DeckBuilderScreen} & \texttt{Deck\allowbreak Validator.\allowbreak Validate}; \texttt{IDeck\allowbreak{}Repository} & \texttt{decks/*.json}, \texttt{banlist.json}\\
+UC-02 & \texttt{Settings.\allowbreak SettingsScreen} & \texttt{User\allowbreak Settings\allowbreak Store}; \texttt{Game\allowbreak App.\allowbreak Apply\allowbreak Settings} & \texttt{settings.json} (thư mục người dùng)\\
+UC-03 & \texttt{Menu.\allowbreak MainMenuScreen}, \texttt{Menu.\allowbreak NewDuelScreen} & \texttt{Duel\allowbreak Launcher.\allowbreak Vs\allowbreak Ai}, \texttt{Duel\allowbreak Launcher.\allowbreak Watch}; \texttt{Game\allowbreak Services.\allowbreak Create\allowbreak Ai} & Deck đã lưu, mức \texttt{Difficulty}\\
+UC-04 & \texttt{Online.\allowbreak OnlineScreen} & \texttt{OnlineRoom}, \texttt{Online\allowbreak Host\allowbreak Session}, \texttt{Online\allowbreak Guest\allowbreak Session}, \texttt{PeerLink} & Mã phòng, \texttt{Compatibility\allowbreak Fingerprint}\\
+UC-05 & \texttt{Duel.\allowbreak DuelScreen} & \texttt{IDuel\allowbreak Engine\allowbreak Factory.\allowbreak Create}, \texttt{Duel\allowbreak Engine.\allowbreak Start}, \texttt{Duel\allowbreak Session.\allowbreak Run\allowbreak Async} & \texttt{DuelSetup}, \texttt{DuelConfig}\\
+UC-06 & \texttt{Duel.\allowbreak DuelScreen} & \texttt{Action\allowbreak Generator.\allowbreak Generate}, \texttt{TurnManager}, \texttt{Battle\allowbreak{}Resolver}, \texttt{Duel\allowbreak Engine.\allowbreak Submit} & \texttt{DuelState}\\
+UC-07 & \texttt{Duel.\allowbreak DuelScreen} (\texttt{Chain\allowbreak Prompt\allowbreak Dialog}) & \texttt{Chain\allowbreak Resolver.\allowbreak Activate\allowbreak Scripted}, \texttt{Chain\allowbreak Resolver.\allowbreak Activate}; \texttt{AIController}, \texttt{IAIStrategy} & Script Lua của card, \texttt{effects.json}\\
+UC-08 & \texttt{Duel.\allowbreak DuelScreen} & \texttt{Chain\allowbreak Resolver.\allowbreak Pass}, \texttt{TriggerWindow} & \texttt{Chain} trong \texttt{DuelState}\\
+UC-09 & \texttt{Results.\allowbreak ResultScreen}, \texttt{Duel.\allowbreak PauseOverlay} & \texttt{Win\allowbreak Condition\allowbreak Checker}, \texttt{DuelState.End} & \texttt{DuelResult}\\
+UC-10 & \texttt{Duel.\allowbreak PauseOverlay}, \texttt{Menu.\allowbreak MainMenuScreen} & \texttt{Duel\allowbreak Launcher.\allowbreak Continue}, \texttt{ISaveStorage}, \texttt{Duel\allowbreak Restorer.\allowbreak Restore} & \texttt{saves/autosave}\\
+UC-11 & \texttt{Duel.\allowbreak DuelScreen} (\texttt{PlaybackBar}) & \texttt{Duel\allowbreak Launcher.\allowbreak Replay\allowbreak Last}, \texttt{Replay\allowbreak Controller} & \texttt{saves/last\_replay}\\
+UC-12 & \texttt{Results.\allowbreak StatisticsScreen} & \texttt{IStatistics\allowbreak Repository}, \texttt{MatchRecord} & \texttt{statistics.\allowbreak{}json}\\
+\end{longtable}
+\endgroup
+
+Dữ liệu game trong \texttt{data/} chỉ đọc; Save, deck người dùng, cài đặt và thống kê ở thư mục người dùng.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{1.4cm}L{5.4cm}L{8.6cm}@{}}
+
+\toprule
+\textbf{ALG} & \textbf{Lớp, method} & \textbf{Tệp (trong \texttt{src/})}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ALG} & \textbf{Lớp, method} & \textbf{Tệp (trong \texttt{src/})}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Thuật toán và nơi hiện thực}\phantomsection\label{tab:c4-alg}\\
+\endlastfoot
+ALG-01 & \texttt{Deck\allowbreak Validator.\allowbreak Validate} & \texttt{GoatDuel.\allowbreak Cards/\allowbreak Decks/\allowbreak DeckValidator.cs}\\
+ALG-02 & \texttt{Action\allowbreak Generator.\allowbreak Generate}, gọi từ \texttt{Duel\allowbreak Engine.\allowbreak Refresh\allowbreak Decision} & \texttt{GoatDuel.\allowbreak Duel/\allowbreak Rules/\allowbreak ActionGenerator.cs}\\
+ALG-03 & \texttt{ChainResolver} (\texttt{Activate\allowbreak Scripted}, \texttt{Pass}), \texttt{TriggerWindow} & \texttt{GoatDuel.\allowbreak Duel/\allowbreak Chaining/\allowbreak ChainResolver.cs}, \texttt{GoatDuel.\allowbreak Duel/\allowbreak Triggers/\allowbreak TriggerWindow.cs}\\
+ALG-04 & \texttt{Board\allowbreak Evaluator.\allowbreak Evaluate}, \texttt{Random\allowbreak Filtered\allowbreak Strategy}, \texttt{Greedy\allowbreak Utility\allowbreak Strategy}, \texttt{Lookahead\allowbreak Strategy} & \texttt{GoatDuel.\allowbreak AI/\allowbreak Evaluation/\allowbreak BoardEvaluator.cs}, \texttt{GoatDuel.\allowbreak AI/\allowbreak Strategies/\allowbreak Strategies.cs}\\
+\end{longtable}
+\endgroup
+
+\texttt{Action\allowbreak{}Generator}, \texttt{ChainResolver} và \texttt{TriggerWindow} là lớp \texttt{internal} của Duel, được gọi qua \texttt{DuelEngine}.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{2.8cm}L{6.2cm}L{6.4cm}@{}}
+
+\toprule
+\textbf{Lớp} & \textbf{Tệp (trong \texttt{GoatDuel.\allowbreak Domain/})} & \textbf{Dữ liệu ngoài nạp vào}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Lớp} & \textbf{Tệp (trong \texttt{GoatDuel.\allowbreak Domain/})} & \textbf{Dữ liệu ngoài nạp vào}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Lớp miền, tệp và dữ liệu ngoài}\phantomsection\label{tab:c4-mien}\\
+\endlastfoot
+\texttt{Card\allowbreak{}Definition} & \texttt{Cards/\allowbreak CardDefinition.cs} & \texttt{cards.cdb}, \texttt{effects.json}, \texttt{goat\_cards.\allowbreak json}, qua \texttt{Sqlite\allowbreak Card\allowbreak Data\allowbreak Source}\\
+\texttt{Banlist} & \texttt{Decks/\allowbreak Banlist.cs} & \texttt{banlist.json}\\
+\texttt{DuelConfig}, \texttt{DuelSetup} & \texttt{Setup/\allowbreak DuelSetup.cs} & \texttt{config/\allowbreak duel\_rules.json}\\
+\texttt{DuelState} & \texttt{Duel/\allowbreak DuelState.cs} & Không có; dựng từ \texttt{DuelSetup}\\
+\texttt{Player}, \texttt{Zone} & \texttt{Duel/\allowbreak Player.cs}, \texttt{Duel/\allowbreak Zone.cs} & Không có\\
+\texttt{CardInstance} & \texttt{Duel/\allowbreak CardInstance.cs} & Không có; tạo từ \texttt{Card\allowbreak{}Definition}\\
+\texttt{LifePoints} & \texttt{Duel/\allowbreak ValueObjects.cs} & Giá trị khởi đầu từ \texttt{DuelConfig}\\
+\texttt{Chain}, \texttt{ChainLink} & \texttt{Chains/\allowbreak Chain.cs} & Không có\\
+\texttt{DomainEvent} & \texttt{Events/\allowbreak DomainEvents.cs} & Không có\\
+\texttt{DuelResult} & \texttt{Results/\allowbreak DuelResult.cs} & Không có\\
+\end{longtable}
+\endgroup
+
+Các lớp miền chung nằm trong Domain, để hai module dùng mà không tham chiếu nhau.
+
+Đã đối chiếu 25 lớp/interface trong ba Class Diagram với tên, loại, truy cập, member và quan hệ tương ứng trong mã. Sơ đồ rút gọn \texttt{DuelEngine}: ngoài \texttt{IDuelEngine}, mã còn cài \texttt{IDuel\allowbreak{}Simulator} và \texttt{IDuel\allowbreak{}Event\allowbreak{}Stream}.
+
+%------------------------------------------------------------------
+\FloatBarrier
+\subsubsection{Quy ước mã nguồn}\label{sec:c4-quyuoc}
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{3.6cm}L{5.6cm}L{6.2cm}@{}}
+
+\toprule
+\textbf{Thành phần} & \textbf{Quy ước} & \textbf{Tên thật}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Thành phần} & \textbf{Quy ước} & \textbf{Tên thật}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Quy ước đặt tên}\phantomsection\label{tab:c4-quyuoc}\\
+\endlastfoot
+Interface & Tiền tố \texttt{I} & \texttt{IDuelEngine}, \texttt{IPlayer\allowbreak Controller}, \texttt{ISaveStorage}\\
+Field private & Tiền tố \texttt{\_}, camelCase & \texttt{\_cards} trong \texttt{Zone}, \texttt{\_controllers} trong \texttt{DuelSession}\\
+Hằng số & PascalCase & \texttt{Player.\allowbreak Field\allowbreak Zone\allowbreak Capacity}, \texttt{Game\allowbreak Services.\allowbreak Autosave\allowbreak Slot}\\
+Method bất đồng bộ & Hậu tố \texttt{Async} & \texttt{Request\allowbreak Command\allowbreak Async}, \texttt{RunAsync}\\
+Command & Hậu tố \texttt{Command} & \texttt{Normal\allowbreak Summon\allowbreak Command}, \texttt{Pass\allowbreak Priority\allowbreak Command}\\
+Strategy, heuristic & Hậu tố \texttt{Strategy}, \texttt{Heuristic} & \texttt{Greedy\allowbreak Utility\allowbreak Strategy}, \texttt{Attack\allowbreak Order\allowbreak Heuristic}\\
+Thao tác effect & Hậu tố \texttt{Operation} & \texttt{DrawOperation}, \texttt{Destroy\allowbreak Targets\allowbreak Operation}\\
+Exception & Hậu tố \texttt{Exception}, kế thừa \texttt{Goat\allowbreak Duel\allowbreak Exception} & \texttt{Illegal\allowbreak Action\allowbreak Exception}, \texttt{Invalid\allowbreak Chain\allowbreak Link\allowbreak Exception}\\
+Màn hình Godot & Hậu tố \texttt{Screen} & \texttt{DuelScreen}, \texttt{OnlineScreen}\\
+Namespace & \texttt{Goat\allowbreak Duel.\allowbreak <Project>.\allowbreak <thư mục>} & \texttt{Goat\allowbreak Duel.\allowbreak Duel.\allowbreak Chaining}\\
+Tệp & Tên tệp là tên lớp; một số tệp gom nhóm lớp cùng vai & \texttt{Strategies.cs} (ba chiến thuật), \texttt{Online\allowbreak Sessions.\allowbreak cs} (host, guest, room)\\
+\end{longtable}
+\endgroup
+
+\texttt{Atomic\allowbreak{}File\allowbreak{}Writer} dùng chung cho Save, deck và cài đặt; \texttt{Json\allowbreak{}Defaults.\allowbreak{}Options} dùng chung cấu hình JSON của Infrastructure. Godot/Console dùng Core và các interface Domain, không chép logic duel.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{3.4cm}L{5.6cm}L{6.4cm}@{}}
+
+\toprule
+\textbf{Lớp} & \textbf{Được gọi từ} & \textbf{Luồng gameplay}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Lớp} & \textbf{Được gọi từ} & \textbf{Luồng gameplay}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Các lớp chính và luồng sử dụng}\phantomsection\label{tab:c4-lopchinh}\\
+\endlastfoot
+\texttt{DeckValidator} & \texttt{Duel\allowbreak Engine\allowbreak Factory.\allowbreak Create}, \texttt{Deck\allowbreak Builder\allowbreak Screen} & Kiểm tra deck trước khi dựng duel\\
+\texttt{Duel\allowbreak Engine\allowbreak Factory} & \texttt{DuelLauncher}, \texttt{Program}, \texttt{OnlineScreen}, \texttt{DuelRestorer} & Dựng \texttt{DuelEngine} cho mọi chế độ\\
+\texttt{DuelSession} & \texttt{DuelLauncher}, \texttt{Program} & Vòng lặp hỏi controller, gửi command\\
+\texttt{DuelEngine} & \texttt{DuelSession}, các phiên Online, \texttt{DuelScreen} & Nhận command, phát event\\
+\texttt{Action\allowbreak{}Generator} & \texttt{Duel\allowbreak Engine.\allowbreak Refresh\allowbreak Decision} & Sinh nước đi hợp lệ cho người đang quyết định\\
+\texttt{ChainResolver} & Các command kích hoạt trong Duel (qua \texttt{Duel\allowbreak Context.\allowbreak Chain}) & Dựng và resolve chain\\
+\texttt{ScriptRuntime} & \texttt{DuelEngine}, qua \texttt{IScript\allowbreak Runtime\allowbreak Factory} & Chạy script Lua của effect\\
+\texttt{AIController} & \texttt{DuelSession}, tạo bởi \texttt{Game\allowbreak Services.\allowbreak Create\allowbreak Ai} & Chọn command cho người đấu AI\\
+\texttt{Board\allowbreak{}Evaluator} & \texttt{Greedy\allowbreak Utility\allowbreak Strategy}, \texttt{Lookahead\allowbreak Strategy} & Chấm điểm thế bài\\
+\texttt{Online\allowbreak Host\allowbreak Session} & \texttt{OnlineRoom}, \texttt{OnlineScreen} & Nhận command của guest, phát lại cho hai bên\\
+\texttt{Json\allowbreak{}Save\allowbreak{}Storage} & \texttt{DuelLauncher} (autosave, replay) & Lưu và đọc Save, Replay\\
+\end{longtable}
+\endgroup
+
+%==================================================================
+\FloatBarrier
+\subsection{Đóng gói, bất biến và đa hình xuyên module}\phantomsection\label{sec:c4-donggoi}
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{3.3cm}L{4.2cm}L{7.9cm}@{}}
+
+\toprule
+\textbf{Lớp} & \textbf{Dữ liệu được bảo vệ} & \textbf{Cơ chế}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Lớp} & \textbf{Dữ liệu được bảo vệ} & \textbf{Cơ chế}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Cơ chế đóng gói của các lớp chính}\phantomsection\label{tab:c4-donggoi}\\
+\endlastfoot
+\texttt{Zone} & Danh sách card của một zone & Field \texttt{\_cards} là \texttt{private}; bên ngoài chỉ đọc qua \texttt{Cards} kiểu \texttt{IReadOnlyList}; \texttt{Add}, \texttt{Remove}, \texttt{Reorder}, \texttt{Clone} là \texttt{internal}, nên chỉ code trong Domain gọi được\\
+\texttt{Player} & LP, các zone, quyền Normal Summon & Constructor \texttt{internal}; \texttt{LifePoints} và \texttt{Normal\allowbreak Summon\allowbreak Used} có setter \texttt{private}; \texttt{SetLifePoints}, \texttt{Use\allowbreak{}Normal\allowbreak{}Summon}, \texttt{ResetTurn} là \texttt{internal}\\
+\texttt{LifePoints} & Giá trị LP & Kiểu \texttt{readonly record struct}; constructor kẹp giá trị âm về 0; phép cộng, trừ trả về giá trị mới\\
+\texttt{Chain} & Danh sách mắt xích & Field \texttt{\_links} là \texttt{private}; \texttt{Links} kiểu \texttt{IReadOnlyList}; mắt xích mới chỉ vào qua \texttt{AddLink} hoặc \texttt{Add\allowbreak{}Scripted\allowbreak{}Link}, hai method này kiểm Spell Speed\\
+\texttt{DuelState} & Toàn bộ trạng thái duel & Các collection nội bộ là \texttt{private}; thuộc tính trạng thái có setter \texttt{private}; bên ngoài nhận \texttt{IDuel\allowbreak{}State\allowbreak{}View} (chỉ đọc) từ \texttt{IDuel\allowbreak Engine.\allowbreak State}; \texttt{Clone} tạo bản sao cho AI\\
+\texttt{Card\allowbreak{}Definition}, \texttt{Banlist} & Dữ liệu card và giới hạn banlist & \texttt{Card\allowbreak{}Definition} là \texttt{record} với thuộc tính chỉ có \texttt{get}; \texttt{Banlist} giữ bảng giới hạn \texttt{private}, bên ngoài chỉ tra qua \texttt{GetStatus}\\
+\texttt{DuelEngine} & Danh sách hành động hợp lệ & Từ bên ngoài chỉ nhận command qua \texttt{Submit}; engine tra command theo khóa trong danh sách hợp lệ nội bộ và chạy bản của chính nó\\
+\end{longtable}
+\endgroup
+
+\texttt{Zone}/\texttt{Player} giấu thao tác sửa dữ liệu; chuyển zone qua \texttt{DuelState}, command qua \texttt{Submit}. Các module đọc trạng thái thông qua hợp đồng \texttt{IDuel\allowbreak{}State\allowbreak{}View}.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\FloatBarrier
+\begin{longtable}{@{}L{1.3cm}L{3.9cm}L{4.9cm}L{5.6cm}@{}}
+
+\toprule
+\textbf{INV} & \textbf{Lớp, method giữ} & \textbf{Kịch bản vi phạm} & \textbf{Hệ thống phản ứng}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{INV} & \textbf{Lớp, method giữ} & \textbf{Kịch bản vi phạm} & \textbf{Hệ thống phản ứng}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Cách giữ bất biến, kịch bản vi phạm và phản ứng}\phantomsection\label{tab:c4-inv}\\
+\endlastfoot
+INV-01 & \texttt{Duel\allowbreak State.\allowbreak Move\allowbreak Card}: gỡ card khỏi zone cũ bằng \texttt{Zone.Remove} rồi thêm vào zone mới bằng \texttt{Zone.Add} & Chuyển một card không còn ở zone được ghi nhận & \texttt{Zone.Remove} ném \texttt{Illegal\allowbreak Action\allowbreak Exception}\\
+INV-02 & \texttt{Duel\allowbreak Engine.\allowbreak Submit}; danh sách hợp lệ do \texttt{Action\allowbreak Generator.\allowbreak Generate} sinh & Gửi command sai người quyết định, sai khóa hoặc khi duel đã kết thúc & \texttt{Submit} trả \texttt{Command\allowbreak Result.\allowbreak Reject} kèm lý do, trước khi thực thi nên state không đổi\\
+INV-03 & \texttt{Chain.AddLink}, \texttt{Chain.\allowbreak Add\allowbreak Scripted\allowbreak Link} dựa trên \texttt{Chain.\allowbreak Minimum\allowbreak Next\allowbreak Speed} & Thêm mắt xích có Spell Speed thấp hơn mắt xích trước và không thuộc nhóm Trigger xếp đồng thời & Ném \texttt{Invalid\allowbreak Chain\allowbreak Link\allowbreak Exception}\\
+INV-04 & \texttt{Win\allowbreak Condition\allowbreak Checker}; \texttt{DuelState.End} & Một sự kiện kết thúc thứ hai khi duel đã có kết quả & \texttt{DuelState.End} bỏ qua khi \texttt{Result} đã có; \texttt{Submit} từ chối command sau đó\\
+INV-05 & \texttt{Duel\allowbreak Engine\allowbreak Factory.\allowbreak Create} gọi \texttt{Deck\allowbreak Validator.\allowbreak Validate} cho cả hai deck & Deck thiếu bài, vượt giới hạn banlist hoặc để Fusion Monster trong Main Deck & Ném \texttt{Deck\allowbreak Validation\allowbreak Exception} kèm danh sách vi phạm; engine không được tạo\\
+INV-06 & \texttt{Player.\allowbreak Use\allowbreak Normal\allowbreak Summon}; \texttt{Action\allowbreak{}Generator} chỉ sinh hành động Normal Summon khi chưa dùng & Normal Summon lần hai trong một lượt & Hành động không nằm trong danh sách hợp lệ; nếu gọi thẳng, ném \texttt{Illegal\allowbreak Action\allowbreak Exception}\\
+INV-07 & \texttt{Player} đặt sức chứa zone (5, 5, 1); \texttt{Zone.Add}; \texttt{Duel\allowbreak State.\allowbreak Move\allowbreak Card} kiểm \texttt{IsFull} trước khi gỡ card khỏi zone cũ & Đưa card vào zone đã đầy & Ném \texttt{Illegal\allowbreak Action\allowbreak Exception} trước khi đổi bất kỳ zone nào\\
+INV-08 & Constructor của \texttt{LifePoints} & Trừ LP quá số LP hiện có & Giá trị kẹp về 0, không âm\\
+\end{longtable}
+\endgroup
+
+\texttt{Submit} trả Reject cho command không hợp lệ; \texttt{Duel\allowbreak{}Engine\allowbreak{}Factory} ném \texttt{Deck\allowbreak{}Validation\allowbreak{}Exception} nếu deck sai. Các vi phạm Domain có thể ném ngoại lệ; riêng kết quả kết thúc lặp được bỏ qua và LP âm được kẹp về 0. Bảng mô tả cơ chế trong mã, không khẳng định mọi INV đã có test trực tiếp.
+
+Đa hình effect dùng \texttt{IActivatable\allowbreak{}Effect}/\texttt{IEffect\allowbreak{}Provider}: luật gọi kiểm cost, trả cost và resolve mà không chọn theo lớp effect. Effect dữ liệu dùng \texttt{IEffect\allowbreak{}Operation}; script đi qua \texttt{IScript\allowbreak{}Runtime}. Command lộ ra ngoài qua \texttt{IDuelCommand}, thực thi nội bộ qua \texttt{IExecutable\allowbreak{}Command}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.95\textwidth,height=.44\textheight,keepaspectratio]{images/diagrams/c4-da-hinh-a}
+  \caption{Hợp đồng command: interface, lớp Concrete và nơi nhận}\label{fig:c4-da-hinh-a}
+\end{figure}
+
+\texttt{DuelEngine} tra \texttt{Key} bên ngoài trong tập lệnh nội bộ rồi gọi \texttt{Execute} trên bản của mình. \texttt{IExecutable\allowbreak{}Command} và các command kế thừa \texttt{Duel\allowbreak{}Command\allowbreak{}Base} đều \texttt{internal}. \texttt{DuelSession} nhận hai \texttt{IPlayer\allowbreak{}Controller}; \texttt{AIController} bọc \texttt{IAIStrategy}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.95\textwidth,height=.43\textheight,keepaspectratio]{images/diagrams/c4-da-hinh-b}
+  \caption{Hợp đồng người chơi và chiến thuật AI: interface, lớp Concrete và nơi dùng}\label{fig:c4-da-hinh-b}
+\end{figure}
+
+Người, AI và Replay cùng cung cấp command bằng \texttt{Request\allowbreak{}Command\allowbreak{}Async} rồi qua \texttt{Submit}. Không thấy ép/kiểm kiểu cụ thể đối với command, controller, strategy hay effect trong Duel, AI, Cards, Online. Mã vẫn kiểm kiểu kết quả script/chuẩn bị triệu hồi ở \texttt{DuelContext} và tra event bằng \texttt{GetType()}; đây là các luồng khác.
+
+%==================================================================
+\FloatBarrier
+\subsection{SOLID, DI và hợp đồng giữa các module}\label{sec:c4-solid}
+
+Phần lớn dependency liên module đi qua interface Domain. \texttt{GameServices} nối dịch vụ bằng Pure DI: tạo lớp cụ thể và truyền constructor, không dùng DI container.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{1.6cm}L{4.4cm}L{9.4cm}@{}}
+
+\toprule
+\textbf{Nguyên lý} & \textbf{Lớp tiêu biểu} & \textbf{Biểu hiện}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Nguyên lý} & \textbf{Lớp tiêu biểu} & \textbf{Biểu hiện}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{SRP, ISP và DIP trong mã nguồn}\phantomsection\label{tab:c4-solid}\\
+\endlastfoot
+SRP & \texttt{DuelEngine} và các thành phần \texttt{TurnManager}, \texttt{Action\allowbreak{}Generator}, \texttt{ChainResolver}, \texttt{Battle\allowbreak{}Resolver}, \texttt{Trigger\allowbreak Collector}, \texttt{TriggerWindow}, \texttt{Win\allowbreak Condition\allowbreak Checker} & \texttt{DuelEngine} là mặt tiền nhận command và phát event; mỗi việc luật (phase, hành động hợp lệ, chain, battle, trigger, thắng thua) nằm ở một lớp riêng; \texttt{DuelContext} dựng phần lớn các lớp này, riêng \texttt{Action\allowbreak{}Generator} do \texttt{DuelEngine} và \texttt{TriggerWindow} tạo mỗi khi cần sinh hành động\\
+SRP & \texttt{AIController}, \texttt{IAIStrategy}, \texttt{Board\allowbreak{}Evaluator} & \texttt{AIController} chỉ đưa quyết định vào hợp đồng điều khiển; chọn nước đi thuộc chiến thuật; chấm điểm thế bài thuộc \texttt{Board\allowbreak{}Evaluator}\\
+SRP & \texttt{Json\allowbreak{}Save\allowbreak{}Storage}, \texttt{Atomic\allowbreak File\allowbreak Writer}, \texttt{Json\allowbreak Statistics\allowbreak Repository} & Lưu Save, ghi tệp an toàn và lưu thống kê là các lớp riêng\\
+ISP & \texttt{IDuelEngine}, \texttt{IDuel\allowbreak{}Simulator}, \texttt{IDuel\allowbreak Event\allowbreak Stream} & \texttt{DuelEngine} cài cả ba, nhưng mỗi bên dùng đúng phần cần: AI chỉ thấy \texttt{IDuel\allowbreak{}Simulator}, giao diện đăng ký event qua \texttt{IDuel\allowbreak Event\allowbreak Stream}\\
+ISP & \texttt{IPlayer\allowbreak Controller}, \texttt{IAIStrategy}, \texttt{ISaveStorage}, \texttt{IStatistics\allowbreak Repository} & Mỗi interface chỉ có hai đến ba thành viên\\
+DIP & \texttt{Duel\allowbreak Engine\allowbreak Factory}, \texttt{DuelEngine}, \texttt{DeckValidator} & Nhận \texttt{ICardCatalog}, \texttt{IEffect\allowbreak{}Provider}, \texttt{IDeck\allowbreak{}Validator}, \texttt{IScript\allowbreak Runtime\allowbreak Factory} qua constructor, không \texttt{new} lớp của Cards hay Scripting\\
+DIP & \texttt{PeerLink}, \texttt{Online\allowbreak Guest\allowbreak Session}, \texttt{DuelRestorer} & Nhận \texttt{ITransport}, \texttt{IDuel\allowbreak Engine\allowbreak Factory} qua constructor; Online không biết \texttt{TcpTransport}\\
+\end{longtable}
+\endgroup
+
+
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\FloatBarrier
+\begin{longtable}{@{}L{3.1cm}L{3.1cm}L{6.4cm}L{2.6cm}@{}}
+
+\toprule
+\textbf{Interface} & \textbf{Lớp Concrete} & \textbf{Nhận qua constructor} & \textbf{Mẫu (Mục~III.\ref{sec:c3-pat})}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Interface} & \textbf{Lớp Concrete} & \textbf{Nhận qua constructor} & \textbf{Mẫu}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Dependency nối tại \texttt{GameServices}}\phantomsection\label{tab:c4-composition}\\
+\endlastfoot
+\texttt{ICardCatalog} & \texttt{CardCatalog} & Danh sách card, \texttt{Effect\allowbreak Operation\allowbreak Registry}, lý do hạ script, token & ---\\
+\texttt{IEffect\allowbreak{}Provider} & \texttt{Effect\allowbreak{}Provider} & \texttt{Effect\allowbreak Operation\allowbreak Registry} & ---\\
+\texttt{IDeck\allowbreak{}Validator} & \texttt{DeckValidator} & \texttt{ICardCatalog}, \texttt{Banlist}, \texttt{DuelConfig} & ---\\
+\texttt{IScript\allowbreak Runtime\allowbreak Factory} & \texttt{Script\allowbreak Runtime\allowbreak Factory} & \texttt{ScriptLibrary}, bảng card chơi bằng script & PAT-01\\
+\texttt{IDuel\allowbreak Engine\allowbreak Factory} & \texttt{Duel\allowbreak Engine\allowbreak Factory} & \texttt{ICardCatalog}, \texttt{IEffect\allowbreak{}Provider}, \texttt{IDeck\allowbreak{}Validator}, \texttt{IScript\allowbreak Runtime\allowbreak Factory} & PAT-01\\
+(không có) & \texttt{DuelRestorer} & \texttt{IDuel\allowbreak Engine\allowbreak Factory} & ---\\
+\texttt{IDeck\allowbreak{}Repository} & \texttt{Json\allowbreak Deck\allowbreak Repository} & Thư mục deck người dùng và deck mẫu & ---\\
+\texttt{ISaveStorage} & \texttt{Json\allowbreak{}Save\allowbreak{}Storage} & Thư mục \texttt{saves} & ---\\
+\texttt{IStatistics\allowbreak Repository} & \texttt{Json\allowbreak Statistics\allowbreak Repository} & Đường dẫn \texttt{statistics.\allowbreak{}json} & ---\\
+\texttt{IClock} & \texttt{SystemClock} & Không có & ---\\
+\texttt{IPlayer\allowbreak Controller} (qua \texttt{CreateAi}) & \texttt{AIController} & \texttt{IAIStrategy} do \texttt{CreateAi} chọn theo \texttt{Difficulty} & PAT-04\\
+\texttt{IAIStrategy} & \texttt{Random\allowbreak Filtered\allowbreak Strategy}, \texttt{Greedy\allowbreak Utility\allowbreak Strategy}, \texttt{Lookahead\allowbreak Strategy} & \texttt{Board\allowbreak{}Evaluator}, danh sách \texttt{IAction\allowbreak Heuristic} (hai mức sau) & PAT-04\\
+\end{longtable}
+\endgroup
+
+Ba điểm lệch khỏi Composition Root:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Online:} \texttt{OnlineScreen}/\texttt{OnlineRoom} tự tạo transport, link và phiên mạng; giao diện biết lớp hạ tầng cụ thể.
+  \item \textbf{Controller/session:} \texttt{DuelLauncher} tạo phiên và controller người/Replay; Console tạo phiên từ hai AI controller. \texttt{GameServices} chỉ cấp AI controller.
+  \item \textbf{Dịch vụ:} constructor \texttt{GameServices} khoảng 90 dòng vừa nạp vừa phân loại card; \texttt{DuelRestorer}, \texttt{User\allowbreak{}Settings\allowbreak{}Store}, \texttt{DuelConfig} còn lộ bằng kiểu cụ thể.
+\end{itemize}
+
+Các biến thể được ghép khi chạy:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Nguồn command:} người, AI, Replay thay nhau qua \texttt{IPlayer\allowbreak{}Controller} trong \texttt{DuelSession}. Online thay phiên bằng \texttt{Online\allowbreak{}Host\allowbreak{}Session}/\texttt{Online\allowbreak{}Guest\allowbreak{}Session}, không phải controller đối thủ.
+  \item \textbf{AI:} \texttt{Game\allowbreak{}Services.\allowbreak{}Create\allowbreak{}Ai} chọn một trong ba \texttt{IAIStrategy} theo \texttt{Difficulty} rồi bọc bằng \texttt{AIController}.
+\end{itemize}
+
+
+
+Card Lua không cần sửa C\# khi API hiện có và dữ liệu/chứng nhận đã đủ; API mới được cài đặt trong Scripting. JSON op mới cần lớp \texttt{IEffect\allowbreak{}Operation} và đăng ký vào registry hiện có 32 op. AI mới cần \texttt{IAIStrategy} và nhánh \texttt{CreateAi}; thêm mức khó còn đổi \texttt{Difficulty}, \texttt{Difficulty\allowbreak{}Name} và bộ chọn UI. \texttt{AIController}, \texttt{DuelSession}, \texttt{DuelEngine} không đổi.
+
+\FloatBarrier
+\end{document}

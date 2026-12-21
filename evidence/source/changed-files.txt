@@ -1,0 +1,10 @@
+M	README.md
+M	data/README.md
+A	docs/reports/card-image-audit.md
+M	src/GoatDuel.Godot/Screens/Duel/CardPickerDialog.cs
+M	src/GoatDuel.Godot/Screens/Duel/ChainPromptDialog.cs
+A	src/GoatDuel.Godot/Screens/Duel/DuelChoiceDialog.cs
+M	src/GoatDuel.Godot/Screens/Duel/DuelScreen.cs
+M	src/GoatDuel.Godot/Screens/Duel/FieldLayout.cs
+M	src/GoatDuel.Godot/Screens/Duel/PauseOverlay.cs
+M	src/GoatDuel.Godot/Ui/CardView.cs

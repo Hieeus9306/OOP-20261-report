@@ -1,0 +1,10 @@
+scope,files,author,nonblank_lines,percent
+a_logic,175,Tong Manh Hung,13829,58.7
+a_logic,175,Hieeus31205,9718,41.3
+a_logic,175,TOTAL,23547,100.0
+b_all_src,215,Tong Manh Hung,15848,52.3
+b_all_src,215,Hieeus31205,14458,47.7
+b_all_src,215,TOTAL,30306,100.0
+c_tests,73,Tong Manh Hung,8403,53.7
+c_tests,73,Hieeus31205,7259,46.3
+c_tests,73,TOTAL,15662,100.0

@@ -1,0 +1,60 @@
+@startuml c3-package
+' Semantic source; routed report layout is rendered by:
+' python agent-work/tools/refine_diagram_layout.py c3-package
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam nodesep 40
+skinparam ranksep 50
+skinparam defaultFontSize 12
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+top to bottom direction
+skinparam packageStyle folder
+
+package "Tầng Presentation" as Presentation {
+  package "Godot" as Godot
+  package "Console" as Console
+}
+package "Tầng Composition" as CompositionLayer {
+  package "Composition" as Composition
+}
+package "Tầng Infrastructure" as InfraLayer {
+  package "Infrastructure" as Infrastructure
+}
+package "Tầng Core" as Core {
+  package "Module luật" as ModLuat {
+    package "Duel" as Duel
+  }
+  package "Module card/AI/Online" as ModCard {
+    package "Cards" as Cards
+    package "Scripting" as Scripting
+    package "AI" as AI
+    package "Online" as Online
+  }
+  package "Domain" as Domain
+}
+rectangle "Godot SDK" as GodotSdk <<library>>
+rectangle "Microsoft.Data.Sqlite" as Sqlite <<library>>
+rectangle "KeraLua" as KeraLua <<library>>
+
+Godot ..> Composition
+Console ..> Composition
+Composition ..> Infrastructure
+Composition ..> Duel
+Composition ..> Cards
+Composition ..> Scripting
+Composition ..> AI
+Composition ..> Online
+Infrastructure ..> Domain
+Duel ..> Domain
+Cards ..> Domain
+Scripting ..> Domain
+AI ..> Domain
+Online ..> Domain
+Godot ..> GodotSdk
+Infrastructure ..> Sqlite
+Scripting ..> KeraLua
+Composition ..> Domain
+@enduml

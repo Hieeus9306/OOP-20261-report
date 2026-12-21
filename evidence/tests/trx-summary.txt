@@ -1,0 +1,6 @@
+633 {'Passed': 609, 'Failed': 24}
+Integration {'total': 484, 'Passed': 460, 'Failed': 24}
+TV2 {'total': 99, 'Passed': 99}
+TV1 {'total': 50, 'Passed': 50}
+{'creation': '2026-12-17T22:23:46.9275142+07:00', 'queuing': '2026-12-17T22:23:46.9275147+07:00', 'start': '2026-12-17T22:23:24.5110424+07:00', 'finish': '2026-12-17T23:01:03.2210218+07:00'}
+{'outcome': 'Failed'} [{'total': '633', 'executed': '633', 'passed': '609', 'failed': '24', 'error': '0', 'timeout': '0', 'aborted': '0', 'inconclusive': '0', 'passedButRunAborted': '0', 'notRunnable': '0', 'notExecuted': '0', 'disconnected': '0', 'warning': '0', 'completed': '0', 'inProgress': '0', 'pending': '0'}]

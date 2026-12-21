@@ -1,0 +1,570 @@
+% !TeX root = chuong2b.tex
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\FloatBarrier
+\subsection{Mô hình miền}\label{sec:c2-mien}
+
+Mô hình miền gồm Entity có định danh và trạng thái thay đổi; Value Object (VO) bất biến, so sánh theo giá trị; Enum biểu diễn tập giá trị cố định.
+
+\texttt{DuelState} sở hữu hai \texttt{Player}, một \texttt{Chain} và các \texttt{CardInstance}; mỗi người chơi giữ chín \texttt{Zone} (Hình~\ref{fig:c2-mien-duel}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.95\textwidth,height=.55\textheight,keepaspectratio]{images/diagrams/c2-mien-duel}
+  \caption{Sơ đồ lớp miền: cụm lõi duel}\label{fig:c2-mien-duel}
+\end{figure}
+
+\texttt{Zone} giữ sức chứa, \texttt{Chain} giữ thứ tự mắt xích; \texttt{LifePoints} không âm.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.94\textwidth,height=.70\textheight,keepaspectratio]{images/diagrams/c2-mien-card-ai}
+  \caption{Sơ đồ lớp miền: cụm card, deck và AI}\label{fig:c2-mien-card-ai}
+\end{figure}
+
+Các lớp card, deck, cấu hình và hợp đồng AI dùng chung được nhóm trong Hình~\ref{fig:c2-mien-card-ai}.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{3.2cm}L{1.7cm}L{3.8cm}L{3.7cm}L{2.6cm}@{}}
+
+\toprule
+\textbf{Tên lớp} & \textbf{Loại} & \textbf{Thuộc tính và miền giá trị} & \textbf{Hành vi} & \textbf{Bất biến}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Tên lớp} & \textbf{Loại} & \textbf{Thuộc tính và miền giá trị} & \textbf{Hành vi} & \textbf{Bất biến}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Từ điển lớp Entity và Value Object}\phantomsection\label{tab:c2-lop}\\
+\endlastfoot
+\texttt{DuelState} & Entity (gốc của ván) & Số lượt, \texttt{Phase}, người nắm priority, \texttt{Chain}, kết quả duel (rỗng khi chưa kết thúc) & Tạo card, \texttt{Move\-Card}, bắt đầu lượt, đổi phase, mở và đóng cửa sổ phản hồi, \texttt{Clone} & INV-01, INV-04, INV-07\\
+\texttt{Player} & Entity & \texttt{PlayerId}, LP, chín \texttt{Zone}, cờ đã Normal Summon & \texttt{GetZone}; dùng, cấp thêm và đặt lại quyền Normal Summon & INV-06, INV-07\\
+\texttt{Zone} & Entity & Loại \texttt{ZoneType}; sức chứa 5, 1 hoặc không giới hạn; danh sách card có thứ tự & Thêm, gỡ, sắp lại thứ tự & INV-07\\
+\texttt{CardInstance} & Entity & Zone, \texttt{Position}, người sở hữu, người điều khiển, ATK sửa đổi & Đổi zone, tư thế, người điều khiển & INV-01\\
+\texttt{Chain} & Entity & Danh sách \texttt{ChainLink}, giới hạn phản hồi & \texttt{AddLink}, \texttt{PopLast}, \texttt{Negate}, \texttt{Minimum\-NextSpeed} & INV-03\\
+\texttt{ChainLink} & Entity & Số thứ tự, người điều khiển, card nguồn, \texttt{SpellSpeed}, target & Vô hiệu hóa, đổi target & INV-03\\
+\texttt{PlayerId} & VO & Chỉ số 0 hoặc 1 & \texttt{Opponent} & Giá trị ngoài 0 đến 1 bị từ chối\\
+\texttt{LifePoints} & VO & Số nguyên không âm & \texttt{Add}, \texttt{Subtract}, \texttt{IsZero} & INV-08\\
+\texttt{CardId} & VO & Số nguyên dương & So sánh theo giá trị & Giá trị không dương bị từ chối\\
+\texttt{Card\allowbreak{}Definition} & VO & Tên, \texttt{CardType}, Level, ATK, DEF, danh sách \texttt{Effect\allowbreak{}Definition} & \texttt{Tributes\-Required}, \texttt{IsSupported} & Giá trị trong miền hợp lệ (xem ghi chú)\\
+\texttt{Effect\allowbreak{}Definition} & VO & \texttt{SpellSpeed}, thời điểm, loại, sự kiện, chi phí, danh sách \texttt{OperationSpec} & Kiểm tra hợp lệ khi tạo & Hợp lệ khi tạo (xem ghi chú)\\
+\texttt{DuelConfig} & VO & LP đầu, tay đầu, giới hạn tay, cỡ Main Deck, Fusion Deck, số bản tối đa & \texttt{Validate} & Ngưỡng hợp lệ (xem ghi chú)\\
+\texttt{DeckList} & VO & Tên, Main Deck và Fusion Deck (danh sách \texttt{CardId}) & Sao chép danh sách khi gán & Không đổi sau khi tạo\\
+\texttt{Banlist} & VO & Tên, ánh xạ \texttt{CardId} sang \texttt{LimitStatus} & \texttt{GetStatus} & Card không có trong danh sách là Unlimited\\
+\texttt{DuelSetup} & VO & Hai \texttt{DeckList}, \texttt{DuelSeed}, \texttt{DuelConfig} & \texttt{DeckOf} & Đủ dữ liệu để dựng lại duel tất định\\
+\end{longtable}
+\endgroup
+
+Từ điển lớp ở Bảng~\ref{tab:c2-lop}; ba cơ chế giữ trạng thái chính:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{\texttt{DuelState}:} \texttt{MoveCard} gỡ card khỏi zone cũ trước khi thêm vào zone mới (INV-01); \texttt{End} chỉ ghi kết quả lần đầu (INV-04).
+  \item \textbf{\texttt{CardInstance}:} Giữ trạng thái từng bản card và bộ đếm lần vào zone, phân biệt card chưa rời zone với card đã rời rồi quay lại.
+  \item \textbf{\texttt{Chain}:} Lấy mắt xích theo LIFO; \texttt{AddLink} từ chối Spell Speed dưới \texttt{Minimum\allowbreak{}Next\allowbreak{}Speed}, trừ Trigger đồng thời theo SEGOC (INV-03).
+\end{itemize}
+
+Ràng buộc khi tạo dữ liệu:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{\texttt{Card\allowbreak{}Definition}:} Tên không rỗng; Level từ 1 đến 12 với Monster; ATK và DEF không âm.
+  \item \textbf{\texttt{Effect\allowbreak{}Definition}:} Có ít nhất một thao tác; Trigger phải có sự kiện; chỉ effect tùy chọn mới lỡ thời điểm.
+  \item \textbf{\texttt{DuelConfig}:} LP đầu, cỡ deck tối thiểu và số bản tối đa phải dương; cỡ tay và Fusion Deck không âm; cỡ tối đa không nhỏ hơn tối thiểu.
+\end{itemize}
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{3.2cm}L{7.4cm}L{4.4cm}@{}}
+
+\toprule
+\textbf{Tên} & \textbf{Giá trị} & \textbf{Vai trò}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Tên} & \textbf{Giá trị} & \textbf{Vai trò}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Các Enum của mô hình miền}\phantomsection\label{tab:c2-enum}\\
+\endlastfoot
+\texttt{Phase} & Draw, Standby, Main1, Battle, Main2, End & Sáu phase của một lượt\\
+\texttt{ZoneType} & Deck, Hand, MonsterZone, SpellTrapZone, Graveyard, Banished, FieldZone, ExtraDeck, OutOfPlay & Chín vùng của mỗi người chơi\\
+\texttt{Position} & None, FaceUpAttack, FaceUpDefense, FaceDownDefense, FaceUp, FaceDown & Tư thế và trạng thái ngửa, úp của card\\
+\texttt{SpellSpeed} & One, Two, Three & Tốc độ effect, điều kiện của INV-03\\
+\texttt{CardType} & Monster, Spell, Trap & Loại card\\
+\texttt{LimitStatus} & Forbidden, Limited, SemiLimited, Unlimited (số bản tối đa 0, 1, 2, 3) & Mức giới hạn trong banlist\\
+\texttt{Difficulty} & Easy, Medium, Hard & Ba mức AI\\
+\texttt{ActionKind} & 20 loại lệnh, gồm NormalSummon, SetMonster, Activate, DeclareAttack, PassPriority, NextPhase, Surrender & Phân loại lệnh của người chơi\\
+\texttt{DuelEndReason} & LifePointsZero, DeckOut, Surrender, SpecialCondition, InternalScriptError, InternalIntegrityError & Lý do kết thúc duel, điều kiện của INV-04\\
+\end{longtable}
+\endgroup
+
+Các lớp miền thuộc Domain. Method đổi \texttt{Player}, \texttt{Zone}, \texttt{CardInstance} không công khai ra ngoài package: module luật sửa qua \texttt{DuelState}, module card/AI/Online đọc qua \texttt{IDuel\allowbreak{}State\allowbreak{}View}.
+
+\texttt{Card\allowbreak{}Definition} dùng chung giữa các bản card; trạng thái theo ván nằm trong \texttt{CardInstance}. Vì vậy \texttt{Duel\allowbreak{}State.\allowbreak{}Clone} chỉ sao chép trạng thái, không nhân bản dữ liệu card.
+
+Đổi \texttt{Card\allowbreak{}Definition} hoặc \texttt{DuelState} tác động cả kiểm luật, dựng deck, chấm điểm AI và đồng bộ Online.
+
+Tám bất biến và lớp chịu trách nhiệm được ghi ở Bảng~\ref{tab:c2-inv}.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{1.4cm}L{9.2cm}L{4.4cm}@{}}
+
+\toprule
+\textbf{Mã} & \textbf{Phát biểu} & \textbf{Lớp giữ}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mã} & \textbf{Phát biểu} & \textbf{Lớp giữ}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Các bất biến miền}\phantomsection\label{tab:c2-inv}\\
+\endlastfoot
+INV-01 & Mỗi card nằm đúng một zone; chuyển zone là thao tác gỡ khỏi zone cũ rồi thêm vào zone mới. & \texttt{DuelState}, \texttt{Zone}\\
+INV-02 & Chỉ lệnh thuộc danh sách hợp lệ hiện tại và của đúng người đang quyết định mới được chấp nhận. & \texttt{DuelEngine}, \texttt{Action\allowbreak{}Generator}\\
+INV-03 & Spell Speed của mắt xích đầu từ 1; mắt xích sau từ 2 và không nhỏ hơn mắt xích liền trước, trừ Trigger xếp đồng thời theo SEGOC. & \texttt{Chain}\\
+INV-04 & Duel kết thúc đúng một lần khi LP về 0 (cả hai cùng 0 là hòa), rút từ deck rỗng, đầu hàng hoặc điều kiện thắng đặc biệt. & \texttt{Win\allowbreak{}Condition\allowbreak{}Checker}, \texttt{DuelState}\\
+INV-05 & Deck hợp lệ trước khi dựng duel: Main Deck 40 đến 60, Fusion Deck tối đa 15, tối đa 3 bản theo banlist, Fusion đúng vùng, card có trong catalog và được hỗ trợ. & \texttt{DeckValidator}, \texttt{Duel\allowbreak{}Engine\allowbreak{}Factory}\\
+INV-06 & Mỗi lượt một Normal Summon hoặc Set, trừ khi effect cấp thêm. & \texttt{Player}\\
+INV-07 & Sức chứa zone: Monster Zone 5, Spell/Trap Zone 5, Field Zone 1. & \texttt{Zone}, \texttt{Player}\\
+INV-08 & LP không âm; giá trị âm được kẹp về 0. & \texttt{LifePoints}\\
+\end{longtable}
+\endgroup
+
+%==================================================================
+\FloatBarrier
+\subsection{Nội dung card và combo}\label{sec:c2-card}
+
+Effect được mô tả bằng thao tác JSON hoặc script Lua, tách khỏi dữ liệu tĩnh \texttt{Card\allowbreak{}Definition}.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{2.6cm}L{5.4cm}L{3.4cm}L{3.6cm}@{}}
+
+\toprule
+\textbf{Nhóm} & \textbf{Hành vi khác biệt} & \textbf{Thời điểm, Spell Speed} & \textbf{Card đại diện}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Nhóm} & \textbf{Hành vi khác biệt} & \textbf{Thời điểm, Spell Speed} & \textbf{Card đại diện}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Các nhóm card và effect}\phantomsection\label{tab:c2-nhom}\\
+\endlastfoot
+Effect chủ động Spell Speed 1 & Chỉ kích hoạt khi chủ động; không dùng để phản hồi chain. & Main Phase ở trạng thái mở; Spell Speed 1 & Pot of Greed, Raigeki, Dark Hole\\
+Spell hoặc Trap Spell Speed 2 & Kích hoạt khi có priority hoặc theo sự kiện; được phản hồi chain. & Có priority hoặc theo sự kiện; Spell Speed 2 & Mirror Force, Trap Hole, Mystical Space Typhoon\\
+Counter Trap & Chỉ Spell Speed 3 mới đáp được; chuyên phủ nhận effect hoặc kích hoạt. & Phản hồi chain; Spell Speed 3 & Solemn Judgment, Magic Jammer, Seven Tools of the Bandit\\
+Trigger Effect & Không kích hoạt chủ động; xếp vào chain theo SEGOC. & Sau sự kiện Flip hoặc rời sân; Spell Speed 1 & Magician of Faith, Morphing Jar, Sangan\\
+Quick Effect của Monster & Monster kích hoạt từ sân để phản hồi lệnh của đối thủ. & Khi đối thủ kích hoạt Spell; Spell Speed 2 & Maryokutai\\
+Effect liên tục & Không vào chain; áp dụng liên tục khi card còn ngửa trên sân. & Luôn áp dụng & Jinzo, Command Knight, Spirit Reaper\\
+Triệu hồi bằng thủ tục & Fusion và Ritual: chọn vật liệu hoặc Tribute rồi triệu hồi. & Main Phase ở trạng thái mở; Spell Speed 1 & Polymerization với Fusionist; Black Luster Ritual với Black Luster Soldier\\
+\end{longtable}
+\endgroup
+
+Các nhóm effect khác nhau về thời điểm kích hoạt, việc vào chain và cách xếp Trigger.
+
+Khi một card có cả effect JSON và Lua, hệ thống ưu tiên Lua. Bảng~\ref{tab:c2-nguon} thống kê nguồn effect trên cùng catalog 1703 card.
+
+\begin{table}[H]
+\centering\small
+
+\begin{tabular}{@{}L{7.2cm}L{2.2cm}L{5.2cm}@{}}
+\toprule
+\textbf{Cách chạy effect} & \textbf{Số card} & \textbf{Ghi chú}\\
+\midrule
+Script Lua & 1320 & Đường chạy chính\\
+Thao tác effect JSON & 0 & Mọi card có JSON đều đã có script\\
+Monster thường, không effect riêng & 345 & Không cần effect\\
+Triệu hồi Fusion hoặc Ritual theo thủ tục chuẩn & 38 & Thủ tục dùng chung\\
+\bottomrule
+\end{tabular}
+\caption{Cách chạy effect của các card trong catalog}\label{tab:c2-nguon}
+\end{table}
+
+Cả 52 card có effect JSON đều có script. Khi thư viện Lua đã nạp, không card nào chạy JSON; JSON chỉ là đường dự phòng khi thiếu thư viện script.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{1.1cm}L{3.4cm}L{6.4cm}L{3.8cm}@{}}
+
+\toprule
+\textbf{Mã} & \textbf{Card tham gia} & \textbf{Điều kiện, chain hoặc ruling} & \textbf{Kết quả}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mã} & \textbf{Card tham gia} & \textbf{Điều kiện, chain hoặc ruling} & \textbf{Kết quả}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Các combo card}\phantomsection\label{tab:c2-combo}\\
+\endlastfoot
+CB-01 & Card Destruction, Jar of Greed, năm mảnh Exodia & Jar of Greed chain vào Card Destruction khi người kích hoạt Jar of Greed giữ bốn mảnh & Duel kết thúc bằng điều kiện thắng đặc biệt trước khi Card Destruction resolve\\
+CB-02 & Graceful Charity, năm mảnh Exodia & Người chơi giữ bốn mảnh, kích hoạt Graceful Charity (rút 3, bỏ 2) và rút đúng mảnh thứ năm. & Chưa thắng giữa chừng; mảnh thứ năm bị chọn bỏ vào Graveyard, duel tiếp tục\\
+CB-03 & Polymerization, Petit Angel, Mystical Sheep \#2, Fusionist, Goddess with the Third Eye & Thay một vật liệu được, thay hai vật liệu thì không đủ & Fusionist được triệu hồi đúng cách; vật liệu vào Graveyard\\
+CB-04 & Soul Resurrection, Mystical Space Typhoon, Fissure & Trap chỉ kích hoạt được khi Graveyard đã có Monster thường; phá một card thì phá luôn card kia & Monster hồi sinh ở tư thế phòng thủ ngửa; hai card cùng vào Graveyard\\
+CB-05 & Black Luster Ritual, Black Luster Soldier & Tổng Level vật liệu không nhỏ hơn Level Monster Ritual & Monster Ritual được triệu hồi đúng cách; vật liệu vào Graveyard\\
+CB-06 & Spell Absorption, Dian Keto the Cure Master & Spell Absorption đã ở sân, nhận sự kiện kích hoạt Spell khác nhưng không nhận lần kích hoạt của chính nó. & LP tăng 500 từ Spell Absorption và 1000 từ Dian Keto; tổng 9500\\
+CB-07 & Chain Burst, Jar of Greed & Chain Burst phạt người kích hoạt Trap khác; hai Trap không cùng một chain. & Người kích hoạt Jar of Greed mất 1000 LP, còn 7000; người kia giữ 8000\\
+CB-08 & Ninjitsu Art of Transformation, Ninja Grandmaster Sasuke, Heavy Storm, một Monster Beast & Beast chỉ tồn tại khi Trap còn trên sân; Heavy Storm phá Trap & Sasuke vào Graveyard do Tribute; Beast và Trap vào Graveyard\\
+\end{longtable}
+\endgroup
+
+Tám combo ở Bảng~\ref{tab:c2-combo} dùng 24 card khác nhau, tính riêng các mảnh Exodia và không tính Monster thường/Beast bất kỳ.
+
+Điều kiện cần lưu ý:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{CB-01:} Người kia chain Jar of Greed đã úp sẵn; mắt xích 2 resolve trước, đưa mảnh thứ năm vào tay.
+  \item \textbf{CB-03:} Petit Angel đã ở sân; Polymerization chọn Fusionist và hai vật liệu, một vật liệu được thay bằng Goddess with the Third Eye.
+  \item \textbf{CB-04:} Khi Fissure còn trên chain, Graveyard chưa có Monster nên không sinh lệnh kích hoạt Soul Resurrection. Typhoon phá Trap hoặc Fissure thứ hai phá Monster đều đưa cả hai card vào Graveyard.
+  \item \textbf{CB-05:} Tay không đủ Level thì lệnh kích hoạt Spell Ritual không được sinh.
+\end{itemize}
+
+Ruling khi card rời sân được xử lý theo từng mắt xích (R-27):
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Nguồn rời zone:} \texttt{ChainLink} lưu bộ đếm lần vào zone của nguồn và target. Card rời rồi quay lại có bộ đếm khác; effect đòi nguồn còn ngửa tại chỗ cũ không được áp dụng.
+  \item \textbf{Target rời sân:} Với thao tác effect JSON, target đã rời sân bị bỏ qua.
+  \item \textbf{Effect bị vô hiệu:} Khi effect bị vô hiệu lúc resolve, chẳng hạn do Jinzo hoặc Skill Drain, card vẫn vào Graveyard nhưng nội dung effect không được áp dụng.
+\end{itemize}
+
+%==================================================================
+\FloatBarrier
+\subsection{Thuật toán chơi và AI}\label{sec:c2-alg}
+
+Bốn thuật toán ở Bảng~\ref{tab:c2-alg} gồm kiểm deck (ALG-01), sinh lệnh hợp lệ (ALG-02), xử lý chain (ALG-03) và chọn nước AI (ALG-04).
+
+\begin{table}[H]
+\centering\small
+
+\begin{tabular}{@{}L{1.4cm}L{4.0cm}L{6.2cm}L{3.0cm}@{}}
+\toprule
+\textbf{Mã} & \textbf{Thuật toán} & \textbf{Lớp chịu trách nhiệm} & \textbf{UC sử dụng}\\
+\midrule
+ALG-01 & Kiểm tra deck & \texttt{Deck\allowbreak{}Validator.\allowbreak{}Validate} & UC-01, UC-04, UC-05\\
+ALG-02 & Sinh nước đi hợp lệ & \texttt{Action\allowbreak{}Generator.\allowbreak{}Generate} & UC-06, UC-07\\
+ALG-03 & Dựng và resolve chain & \texttt{ChainResolver}, \texttt{TriggerWindow} & UC-07, UC-08\\
+ALG-04 & Đánh giá và chọn nước đi của AI & \texttt{Board\allowbreak{}Evaluator.\allowbreak{}Evaluate}, \texttt{Random\allowbreak{}Filtered\allowbreak{}Strategy}, \texttt{Greedy\allowbreak{}Utility\allowbreak{}Strategy}, \texttt{Lookahead\allowbreak{}Strategy} & UC-03, UC-06, UC-07\\
+\bottomrule
+\end{tabular}
+\caption{Tổng quan các thuật toán}\label{tab:c2-alg}
+\end{table}
+
+%------------------------------------------------------------------
+\FloatBarrier
+\subsubsection{Kiểm tra deck}\label{sec:c2-alg01}
+
+\textbf{Mục đích:} Kiểm deck theo cấu hình và banlist, trả toàn bộ vi phạm.
+
+\texttt{DeckValidator} nhận catalog và banlist qua constructor; đầu vào/ra của \texttt{Validate} ở Bảng~\ref{tab:c2-alg01-io}.
+
+\begin{table}[H]
+\centering\small
+
+\begin{tabular}{@{}L{2.4cm}L{4.2cm}L{8.2cm}@{}}
+\toprule
+\textbf{Tên} & \textbf{Kiểu} & \textbf{Ý nghĩa}\\
+\midrule
+\texttt{deck} & \texttt{DeckList} & Main Deck và Fusion Deck cần kiểm tra\\
+\texttt{config} & \texttt{DuelConfig} & Ngưỡng số card của Main Deck, Fusion Deck và số bản tối đa\\
+Kết quả & Danh sách \texttt{DeckViolation} & Mỗi phần tử có mã vi phạm và thông báo; danh sách rỗng nghĩa là deck hợp lệ\\
+\bottomrule
+\end{tabular}
+\caption{Đầu vào và đầu ra của kiểm tra deck}\label{tab:c2-alg01-io}
+\end{table}
+
+\textbf{Xử lý:}
+
+\begin{enumerate}[leftmargin=*]
+  \item \texttt{DeckValidator} so số card Main Deck với ngưỡng tối thiểu và tối đa, số card Fusion Deck với ngưỡng tối đa, và ghi vi phạm nếu lệch.
+  \item \texttt{DeckValidator} gom các card của hai deck theo \texttt{CardId} và đếm số bản; đồng thời đếm theo mã luật để tính chung các card cùng tên.
+  \item Với mỗi nhóm theo thứ tự \texttt{CardId} tăng dần, nếu card không có trong catalog thì ghi vi phạm và bỏ qua phần còn lại của nhóm.
+  \item \texttt{DeckValidator} kiểm vùng đặt: Monster Fusion nằm ở Main Deck hoặc card khác nằm ở Fusion Deck đều bị ghi vi phạm.
+  \item \texttt{DeckValidator} hỏi catalog về mức hỗ trợ; card chưa được hỗ trợ bị ghi vi phạm.
+  \item \texttt{DeckValidator} lấy mức giới hạn thấp hơn giữa card và mã luật cùng tên; card Forbidden bị ghi vi phạm.
+  \item Với các card còn lại, \texttt{DeckValidator} so số bản với giá trị nhỏ hơn giữa số bản tối đa của cấu hình và mức giới hạn, ghi vi phạm nếu vượt, rồi trả danh sách.
+\end{enumerate}
+
+\textbf{Quy tắc quyết định:}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Thu đủ lỗi:} Không dừng ở vi phạm đầu tiên.
+  \item \textbf{Giới hạn bản sao:} Lấy ngưỡng nhỏ hơn giữa cấu hình và banlist; card cùng tên tính chung dù khác \texttt{CardId}.
+  \item \textbf{Kiểm trước khi dựng:} \texttt{Duel\allowbreak{}Engine\allowbreak{}Factory.\allowbreak{}Create} kiểm lại cả hai deck, từ chối dựng nếu còn vi phạm (INV-05).
+\end{itemize}
+
+\textbf{Độ phức tạp:} Gọi n là tổng số card của Main Deck và Fusion Deck. Thời gian là O(n log n) do gom nhóm rồi sắp theo \texttt{CardId}, mỗi lần tra catalog và banlist là O(1); bộ nhớ là O(n) cho các nhóm đếm.
+
+\begin{table}[H]
+\centering\small
+
+\begin{tabular}{@{}L{6.4cm}L{8.4cm}@{}}
+\toprule
+\textbf{Ca biên} & \textbf{Cách xử lý}\\
+\midrule
+Main Deck đúng 40 hoặc 60 card & Hợp lệ; 39 card ghi vi phạm thiếu card, 61 card ghi vi phạm thừa card\\
+Fusion Deck có 16 card & Ghi vi phạm Fusion Deck quá lớn\\
+Monster Fusion ở Main Deck & Ghi vi phạm Monster Fusion nằm ở Main Deck\\
+Card Forbidden trong deck & Ghi vi phạm card bị cấm, không xét số bản\\
+Card Limited có hai bản & Ghi vi phạm vượt số bản cho phép\\
+Hai \texttt{CardId} khác nhau cùng tên & Tính chung số bản theo mã luật\\
+\texttt{CardId} không có trong catalog & Ghi vi phạm card không tồn tại và bỏ qua các kiểm tra còn lại của card đó\\
+\bottomrule
+\end{tabular}
+\caption{Ca biên của kiểm tra deck}\label{tab:c2-alg01-bien}
+\end{table}
+
+\textbf{Nơi dùng:} Xây deck (UC-01), phòng Online (UC-04) và tạo duel (UC-05).
+
+%------------------------------------------------------------------
+\FloatBarrier
+\subsubsection{Sinh nước đi hợp lệ}\label{sec:c2-alg02}
+
+\textbf{Mục đích:} Sinh lệnh hợp lệ cho người có quyền quyết định; \texttt{Submit} chỉ chấp nhận lệnh trong tập này (INV-02).
+
+\begin{table}[H]
+\centering\small
+
+\begin{tabular}{@{}L{2.8cm}L{4.0cm}L{8.0cm}@{}}
+\toprule
+\textbf{Tên} & \textbf{Kiểu} & \textbf{Ý nghĩa}\\
+\midrule
+Trạng thái duel & \texttt{DuelState} & Phase, người nắm priority, chain, câu hỏi đang chờ, các zone\\
+Luật liên tục & \texttt{RuleQuery} & ATK, DEF hiện hành và các luật cấm, cho phép do effect liên tục\\
+Runtime script & \texttt{IScript\allowbreak{}Runtime} & Cho biết card nào kích hoạt được; vắng mặt thì chỉ dùng effect JSON\\
+Kết quả & \texttt{Decision} & Người quyết định, câu nhắc và danh sách lệnh, mỗi lệnh có khóa duy nhất\\
+\bottomrule
+\end{tabular}
+\caption{Đầu vào và đầu ra của sinh nước đi hợp lệ}\label{tab:c2-alg02-io}
+\end{table}
+
+\textbf{Xử lý:} \texttt{Action\allowbreak{}Generator.\allowbreak{}Generate} xét các nhánh theo ưu tiên ở Hình~\ref{fig:c2-alg02-activity}; nhánh đầu khớp trả kết quả ngay.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.90\textwidth,height=.66\textheight,keepaspectratio]{images/diagrams/c2-alg02-activity}
+  \caption{Activity Diagram của sinh nước đi hợp lệ}\label{fig:c2-alg02-activity}
+\end{figure}
+
+Thứ tự ưu tiên: prompt script, xếp Trigger, chọn lại mục tiêu tấn công, bỏ bài cuối lượt, cửa sổ phản hồi, rồi trạng thái mở.
+
+\textbf{Quy tắc quyết định:}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Cửa sổ phản hồi:} Chỉ sinh lệnh Pass, lệnh kích hoạt có Spell Speed không nhỏ hơn \texttt{Chain.\allowbreak{}Minimum\allowbreak{}Next\allowbreak{}Speed} (và từ 2 khi cửa sổ đang mở), lệnh đáp sự kiện và đầu hàng.
+  \item \textbf{Trạng thái mở:} Lệnh phụ thuộc phase hiện tại: \texttt{IPhaseState} cho biết phase có cho hành động Main Phase, tấn công và những phase kế tiếp được chuyển tới hay không.
+  \item \textbf{Chi phí LP:} Lệnh đánh card từ tay có chi phí LP do effect liên tục đặt ra chỉ được sinh khi người chơi đủ LP để trả.
+  \item \textbf{Khóa lệnh:} Mỗi lệnh có khóa ổn định; khóa này làm định danh cho việc kiểm tra INV-02, cho lịch sử lệnh của Save và Replay, và cho việc AI chọn lệnh.
+\end{itemize}
+
+\textbf{Độ phức tạp:} Gọi n là số card trên tay và trên sân của người quyết định, k là số lệnh tối đa sinh từ một card (tích của số ô đặt Monster, tối đa 5, số tập Tribute (tối đa ba Tribute với card cho phép), số effect và số target). Thời gian là O(n·k) và bộ nhớ là O(A) với A là số lệnh được sinh.
+
+\begin{table}[H]
+\centering\small
+
+\begin{tabular}{@{}L{5.8cm}L{9.0cm}@{}}
+\toprule
+\textbf{Ca biên} & \textbf{Cách xử lý}\\
+\midrule
+Đã dùng Normal Summon trong lượt & Không sinh lệnh Normal Summon hoặc Set Monster (INV-06)\\
+Chain có mắt xích Spell Speed 2 & Chỉ sinh effect có Spell Speed từ 2; effect Spell Speed 1 bị loại\\
+End Phase, tay hơn 6 card & Chỉ sinh lệnh bỏ card; không sinh lệnh chuyển phase\\
+Lượt đầu của bên đi trước & Không sinh lệnh vào Battle Phase theo cấu hình mặc định\\
+Monster Zone đầy & Chỉ sinh Normal Summon cần Tribute, ô của Monster bị Tribute được tính là trống (INV-07)\\
+Có Monster buộc phải tấn công & Ở Main Phase 1 chỉ còn lệnh vào Battle Phase; chưa tấn công thì không sinh lệnh chuyển phase\\
+Card rời sân rồi quay lại trong lúc chờ phản hồi & Lệnh gắn với lần vào zone cũ bị loại\\
+Hai lệnh trùng khóa & Engine phát hiện, dừng duel với lỗi toàn vẹn\\
+\bottomrule
+\end{tabular}
+\caption{Ca biên của sinh nước đi hợp lệ}\label{tab:c2-alg02-bien}
+\end{table}
+
+\textbf{Nơi dùng:} Sau mỗi lệnh được chấp nhận, engine dựng quyết định kế tiếp cho UC-06/UC-07.
+
+%------------------------------------------------------------------
+\FloatBarrier
+\subsubsection{Dựng và resolve chain}\label{sec:c2-alg03}
+
+\textbf{Mục đích:} Dựng chain, resolve LIFO rồi xếp Trigger phát sinh vào chain mới theo SEGOC (R-21 đến R-25).
+
+\begin{table}[H]
+\centering\small
+
+\begin{tabular}{@{}L{3.2cm}L{4.4cm}L{7.2cm}@{}}
+\toprule
+\textbf{Tên} & \textbf{Kiểu} & \textbf{Ý nghĩa}\\
+\midrule
+Lệnh kích hoạt & Lệnh từ ALG-02 & Card nguồn, effect, target đã chọn\\
+Lệnh Pass & \texttt{Pass\allowbreak{}Priority\allowbreak{}Command} & Người đang nắm priority từ chối phản hồi\\
+Sự kiện phát sinh & \texttt{DomainEvent} & Các thay đổi trong lúc resolve, là nguồn của Trigger\\
+Kết quả & \texttt{DuelState} và danh sách event & \texttt{Chain} đã đổi, cửa sổ phản hồi mở hoặc đóng, Trigger đã xếp\\
+\bottomrule
+\end{tabular}
+\caption{Đầu vào và đầu ra của dựng và resolve chain}\label{tab:c2-alg03-io}
+\end{table}
+
+\textbf{Xử lý:} Hai vòng dựng và resolve ở Hình~\ref{fig:c2-alg03a}--\ref{fig:c2-alg03b} lặp tới khi hết chain và Trigger chờ.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.95\textwidth,height=.41\textheight,keepaspectratio]{images/diagrams/c2-alg03a-activity}
+  \caption{Activity Diagram của dựng chain tới hai Pass liên tiếp}\label{fig:c2-alg03a}
+\end{figure}
+
+Sau hai Pass liên tiếp, chain được resolve. Khi chain rỗng, \texttt{Drain\allowbreak{}Chain\allowbreak{}Cleanup} đưa Spell/Trap thường vào Graveyard; engine kiểm LP, đóng cửa sổ phản hồi rồi xếp Trigger không lỡ thời điểm theo SEGOC.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.80\textwidth,height=.44\textheight,keepaspectratio]{images/diagrams/c2-alg03b-activity}
+  \caption{Activity Diagram của resolve ngược, dọn chain và xếp Trigger}\label{fig:c2-alg03b}
+\end{figure}
+
+\textbf{Quy tắc quyết định:}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Điều kiện resolve:} Mỗi mắt xích mới mở cửa sổ phản hồi cho người đối diện và đặt lại số lần Pass liên tiếp; khi hai người Pass liên tiếp, \texttt{Chain\allowbreak{}Resolver.\allowbreak{}Pass} bắt đầu resolve.
+  \item \textbf{Thứ tự resolve:} \texttt{ChainResolver} lấy mắt xích cuối ra trước. Trước khi áp dụng, mắt xích bị loại nếu đã bị phủ nhận hoặc card nguồn đang bị vô hiệu; card Spell/Trap thường chỉ vào Graveyard sau khi cả chain xong.
+  \item \textbf{Spell Speed:} \texttt{Chain.AddLink} từ chối mắt xích có Spell Speed thấp hơn mức tối thiểu (INV-03); riêng Trigger xếp đồng thời không bị kiểm tra này.
+  \item \textbf{Trigger và SEGOC:} Trigger phát sinh khi đang resolve chỉ được gom lại. Sau khi lệnh hoàn tất, \texttt{TriggerWindow} xếp chúng theo bốn nhóm SEGOC (xem R-24); người điều khiển chọn thứ tự trong nhóm.
+\end{itemize}
+
+\textbf{Độ phức tạp:} Gọi L là số mắt xích. Dựng mỗi mắt xích là O(1) vì \texttt{Minimum\allowbreak{}Next\allowbreak{}Speed} chỉ đọc mắt xích cuối, và resolve cả chain là O(L) lượt lấy mắt xích, không kể chi phí chạy từng effect do effect là script. Gọi E là số event phát sinh, thu thập Trigger tốn O(E·e) với e là số effect của card liên quan; bộ nhớ là O(L + P) với P là số Trigger đang chờ.
+
+\begin{table}[H]
+\centering\small
+
+\begin{tabular}{@{}L{5.4cm}L{9.4cm}@{}}
+\toprule
+\textbf{Ca biên} & \textbf{Cách xử lý}\\
+\midrule
+Chain một mắt xích, cả hai Pass & Resolve mắt xích đó, đóng cửa sổ phản hồi\\
+Chain nhiều mắt xích & Resolve ngược từ mắt xích cuối; mỗi mắt xích xét phủ nhận trước khi áp dụng\\
+Mắt xích có Spell Speed thấp hơn mức tối thiểu & Bị từ chối; lệnh tương ứng không được sinh ở ALG-02\\
+Card nguồn rời sân hoặc rời rồi quay lại & Effect cần card ngửa tại chỗ cũ không áp dụng; target đã rời sân bị bỏ qua\\
+Effect bị vô hiệu lúc resolve & Card vẫn được dọn vào Graveyard, nội dung effect không áp dụng\\
+Script hỏi người chơi giữa lúc resolve & Mắt xích tạm dừng, resolve tiếp sau khi có câu trả lời\\
+Nhiều Trigger cùng thời điểm & Xếp theo bốn nhóm của SEGOC\\
+LP về 0 khi đang resolve & \texttt{Win\allowbreak{}Condition\allowbreak{}Checker} kiểm sau mỗi mắt xích và sau khi hết chain, duel kết thúc (INV-04)\\
+\bottomrule
+\end{tabular}
+\caption{Ca biên của dựng và resolve chain}\label{tab:c2-alg03-bien}
+\end{table}
+
+\textbf{Nơi dùng:} UC-07 kích hoạt/dựng chain; UC-08 resolve chain.
+
+%------------------------------------------------------------------
+\FloatBarrier
+\subsubsection{Đánh giá và chọn nước đi của AI}\label{sec:c2-alg04}
+
+\textbf{Mục đích:} Chọn một lệnh hợp lệ theo chiến lược AI.
+
+\begin{table}[H]
+\centering\small
+
+\begin{tabular}{@{}L{3.0cm}L{4.2cm}L{7.6cm}@{}}
+\toprule
+\textbf{Tên} & \textbf{Kiểu} & \textbf{Ý nghĩa}\\
+\midrule
+\texttt{request} & \texttt{Decision\allowbreak{}Request} & Người quyết định, các lệnh hợp lệ và bộ mô phỏng của duel\\
+Trọng số đánh giá & \texttt{Evaluation\allowbreak{}Weights} & Trọng số LP, sức mạnh Monster, số card, kế hoạch thắng; đọc từ cấu hình\\
+Kết quả & \texttt{IDuelCommand} & Lệnh được chọn, thuộc danh sách của \texttt{request}\\
+\bottomrule
+\end{tabular}
+\caption{Đầu vào và đầu ra của chọn nước đi AI}\label{tab:c2-alg04-io}
+\end{table}
+
+\textbf{Xử lý:} Ba chiến lược khác cách duyệt ứng viên; Medium và Hard dùng chung \texttt{Board\allowbreak{}Evaluator} (Hình~\ref{fig:c2-alg04-activity}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.96\textwidth,height=.60\textheight,keepaspectratio]{images/diagrams/c2-alg04-activity}
+  \caption{Activity Diagram của chọn nước đi AI}\label{fig:c2-alg04-activity}
+\end{figure}
+
+\textbf{Quy tắc quyết định:}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Mô phỏng trên bản sao:} Mức Vừa và mức Khó gọi \texttt{IDuel\allowbreak{}Simulator.\allowbreak{}Fork} để thử từng lệnh trên một bản sao rồi cho ván trôi tới hết lượt; duel thật không bị ảnh hưởng.
+  \item \textbf{Chấm bàn đấu:} Theo chênh lệch LP, sức mạnh Monster, số card, tiến độ Exodia/kế hoạch deck và nguy cơ hết bài. LP trên ngưỡng có hệ số giảm; ván kết thúc nhận điểm thắng/thua/hòa cố định.
+  \item \textbf{Điều chỉnh:} Cộng thiên vị theo loại lệnh và các \texttt{IAction\allowbreak{}Heuristic} về Set Spell, triệu hồi, thứ tự tấn công và gợi ý card.
+  \item \textbf{Gộp lệnh trùng ý nghĩa:} Các lệnh chỉ khác nhau ở ô đặt Monster được gộp thành một ứng viên để giảm số nhánh.
+\end{itemize}
+
+\textbf{Độ phức tạp:} Gọi n là số card trên bàn, A là số lệnh hợp lệ, F là chi phí một lần fork cùng chạy ván trôi tới hết lượt. \texttt{Board\allowbreak{}Evaluator.\allowbreak{}Evaluate} tốn O(n). Mức Dễ tốn O(A) và không fork. Mức Vừa tốn O(A·(F + n)), chưa tính hằng số của nhánh câu hỏi (tối đa 6 lựa chọn, sâu 2 mức). Mức Khó tốn O(N·(F + n)) với N là số lần fork.
+
+N xấp xỉ ngân sách 400 nút cộng một sai số cỡ A, vì khi mở rộng một nút, mọi ứng viên của nút đó đều được fork mà không kiểm tra lại ngân sách; hạn 1 s chỉ chặn thêm. Bộ nhớ tỉ lệ số bản mô phỏng đang giữ, cỡ K·d với K = 5 là độ rộng beam và d = 3 là độ sâu. Chi phí F tăng theo độ dài ván khi duel có script, vì bản sao phải dựng lại từ lịch sử lệnh.
+
+\begin{table}[H]
+\centering\small
+
+\begin{tabular}{@{}L{5.4cm}L{9.4cm}@{}}
+\toprule
+\textbf{Ca biên} & \textbf{Cách xử lý}\\
+\midrule
+Hết hạn 1 s & Không fork thêm; các nhánh còn lại chấm tĩnh và trả nước tốt nhất đã thấy\\
+Hết ngân sách 400 nút (mức Khó) & Không đi sâu thêm; nút hiện tại được chấm ở mốc hết lượt\\
+Câu hỏi bắt buộc của script trong mô phỏng & Mức Vừa thử tối đa 6 lựa chọn, sâu 2 mức; quá giới hạn thì chọn lựa chọn đầu\\
+Thua trong lượt thử của đối thủ & Điểm của bàn trước lượt thử bị trừ nửa điểm thắng, thay vì nhận điểm thua, vì đó là dự đoán\\
+Duel đã có kết quả trong nhánh & Điểm cố định: thắng, thua hoặc hòa\\
+Lệnh đầu hàng & Bị loại khỏi ứng viên ở mức Dễ và mức Khó; bị trừ một lượng bằng điểm thắng ở mức Vừa\\
+Vừa chọn một card ở câu hỏi chọn-bỏ chọn & \texttt{AIController} không cho chọn lại đúng card đó trừ khi là lựa chọn duy nhất\\
+\bottomrule
+\end{tabular}
+\caption{Ca biên của chọn nước đi AI}\label{tab:c2-alg04-bien}
+\end{table}
+
+Ở mức Khó, hạn 1 s được kiểm tra giữa các lần fork; ở mức Vừa, hạn này điều khiển việc thử các câu trả lời nối tiếp.
+
+\textbf{Nơi dùng:} AI nhận lệnh từ ALG-02 và trả lựa chọn cho \texttt{Submit} trong đấu với AI hoặc xem AI đấu AI.
+
+%------------------------------------------------------------------
+\FloatBarrier
+\subsubsection{Ba mức AI}\label{sec:c2-ai3muc}
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{2.6cm}L{3.1cm}L{3.5cm}L{2.7cm}L{3.2cm}@{}}
+
+\toprule
+\textbf{Mức} & \textbf{Cách sinh ứng viên} & \textbf{Cách đánh giá} & \textbf{Cách chọn} & \textbf{Giới hạn tính toán}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mức} & \textbf{Cách sinh ứng viên} & \textbf{Cách đánh giá} & \textbf{Cách chọn} & \textbf{Giới hạn tính toán}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{So sánh ba mức AI}\phantomsection\label{tab:c2-ai3muc}\\
+\endlastfoot
+Dễ (\texttt{Random\-Filtered\-Strategy}) & Mọi lệnh hợp lệ, bỏ đầu hàng và tấn công tự sát & Không đánh giá & Ngẫu nhiên, bộ số ngẫu nhiên có seed & Không mô phỏng, không fork\\
+Vừa (\texttt{Greedy\-Utility\-Strategy}) & Lệnh hợp lệ sau khi gộp lệnh chỉ khác ô đặt & Fork, áp lệnh, ván trôi hết lượt; \texttt{Board\allowbreak{}Evaluator} và luật kinh nghiệm & Điểm cao nhất; hòa thì giữ lệnh đầu & Hạn 1 s; 6 lựa chọn mỗi câu, sâu 2 mức\\
+Khó (\texttt{Lookahead\-Strategy}) & Như mức Vừa; lượt đối thủ bỏ lệnh dùng card ẩn & Minimax trên nút lá sau khi ván trôi hết lượt (xem ghi chú) & Nhỏ nhất khi AI tấn công hoặc chain đang mở; ngược lại lớn nhất & Sâu 3, beam 5, 400 nút, hạn 1 s\\
+\end{longtable}
+\endgroup
+
+Hard chấm nút lá sau cửa sổ phản hồi và lượt đáp của đối thủ bằng Monster đang thấy; lấy điểm nhỏ nhất khi AI tấn công hoặc chain đang mở.
+
+Các giới hạn trong Bảng~\ref{tab:c2-ai3muc} là tham số, không phải thời gian đo. Ba mức được chọn qua \texttt{IAIStrategy} khi dựng \texttt{AIController}.
+
+%------------------------------------------------------------------
+\FloatBarrier
+\subsubsection{Phối hợp các thuật toán trong một lượt}\label{sec:c2-phoihop}
+
+Trước duel, ALG-01 kiểm deck. Trong duel, ALG-02 dựng \texttt{Decision\allowbreak{}Request}; controller chọn lệnh, AI dùng ALG-04 và có thể thử ALG-02/ALG-03 trên bản \texttt{Fork}.
+
+\texttt{Submit} kiểm lệnh rồi thực thi; lệnh kích hoạt đi qua ALG-03, mở phản hồi và lặp đến khi hai bên Pass để resolve.
+
+Người chơi, AI và Replay trả \texttt{IDuelCommand} qua \texttt{IPlayer\allowbreak{}Controller}; Online nhận lệnh qua \texttt{PeerLink} trong phiên host/guest. Mọi nguồn đều vào \texttt{Submit}, không trực tiếp sửa \texttt{DuelState}.
+
+\FloatBarrier
+\end{document}

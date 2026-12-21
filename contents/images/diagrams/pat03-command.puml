@@ -1,0 +1,48 @@
+@startuml pat03-command
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam nodesep 18
+skinparam ranksep 24
+skinparam defaultFontSize 12
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+top to bottom direction
+hide empty members
+interface "IPlayerController" as IPlayerController <<interface>> {
+  +RequestCommandAsync(request : DecisionRequest,\n   cancellationToken : CancellationToken) : Task<IDuelCommand>
+}
+class "DecisionRequest" as DecisionRequest {
+  +LegalActions : IReadOnlyList<IDuelCommand> {readOnly}
+}
+interface "IDuelCommand" as IDuelCommand <<interface>> {
+  +Key : string {readOnly}
+  +Kind : ActionKind {readOnly}
+}
+interface "~IExecutableCommand" as IExecutableCommand <<interface>> {
+  +Execute(context : DuelContext)
+}
+abstract class "~DuelCommandBase" as DuelCommandBase {
+  +Key : string {readOnly}
+  {abstract} +Execute(context : DuelContext)
+}
+class "~NormalSummonCommand" as NormalSummonCommand
+class "~ActivateScriptEffectCommand" as ActivateScriptEffectCommand
+class "~PassPriorityCommand" as PassPriorityCommand
+class "DuelEngine" as DuelEngine {
+  +Submit(command : IDuelCommand) : CommandResult
+}
+class "~DuelContext" as DuelContext
+
+IPlayerController .down.> DecisionRequest
+DecisionRequest "1" o-down- "0..*" IDuelCommand
+IExecutableCommand -up-|> IDuelCommand
+DuelCommandBase .up.|> IExecutableCommand
+NormalSummonCommand -up-|> DuelCommandBase
+ActivateScriptEffectCommand -up-|> DuelCommandBase
+PassPriorityCommand -up-|> DuelCommandBase
+DuelEngine "1" --> "0..*" IExecutableCommand
+DuelEngine "1" *-- "1" DuelContext
+DuelCommandBase .right.> DuelContext
+@enduml

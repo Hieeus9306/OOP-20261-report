@@ -1,0 +1,25 @@
+{
+  "pages": 132,
+  "pdf_sha256": "ddc407e2e20259d252d57fd5592791be9a057a7fd95516b1bf5e4beb7d913474",
+  "criteria_regraded": 20,
+  "before_raw_score": 6.375,
+  "after_raw_score": 7.875,
+  "grade_counts": {
+    "B": 11,
+    "C": 3,
+    "A": 6
+  },
+  "evidence_cells_unchanged": true,
+  "grading_scope": "Provisional group self-assessment before gates/individual multipliers; no unperformed live check or test result marked PASS.",
+  "rationale": "agent-work/reviews/checklist-regrading.md",
+  "rubric_cells": "agent-work/reviews/rubric-source.json",
+  "checklist_printed_pages": [
+    2,
+    3
+  ],
+  "additional_artifact": {
+    "path": "../Slides/HUST-Beamer-Theme (1)/test_deck.pdf",
+    "pages": 53,
+    "verified": "Opened PDF and verified project title, group 76 and both member names; not a claim that every slide is synchronized with the final report."
+  }
+}

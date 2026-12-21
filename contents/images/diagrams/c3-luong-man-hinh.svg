@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1155" viewBox="0 0 900 1155">
+<rect width="900" height="1155" fill="white"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 5 L1 9" fill="none" stroke="#222" stroke-width="1.7"/></marker></defs>
+<text x="24" y="26" text-anchor="start" font-family="Arial" font-size="22" font-weight="bold" fill="#111">a) Vào trận</text>
+<g data-view="entry" data-state="MainMenu"><rect x="370" y="70" width="160" height="44" rx="10" fill="white" stroke="#222" stroke-width="1.6"/>
+<text x="450.0" y="99" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">MainMenu</text>
+</g>
+<g data-view="entry" data-state="NewDuel"><rect x="100" y="205" width="160" height="44" rx="10" fill="white" stroke="#222" stroke-width="1.6"/>
+<text x="180.0" y="234" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">NewDuel</text>
+</g>
+<g data-view="entry" data-state="Online"><rect x="640" y="205" width="160" height="44" rx="10" fill="white" stroke="#222" stroke-width="1.6"/>
+<text x="720.0" y="234" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Online</text>
+</g>
+<g data-view="entry" data-state="Duel"><rect x="370" y="330" width="160" height="44" rx="10" fill="white" stroke="#222" stroke-width="1.6"/>
+<text x="450.0" y="359" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Duel</text>
+</g>
+<circle cx="450" cy="42" r="6" fill="#222"/>
+<path data-view="entry" data-from="[*]" data-to="MainMenu" d="M450,48 L450,70" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path data-view="entry" data-from="MainMenu" data-to="NewDuel" d="M390,114 L390,165 L200,165 L200,205" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="210" y="129" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Play vs AI,</text>
+<text x="210" y="155" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Watch AI Duel</text>
+<path data-view="entry" data-from="NewDuel" data-to="MainMenu" d="M120,205 L120,185 L55,185 L55,92 L370,92" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="195" y="78" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Quay lại</text>
+<path data-view="entry" data-from="MainMenu" data-to="Online" d="M510,114 L510,165 L700,165 L700,205" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="700" y="148" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Play Online</text>
+<path data-view="entry" data-from="Online" data-to="MainMenu" d="M780,205 L780,185 L845,185 L845,92 L530,92" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="705" y="78" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Quay lại</text>
+<path data-view="entry" data-from="NewDuel" data-to="Duel" d="M180,249 L180,290 L410,290 L410,330" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="240" y="280" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Start</text>
+<path data-view="entry" data-from="Online" data-to="Duel" d="M720,249 L720,290 L490,290 L490,330" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="600" y="280" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Ghép cặp xong</text>
+<path data-view="entry" data-from="MainMenu" data-to="Duel" d="M450,114 L450,330" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="468" y="216" text-anchor="start" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Continue,</text>
+<text x="468" y="242" text-anchor="start" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Replay gần nhất</text>
+<path d="M24 406 H876" stroke="#bbb" stroke-width="1"/>
+<text x="24" y="444" text-anchor="start" font-family="Arial" font-size="22" font-weight="bold" fill="#111">b) Trong và sau trận đấu</text>
+<g data-view="match" data-state="Duel"><rect x="180" y="490" width="150" height="44" rx="10" fill="white" stroke="#222" stroke-width="1.6"/>
+<text x="255.0" y="519" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Duel</text>
+</g>
+<g data-view="match" data-state="Pause"><rect x="570" y="490" width="150" height="44" rx="10" fill="white" stroke="#222" stroke-width="1.6"/>
+<text x="645.0" y="519" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Pause</text>
+</g>
+<g data-view="match" data-state="Result"><rect x="180" y="660" width="150" height="44" rx="10" fill="white" stroke="#222" stroke-width="1.6"/>
+<text x="255.0" y="689" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Result</text>
+</g>
+<g data-view="match" data-state="Replay"><rect x="570" y="660" width="150" height="44" rx="10" fill="white" stroke="#222" stroke-width="1.6"/>
+<text x="645.0" y="689" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Replay</text>
+</g>
+<g data-view="match" data-state="MainMenu"><rect x="375" y="805" width="150" height="44" rx="10" fill="white" stroke="#222" stroke-width="1.6"/>
+<text x="450.0" y="834" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">MainMenu</text>
+</g>
+<path data-view="match" data-from="Duel" data-to="Pause" d="M330,502 L570,502" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="450" y="490" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Tạm dừng</text>
+<path data-view="match" data-from="Pause" data-to="Duel" d="M570,524 L330,524" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="450" y="556" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Tiếp tục</text>
+<path data-view="match" data-from="Duel" data-to="Result" d="M210,534 L210,660" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="195" y="614" text-anchor="end" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Ván kết thúc</text>
+<path data-view="match" data-from="Result" data-to="Duel" d="M300,660 L300,534" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="315" y="614" text-anchor="start" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Tái đấu</text>
+<path data-view="match" data-from="Result" data-to="Replay" d="M330,682 L570,682" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="450" y="670" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Xem lại</text>
+<path data-view="match" data-from="Pause" data-to="MainMenu" d="M720,512 L830,512 L830,827 L525,827" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="812" y="777" text-anchor="end" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Về menu</text>
+<path data-view="match" data-from="Result" data-to="MainMenu" d="M255,704 L255,827 L375,827" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="239" y="777" text-anchor="end" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Về menu</text>
+<path data-view="match" data-from="Replay" data-to="MainMenu" d="M645,704 L645,760 L450,760 L450,805" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="550" y="748" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Về menu</text>
+<path d="M24 878 H876" stroke="#bbb" stroke-width="1"/>
+<text x="24" y="916" text-anchor="start" font-family="Arial" font-size="22" font-weight="bold" fill="#111">c) Các màn hình phụ</text>
+<g data-view="aux" data-state="MainMenu"><rect x="375" y="960" width="150" height="44" rx="10" fill="white" stroke="#222" stroke-width="1.6"/>
+<text x="450.0" y="989" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">MainMenu</text>
+</g>
+<g data-view="aux" data-state="DeckBuilder"><rect x="100" y="1080" width="160" height="44" rx="10" fill="white" stroke="#222" stroke-width="1.6"/>
+<text x="180.0" y="1109" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">DeckBuilder</text>
+</g>
+<g data-view="aux" data-state="Statistics"><rect x="370" y="1080" width="160" height="44" rx="10" fill="white" stroke="#222" stroke-width="1.6"/>
+<text x="450.0" y="1109" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Statistics</text>
+</g>
+<g data-view="aux" data-state="Settings"><rect x="640" y="1080" width="160" height="44" rx="10" fill="white" stroke="#222" stroke-width="1.6"/>
+<text x="720.0" y="1109" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Settings</text>
+</g>
+<path data-view="aux" data-from="MainMenu" data-to="DeckBuilder" d="M390,1004 L390,1035 L200,1035 L200,1080" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="210" y="1025" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Deck Builder</text>
+<path data-view="aux" data-from="DeckBuilder" data-to="MainMenu" d="M120,1080 L120,1055 L55,1055 L55,982 L375,982" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="195" y="970" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Quay lại</text>
+<path data-view="aux" data-from="MainMenu" data-to="Statistics" d="M435,1004 L435,1080" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path data-view="aux" data-from="Statistics" data-to="MainMenu" d="M465,1080 L465,1004" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="484" y="1064" text-anchor="start" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Quay lại</text>
+<path data-view="aux" data-from="MainMenu" data-to="Settings" d="M510,1004 L510,1035 L700,1035 L700,1080" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path data-view="aux" data-from="Settings" data-to="MainMenu" d="M780,1080 L780,1055 L845,1055 L845,982 L525,982" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="705" y="970" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#111">Quay lại</text>
+</svg>

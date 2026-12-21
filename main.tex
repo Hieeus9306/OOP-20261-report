@@ -1,0 +1,152 @@
+% !TeX root = main.tex
+\documentclass[12pt]{article}
+\usepackage[left=2cm, right=2cm]{geometry}
+\usepackage{Layers}
+\usepackage[utf8]{vietnam}
+\usepackage{microtype}
+\usepackage{blindtext}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{amssymb,amsmath}
+\usepackage{xcolor}
+\usepackage{afterpage}
+\usepackage{placeins}
+\usepackage{array}
+% Left-aligned wrapping columns prevent stretched word spaces in narrow cells.
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{longtable}
+% Captions use the full text width; table titles are placed below their data.
+\usepackage{caption}
+\captionsetup{width=\textwidth,justification=justified,singlelinecheck=true}
+\captionsetup[table]{position=bottom}
+\captionsetup[longtable]{position=bottom,width=\textwidth}
+\setlength{\LTcapwidth}{\textwidth}
+\usepackage{indentfirst}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{subfiles}
+% Load the typewriter font before subfiles adds Vietnamese directory names
+% to the font lookup path.
+\AtBeginDocument{\begingroup\ttfamily\endgroup}
+\usepackage{tikz}
+\usetikzlibrary{shadows, positioning, patterns, arrows.meta, shapes.misc}
+\usepackage{enumitem}
+\setlength{\parindent}{0.5cm}
+%---------------
+\pgfdeclareimage[height=0.065\paperheight]{fami}{\subfix{assets/fami.png}}
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{
+	language=python,
+	aboveskip=3mm,
+	belowskip=3mm,
+	showstringspaces=false,
+	columns=flexible,
+	basicstyle={\small\ttfamily},
+	numbers=none,
+	numberstyle=\tiny\color{gray},
+	keywordstyle=\color{blue},
+	commentstyle=\color{dkgreen},
+	stringstyle=\color{mauve},
+	breaklines=true,
+	breakatwhitespace=true,
+	tabsize=3
+}
+\setlength{\parindent}{0pt}
+\definecolor{FamiBlue}{RGB}{2,105,171}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\lhead{Goat Duel Simulator}
+\rhead{Nhóm 76}
+\rfoot{Trang \thepage}
+\cfoot{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+
+\fancypagestyle{plain}{
+	\fancyhf{} % Xóa hết header và footer mặc định của plain
+	\fancyfoot[R]{Trang \thepage} % Giữ lại footer bên phải
+	\renewcommand{\headrulewidth}{0pt} % Tắt đường kẻ ngang ở header
+	\renewcommand{\footrulewidth}{0.4pt} % Giữ đường kẻ ngang ở footer (nếu muốn)
+}
+
+\input{report-headings.tex}
+
+\title{LẬP TRÌNH HƯỚNG ĐỐI TƯỢNG}
+\subtitle{GAME ĐẤU BÀI YU-GI-OH! GOAT FORMAT \\[6pt] GOAT DUEL SIMULATOR}
+
+\info{\begin{tabular}{lll}
+		\textbf{Mã lớp:}     & 174374         &           \\
+		\textbf{Nhóm :}      & 76             &           \\
+		\textbf{Thành viên:} & Đỗ Trung Hiếu  & 202418899 \\
+		                     & Tống Mạnh Hùng & 202418907
+	\end{tabular}}
+\usecolor{SamiBlue}
+\flogo[width=0.45\textwidth]{assets/logotile.png}
+
+
+\begin{document}
+	\maketitlepage
+	\begin{tikzpicture}[overlay, remember picture, shift=(current page.north west), x={(current page.north east)}, y={(current page.south west)}]
+		\node at (current page.north east)[below right, xshift = -0.4785*0.8\paperwidth, yshift = -0.16\paperheight, align = left, color=FamiBlue, font=\sffamily, scale=1.15*0.8]{\large \textbf{KHOA TOÁN - TIN}\\[1pt]Faculty of Mathematics and Informatics};
+		\node[xshift=-0.52*0.8\paperwidth, yshift=-0.18\paperheight,scale=0.8] at (current page.north east) {\pgfuseimage{fami}};
+	\end{tikzpicture}
+	\thispagestyle{empty}
+	\newpage
+	\setcounter{page}{1}
+	\subfile{contents/abstract.tex}
+	\subfile{contents/checklist}
+	\subfile{contents/phancong}
+	\newpage
+	\thispagestyle{empty}
+	\setcounter{tocdepth}{2}
+	\tableofcontents
+	\clearpage\listoffigures
+	\clearpage\listoftables
+
+	\newpage
+	\thispagestyle{plain}
+	\subfile{contents/chuong1}
+	\subfile{contents/chuong2a}
+	\subfile{contents/chuong2b}
+	\subfile{contents/chuong3a}
+	\subfile{contents/chuong3b}
+	\subfile{contents/chuong3c}
+	\subfile{contents/chuong4a}
+	\subfile{contents/chuong4b}
+	\subfile{contents/chuong4c}
+	\subfile{contents/chuong5a}
+	\subfile{contents/chuong5b}
+	% \newpage
+	% \thispagestyle{plain}
+	% \subfile{contents/Phần 1}
+	% \newpage
+	% \thispagestyle{plain}
+	% \subfile{contents/phần 2}
+	% \newpage
+	% \thispagestyle{plain}
+	% \subfile{contents/Phần 3}
+	% \newpage
+	% \thispagestyle{plain}
+	% \subfile{contents/Phần 4}
+	% \newpage
+	% \thispagestyle{plain}
+	% \subfile{contents/phần 5}
+	% \newpage
+	% \thispagestyle{plain}
+	% \subfile{contents/phần 6}
+	\newpage
+	\thispagestyle{plain}
+	\subfile{contents/sumary.tex}
+	\subfile{contents/phuluc-a}
+	\subfile{contents/phuluc-b}
+	\newpage
+	\thispagestyle{plain}
+	\subfile{contents/reference}
+
+\end{document}

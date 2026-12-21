@@ -1,0 +1,40 @@
+@startuml pat06-adapter
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam nodesep 18
+skinparam ranksep 24
+skinparam defaultFontSize 12
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+top to bottom direction
+hide empty members
+class "ScriptRuntime" as ScriptRuntime
+interface "IScriptDuelPort" as IScriptDuelPort <<interface>> {
+  +Win(winner : PlayerId?, reason : int)
+  +CheckLifePoints()
+}
+class "~ScriptDuelPort" as ScriptDuelPort {
+  +State : IDuelStateView {readOnly}
+}
+class "~DuelContext" as DuelContext
+class "PeerLink" as PeerLink
+interface "ITransport" as ITransport <<interface>> {
+  +SendAsync(message : string,\n   cancellationToken : CancellationToken) : Task
+  +ReceiveAsync(cancellationToken : CancellationToken)\n   : Task<string>
+}
+class "TcpTransport" as TcpTransport {
+  +SendAsync(message : string,\n   cancellationToken : CancellationToken) : Task
+  +ReceiveAsync(cancellationToken : CancellationToken)\n   : Task<string>
+}
+class "TcpClient" as TcpClient
+
+ScriptRuntime "1" -down-> "1" IScriptDuelPort
+ScriptDuelPort .up.|> IScriptDuelPort
+ScriptDuelPort "1" -down-> "1" DuelContext
+PeerLink "1" -down-> "1" ITransport
+TcpTransport .up.|> ITransport
+TcpTransport "1" -down-> "1" TcpClient
+ScriptRuntime -[hidden]right- PeerLink
+@enduml

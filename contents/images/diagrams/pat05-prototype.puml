@@ -1,0 +1,39 @@
+@startuml pat05-prototype
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam nodesep 18
+skinparam ranksep 24
+skinparam defaultFontSize 12
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+top to bottom direction
+hide empty members
+interface "IDuelSimulator" as IDuelSimulator <<interface>> {
+  +Fork() : IDuelSimulator
+}
+class "DuelEngine" as DuelEngine {
+  +Fork() : DuelEngine
+}
+class "~DuelContext" as DuelContext {
+  +Clone() : DuelContext
+}
+class "DuelState" as DuelState {
+  +Clone() : DuelState
+}
+class "Chain" as Chain {
+  +Clone() : Chain
+}
+class "DecisionRequest" as DecisionRequest
+class "GreedyUtilityStrategy" as GreedyUtilityStrategy
+class "LookaheadStrategy" as LookaheadStrategy
+
+DuelEngine .up.|> IDuelSimulator
+DuelEngine "1" *-down- "1" DuelContext
+DuelContext "1" -down-> "1" DuelState
+DuelState "1" *-down- "1" Chain
+DecisionRequest "1" -up-> "1" IDuelSimulator
+GreedyUtilityStrategy .up.> IDuelSimulator
+LookaheadStrategy .up.> IDuelSimulator
+@enduml

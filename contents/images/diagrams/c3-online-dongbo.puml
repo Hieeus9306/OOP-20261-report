@@ -1,0 +1,62 @@
+@startuml c3-online-dongbo
+!theme plain
+skinparam monochrome true
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 12
+skinparam sequenceMessageAlign center
+hide footbox
+participant ": OnlineGuestSession" as G
+participant ": PeerLink" as PL
+participant ": OnlineHostSession" as H
+participant ": LockstepSequencer" as LS
+participant ": IDuelEngine" as HE
+G -> PL : SendAsync(command(Seq, Key))
+PL -> H : command(Seq, Key)
+activate H
+H -> LS : IsStale(Seq)
+LS --> H : bool
+alt Seq cũ hoặc Key không hợp lệ
+  H -> PL : SendAsync(reject)
+  PL -> G : reject (hỏi lại người chơi)
+else hợp lệ
+  H -> HE : Submit(command)
+  HE --> H : CommandResult
+  alt engine từ chối command
+    H -> PL : SendAsync(reject)
+    PL -> G : reject (hỏi lại người chơi)
+  else engine chấp nhận
+    H -> LS : Next()
+    LS --> H : seq
+    H -> HE : ComputeHash()
+    HE --> H : hash
+    H -> PL : SendAsync(sequenced(seq, key, hash))
+    PL -> G : sequenced(seq, key, hash)
+    activate G
+    alt Seq <= lastSeq
+      G -> G : bỏ qua message lặp
+    else Seq lệch hoặc Key không có
+      G -> G : ném DesyncException
+    else hợp lệ
+      G -> G : Submit(command) trên engine cục bộ
+      alt engine cục bộ từ chối
+        G -> G : ném DesyncException
+      else chấp nhận
+        G -> G : ComputeHash()
+        alt hash khác hash của host
+          G -> G : ném DesyncException
+        else hash khớp
+          G -> G : lastSeq = Seq
+        end
+      end
+    end
+    deactivate G
+  end
+end
+deactivate H
+alt mất kết nối, quá 15 s hoặc rời phòng
+  PL -> G : PeerLinkEnd
+  PL -> H : PeerLinkEnd
+end
+@enduml

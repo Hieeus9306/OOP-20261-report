@@ -1,0 +1,29 @@
+# cmd: dotnet D:/Users/hieudt/Temp/claude/s/191218753678/scratchpad/gds-wt-balance/src/GoatDuel.Console/bin/Release/net10.0/GoatDuel.Console.dll --data D:/StudyMaterials/OOP/FinalTermProject/Goat-Duel-Simulator/data --user D:/Users/hieudt/Temp/claude/s/191218753678/scratchpad/user_q2 --deck1 goat_beatdown --deck2 goat_control --ai1 easy --ai2 medium --duels 8 --seed 2000 --max-commands 20000
+# start: 2026-12-17T22:51:59
+[   85.094s] Data: D:/StudyMaterials/OOP/FinalTermProject/Goat-Duel-Simulator/data
+[   85.162s] User: D:/Users/hieudt/Temp/claude/s/191218753678/scratchpad/user_q2
+[   85.162s] [1/8] seed=2000 Goat Beatdown (Easy) vs Goat Control (Medium)
+[  173.993s]   commands=99 hash=6450f5658b8d3186
+[  173.999s]   winner=P2 reason=LifePointsZero turn=12
+[  173.999s] [2/8] seed=2001 Goat Beatdown (Easy) vs Goat Control (Medium)
+[  225.384s]   commands=92 hash=357f5972416e4be0
+[  225.389s]   winner=P2 reason=LifePointsZero turn=8
+[  225.389s] [3/8] seed=2002 Goat Beatdown (Easy) vs Goat Control (Medium)
+[  325.264s]   commands=111 hash=fca5b2c90a978485
+[  325.278s]   winner=P2 reason=LifePointsZero turn=12
+[  325.278s] [4/8] seed=2003 Goat Beatdown (Easy) vs Goat Control (Medium)
+[  407.323s]   commands=105 hash=9494f3dabdfc8446
+[  407.329s]   winner=P2 reason=LifePointsZero turn=8
+[  407.329s] [5/8] seed=2004 Goat Beatdown (Easy) vs Goat Control (Medium)
+[  465.205s]   commands=100 hash=f659e14ea1386c00
+[  465.210s]   winner=P2 reason=LifePointsZero turn=8
+[  465.211s] [6/8] seed=2005 Goat Beatdown (Easy) vs Goat Control (Medium)
+[  515.960s]   commands=120 hash=8e14393dfdefbe99
+[  515.964s]   winner=P2 reason=LifePointsZero turn=14
+[  515.964s] [7/8] seed=2006 Goat Beatdown (Easy) vs Goat Control (Medium)
+[  567.151s]   commands=117 hash=b6b159a920427964
+[  567.153s]   winner=P2 reason=LifePointsZero turn=10
+[  567.154s] [8/8] seed=2007 Goat Beatdown (Easy) vs Goat Control (Medium)
+[  581.625s]   commands=61 hash=cb037f33f7d8a51d
+[  581.630s]   winner=P2 reason=LifePointsZero turn=6
+[  581.630s] Summary: 8 duel(s), 8 completed, 0 failed

@@ -1,0 +1,26 @@
+{
+  "commit": "069c194367cf7987452ba9bc16651e290fe52af7",
+  "checked_at": "2026-12-18T23:29:55.204767+07:00",
+  "performer": "assistant",
+  "same_saved_file": true,
+  "before_state_hash": "9ff9a992b3e80f5d",
+  "after_state_hash": "9ff9a992b3e80f5d",
+  "commands_before": [
+    "P1:summon:19::slot0",
+    "P2:pass",
+    "P2:pass"
+  ],
+  "visible_before_after": {
+    "turn": 1,
+    "phase": "Main 1",
+    "lp": [
+      8000,
+      8000
+    ],
+    "player_hand": 5,
+    "player_main_deck": 35,
+    "opponent_main_deck": 36,
+    "monster": "Sangan, first Monster Zone"
+  },
+  "limits": "UI-visible comparison and saved-file equality only; not an independent engine snapshot comparison. A new process was opened, the old process was closed, then Continue was used."
+}

@@ -1,0 +1,34 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GoatDuel.Domain -> D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\src\GoatDuel.Domain\bin\Debug\net10.0\GoatDuel.Domain.dll
+  GoatDuel.AI -> D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\src\GoatDuel.AI\bin\Debug\net10.0\GoatDuel.AI.dll
+  GoatDuel.Scripting -> D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\src\GoatDuel.Scripting\bin\Debug\net10.0\GoatDuel.Scripting.dll
+  GoatDuel.Infrastructure -> D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\src\GoatDuel.Infrastructure\bin\Debug\net10.0\GoatDuel.Infrastructure.dll
+  GoatDuel.Cards -> D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\src\GoatDuel.Cards\bin\Debug\net10.0\GoatDuel.Cards.dll
+  GoatDuel.Online -> D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\src\GoatDuel.Online\bin\Debug\net10.0\GoatDuel.Online.dll
+  GoatDuel.Duel -> D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\src\GoatDuel.Duel\bin\Debug\net10.0\GoatDuel.Duel.dll
+  GoatDuel.Composition -> D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\src\GoatDuel.Composition\bin\Debug\net10.0\GoatDuel.Composition.dll
+  GoatDuel.Tests -> D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\tests\GoatDuel.Tests\bin\Debug\net10.0\GoatDuel.Tests.dll
+Test run for D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\tests\GoatDuel.Tests\bin\Debug\net10.0\GoatDuel.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:01.50]     GoatDuel.Tests.TV1.ChainTests.Chain_PopLast_ReturnsLastLinkAndRemovesIt [FAIL]
+  Failed GoatDuel.Tests.TV1.ChainTests.Chain_PopLast_ReturnsLastLinkAndRemovesIt [247 ms]
+  Error Message:
+   Expected popped.Source to be GoatDuel.Domain.Duel.InstanceId
+{
+    Value = 1
+}, but found GoatDuel.Domain.Duel.InstanceId
+{
+    Value = 0
+}.
+  Stack Trace:
+     at FluentAssertions.Execution.XUnit2TestFramework.Throw(String message)
+   at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+   at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)
+   at FluentAssertions.Primitives.ObjectAssertions`2.Be(TSubject expected, String because, Object[] becauseArgs)
+   at GoatDuel.Tests.TV1.ChainTests.Chain_PopLast_ReturnsLastLinkAndRemovesIt() in D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\tests\GoatDuel.Tests\TV1\TV1_Domain_Tests.cs:line 233
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)

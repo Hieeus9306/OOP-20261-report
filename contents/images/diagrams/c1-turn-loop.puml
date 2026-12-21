@@ -1,0 +1,17 @@
+@startuml
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+start
+repeat
+  :Input: nhận hành động từ người chơi,
+  AI, đối thủ qua mạng hoặc Replay;
+  :Update: kiểm tra luật, dựng và resolve chain,
+  cập nhật trạng thái duel;
+  :Render: hiển thị trạng thái mới;
+repeat while (Duel chưa kết thúc?) is ([có]) not ([không])
+stop
+@enduml

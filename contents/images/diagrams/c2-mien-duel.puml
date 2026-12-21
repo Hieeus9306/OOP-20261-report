@@ -1,0 +1,92 @@
+@startuml
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam nodesep 18
+skinparam ranksep 24
+skinparam defaultFontSize 12
+skinparam style strictuml
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+top to bottom direction
+
+class DuelState <<entity>> {
+  +TurnNumber : int
+  +TurnPlayer : PlayerId
+  +Result : DuelResult?
+  +GetPlayer(id : PlayerId) : Player
+  +GetCard(id : InstanceId) : CardInstance
+  +SetPhase(phase : Phase)
+  +End(result : DuelResult)
+}
+class Player <<entity>> {
+  +Id : PlayerId
+  +NormalSummonUsed : bool
+  +GetZone(type : ZoneType) : Zone
+}
+class CardInstance <<entity>> {
+  +Id : InstanceId
+  +Definition : CardDefinition
+  +Owner : PlayerId
+  +Controller : PlayerId
+  +Zone : ZoneType
+}
+class Chain <<entity>> {
+  +IsEmpty : bool
+  +MinimumNextSpeed : SpellSpeed
+  +PopLast() : ChainLink
+}
+class Zone <<entity>> {
+  +Capacity : int
+  +IsFull : bool
+  +Count : int {Count <= Capacity}
+}
+class LifePoints <<value object>> {
+  +Value : int {Value >= 0}
+}
+class ChainLink <<entity>> {
+  +Number : int
+  +Controller : PlayerId
+  +Speed : SpellSpeed
+}
+enum ZoneType <<enumeration>> {
+  Deck
+  Hand
+  MonsterZone
+  SpellTrapZone
+  Graveyard
+  Banished
+  FieldZone
+  ExtraDeck
+  OutOfPlay
+}
+enum Phase <<enumeration>> {
+  Draw
+  Standby
+  Main1
+  Battle
+  Main2
+  End
+}
+enum SpellSpeed <<enumeration>> {
+  One
+  Two
+  Three
+}
+
+DuelState "1" *-- "2" Player
+DuelState "1" *-- "0..*" CardInstance
+DuelState "1" *-- "1" Chain
+DuelState "1" ----> "1" Phase
+Player "1" *-- "9" Zone
+Player "1" --> "1" LifePoints
+Zone "1" --> "1" ZoneType
+Chain "1" *-- "0..*" ChainLink
+ChainLink "1" --> "1" SpellSpeed
+Player -[hidden]right- CardInstance
+CardInstance -[hidden]right- Chain
+Zone -[hidden]right- LifePoints
+ZoneType -[hidden]right- Phase
+Phase -[hidden]right- SpellSpeed
+@enduml

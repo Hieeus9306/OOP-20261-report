@@ -1,0 +1,48 @@
+@startuml pat02-state
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam nodesep 18
+skinparam ranksep 24
+skinparam defaultFontSize 12
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+top to bottom direction
+hide empty members
+class "~TurnManager" as TurnManager {
+  +Current : IPhaseState {readOnly}
+  +StartDuel()
+  +BeginTurn(player : PlayerId)
+  +EnterPhase(phase : Phase)
+  +CanConductBattle() : bool
+  +TryFinishTurn()
+}
+interface "~IPhaseState" as IPhaseState <<interface>> {
+  +Phase : Phase {readOnly}
+  +AllowsMainActions : bool {readOnly}
+  +AllowsAttacks : bool {readOnly}
+  +OnEnter(ctx : DuelContext)
+  +NextPhases(ctx : DuelContext) : IReadOnlyList<Phase>
+}
+class "~DrawPhaseState" as DrawPhaseState
+class "~StandbyPhaseState" as StandbyPhaseState
+class "~MainPhaseState" as MainPhaseState {
+  +MainPhaseState(phase : Phase)
+}
+class "~BattlePhaseState" as BattlePhaseState
+class "~EndPhaseState" as EndPhaseState
+class "~DuelContext" as DuelContext
+
+TurnManager "1" *-down- "6" IPhaseState
+TurnManager "1" -right-> "1" DuelContext
+DrawPhaseState .up.|> IPhaseState
+StandbyPhaseState .up.|> IPhaseState
+MainPhaseState .up.|> IPhaseState
+BattlePhaseState .up.|> IPhaseState
+EndPhaseState .up.|> IPhaseState
+DrawPhaseState -[hidden]right- StandbyPhaseState
+StandbyPhaseState -[hidden]right- MainPhaseState
+MainPhaseState -[hidden]right- BattlePhaseState
+BattlePhaseState -[hidden]right- EndPhaseState
+@enduml

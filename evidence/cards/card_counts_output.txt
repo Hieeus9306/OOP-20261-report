@@ -1,0 +1,26 @@
+goat_cards.json: version=2 entries(cards)=1703 with_script_field=1320 without=383
+CardIdCoverage.csv: data_rows=1699 distinct_CardId=1699
+  NoOwnEffect: True=345 False=1354
+  ScriptMapped: True=1316 False=383
+  DslEffect: True=52 False=1647
+  ProcedureRequired: True=116 False=1583
+  DuelVerified: True=859 False=840
+  LuaEnabled: True=1166 False=533
+  DeckAdmitted: True=1536 False=163
+  StandardRitual: True=14 False=1685
+  StandardFusion: True=46 False=1653
+  FusionSubstitute: True=8 False=1691
+  Banlist: Forbidden=17, Limited=41, SemiLimited=15, Unlimited=1626
+LuaApiGaps.csv: data_rows(api)=45 distinct_card_ids=39 sum_BlockedCards_col=67
+data/decks: files=64
+  main-deck size min=40 max=42; decks_with_extra=9
+banlist.json: name='Goat Format — TCG 04/2005' forbidden=17 limited=41 semiLimited=15
+effects.json: version=2 effects_cards=53 effect_definitions=54 continuous_cards=9 continuous_definitions=11
+  distinct_operation_ops=30 total_operation_uses=59; distinct_cost_ops=2
+  ops: add_self_to_hand=1, add_targets_to_hand=2, cost:banish_self=1, cost:tribute_self=1, damage_by_attacker_atk=1, damage_opponent=6, destroy_all_monsters=2, destroy_all_spelltraps=1, destroy_attacker=1, destroy_opponent_attackers=1, destroy_opponent_highest_def=1, destroy_opponent_lowest_atk=1, destroy_opponent_monsters=1, destroy_opponent_spelltraps=1, destroy_targets=7, destroy_targets_damage_both=1, discard_hand_both_then_draw=1, discard_random_opponent=1, draw=4, gain_lp=5, gain_lp_opponent=1, halve_atk_targets=1, lose_lp=2, modify_atk_targets=2, negate_attack=2, negate_previous_link=3, negate_previous_link_destroy=1, pay_half_lp=1, return_self_to_hand=1, set_face_down_targets=2, special_summon_targets=3, special_summon_targets_from_hand_or_deck=2
+  continuous distinct abilities=7: atk_bonus_own_race=1, cannot_be_attack_target_if_other_monster=1, cannot_be_special_summoned=5, destroy_after_targeted=1, indestructible_by_battle=1, piercing=1, trap_lock=1
+  effect kind: Activated=40, Quick=1, Trigger=13
+script_overrides: lua_files=82
+  excluded_scripts.json: keys=['version', 'excluded'] excluded=0
+  phase3_scripts.json: keys=['Cards'] Cards=105
+  phase4_scripts.json: keys=['Cards'] Cards=78

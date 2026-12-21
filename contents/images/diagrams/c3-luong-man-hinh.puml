@@ -1,0 +1,70 @@
+' Three views of the same navigation graph; repeated names are identical states.
+' Run agent-work/tools/render_screen_flow.py to compose the report figure.
+@startuml c3-luong-man-hinh-entry
+!theme plain
+skinparam monochrome true
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+hide empty description
+left to right direction
+[*] --> MainMenu
+MainMenu --> NewDuel : Play vs AI,\nWatch AI Duel
+NewDuel --> MainMenu : Quay lại
+MainMenu --> Online : Play Online
+Online --> MainMenu : Quay lại
+NewDuel --> Duel : Start
+Online --> Duel : Ghép cặp xong
+MainMenu --> Duel : Continue, Replay gần nhất
+NewDuel -[hidden]down-> Online
+@enduml
+
+@startuml c3-luong-man-hinh-match
+!theme plain
+skinparam monochrome true
+skinparam linetype polyline
+skinparam nodesep 55
+skinparam ranksep 60
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam style strictuml
+hide empty description
+state Duel
+state Pause
+state Result
+state Replay
+state MainMenu
+Duel -right-> Pause : Tạm dừng
+Pause -left-> Duel : Tiếp tục
+Duel -down-> Result : Ván kết thúc
+Result -up-> Duel : Tái đấu
+Result -right-> Replay : Xem lại
+Pause -down-> MainMenu : Về menu
+Result -down-> MainMenu : Về menu
+Replay -down-> MainMenu : Về menu
+@enduml
+
+@startuml c3-luong-man-hinh-aux
+!theme plain
+skinparam monochrome true
+skinparam linetype polyline
+skinparam nodesep 35
+skinparam ranksep 45
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam style strictuml
+hide empty description
+MainMenu -down-> DeckBuilder : Deck Builder
+DeckBuilder -up-> MainMenu : Quay lại
+MainMenu -down-> Statistics
+Statistics -up-> MainMenu : Quay lại
+MainMenu -down-> Settings
+Settings -up-> MainMenu : Quay lại
+DeckBuilder -[hidden]right-> Statistics
+Statistics -[hidden]right-> Settings
+@enduml

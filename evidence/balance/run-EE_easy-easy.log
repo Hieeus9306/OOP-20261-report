@@ -1,0 +1,95 @@
+# cmd: dotnet D:/Users/hieudt/Temp/claude/s/191218753678/scratchpad/gds-wt-balance/src/GoatDuel.Console/bin/Release/net10.0/GoatDuel.Console.dll --data D:/StudyMaterials/OOP/FinalTermProject/Goat-Duel-Simulator/data --user D:/Users/hieudt/Temp/claude/s/191218753678/scratchpad/user_q1 --deck1 goat_beatdown --deck2 goat_control --ai1 easy --ai2 easy --duels 30 --seed 2000 --max-commands 20000
+# start: 2026-12-17T23:18:34
+[   54.716s] Data: D:/StudyMaterials/OOP/FinalTermProject/Goat-Duel-Simulator/data
+[   54.716s] User: D:/Users/hieudt/Temp/claude/s/191218753678/scratchpad/user_q1
+[   54.734s] [1/30] seed=2000 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   56.112s]   commands=415 hash=5d2353847daa6236
+[   56.115s]   winner=P2 reason=DeckOut turn=63
+[   56.115s] [2/30] seed=2001 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   56.614s]   commands=437 hash=3b32c306c982c77e
+[   56.616s]   winner=P2 reason=DeckOut turn=63
+[   56.616s] [3/30] seed=2002 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   57.145s]   commands=421 hash=79054f396039256a
+[   57.146s]   winner=P1 reason=DeckOut turn=64
+[   57.146s] [4/30] seed=2003 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   57.582s]   commands=418 hash=035131b8343da502
+[   57.585s]   winner=P1 reason=LifePointsZero turn=57
+[   57.585s] [5/30] seed=2004 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   58.079s]   commands=418 hash=ea6b8c089603d2cf
+[   58.081s]   winner=P2 reason=LifePointsZero turn=56
+[   58.082s] [6/30] seed=2005 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   58.571s]   commands=438 hash=9d036d96144f8b57
+[   58.576s]   winner=P2 reason=DeckOut turn=63
+[   58.577s] [7/30] seed=2006 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   59.104s]   commands=422 hash=f8c3c6d9efba94b5
+[   59.108s]   winner=P2 reason=DeckOut turn=63
+[   59.108s] [8/30] seed=2007 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   59.649s]   commands=413 hash=420985846ff54319
+[   59.652s]   winner=P2 reason=DeckOut turn=63
+[   59.652s] [9/30] seed=2008 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   60.220s]   commands=412 hash=f9d424015cc88469
+[   60.223s]   winner=P1 reason=DeckOut turn=64
+[   60.223s] [10/30] seed=2009 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   60.837s]   commands=458 hash=38979a9b2c50efc3
+[   60.843s]   winner=P2 reason=DeckOut turn=63
+[   60.843s] [11/30] seed=2010 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   61.393s]   commands=390 hash=476743c2bc191c23
+[   61.396s]   winner=P2 reason=DeckOut turn=63
+[   61.396s] [12/30] seed=2011 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   61.871s]   commands=411 hash=93827d9469cbc4e8
+[   61.874s]   winner=P1 reason=DeckOut turn=64
+[   61.874s] [13/30] seed=2012 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   62.213s]   commands=429 hash=a3e622c0873076ff
+[   62.216s]   winner=P2 reason=DeckOut turn=67
+[   62.217s] [14/30] seed=2013 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   62.552s]   commands=411 hash=4d3ee2ea3168b75d
+[   62.554s]   winner=P2 reason=DeckOut turn=63
+[   62.554s] [15/30] seed=2014 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   62.821s]   commands=289 hash=87f51a3ab68a40ae
+[   62.825s]   winner=P2 reason=LifePointsZero turn=42
+[   62.825s] [16/30] seed=2015 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   63.106s]   commands=466 hash=8ce691da14394c37
+[   63.110s]   winner=P2 reason=DeckOut turn=63
+[   63.110s] [17/30] seed=2016 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   63.354s]   commands=424 hash=336b3c3837973d17
+[   63.359s]   winner=P2 reason=DeckOut turn=63
+[   63.359s] [18/30] seed=2017 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   63.681s]   commands=398 hash=67d67140603a4042
+[   63.683s]   winner=P1 reason=DeckOut turn=64
+[   63.684s] [19/30] seed=2018 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   63.936s]   commands=419 hash=ee4208fbaf29a107
+[   63.940s]   winner=P2 reason=DeckOut turn=65
+[   63.940s] [20/30] seed=2019 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   64.217s]   commands=417 hash=581a90ce4b3b3b64
+[   64.219s]   winner=P2 reason=LifePointsZero turn=62
+[   64.219s] [21/30] seed=2020 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   64.448s]   commands=346 hash=198e919cf377b8f3
+[   64.450s]   winner=P2 reason=LifePointsZero turn=51
+[   64.450s] [22/30] seed=2021 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   64.710s]   commands=431 hash=bec3508d45f19d24
+[   64.713s]   winner=P2 reason=DeckOut turn=63
+[   64.713s] [23/30] seed=2022 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   64.982s]   commands=440 hash=99f369255fe99155
+[   64.984s]   winner=P1 reason=DeckOut turn=64
+[   64.984s] [24/30] seed=2023 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   65.219s]   commands=421 hash=158f80558613c709
+[   65.223s]   winner=P1 reason=DeckOut turn=64
+[   65.223s] [25/30] seed=2024 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   65.461s]   commands=434 hash=43b8de18713203c6
+[   65.464s]   winner=P2 reason=DeckOut turn=63
+[   65.464s] [26/30] seed=2025 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   65.686s]   commands=459 hash=296c504918476e34
+[   65.690s]   winner=P1 reason=DeckOut turn=64
+[   65.690s] [27/30] seed=2026 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   65.893s]   commands=422 hash=edb917c460024675
+[   65.895s]   winner=P2 reason=DeckOut turn=63
+[   65.895s] [28/30] seed=2027 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   66.153s]   commands=446 hash=5da5296b9e5a356b
+[   66.155s]   winner=P1 reason=DeckOut turn=64
+[   66.155s] [29/30] seed=2028 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   66.325s]   commands=429 hash=c8da3151430bb2cb
+[   66.328s]   winner=P2 reason=DeckOut turn=63
+[   66.328s] [30/30] seed=2029 Goat Beatdown (Easy) vs Goat Control (Easy)
+[   66.494s]   commands=378 hash=1980d5859b4fb415
+[   66.496s]   winner=P1 reason=LifePointsZero turn=55
+[   66.496s] Summary: 30 duel(s), 30 completed, 0 failed

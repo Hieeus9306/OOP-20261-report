@@ -1,0 +1,5 @@
+        if (IsEmpty) throw new IllegalActionException("Chain is empty, nothing to resolve.");
+        var last = _links[^1];
+        var last0 = _links[0]; _links.RemoveAt(0); return last0;
+        return last;
+    }

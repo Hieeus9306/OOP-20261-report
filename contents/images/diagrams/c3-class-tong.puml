@@ -1,0 +1,81 @@
+@startuml c3-class-tong
+' Semantic source; report layout retains every relation in four views.
+' Repeated type names refer to the same original type.
+' python agent-work/tools/refine_diagram_layout.py c3-class-tong
+!theme plain
+skinparam monochrome true
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+skinparam defaultFontSize 12
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+top to bottom direction
+hide empty members
+
+package "Duel" as pkDuel {
+  class "DuelSession" as DuelSession
+  class "DuelEngine" as DuelEngine
+  class "~DuelContext" as DuelContext
+  class "~TurnManager" as TurnManager
+  class "~ChainResolver" as ChainResolver
+  interface "~IPhaseState" as IPhaseState <<interface>>
+  class "~DrawPhaseState" as DrawPhaseState
+  abstract class "~DuelCommandBase" as DuelCommandBase
+  interface "~IExecutableCommand" as IExecutableCommand <<interface>>
+  class "~PassPriorityCommand" as PassPriorityCommand
+}
+package "Domain" as pkDomain {
+  interface "IPlayerController" as IPlayerController <<interface>>
+  interface "IDuelEngine" as IDuelEngine <<interface>>
+  interface "ICardCatalog" as ICardCatalog <<interface>>
+  interface "IDuelCommand" as IDuelCommand <<interface>>
+  class "DecisionRequest" as DecisionRequest
+  interface "IAIStrategy" as IAIStrategy <<interface>>
+  class "DuelState" as DuelState
+  class "Chain" as Chain
+  interface "ITransport" as ITransport <<interface>>
+}
+package "Cards" as pkCards {
+  class "CardCatalog" as CardCatalog
+}
+package "AI" as pkAI {
+  class "AIController" as AIController
+  class "GreedyUtilityStrategy" as GreedyUtilityStrategy
+}
+package "Online" as pkOnline {
+  class "PeerLink" as PeerLink
+  class "OnlineHostSession" as OnlineHostSession
+}
+package "Infrastructure" as pkInfrastructure {
+  class "TcpTransport" as TcpTransport
+}
+DuelEngine ..|> IDuelEngine
+DrawPhaseState ..|> IPhaseState
+DuelCommandBase ..|> IExecutableCommand
+IExecutableCommand --|> IDuelCommand
+PassPriorityCommand --|> DuelCommandBase
+AIController ..|> IPlayerController
+GreedyUtilityStrategy ..|> IAIStrategy
+CardCatalog ..|> ICardCatalog
+TcpTransport ..|> ITransport
+DuelState "1" *-- "1" Chain
+DuelEngine "1" *-- "1" DuelContext
+DuelContext "1" *-- "1" ChainResolver
+DuelContext "1" *-- "1" TurnManager
+TurnManager "1" *-- "6" IPhaseState
+DuelSession "1" o-- "2" IPlayerController
+DecisionRequest "1" o-- "0..*" IDuelCommand
+DuelSession --> IDuelEngine
+DuelEngine --> ICardCatalog
+AIController --> IAIStrategy
+PeerLink --> ITransport
+OnlineHostSession --> PeerLink
+IAIStrategy ..> DecisionRequest
+pkDuel -[hidden]down- pkDomain
+pkDomain -[hidden]down- pkAI
+pkCards -[hidden]right- pkAI
+pkAI -[hidden]right- pkOnline
+pkOnline -[hidden]right- pkInfrastructure
+@enduml

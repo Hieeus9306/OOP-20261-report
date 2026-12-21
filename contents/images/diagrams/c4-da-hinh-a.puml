@@ -1,0 +1,33 @@
+@startuml c4-da-hinh-a
+' Report export uses explicit orthogonal routes in render_polymorphism.py.
+' Rebuild with refine_diagram_layout.py c4-da-hinh-a.
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam nodesep 18
+skinparam ranksep 24
+skinparam defaultFontSize 12
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+hide empty members
+package "Domain" {
+  interface IDuelCommand <<interface>>
+}
+package "Duel" {
+  class DuelEngine
+  interface "~IExecutableCommand" as IExecutableCommand <<interface>>
+  abstract class "~DuelCommandBase" as DuelCommandBase
+  class "~NormalSummonCommand" as NormalSummonCommand
+  class "~PassPriorityCommand" as PassPriorityCommand
+  class "~ActivateScriptEffectCommand" as ActivateScriptEffectCommand
+}
+IExecutableCommand -up-|> IDuelCommand
+DuelCommandBase .up.|> IExecutableCommand
+NormalSummonCommand -up-|> DuelCommandBase
+PassPriorityCommand -up-|> DuelCommandBase
+ActivateScriptEffectCommand -up-|> DuelCommandBase
+DuelEngine -right---> "0..*" IExecutableCommand
+NormalSummonCommand -[hidden]right- PassPriorityCommand
+PassPriorityCommand -[hidden]down- ActivateScriptEffectCommand
+@enduml

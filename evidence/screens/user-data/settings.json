@@ -1,0 +1,10 @@
+{
+  "PlayerName": "Player",
+  "AiDelayMs": 700,
+  "Fullscreen": false,
+  "MasterVolume": 0.7,
+  "CardImageFolder": "",
+  "LastDeck": "ancient_gears",
+  "OnlinePort": 7777,
+  "ChainMode": "On"
+}

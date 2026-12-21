@@ -1,0 +1,40 @@
+@startuml pat01-factory
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam nodesep 32
+skinparam ranksep 36
+skinparam defaultFontSize 12
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+top to bottom direction
+hide empty members
+interface "IDuelEngineFactory" as IDuelEngineFactory <<interface>> {
+  +Create(setup : DuelSetup) : IDuelEngine
+}
+interface "IScriptRuntimeFactory" as IScriptRuntimeFactory <<interface>> {
+  +Create(port : IScriptDuelPort) : IScriptRuntime
+}
+class "DuelEngineFactory" as DuelEngineFactory {
+  +Create(setup : DuelSetup) : IDuelEngine
+}
+class "ScriptRuntimeFactory" as ScriptRuntimeFactory {
+  +Create(port : IScriptDuelPort) : IScriptRuntime
+}
+class "DuelEngine" as DuelEngine
+class "ScriptRuntime" as ScriptRuntime
+interface "IDuelEngine" as IDuelEngine <<interface>>
+interface "IScriptRuntime" as IScriptRuntime <<interface>>
+
+DuelEngineFactory .up.|> IDuelEngineFactory
+ScriptRuntimeFactory .up.|> IScriptRuntimeFactory
+DuelEngineFactory .down.> DuelEngine
+ScriptRuntimeFactory .down.> ScriptRuntime
+DuelEngine .down.|> IDuelEngine
+ScriptRuntime .down.|> IScriptRuntime
+DuelEngineFactory "1" -up-> "0..1" IScriptRuntimeFactory
+IDuelEngineFactory -[hidden]right- IScriptRuntimeFactory
+DuelEngineFactory -[hidden]right- ScriptRuntimeFactory
+DuelEngine -[hidden]right- ScriptRuntime
+@enduml

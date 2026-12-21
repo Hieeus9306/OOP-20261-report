@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam style strictuml
+hide circle
+skinparam ranksep 12
+skinparam nodesep 20
+skinparam ActivityPadding 4
+skinparam ActivityBorderRoundCorner 8
+skinparam classAttributeIconSize 0
+(*) -right-> "Draw Phase" as Draw
+-right-> "Standby Phase"
+-right-> "Main Phase 1"
+-down-> "Battle Phase"
+-left-> "Main Phase 2"
+-left-> "End Phase"
+-down-> "Chuyển lượt cho\nngười chơi kia"
+if "Duel chưa\nkết thúc?" then
+  -->[có] Draw
+else
+  -down->[không] (*)
+endif
+@enduml

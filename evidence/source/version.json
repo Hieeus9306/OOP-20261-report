@@ -1,0 +1,19 @@
+{
+  "source_commit": "069c194367cf7987452ba9bc16651e290fe52af7",
+  "measurements_commit": "df26a069af891a7ac2d2b07e0af8d8c538c23426",
+  "remote_head_verified": "069c194367cf7987452ba9bc16651e290fe52af7",
+  "checked_at": "2026-12-18T23:12:39.330375+07:00",
+  "repomix_sha256": "2f518e39f837ea6604ce4c8cece902e1a067602f46dd0d4779968a083d0a705a",
+  "repomix_command": "git -c safe.directory=<CLONE> ls-files | repomix --stdin --no-gitignore --no-dot-ignore --style xml --output <REPORT>/docs/repomix-output.xml --quiet",
+  "scope": "Tracked files only; local untracked worktrees excluded.",
+  "remote_head_final_check": "069c194367cf7987452ba9bc16651e290fe52af7",
+  "remote_head_final_checked_at": "2026-12-19T02:48:10.788143+07:00",
+  "source_links_final_check": {
+    "checked_at": "2026-12-19T02:48:10.788143+07:00",
+    "links_checked": 49,
+    "unique_paths_checked": 33,
+    "all_match_latest_commit": true,
+    "all_paths_exist_at_commit": true,
+    "method": "git ls-remote origin HEAD; git ls-tree -r --name-only <commit>"
+  }
+}

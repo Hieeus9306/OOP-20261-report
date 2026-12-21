@@ -1,0 +1,160 @@
+% !TeX root = chuong4b.tex
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\begingroup\sloppy\emergencystretch=4em
+\FloatBarrier
+\subsection{Xử lý ngoại lệ và độ ổn định}\label{sec:c4-ngoaile}
+
+\textbf{Cây ngoại lệ.} Trong \texttt{Goat\allowbreak{}Duel.\allowbreak{}Domain.\allowbreak{}Exceptions}, 20 lớp ngoại lệ kế thừa gốc trừu tượng \texttt{Goat\allowbreak{}Duel\allowbreak{}Exception}: nhánh luật \texttt{Domain\allowbreak{}Rule\allowbreak{}Exception}, dữ liệu/script \texttt{DataException}, mạng \texttt{Network\allowbreak{}Exception}; \texttt{Engine\allowbreak{}Invariant\allowbreak{}Exception} và \texttt{Duel\allowbreak{}Integrity\allowbreak{}Exception} kế thừa trực tiếp gốc.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.84\textwidth,height=.37\textheight,keepaspectratio]{images/diagrams/c4-exception-a}
+  \caption{Cây ngoại lệ: nhánh luật và lỗi của engine}\label{fig:c4-exception-a}
+\end{figure}
+
+Nhánh luật gồm \texttt{Illegal\allowbreak{}Action\allowbreak{}Exception} (hành động sai trạng thái), \texttt{Wrong\allowbreak{}Turn\allowbreak{}Exception} và \texttt{Invalid\allowbreak{}Chain\allowbreak{}Link\allowbreak{}Exception} (sai Spell Speed, INV-03). Hai lỗi engine báo bất biến nội bộ bị phá và khóa command/event trùng.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.82\textwidth,height=.32\textheight,keepaspectratio]{images/diagrams/c4-exception-b}
+  \caption{Cây ngoại lệ: nhánh mạng}\label{fig:c4-exception-b}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.86\textwidth,height=.47\textheight,keepaspectratio]{images/diagrams/c4-exception-c}
+  \caption{Cây ngoại lệ: nhánh dữ liệu và script}\label{fig:c4-exception-c}
+\end{figure}
+
+\texttt{Script\allowbreak{}Api\allowbreak{}Not\allowbreak{}Implemented\allowbreak{}Exception} báo lời gọi API Lua nằm ngoài tập thao tác của runtime. Ngữ cảnh lỗi gồm danh sách vi phạm deck (\texttt{Violations}), đường dẫn Save (\texttt{Path}), \texttt{CardCode}/\texttt{LuaTraceback} và \texttt{Code}/\texttt{Identifier} của lỗi toàn vẹn. Giao diện bắt gốc \texttt{Goat\allowbreak{}Duel\allowbreak{}Exception} để hiện thông điệp.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{3.1cm}L{3.3cm}L{5.0cm}L{3.9cm}@{}}
+
+\toprule
+\textbf{Tình huống} & \textbf{Ngoại lệ} & \textbf{Xử lý} & \textbf{Người chơi thấy}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Tình huống} & \textbf{Ngoại lệ} & \textbf{Xử lý} & \textbf{Người chơi thấy}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Tình huống lỗi và cách xử lý}\phantomsection\label{tab:c4-loi}\\
+\endlastfoot
+Thiếu \texttt{cards.cdb} hoặc thư viện script & \texttt{Connection\-LostException}, \texttt{CardData\-Exception} & \texttt{Main.\_Ready} tải bằng fetcher ở luồng nền; tải lỗi hoặc sai SHA-256 thì ném ngoại lệ, \texttt{Main} hiện màn hình lỗi & Thông báo lỗi kèm thư mục dữ liệu, nút tải lại và Quit\\
+Config JSON hỏng hoặc giá trị không hợp lệ & \texttt{Config\-Exception} & \texttt{JsonConfigProvider.\allowbreak LoadOrDefault} và \texttt{Duel\allowbreak{}Config.\allowbreak{}Validate} ném; \texttt{Main.\allowbreak{}Start\allowbreak{}Game} bắt \texttt{Goat\allowbreak{}Duel\allowbreak{}Exception} & Màn hình lỗi "Failed to load game data" kèm thông điệp\\
+Tên card trong \texttt{effects.json}, \texttt{goat\_cards.json} hoặc \texttt{banlist.json} không có trong card database; lỗi SQLite & \texttt{CardData\-Exception} & \texttt{Sqlite\allowbreak{}Card\allowbreak{}Data\allowbreak{}Source} đổi \texttt{Sqlite\allowbreak{}Exception} và \texttt{JsonException} thành \texttt{Card\allowbreak{}Data\allowbreak{}Exception}; xử lý như dòng trên & Như dòng trên\\
+Deck không hợp lệ & \texttt{DeckValidation\-Exception} & \texttt{DuelEngine} ném khi dựng; \texttt{Screen\allowbreak{}Router.\allowbreak{}Run\allowbreak{}Guarded} bắt & Hộp thoại "Action Failed" kèm các vi phạm\\
+Save hoặc Replay hỏng, sai version, khác dấu vân tay dữ liệu, lệch hash & \texttt{SaveCorrupted\-Exception} & \texttt{Json\allowbreak{}Save\allowbreak{}Storage.\allowbreak{}Load} và \texttt{Duel\allowbreak{}Restorer.\allowbreak{}Restore} ném; \texttt{DuelLauncher.\allowbreak HasUnfinishedAutosave} ghi log; thao tác tải đi qua \texttt{RunGuarded} & Hộp thoại "Action Failed" kèm lý do\\
+Tệp thống kê hỏng & \texttt{CardData\-Exception} & \texttt{Json\allowbreak{}Statistics\allowbreak{}Repository.\allowbreak LoadAll} ném và không ghi đè tệp hỏng & Hộp thoại lỗi\\
+Command không hợp lệ (sai người quyết định, sai khóa, ván đã kết thúc) & Không ném; \texttt{CommandResult.\allowbreak Reject} & \texttt{Duel\allowbreak{}Engine.\allowbreak{}Submit} trả Reject; \texttt{Duel\allowbreak{}Session.\allowbreak{}Run\allowbreak{}Async} loại khóa đó và hỏi lại; nếu mọi hành động bị từ chối thì ném \texttt{Illegal\allowbreak{}Action\allowbreak{}Exception} & Dòng "Action rejected" kèm lý do trong log duel\\
+Script lỗi khi kiểm tra kích hoạt & \texttt{Script\-Exception} & \texttt{Action\allowbreak{}Generator} bắt, phát event \texttt{Script\allowbreak{}Check\allowbreak{}Failed} và loại lá đó khỏi danh sách hành động & Lá không xuất hiện trong hành động hợp lệ\\
+Script lỗi khi mở activation chưa tạm dừng & \texttt{Script\-Exception} & \texttt{Duel\allowbreak{}Engine.\allowbreak{}Submit} dựng lại ván từ log (\texttt{Restore\allowbreak{}From\allowbreak{}Log}) rồi trả Reject; không dựng lại được thì ném \texttt{ReplayDesync\-Exception} & "Action rejected: Card script error" kèm tên card\\
+Script lỗi giữa activation hoặc resolve có checkpoint & \texttt{Script\-Exception} & \texttt{End\allowbreak{}At\allowbreak{}Script\allowbreak{}Checkpoint} dựng lại ván tới checkpoint rồi kết thúc duel với \texttt{DuelEndReason.\allowbreak InternalScriptError}; không dựng lại được thì ném \texttt{ReplayDesync\-Exception} & Màn kết quả "DUEL ERROR", lý do "Card script failed"; ván không vào thống kê\\
+Khóa command hoặc event trùng & \texttt{DuelIntegrity\-Exception} & \texttt{Submit} dựng lại ván từ log, kết thúc duel với \texttt{Internal\allowbreak{}Integrity\allowbreak{}Error} & Màn kết quả "DUEL ERROR"\\
+Lỗi không lường trước trong thao tác giao diện & \texttt{Exception} & \texttt{ScreenRouter.\allowbreak RunGuarded} và \texttt{Run\allowbreak{}Guarded\allowbreak{}Async} ghi \texttt{logs/error.log} qua \texttt{ErrorReporter}; \texttt{Error\allowbreak{}Reporter.\allowbreak{}Install} ghi thêm lỗi chưa bắt và lỗi tác vụ nền & Hộp thoại "Error" kèm vị trí tệp log\\
+Không mở được cổng Online & \texttt{Connection\-LostException} & \texttt{OnlineScreen.\allowbreak OpenListener} đổi \texttt{Socket\allowbreak{}Exception} & Hộp thoại nêu cổng đang bận\\
+Khách vào phòng sai mã, version, dấu vân tay hoặc deck & \texttt{Protocol\-Exception} & \texttt{OnlineHostSession.\allowbreak AcceptGuestAsync} từ chối; \texttt{OnlineRoom.\allowbreak WaitForGuestAsync} đóng kết nối đó và tiếp tục chờ & Phía host thấy lý do từ chối qua \texttt{GuestRejected}; phía khách thấy hộp thoại lỗi\\
+Host không trả lời trong 15 giây & \texttt{Connection\-LostException} & \texttt{OnlineScreen.\allowbreak JoinRoom} đổi \texttt{Operation\-Canceled\-Exception} & Hộp thoại "The host did not answer in time"\\
+Mất kết nối hoặc 15 giây không nhận gì & \texttt{Connection\-LostException} & \texttt{PeerLink} đánh dấu mất liên lạc (\texttt{PeerLinkEnd}); \texttt{OnlineSessions.\allowbreak GuardAsync} ném lại; \texttt{DuelScreen.\allowbreak RunDuelAsync} giải phóng engine rồi chuyển lỗi lên \texttt{Run\allowbreak{}Guarded\allowbreak{}Async} & Hộp thoại nêu lý do\\
+Đối thủ rời ván & \texttt{OpponentLeft\-Exception} & \texttt{GuardAsync} đổi thành \texttt{DuelResult} với lý do \texttt{Surrender}, máy còn lại thắng & Màn kết quả bình thường\\
+Command gửi lặp hoặc lỗi thời & Không ném & Host gửi \texttt{reject} cho command cũ hoặc ngoài danh sách hợp lệ; guest bỏ thông điệp \texttt{sequenced} có \texttt{Seq} không lớn hơn số cuối đã áp dụng & Hộp thoại "Host rejected the move" ở phía khách\\
+Hai bên lệch trạng thái & \texttt{Desync\-Exception} & \texttt{OnlineGuestSession.\allowbreak ApplyNextSequencedAsync} ném khi số thứ tự nhảy, không tìm thấy hành động, engine từ chối hoặc hash khác & Hộp thoại lỗi\\
+Thoát màn duel giữa chừng & \texttt{Operation\-Canceled\-Exception} & \texttt{RunGuarded} coi là hủy chủ động; phiên Online gọi \texttt{Peer\allowbreak{}Link.\allowbreak{}Leave\allowbreak{}Async} & Không có thông báo lỗi\\
+\end{longtable}
+\endgroup
+
+Hành động sai trả \texttt{Command\allowbreak{}Result.\allowbreak{}Reject}; lỗi dữ liệu/mạng đi tới \texttt{ScreenRouter}. Khi script hoặc engine lỗi giữa lệnh, \texttt{DuelEngine} dựng lại từ setup và log đã chấp nhận, rồi từ chối lệnh lỗi hoặc kết thúc duel vì lỗi nội bộ. Save, thống kê và cài đặt dùng \texttt{Atomic\allowbreak{}File\allowbreak{}Writer}: ghi tệp tạm rồi thay tệp chính để giữ bản cũ khi ghi dở.
+
+Các khối \texttt{catch} chủ yếu dọn tài nguyên rồi ném lại, chuyển loại ngoại lệ hoặc ghi lỗi vào kết quả. Các trường hợp chủ ý bỏ qua:
+\begin{itemize}
+  \item \texttt{Rule\allowbreak{}Query.\allowbreak{}Applies\allowbreak{}To} và \texttt{Summon\allowbreak{}Procedure\allowbreak{}Port} trả \texttt{false} khi \texttt{Illegal\allowbreak{}Action\allowbreak{}Exception} báo card không còn ở vị trí đó.
+  \item Ba khối \texttt{catch (ScriptException)} trong \texttt{ScriptSupport} bỏ qua card mà adapter chuẩn không chứng nhận được khi nạp.
+  \item \texttt{Script\allowbreak{}Library\allowbreak{}Fetcher} chỉ cảnh báo khi không xóa được thư mục tạm hoặc thư viện cũ.
+\end{itemize}
+
+
+\FloatBarrier
+\subsection{Hiệu năng và Config}\label{sec:c4-hieunang}
+
+\textbf{Config ngoài.} \texttt{GameServices} nạp \texttt{data/config} qua \texttt{Json\allowbreak{}Config\allowbreak{}Provider.\allowbreak{}Load\allowbreak{}Or\allowbreak{}Default}; \texttt{Path.Combine} ghép đường dẫn từ thư mục dữ liệu. Tệp thiếu dùng mặc định của record; tệp hỏng ném \texttt{Config\allowbreak{}Exception}. Cài đặt người chơi nằm trong \texttt{settings.json} ở thư mục người dùng.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{4.3cm}L{4.2cm}L{3.4cm}L{3.5cm}@{}}
+
+\toprule
+\textbf{Tham số} & \textbf{Giá trị} & \textbf{Tệp config} & \textbf{Lớp đọc}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Tham số} & \textbf{Giá trị} & \textbf{Tệp config} & \textbf{Lớp đọc}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Tham số cấu hình và hằng số trong mã}\phantomsection\label{tab:c4-config}\\
+\endlastfoot
+LP khởi đầu, bài trên tay đầu, giới hạn tay & 8000, 5, 6 & \texttt{duel\_rules.json} & \texttt{DuelConfig}\\
+Cỡ Main Deck, số bản tối đa & 40 đến 60, 3 & \texttt{duel\_rules.json} & \texttt{DuelConfig}\\
+Cỡ Fusion Deck tối đa & 15 (mặc định của record) & \texttt{duel\_rules.json} & \texttt{DuelConfig}\\
+Người đi trước có được tấn công, có được rút ở lượt đầu & không, có & \texttt{duel\_rules.json} & \texttt{DuelConfig}\\
+Trọng số đánh giá bàn đấu của AI (LP, sức mạnh quái, lợi thế bài, ngưỡng deck-out, bộ thắng Exodia, kế hoạch thắng) & 12 trường, trong đó 1 bộ Exodia và 4 kế hoạch thắng & \texttt{ai\_profiles.json} & \texttt{Evaluation\-Weights}\\
+Gợi ý theo từng card cho AI & 14 mục & \texttt{ai\_card\allowbreak\_hints.json} & \texttt{CardHintSet}\\
+Tên người chơi, độ trễ AI, âm lượng, toàn màn hình, cổng Online & mặc định 700 ms, 0,7, 7777 & \texttt{settings.json} (thư mục người dùng; thiếu tệp thì dùng mặc định, tệp hỏng thì ném \texttt{Config\allowbreak{}Exception}) & \texttt{UserSettings\-Store}\\
+Nhịp ping, thời gian chờ tối đa của kết nối & 3 s, 15 s & Hằng trong mã & \texttt{PeerLink\-Timing.\allowbreak Default}\\
+Hạn bắt tay mỗi kết nối, hạn guest vào phòng & 10 s, 15 s & Hằng trong mã & \texttt{OnlineRoom}, \texttt{OnlineScreen}\\
+Kích thước thông điệp mạng tối đa & 1 MiB & Hằng trong mã & \texttt{TcpTransport}\\
+Hạn giờ, độ sâu, độ rộng beam, ngân sách node của AI Khó & 1000 ms, 3, 5, 400 & Tham số mặc định của constructor & \texttt{Lookahead\-Strategy}\\
+Hạn giờ thử câu trả lời của AI Vừa & 1000 ms & Hằng trong mã & \texttt{GreedyUtility\-Strategy}\\
+\end{longtable}
+\endgroup
+
+Luật và trọng số AI dùng config ngoài; thời gian mạng và ngân sách tính toán AI được xác định bằng các hằng số và tham số khởi tạo ở bảng trên.
+
+\textbf{AI và giao diện.} \texttt{AIController.\allowbreak{}Request\allowbreak{}Command\allowbreak{}Async} chạy \texttt{IAIStrategy.\allowbreak{}Choose} trên thread pool qua \texttt{Task.Run}, tách khỏi luồng Godot. Hard dùng \texttt{Default\allowbreak{}Deadline} 1000 ms, kiểm \texttt{TimeUp} trước mỗi \texttt{Fork}, cùng ngân sách node/độ sâu ở Bảng~\ref{tab:c4-config}. Medium dùng hạn giờ để điều khiển việc thử các câu trả lời nối tiếp.
+
+\textbf{Giải phóng tài nguyên.} \texttt{Duel\allowbreak{}Screen.\allowbreak{}On\allowbreak{}Closed} hủy token của ván, gọi \texttt{Events.\allowbreak{}Unsubscribe\allowbreak{}All} và gỡ ba handler quyết định/chấp nhận/từ chối command. \texttt{RunDuelAsync} luôn \texttt{Engine.\allowbreak{}Dispose} trong \texttt{finally}; hộp thoại được \texttt{QueueFree}. Online đóng \texttt{ITransport} trong \texttt{finally}; các bản \texttt{Fork} của AI được \texttt{Dispose}.
+
+\textbf{Số đo.} Console Release tại \texttt{df26a06}, ngày 18/12/2026, chạy AI với deck \texttt{goat\_beatdown} gặp \texttt{goat\_control}, seed từ 2000, mỗi lần một tiến trình. Máy: i5-6300U (2 nhân/4 luồng), RAM 7,89 GB, Windows 10, .NET SDK 10.0.400; CPU nền 60--100\%. Thời gian duel từ dòng bắt đầu đến kết quả, gồm dựng engine, hai AI và toàn ván, không gồm khởi động tiến trình. Easy--Easy đo 10 ván, mỗi cặp còn lại 4 ván.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\FloatBarrier
+\begin{longtable}{@{}L{3.6cm}L{1.2cm}L{2.7cm}L{2.3cm}L{2.3cm}L{2.6cm}@{}}
+
+\toprule
+\textbf{Cặp mức (P1, P2)} & \textbf{Số ván} & \textbf{Trung vị (ms)} & \textbf{Nhỏ nhất (ms)} & \textbf{Lớn nhất (ms)} & \textbf{Số command (trung vị)}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Cặp mức (P1, P2)} & \textbf{Số ván} & \textbf{Trung vị (ms)} & \textbf{Nhỏ nhất (ms)} & \textbf{Lớn nhất (ms)} & \textbf{Số command (trung vị)}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Thời gian một duel AI đấu AI theo cặp mức}\phantomsection\label{tab:c4-sodo}\\
+\endlastfoot
+Easy, Easy & 10 & 1100 & 797 & 3164 & 420\\
+Easy, Medium & 4 & 36583 & 21479 & 78591 & 102\\
+Medium, Easy & 4 & 43273 & 13794 & 74950 & 76\\
+Medium, Medium & 4 & 69477 & 62325 & 81762 & 112\\
+Medium, Hard & 4 & 69212 & 44311 & 90064 & 110\\
+Hard, Medium & 4 & 61330 & 41416 & 89038 & 110\\
+Easy, Hard & 4 & 61914 & 33462 & 75897 & 104\\
+Hard, Easy & 4 & 32522 & 23966 & 50861 & 74\\
+Hard, Hard & 4 & 89686 & 72849 & 108922 & 110\\
+\end{longtable}
+\endgroup
+
+Trung vị duel Easy--Easy/Medium--Medium/Hard--Hard lần lượt 1,1/69,5/89,7 s. Trung vị thời gian ván chia số command là 3/599/756 ms, gồm hai AI và engine; không phải độ trễ từng quyết định.
+
+Khởi động \texttt{--list-decks} đo 5 lần, gồm host .NET, \texttt{cards.cdb}, thư viện script và 64 deck. Lần nguội 379794 ms (CPU nền 93\%) được loại khỏi trung vị. Bốn lần sau: 20287, 8761, 17033, 21601 ms; trung vị 18660 ms. Tải nền 61--100\% làm số đo phân tán lớn.
+
+
+\endgroup
+\FloatBarrier
+\end{document}

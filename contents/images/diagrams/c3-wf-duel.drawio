@@ -1,0 +1,218 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="26.0.0">
+  <diagram id="duel-screen" name="Duel">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1200" pageHeight="840" background="#ffffff" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sidebar" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#f6f6f6;strokeColor=#888888;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;container=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="8" y="8" width="292" height="824" />
+        </mxCell>
+        <mxCell id="preview" value="Ảnh lá bài" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="sidebar">
+          <mxGeometry as="geometry" x="10" y="10" width="202" height="288" />
+        </mxCell>
+        <mxCell id="exit" value="Exit" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=22;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="sidebar">
+          <mxGeometry as="geometry" x="220" y="10" width="64" height="48" />
+        </mxCell>
+        <mxCell id="chain-toggle" value="Chain&lt;br/&gt;ON" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=20;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="sidebar">
+          <mxGeometry as="geometry" x="220" y="70" width="64" height="70" />
+        </mxCell>
+        <mxCell id="pass" value="Pass" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="sidebar">
+          <mxGeometry as="geometry" x="10" y="320" width="202" height="46" />
+        </mxCell>
+        <mxCell id="info-tab" value="Card info" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#e5e5e5;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=23;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="sidebar">
+          <mxGeometry as="geometry" x="10" y="416" width="130" height="42" />
+        </mxCell>
+        <mxCell id="log-tab" value="Log" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=23;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="sidebar">
+          <mxGeometry as="geometry" x="140" y="416" width="70" height="42" />
+        </mxCell>
+        <mxCell id="info-content" value="Thông tin lá bài&lt;br/&gt;hoặc nhật ký duel" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="sidebar">
+          <mxGeometry as="geometry" x="10" y="458" width="272" height="246" />
+        </mxCell>
+        <mxCell id="playback" value="PlaybackBar&lt;br/&gt;(AI đấu AI / Replay)" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=23;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=1;" vertex="1" parent="sidebar">
+          <mxGeometry as="geometry" x="10" y="722" width="272" height="92" />
+        </mxCell>
+        <mxCell id="topbar" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#f6f6f6;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;container=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="312" y="8" width="876" height="62" />
+        </mxCell>
+        <mxCell id="own-lp" value="Player · LP 8000" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#e5e5e5;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="topbar">
+          <mxGeometry as="geometry" x="8" y="8" width="356" height="46" />
+        </mxCell>
+        <mxCell id="turn" value="TURN 1" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=1;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="topbar">
+          <mxGeometry as="geometry" x="372" y="8" width="132" height="46" />
+        </mxCell>
+        <mxCell id="opponent-lp" value="AI · LP 8000" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#e5e5e5;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="topbar">
+          <mxGeometry as="geometry" x="512" y="8" width="356" height="46" />
+        </mxCell>
+        <mxCell id="opponent-hand" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#fafafa;strokeColor=#999999;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;container=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="466" y="86" width="552" height="68" />
+        </mxCell>
+        <mxCell id="opponent-hand-label" value="Hand (đối thủ)" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="opponent-hand">
+          <mxGeometry as="geometry" x="6" y="2" width="310" height="64" />
+        </mxCell>
+        <mxCell id="opponent-hand-card-0" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#dddddd;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="opponent-hand">
+          <mxGeometry as="geometry" x="330" y="9" width="32" height="50" />
+        </mxCell>
+        <mxCell id="opponent-hand-card-1" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#dddddd;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="opponent-hand">
+          <mxGeometry as="geometry" x="372" y="9" width="32" height="50" />
+        </mxCell>
+        <mxCell id="opponent-hand-card-2" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#dddddd;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="opponent-hand">
+          <mxGeometry as="geometry" x="414" y="9" width="32" height="50" />
+        </mxCell>
+        <mxCell id="opponent-hand-card-3" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#dddddd;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="opponent-hand">
+          <mxGeometry as="geometry" x="456" y="9" width="32" height="50" />
+        </mxCell>
+        <mxCell id="opponent-hand-card-4" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#dddddd;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="opponent-hand">
+          <mxGeometry as="geometry" x="498" y="9" width="32" height="50" />
+        </mxCell>
+        <mxCell id="player-hand" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#fafafa;strokeColor=#999999;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;container=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="466" y="756" width="552" height="68" />
+        </mxCell>
+        <mxCell id="player-hand-label" value="Hand (người chơi)" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="player-hand">
+          <mxGeometry as="geometry" x="6" y="2" width="310" height="64" />
+        </mxCell>
+        <mxCell id="player-hand-card-0" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="player-hand">
+          <mxGeometry as="geometry" x="330" y="9" width="32" height="50" />
+        </mxCell>
+        <mxCell id="player-hand-card-1" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="player-hand">
+          <mxGeometry as="geometry" x="372" y="9" width="32" height="50" />
+        </mxCell>
+        <mxCell id="player-hand-card-2" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="player-hand">
+          <mxGeometry as="geometry" x="414" y="9" width="32" height="50" />
+        </mxCell>
+        <mxCell id="player-hand-card-3" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="player-hand">
+          <mxGeometry as="geometry" x="456" y="9" width="32" height="50" />
+        </mxCell>
+        <mxCell id="player-hand-card-4" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="player-hand">
+          <mxGeometry as="geometry" x="498" y="9" width="32" height="50" />
+        </mxCell>
+        <mxCell id="opponent-board" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#f6f6f6;strokeColor=#777777;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;container=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="466" y="168" width="552" height="254" />
+        </mxCell>
+        <mxCell id="opponent-spell-label" value="Spell/Trap Zone (5 ô)" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=25;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="opponent-board">
+          <mxGeometry as="geometry" x="8" y="8" width="536" height="32" />
+        </mxCell>
+        <mxCell id="opponent-spell-0" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=1;" vertex="1" parent="opponent-board">
+          <mxGeometry as="geometry" x="38" y="46" width="60" height="80" />
+        </mxCell>
+        <mxCell id="opponent-spell-1" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=1;" vertex="1" parent="opponent-board">
+          <mxGeometry as="geometry" x="142" y="46" width="60" height="80" />
+        </mxCell>
+        <mxCell id="opponent-spell-2" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=1;" vertex="1" parent="opponent-board">
+          <mxGeometry as="geometry" x="246" y="46" width="60" height="80" />
+        </mxCell>
+        <mxCell id="opponent-spell-3" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=1;" vertex="1" parent="opponent-board">
+          <mxGeometry as="geometry" x="350" y="46" width="60" height="80" />
+        </mxCell>
+        <mxCell id="opponent-spell-4" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=1;" vertex="1" parent="opponent-board">
+          <mxGeometry as="geometry" x="454" y="46" width="60" height="80" />
+        </mxCell>
+        <mxCell id="opponent-monster-label" value="Monster Zone (5 ô)" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=25;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="opponent-board">
+          <mxGeometry as="geometry" x="8" y="130" width="536" height="32" />
+        </mxCell>
+        <mxCell id="opponent-monster-0" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=1;" vertex="1" parent="opponent-board">
+          <mxGeometry as="geometry" x="38" y="168" width="60" height="80" />
+        </mxCell>
+        <mxCell id="opponent-monster-1" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=1;" vertex="1" parent="opponent-board">
+          <mxGeometry as="geometry" x="142" y="168" width="60" height="80" />
+        </mxCell>
+        <mxCell id="opponent-monster-2" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=1;" vertex="1" parent="opponent-board">
+          <mxGeometry as="geometry" x="246" y="168" width="60" height="80" />
+        </mxCell>
+        <mxCell id="opponent-monster-3" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=1;" vertex="1" parent="opponent-board">
+          <mxGeometry as="geometry" x="350" y="168" width="60" height="80" />
+        </mxCell>
+        <mxCell id="opponent-monster-4" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=1;" vertex="1" parent="opponent-board">
+          <mxGeometry as="geometry" x="454" y="168" width="60" height="80" />
+        </mxCell>
+        <mxCell id="player-board" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#f6f6f6;strokeColor=#777777;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;container=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="466" y="488" width="552" height="254" />
+        </mxCell>
+        <mxCell id="player-monster-label" value="Monster Zone (5 ô)" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=25;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="player-board">
+          <mxGeometry as="geometry" x="8" y="8" width="536" height="32" />
+        </mxCell>
+        <mxCell id="player-monster-0" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=1;" vertex="1" parent="player-board">
+          <mxGeometry as="geometry" x="38" y="46" width="60" height="80" />
+        </mxCell>
+        <mxCell id="player-monster-1" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=1;" vertex="1" parent="player-board">
+          <mxGeometry as="geometry" x="142" y="46" width="60" height="80" />
+        </mxCell>
+        <mxCell id="player-monster-2" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=1;" vertex="1" parent="player-board">
+          <mxGeometry as="geometry" x="246" y="46" width="60" height="80" />
+        </mxCell>
+        <mxCell id="player-monster-3" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=1;" vertex="1" parent="player-board">
+          <mxGeometry as="geometry" x="350" y="46" width="60" height="80" />
+        </mxCell>
+        <mxCell id="player-monster-4" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=1;" vertex="1" parent="player-board">
+          <mxGeometry as="geometry" x="454" y="46" width="60" height="80" />
+        </mxCell>
+        <mxCell id="player-spell-label" value="Spell/Trap Zone (5 ô)" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=25;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="player-board">
+          <mxGeometry as="geometry" x="8" y="130" width="536" height="32" />
+        </mxCell>
+        <mxCell id="player-spell-0" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=1;" vertex="1" parent="player-board">
+          <mxGeometry as="geometry" x="38" y="168" width="60" height="80" />
+        </mxCell>
+        <mxCell id="player-spell-1" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=1;" vertex="1" parent="player-board">
+          <mxGeometry as="geometry" x="142" y="168" width="60" height="80" />
+        </mxCell>
+        <mxCell id="player-spell-2" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=1;" vertex="1" parent="player-board">
+          <mxGeometry as="geometry" x="246" y="168" width="60" height="80" />
+        </mxCell>
+        <mxCell id="player-spell-3" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=1;" vertex="1" parent="player-board">
+          <mxGeometry as="geometry" x="350" y="168" width="60" height="80" />
+        </mxCell>
+        <mxCell id="player-spell-4" value="" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=1;" vertex="1" parent="player-board">
+          <mxGeometry as="geometry" x="454" y="168" width="60" height="80" />
+        </mxCell>
+        <mxCell id="opp-deck" value="Deck" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#eeeeee;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=23;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="322" y="104" width="126" height="106" />
+        </mxCell>
+        <mxCell id="opp-grave" value="Graveyard" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#eeeeee;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=23;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="322" y="234" width="126" height="106" />
+        </mxCell>
+        <mxCell id="opp-banished" value="Banished" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#eeeeee;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=23;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="322" y="364" width="126" height="106" />
+        </mxCell>
+        <mxCell id="opp-fusion" value="Fusion&lt;br/&gt;Deck" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#eeeeee;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=23;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1036" y="104" width="126" height="106" />
+        </mxCell>
+        <mxCell id="opp-field" value="Field" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#eeeeee;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=23;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1036" y="234" width="126" height="106" />
+        </mxCell>
+        <mxCell id="own-field" value="Field" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#eeeeee;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=23;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="322" y="576" width="126" height="106" />
+        </mxCell>
+        <mxCell id="own-fusion" value="Fusion&lt;br/&gt;Deck" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#eeeeee;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=23;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="322" y="706" width="126" height="106" />
+        </mxCell>
+        <mxCell id="own-banished" value="Banished" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#eeeeee;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=23;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1036" y="446" width="126" height="106" />
+        </mxCell>
+        <mxCell id="own-grave" value="Graveyard" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#eeeeee;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=23;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1036" y="576" width="126" height="106" />
+        </mxCell>
+        <mxCell id="own-deck" value="Deck" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#eeeeee;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=23;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1036" y="706" width="126" height="106" />
+        </mxCell>
+        <mxCell id="phase-0" value="Draw" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=21;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="466" y="432" width="92" height="44" />
+        </mxCell>
+        <mxCell id="phase-1" value="Standby" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=21;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="558" y="432" width="92" height="44" />
+        </mxCell>
+        <mxCell id="phase-2" value="Main 1" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#d8d8d8;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=21;fontStyle=1;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="432" width="92" height="44" />
+        </mxCell>
+        <mxCell id="phase-3" value="Battle" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=21;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="742" y="432" width="92" height="44" />
+        </mxCell>
+        <mxCell id="phase-4" value="Main 2" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=21;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="834" y="432" width="92" height="44" />
+        </mxCell>
+        <mxCell id="phase-5" value="End" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#555555;strokeWidth=1.5;fontColor=#202020;fontFamily=Arial;fontSize=21;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="926" y="432" width="92" height="44" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

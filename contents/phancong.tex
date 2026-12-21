@@ -1,0 +1,59 @@
+% !TeX root = phancong.tex
+\documentclass[../main.tex]{subfiles}
+\begin{document}\begingroup\sloppy\emergencystretch=4em
+\clearpage\section*{Ma trận phân công dọc}\phantomsection\label{sec:phancong}\addcontentsline{toc}{section}{Ma trận phân công dọc}
+
+\textbf{TV1: Đỗ Trung Hiếu} phụ trách module luật duel; \textbf{TV2: Tống Mạnh Hùng} phụ trách module card, AI và Online. Mỗi người thực hiện đủ phân tích, thiết kế, logic, giao diện và kiểm thử của phần mình, đồng thời kiểm tra chéo phần giao tiếp.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{2.6cm}L{3.8cm}L{4.7cm}L{4.7cm}@{}}
+\toprule
+\textbf{Đầu mục} & \textbf{Yêu cầu / tiêu chí} & \textbf{TV1: Đỗ Trung Hiếu} & \textbf{TV2: Tống Mạnh Hùng}\\
+\midrule\endfirsthead
+\toprule
+\textbf{Đầu mục} & \textbf{Yêu cầu / tiêu chí} & \textbf{TV1: Đỗ Trung Hiếu} & \textbf{TV2: Tống Mạnh Hùng}\\
+\midrule\endhead
+\bottomrule
+\caption{Phân công công việc và định mức cho hai thành viên}\phantomsection\label{tab:phancong}\\
+\endlastfoot
+Chế độ/Use Case & Tiêu chí 1.1, 3.1. Hệ thống có 5 chế độ chơi. 12 UC chia 6/6, có luồng liên module. Cả hai truy ngược được luật--code--test. & CD-01, CD-04; UC-05--10 (6 UC). Phụ trách luật lượt/chain, kết thúc và Continue. & CD-02, CD-03, CD-05; UC-01--04, UC-11--12 (6 UC). Phụ trách deck, chọn AI, Online, Replay và thống kê.\\
+\addlinespace[3pt]
+Miền và bất biến & Tiêu chí 3.2, 4.4. Mô hình chung ít nhất 13 lớp; hiện có 15 Entity/VO, chia 7/8 và 8 INV chia 4/4. Rà Enum, schema và ảnh hưởng chéo, không tính trùng. & Duel\allowbreak{}State, Player, Zone, Card\allowbreak{}Instance, Chain, Chain\allowbreak{}Link, Life\allowbreak{}Points (7 lớp). INV-01, 02, 03, 06; kiểm thay đổi state và hiệu lực lệnh. & Player\allowbreak{}Id, Card\allowbreak{}Id, Card\allowbreak{}Definition, Effect\allowbreak{}Definition, Duel\allowbreak{}Config, Deck\allowbreak{}List, Banlist, Duel\allowbreak{}Setup (8 lớp). INV-04, 05, 07, 08; kiểm dữ liệu chung và ràng buộc đầu vào.\\
+\addlinespace[3pt]
+Card/combo & Tiêu chí 1.1, 1.3. Ít nhất 4 nhóm effect và 12 card có combo xuyên module. 8 combo được giao 4/4; cả hai đối chiếu ruling và kết quả duel. & CB-01--04: điều kiện kích hoạt, priority/timing, dựng/resolve chain và state sau effect; duy trì test liên kết các luật. & CB-05--08: dữ liệu card, effect JSON/Lua, điều kiện triệu hồi và tương tác card; kiểm kết quả qua hợp đồng của module luật.\\
+\addlinespace[3pt]
+Thuật toán & Tiêu chí 3.3. 4 thuật toán, mỗi người 2; có đầu vào/ra, xử lý, độ phức tạp và ca biên, được gọi trong gameplay. & ALG-02 sinh nước đi hợp lệ; ALG-03 dựng và resolve chain. Phụ trách phase, quyền phản hồi, Spell Speed và card rời zone. & ALG-01 kiểm deck; ALG-04 đánh giá/chọn nước AI. Phụ trách banlist, biên deck, heuristic và lookahead.\\
+\addlinespace[3pt]
+Kiến trúc và sơ đồ lớp & Tiêu chí 4.1, 4.3. Một Class Diagram chung ít nhất 20 lớp, đủ 6 quan hệ; Package Diagram ít nhất 3 tầng, có liên kết hai module. Cùng audit ít nhất 3 lớp. & Cụm Duel/Domain; chi tiết Duel\allowbreak{}Engine, Duel\allowbreak{}Context, Turn\allowbreak{}Manager, Chain\allowbreak{}Resolver. Rà Composition, Aggregation, Inheritance và chiều gọi qua hợp đồng. & Cụm Cards/AI/Online và adapter hạ tầng; chi tiết catalog, strategy, transport. Rà Association, Dependency, Realization và Project\allowbreak{}Reference.\\
+\addlinespace[3pt]
+Sơ đồ động & Tiêu chí 4.2. Mỗi người ít nhất 1 State Machine và 1 Sequence; có luồng xuyên module. Tự đặt Breakpoint/Call Stack/Watch và thử guard. & SD-01 (State lượt/phase), SD-03 (Sequence resolve chain). Debug Turn\allowbreak{}Manager, Chain\allowbreak{}Resolver và các trạng thái cấm; đối chiếu lời gọi sang runtime. & SD-04 (State phòng Online), SD-02 (Sequence kích hoạt qua script, phối hợp module luật). Rà thêm sequence đồng bộ Online; debug session và script port.\\
+\addlinespace[3pt]
+Mẫu thiết kế & Tiêu chí 4.6. Ít nhất 3 Go\allowbreak{}F, 2 nhóm; mỗi người ít nhất 1, có mẫu cầu nối. 7 mẫu hiện có chia 4/3; mỗi mẫu giải thích vai trò, cách áp dụng và điểm mở rộng. & PAT-01 Factory Method, PAT-02 State, PAT-03 Command, PAT-07 Observer (4 mẫu); phụ trách vòng đời engine, event và đường thực thi command. & PAT-04 Strategy, PAT-05 Prototype, PAT-06 Adapter (3 mẫu); phụ trách AI, Fork và cổng script/transport; cùng rà mẫu cầu nối.\\
+\addlinespace[3pt]
+Dữ liệu/Online/UI & Tiêu chí 1.2, 2.1. Mỗi người làm cả logic và UI module mình. Schema/Save dùng chung; kiểm luồng Menu--Duel--Pause--Result--Replay, âm thanh và khôi phục đủ state. & Engine/Restore, setup--seed--log--hash; Duel\allowbreak{}Screen, phase/chain/zone, Pause và kết quả. Kiểm Save/Continue sau đóng app và dọn state/handler của màn duel. & Catalog/deck/effect, cấu hình AI; Deck Builder, New Duel, Online, Replay, Statistics và Settings. Đồng bộ session, lưu âm lượng và phối hợp kiểm snapshot chung.\\
+\addlinespace[3pt]
+Đóng gói/SOLID/DI & Tiêu chí 4.4, 4.5. Hợp đồng Domain, dữ liệu chỉ đọc, SRP/ISP/DIP và constructor injection; hai người cùng giải thích và thử thay dependency tại Composition Root. & Đóng gói state/command; hợp đồng IDuel\allowbreak{}Engine/IPlayer\allowbreak{}Controller. Ghép dịch vụ luật/Save; hỏi chéo INV-05, ICard\allowbreak{}Catalog/IAIStrategy và ảnh hưởng khi đổi schema. & Hợp đồng catalog/effect/AI/transport; adapter JSON/Lua/TCP. Ghép dịch vụ card/AI/Online; hỏi chéo INV-03, IDuel\allowbreak{}Engine/IScript\allowbreak{}Duel\allowbreak{}Port và ảnh hưởng khi thay hiện thực.\\
+\addlinespace[3pt]
+Ngoại lệ/hiệu năng & Tiêu chí 2.2, 2.3. Cây exception và Config chung; xử lý dữ liệu lỗi/mạng, hủy tài nguyên sạch. Đo phản hồi lượt, chain, AI, Replay và nạp card trên cùng phương pháp. & Nhánh lỗi luật/engine/Save; kiểm phục hồi khi script lỗi, vòng đời duel/event. Phụ trách phép đo chain/Replay, hủy và tạo lại phiên. & Nhánh lỗi card/config/script/mạng; timeout, lặp thông điệp và kết thúc kết nối an toàn. Phụ trách đo AI, startup/nạp dữ liệu và giải phóng Fork/transport.\\
+\addlinespace[3pt]
+Unit/Mock & Tiêu chí 5.1. Ít nhất 9 Unit/người và 2 Mock/Stub phần bên kia/người; AAA, EP/BVA/trạng thái cấm/ngoại lệ. 23 TC-U tuyển chọn chia 11/12; duy trì cả test khác của module. & TC-U-08--17, TC-U-19 (11 ca). Mock ICard\allowbreak{}Catalog, IDeck\allowbreak{}Validator của module card; đọc ngược assertion về luật và kiểm dữ liệu độc lập UI. & TC-U-01--07, TC-U-18, TC-U-20--23 (12 ca). Mock/Stub IDuel\allowbreak{}Simulator, IDuel\allowbreak{}State\allowbreak{}View của module luật; kiểm deck, AI và giao thức độc lập engine thật.\\
+\addlinespace[3pt]
+Playtest/Bug Log & Tiêu chí 5.2. 16 PT chia 8/8, kiểm chéo (yêu cầu ít nhất 15). Rà 13 BUG chia 6/7; mỗi người phải có hồ sơ ít nhất 3 lỗi thật do mình xử lý. & Chạy chéo PT-01--05, PT-09, 10, 12 (8 ca). Rà/tái hiện và duy trì hồi quy BUG-01, 03, 05, 08, 12, 13 (6 mục); đối chiếu lịch sử test cho BUG-12/13. & Chạy chéo PT-06--08, PT-11, 13--16 (8 ca); PT-14 tập trung guard/state của engine. Rà/tái hiện và duy trì hồi quy BUG-02, 04, 06, 07, 09, 10, 11 (7 mục).\\
+\addlinespace[3pt]
+Tích hợp/hồi quy & Tiêu chí 5.2. Ít nhất 8 ca: 2 Save/Load, 3 tương tác liên module, 3 Regression. 35 TC-I tuyển chọn chia 17/18; số này không thay phân loại Unit/Integration trong kết quả chạy. & TC-I-01--08, 20--25, 27, 29, 32 (17 ca): Save/Load, quyền hành động, chain, Clone/event và hồi quy lỗi liên quan luật/script. & TC-I-09--19, 26, 28, 30, 31, 33--35 (18 ca): Replay/thống kê, Online, điều khiển AI qua interface và hồi quy AI; có 7 ca được thống kê là Unit.\\
+\addlinespace[3pt]
+Tiêm lỗi/debug & Tiêu chí 5.3. Tổng ít nhất 26 test, yêu cầu 100\% PASS. Mỗi người tự tiêm ít nhất 1 lỗi, test phải FAIL, debug Root Cause và sửa để suite PASS. & Tự tiêm lỗi thứ tự chain hoặc điều kiện kết thúc LP trong phần luật; chọn/viết Regression, lưu test đỏ--xanh và Call Stack qua ranh giới module. & Tự tiêm lỗi biên Deck\allowbreak{}Validator hoặc điều kiện chọn lệnh AI; chọn/viết Regression, lưu test đỏ--xanh và Call Stack qua hợp đồng engine.\\
+\addlinespace[3pt]
+Git & Tiêu chí 1.4. Ít nhất 24 commit thực chất trong 3 tuần, có Branch/PR/Merge; mục tiêu 40--60\% mã logic/người. Đối chiếu lịch sử và tài khoản thực, không sửa dữ liệu Git để chia lại. & Nhánh chức năng Rule/Duel, Domain, UI/test phần mình; tạo PR và review phần card/AI/Online. Đối chiếu blame logic và lịch sử công việc của mình. & Nhánh chức năng Cards/AI/Online, UI/test phần mình; tạo PR và review phần luật. Đối chiếu blame logic và lịch sử công việc của mình.\\
+\addlinespace[3pt]
+Chất lượng mã & Tiêu chí 2.4. Quy ước Coding/Naming/Folder và DRY chung; truy vết ít nhất 2 lớp thực thi/người, dọn dead code/tệp sinh dư. Cùng review phần của người kia. & Truy vết Duel\allowbreak{}Engine và Chain\allowbreak{}Resolver từ session/command; rà helper chung, nhánh luật và tên lớp/method; kiểm chéo lớp của module card/AI. & Truy vết AIController và Card\allowbreak{}Catalog từ Game\allowbreak{}Services/duel; rà data/config, strategy và adapter; kiểm chéo lớp của module luật.\\
+\addlinespace[3pt]
+Cân bằng độ khó & Tiêu chí 1.3. Bảng balancing chung, đường cong độ khó và đối chiếu Config; giữ chuẩn card/ruling. Không biến số trận chung thành đóng góp thực nghiệm cá nhân. & Phụ trách setup/deck/seed, kiểm trạng thái hợp lệ, điều kiện kết thúc và log/hash; kiểm các combo/ruling dùng trong matchup. & Phụ trách cấu hình ba mức AI, tổng hợp matchup, khoảng bất định và biểu đồ; phân tích kết quả Medium/Hard cùng người phụ trách luật.\\
+\addlinespace[3pt]
+Live OCP & Tiêu chí 4.6, 5.3. Mỗi người tự thêm 1 biến thể khi tắt AI hỗ trợ: Concrete mới và đăng ký tại điểm lắp ráp, không sửa Engine/Context cũ. & Chuẩn bị và tự thực hiện một effect card mới qua hợp đồng effect hiện có; đăng ký, build và kiểm hành vi qua engine; giải thích Role và phạm vi sửa. & Chuẩn bị và tự thực hiện một chiến thuật AI mới qua IAIStrategy; đăng ký tại Composition Root, build và kiểm hành vi; giải thích Role và phạm vi sửa.\\
+\addlinespace[3pt]
+Bàn giao/Clean-room & Tiêu chí 1.4. README, gói chạy máy sạch trong 3 phút, slide, video chung 3--5 phút và ma trận phân công. Slide trình bày có bản PDF. & Phụ trách build/export, hướng dẫn chạy/test và demo luật/Save; soạn phần phân tích, UML luật và kết quả kiểm thử trong slide/video. & Phụ trách dữ liệu/dependency, hướng dẫn cài đặt và demo deck/AI/Online; soạn phần card, AI, Online và balancing trong slide/video; cùng kiểm máy sạch.\\
+\addlinespace[3pt]
+\end{longtable}\endgroup
+
+\endgroup\end{document}

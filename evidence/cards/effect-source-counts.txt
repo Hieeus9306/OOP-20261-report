@@ -1,0 +1,22 @@
+# Lenh 1 (CSV da commit, cu): python -I effect_source_counts.py <CLONE>
+CardIdCoverage.csv data rows: 1699
+EffectSource=Script (LuaEnabled=True): 1166
+EffectSource=Json (LuaEnabled=False, DslEffect=True): 2
+EffectSource=None (khac): 531
+Script va DslEffect cung True (JSON bi bo vi Script thang): 50
+DslEffect=True tong: 52
+None: NoOwnEffect (quai thuong khong effect) 345
+None: Ritual/Fusion chuan 38
+None: con lai (chua ho tro hoac vo effect) 148
+effects.json: la co effect = 53 ; la co continuous = 9
+
+# Lenh 2 (CSV sinh lai 2026-12-17 22:58 trong worktree df26a06 co data/scripts, dotnet test --filter CardPool_ValidatesAtLeast800 voi GOAT_CARD_COVERAGE_REPORT_DIR; test FAIL o Assert 1700 dong vs 1704 thuc te, nhung CSV da ghi truoc assert): python -I effect_source_counts.py <CLONE> regen-CardIdCoverage.csv
+CardIdCoverage.csv data rows: 1703
+EffectSource=Script (LuaEnabled=True): 1320
+EffectSource=Json (LuaEnabled=False, DslEffect=True): 0
+EffectSource=None (khac): 383
+Script va DslEffect cung True (JSON bi bo vi Script thang): 52
+DslEffect=True tong: 52
+None: NoOwnEffect (quai thuong khong effect) 345
+None: Ritual/Fusion chuan 38
+effects.json: la co effect = 53 ; la co continuous = 9

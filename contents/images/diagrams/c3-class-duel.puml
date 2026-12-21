@@ -1,0 +1,77 @@
+@startuml c3-class-duel
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam nodesep 54
+skinparam ranksep 56
+skinparam defaultFontSize 12
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+top to bottom direction
+hide empty members
+
+  class "DuelSession" as DuelSession {
+    +Engine : IDuelEngine {readOnly}
+  }
+  class "DuelEngine" as DuelEngine {
+    +Fork() : DuelEngine
+    +ComputeHash() : StateHash
+  }
+  class "~DuelContext" as DuelContext {
+    +Chain : ChainResolver {readOnly}
+  }
+  class "~TurnManager" as TurnManager {
+    +EnterPhase(phase : Phase)
+  }
+  class "~ChainResolver" as ChainResolver {
+    +Pass(player : PlayerId)
+  }
+  interface "~IPhaseState" as IPhaseState <<interface>> {
+    +Phase : Phase {readOnly}
+    +OnEnter(ctx : DuelContext)
+  }
+  interface "~IExecutableCommand" as IExecutableCommand <<interface>> {
+    +Execute(context : DuelContext)
+  }
+  class "~DrawPhaseState" as DrawPhaseState {
+    +OnEnter(ctx : DuelContext)
+  }
+  abstract class "~DuelCommandBase" as DuelCommandBase {
+    {abstract} +Execute(context : DuelContext)
+  }
+  class "~PassPriorityCommand" as PassPriorityCommand {
+    +Execute(ctx : DuelContext)
+  }
+  interface "IPlayerController" as IPlayerController <<interface>> {
+    +Name : string {readOnly}
+  }
+  interface "IDuelEngine" as IDuelEngine <<interface>> {
+    +ComputeHash() : StateHash
+  }
+  interface "IDuelCommand" as IDuelCommand <<interface>> {
+    +Key : string {readOnly}
+  }
+DuelEngine .right.|> IDuelEngine
+DrawPhaseState .up.|> IPhaseState
+DuelCommandBase .up.|> IExecutableCommand
+IExecutableCommand -up-|> IDuelCommand
+PassPriorityCommand -up-|> DuelCommandBase
+DuelEngine "1" *-down- "1" DuelContext
+DuelContext "1" *-down- "1" ChainResolver
+DuelContext "1" *-down- "1" TurnManager
+TurnManager "1" *-down- "6" IPhaseState
+DuelSession "1" o-right- "2" IPlayerController
+DuelSession -[hidden]right- IPlayerController
+DuelSession -[hidden]down- DuelEngine
+DuelEngine -[hidden]right- IDuelEngine
+DuelEngine -[hidden]down- DuelContext
+DuelContext -[hidden]right- IDuelCommand
+DuelContext -[hidden]down- TurnManager
+TurnManager -[hidden]right- ChainResolver
+TurnManager -[hidden]down- IPhaseState
+IPhaseState -[hidden]right- IExecutableCommand
+IPhaseState -[hidden]down- DrawPhaseState
+DrawPhaseState -[hidden]right- DuelCommandBase
+DrawPhaseState -[hidden]down- PassPriorityCommand
+@enduml

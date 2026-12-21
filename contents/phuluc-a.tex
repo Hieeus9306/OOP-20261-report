@@ -1,0 +1,80 @@
+% !TeX root = phuluc-a.tex
+\documentclass[../main.tex]{subfiles}
+\begin{document}\begingroup\sloppy\emergencystretch=4em
+\clearpage\section*{Phụ lục A. Hồ sơ bàn giao}\phantomsection\label{app:a}\addcontentsline{toc}{section}{Phụ lục A. Quy trình phát triển và hồ sơ bàn giao}
+
+\textbf{Nguồn và phiên bản.} Repo: \url{https://github.com/dracognize/Goat-Duel-Simulator}. Mã nguồn và link chốt tại \texttt{069c194}, đã kiểm remote HEAD ngày 18/12/2026. Số liệu Git, test, cân bằng và hiệu năng giữ mốc \texttt{df26a06}; chênh lệch chỉ ở README, tài liệu và Godot, không đổi engine, AI hoặc tests.
+
+\textbf{Git.} Lịch sử có các nhánh chức năng và merge, trong đó xác định được PR số 1 đã hợp nhất.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{3.2cm}L{5.3cm}L{6.8cm}@{}}
+
+\toprule
+\textbf{Chỉ số} & \textbf{Giá trị} & \textbf{Cách xác định}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Chỉ số} & \textbf{Giá trị} & \textbf{Cách xác định}\\
+\midrule
+\endhead
+\bottomrule
+\caption{Thống kê Git tại mốc đo}\phantomsection\label{tab:app-git}\\
+\endlastfoot
+Commit & 187 tổng; 178 không merge; 9 merge & Đếm lịch sử đến df26a06, không lấy số hiện tại thay mốc đo.\\
+Khoảng phát triển & 23/11--16/12/2026; 4 tuần ISO có commit & Theo thời gian tác giả; W48 đến W51.\\
+48 giờ cuối & 30/178 commit không merge (16,9\%) & Cửa sổ tính lùi từ thời điểm commit cuối của mốc đo.\\
+Tài khoản Hieeus31205 & 73 commit không merge; 79 kể cả merge & Không tự ánh xạ sang thành viên.\\
+Tài khoản Tong Manh Hung & 105 commit không merge; 107 kể cả merge & Tài khoản dracognize có 1 merge PR, không có commit không merge.\\
+Blame mã logic & 23.547 dòng; Hieeus31205 41,3\%, Tong Manh Hung 58,7\% & Các tệp C\# trong src, loại Godot, Console và tệp sinh tự động; chỉ loại dòng trống, vẫn tính chú thích và XML-doc.\\
+PR có thể xác nhận & PR số 1, merge 8b7b7d3 & Theo thông điệp merge; không khẳng định đây là tổng số PR trên GitHub.\\
+\end{longtable}\endgroup
+
+\begin{figure}[H]\centering\includegraphics[width=.96\textwidth]{images/charts/chart-commit-tuan}
+\caption{Commit không merge theo tuần tại \texttt{df26a06}; nguồn: lịch sử Git thu ngày 17/12/2026}\label{fig:chart-commit-tuan}\end{figure}
+
+Ngày 09/12 có 56 commit và một revert; số commit không đo thời gian lao động. Blame chỉ ghi người chạm dòng cuối, không đo chất lượng hoặc toàn bộ công sức; phương pháp ở \texttt{evidence/git/blame-method.md}, chi tiết ở \texttt{blame.csv}. \texttt{.gitignore} loại sản phẩm build, cache, Save, kết quả test và dữ liệu tải về; card database và script được nạp theo quy trình cài đặt.
+
+\textbf{Cài đặt.} Cần .NET SDK 10 và Godot 4.7.2 .NET. Quy trình theo README:
+\begin{enumerate}[leftmargin=*]
+\item Lấy mã nguồn, giữ cấu trúc repo, không chép \texttt{bin}, \texttt{obj} hoặc cache Godot từ máy phát triển.
+\item Nạp card database và script đúng revision. Game tải và kiểm checksum lần đầu; có thể thử lại từ màn khởi động hoặc Settings.
+\item Dựng solution bằng .NET CLI; dựng \texttt{src/GoatDuel.Godot/GoatDuel.Godot.csproj} trước khi mở Godot.
+\item Chạy \texttt{src/GoatDuel.Godot} bằng Godot .NET, kiểm Menu và tạo duel. Các kiểm tra dùng dữ liệu thật cần database và script sẵn có.
+\item Chạy \texttt{tests/GoatDuel.Tests/GoatDuel.Tests.csproj}, giữ log/TRX và kiểm tổng PASS/FAIL.
+\end{enumerate}
+
+Build giao diện ngày 18/12/2026 có 0 lỗi, 0 cảnh báo trên máy phát triển.
+
+Chuột trái chọn; chuột phải hủy target hoặc gỡ một bản card trong Deck Builder. Space nhường priority/chuyển phase; Esc tạm dừng hoặc quay lại. Continue nạp autosave của ván đấu AI; Replay phát ván gần nhất. Dữ liệu người dùng tách khỏi dữ liệu cài sẵn.
+
+\textbf{Hồ sơ bàn giao.} Sơ đồ có nguồn PlantUML và bản xuất cùng tên; log giữ nguyên để đối chiếu số liệu.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{3.6cm}L{6.2cm}L{5.5cm}@{}}
+
+\toprule
+\textbf{Hạng mục} & \textbf{Nơi lưu} & \textbf{Trạng thái}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Hạng mục} & \textbf{Nơi lưu} & \textbf{Trạng thái}\\
+\midrule
+\endhead
+\bottomrule
+\caption{Danh mục hồ sơ và tình trạng bàn giao}\phantomsection\label{tab:app-hoso}\\
+\endlastfoot
+Báo cáo PDF và LaTeX & \texttt{Báo cáo/\allowbreak{}outputs/\allowbreak{}main.\allowbreak{}pdf}; \texttt{Báo cáo/\allowbreak{}main.\allowbreak{}tex}; \texttt{contents/\allowbreak{}} & Có bản PDF biên dịch từ các subfile.\\
+Hướng dẫn sản phẩm & \texttt{README.\allowbreak{}md} trong repo game & Hướng dẫn cài đặt, chạy và kiểm thử.\\
+Sơ đồ lớp, package, sơ đồ động & \texttt{contents/\allowbreak{}images/\allowbreak{}diagrams/\allowbreak{}} & Có nguồn .puml và bản xuất PDF/SVG.\\
+Biểu đồ và dữ liệu cân bằng & \texttt{contents/\allowbreak{}images/\allowbreak{}charts/\allowbreak{}}; \texttt{evidence/\allowbreak{}balance/\allowbreak{}} & Dữ liệu 81 trận so sánh ba mức AI.\\
+Test và truy vết & \texttt{evidence/\allowbreak{}tests/\allowbreak{}}; Phụ lục~B & Có log/TRX/CSV theo từng lần chạy.\\
+Bug Log và playtest & Mục~V.\ref{sec:c5-playtest}; Phụ lục~B & 13 mục Bug Log; kế hoạch 16 ca playtest.\\
+Thông tin phiên bản nguồn & \texttt{evidence/\allowbreak{}source/\allowbreak{}} & Commit, SHA-256 của repomix và danh sách tệp thay đổi.\\
+
+Slide trình bày & \path{Slides/HUST-Beamer-Theme (1)/test_deck.pdf} trong thư mục dự án & Bản PDF 53 trang.\\
+
+Ma trận phân công & Phần đầu báo cáo & Đã chốt hai thành viên, phạm vi công việc và định mức riêng cho từng người.\\
+\end{longtable}\endgroup
+
+\endgroup\end{document}

@@ -1,0 +1,37 @@
+@startuml
+' Semantic flow; explicit A -> B -> C layout: c2-alg03b-activity.drawio.
+' Export figure: python agent-work/tools/layout_resolve_chain.py
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+start
+:Bắt đầu resolve chain (ResolveChain);
+while (Chain còn Chain Link?) is ([còn])
+  :Lấy Chain Link cuối (PopLast);
+  if (Bị vô hiệu hoặc card nguồn\nkhông còn hợp lệ?) then ([có])
+    :Bỏ qua effect;
+  else ([không])
+    :Resolve effect (BeginResolution);
+  endif
+  :Hoàn tất Chain Link (CompleteLink);
+endwhile ([hết])
+:Dọn Spell/Trap thường vào Graveyard;
+if (LP của một bên về 0?) then ([có])
+  :Kết thúc duel (CheckLifePoints);
+  stop
+else ([không])
+endif
+:Đóng cửa sổ phản hồi (CloseResponseWindow);
+:Mở cửa sổ Trigger (AfterAction);
+:Loại Trigger bỏ lỡ thời điểm (SealTiming);
+if (Còn Trigger cần xếp?) then ([còn])
+  :Xếp Trigger theo SEGOC (AddTriggerLink);
+  :Mở cửa sổ phản hồi cho chain mới
+  (OpenChainResponseWindow);
+else ([hết])
+endif
+stop
+@enduml

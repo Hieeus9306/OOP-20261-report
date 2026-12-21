@@ -1,0 +1,26 @@
+@startsalt c4-cay-solution
+' Boxed vertical layout: agent-work/tools/render_solution_tree.py
+!theme plain
+skinparam monochrome true
+skinparam defaultFontSize 12
+{
+{T
++ GoatDuelSimulator.sln
+++ src/
++++ GoatDuel.Domain (Core)
++++ GoatDuel.Duel (Core, Module luật)
++++ GoatDuel.Cards (Core, Module card/AI/Online)
++++ GoatDuel.Scripting (Core, Module card/AI/Online)
++++ GoatDuel.AI (Core, Module card/AI/Online)
++++ GoatDuel.Online (Core, Module card/AI/Online)
++++ GoatDuel.Infrastructure (Infrastructure)
++++ GoatDuel.Composition (Composition)
++++ GoatDuel.Godot (Presentation)
++++ GoatDuel.Console (Presentation)
+++ tests/
++++ GoatDuel.Tests
+++ data/
+++ docs/
+}
+}
+@endsalt

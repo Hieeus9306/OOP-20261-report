@@ -1,0 +1,13 @@
+--- before
++++ after
+@@ -185,8 +185,8 @@
+     public ChainLink PopLast()
+     {
+         if (IsEmpty) throw new IllegalActionException("Chain is empty, nothing to resolve.");
+-        var last = _links[^1];
+-        _links.RemoveAt(_links.Count - 1);
++        var last = _links[0];
++        _links.RemoveAt(0);
+         return last;
+     }
+ 

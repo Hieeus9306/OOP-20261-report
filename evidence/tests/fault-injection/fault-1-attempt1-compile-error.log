@@ -1,0 +1,3 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\src\GoatDuel.Domain\Chains\Chain.cs(190,9): error CS0162: Unreachable code detected [D:\Users\hieudt\Temp\claude\s\191218753678\scratchpad\gds-wt-fault\src\GoatDuel.Domain\GoatDuel.Domain.csproj]

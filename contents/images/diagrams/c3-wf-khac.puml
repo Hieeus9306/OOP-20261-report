@@ -1,0 +1,57 @@
+@startsalt c3-wf-khac
+!theme plain
+skinparam monochrome true
+skinparam backgroundColor white
+{
+{+
+<size:4> </size> | * | *
+<size:12>  </size> | Main Menu | <size:12>  </size>
+<size:4> </size> | * | *
+. | [Play vs AI] | .
+. | [Watch AI Duel] | .
+. | [Play Online] | .
+. | [Deck Builder] | .
+. | [Statistics] | .
+. | [Settings] | .
+<size:4> </size> | * | *
+} | <size:12>      </size> | {+
+<size:4> </size> | * | * | * | *
+<size:12>  </size> | New Duel | . | . | <size:12>  </size>
+<size:4> </size> | * | * | * | *
+. | Deck người chơi | <size:12>    </size> | Deck đối thủ | .
+<size:4> </size> | * | * | * | *
+. | Difficulty | . | . | .
+<size:4> </size> | * | * | * | *
+. | I go first | . | . | .
+<size:4> </size> | * | * | * | *
+. | [Back] | . | [Start] | .
+<size:4> </size> | * | * | * | *
+}
+<size:4> </size> | * | *
+{+
+<size:4> </size> | * | *
+<size:12>  </size> | Deck Builder | <size:12>  </size>
+<size:4> </size> | * | *
+. | {
+Deck name | <size:12>    </size> | Search
+<size:4> </size> | * | *
+Danh sách card | <size:12>    </size> | Main Deck | <size:12>    </size> | Extra Deck
+} | .
+<size:4> </size> | * | *
+. | { [Back] | <size:12>        </size> | [Save] } | .
+<size:4> </size> | * | *
+} | . | {+
+<size:4> </size> | * | *
+<size:12>  </size> | Play Online | <size:12>  </size>
+<size:4> </size> | * | *
+. | {/ Create Room | Join Room } | .
+<size:4> </size> | * | *
+. | Mã phòng | .
+<size:4> </size> | * | *
+. | Địa chỉ LAN | .
+<size:4> </size> | * | *
+. | { [Copy] | <size:12>        </size> | [Cancel] } | .
+<size:4> </size> | * | *
+}
+}
+@endsalt

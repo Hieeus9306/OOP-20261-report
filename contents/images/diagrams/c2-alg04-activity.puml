@@ -1,0 +1,62 @@
+@startuml
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam style strictuml
+hide circle
+!pragma useVerticalIf on
+skinparam classAttributeIconSize 0
+start
+:Nhận DecisionRequest
+(AIController.RequestCommandAsync);
+switch (Mức AI?)
+case ([Easy])
+  :Loại Surrender và đòn
+  tấn công vào quái mạnh hơn;
+  if (Danh sách rỗng?) then ([rỗng])
+    :Dùng toàn bộ
+    lệnh hợp lệ;
+  else ([còn lệnh])
+  endif
+  :Chọn ngẫu nhiên
+  một lệnh;
+case ([Medium])
+  :Gộp lệnh chỉ khác ô đặt
+  (IgnoringSlot);
+  repeat
+    :Fork engine, áp lệnh
+    (ApplyAndSettle);
+    if (Còn câu hỏi bắt buộc,\nchưa hết giờ, còn độ sâu?) then ([có])
+      :Thử tối đa 6 câu
+      trả lời, lấy điểm cao nhất;
+    else ([không])
+      :Trả lời câu hỏi còn lại
+      (AnswerPrompts);
+      :Cho ván trôi hết lượt
+      (FinishTurn);
+      :Giá trị = Evaluate;
+    endif
+    :Điểm = giá trị + ActionBias
+    + điều chỉnh heuristic;
+  repeat while (Còn lệnh chưa chấm?) is ([còn]) not ([hết])
+  :Chọn lệnh điểm cao nhất;
+case ([Hard])
+  :Fork từng lệnh gốc, giữ
+  5 nhánh tốt nhất (Expand);
+  repeat
+    :Search nhánh kế tiếp;
+    if (Hết độ sâu 3, 400 nút,\ngiờ hoặc sang lượt khác?) then ([có])
+      :Cho ván trôi hết lượt
+      gốc, chấm lá bằng Evaluate;
+    elseif (Quyết định đang chờ\nlà của AI?) then ([có])
+      :Nút của AI: lấy giá trị\nlớn nhất (max);
+    else ([không])
+      :Nút của đối thủ: lấy giá trị\nnhỏ nhất (min);
+    endif
+  repeat while (Còn nhánh beam?) is ([còn]) not ([hết])
+  :Chọn lệnh gốc điểm cao nhất;
+endswitch
+:Trả IDuelCommand
+cho DuelSession;
+stop
+@enduml

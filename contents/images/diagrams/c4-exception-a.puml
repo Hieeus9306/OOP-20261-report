@@ -1,0 +1,30 @@
+@startuml c4-exception-a
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam nodesep 18
+skinparam ranksep 24
+skinparam defaultFontSize 12
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+hide members
+class Exception
+abstract class GoatDuelException
+abstract class DomainRuleException
+class IllegalActionException
+class WrongTurnException
+class InvalidChainLinkException
+class EngineInvariantException
+class DuelIntegrityException
+GoatDuelException -up-|> Exception
+DomainRuleException -up-|> GoatDuelException
+EngineInvariantException -up-|> GoatDuelException
+DuelIntegrityException -up-|> GoatDuelException
+IllegalActionException -up-|> DomainRuleException
+WrongTurnException -up-|> DomainRuleException
+InvalidChainLinkException -up-|> DomainRuleException
+IllegalActionException -[hidden]down- WrongTurnException
+WrongTurnException -[hidden]down- InvalidChainLinkException
+EngineInvariantException -[hidden]down- DuelIntegrityException
+@enduml

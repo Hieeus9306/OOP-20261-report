@@ -1,0 +1,36 @@
+@startuml c4-da-hinh-b
+' Report export uses explicit orthogonal routes in render_polymorphism.py.
+' Rebuild with refine_diagram_layout.py c4-da-hinh-b.
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam nodesep 18
+skinparam ranksep 24
+skinparam defaultFontSize 12
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+hide empty members
+package "Domain" {
+  interface IAIStrategy <<interface>>
+  interface IPlayerController <<interface>>
+}
+package "AI" {
+  class AIController
+  class RandomFilteredStrategy
+  class GreedyUtilityStrategy
+  class LookaheadStrategy
+}
+package "Duel" {
+  class DuelSession
+}
+RandomFilteredStrategy .up.|> IAIStrategy
+GreedyUtilityStrategy .up.|> IAIStrategy
+LookaheadStrategy .up.|> IAIStrategy
+AIController .up.|> IPlayerController
+AIController -up-> IAIStrategy
+DuelSession "1" o-up- "2" IPlayerController
+RandomFilteredStrategy -[hidden]down- GreedyUtilityStrategy
+GreedyUtilityStrategy -[hidden]down- LookaheadStrategy
+AIController -[hidden]down- RandomFilteredStrategy
+@enduml

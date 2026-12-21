@@ -1,0 +1,38 @@
+@startuml c4-exception-c
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam nodesep 18
+skinparam ranksep 24
+skinparam defaultFontSize 12
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+hide members
+class Exception
+abstract class GoatDuelException
+abstract class DataException
+class CardDataException
+class ConfigException
+class DeckValidationException
+class SaveCorruptedException
+class ReplayDesyncException
+class ScriptException
+class ScriptApiNotImplementedException
+GoatDuelException -up-|> Exception
+DataException -up-|> GoatDuelException
+CardDataException -up-|> DataException
+ConfigException -up-|> DataException
+DeckValidationException -up-|> DataException
+SaveCorruptedException -up-|> DataException
+ReplayDesyncException -up-|> DataException
+ScriptException -up-|> DataException
+ScriptApiNotImplementedException -up-|> ScriptException
+CardDataException -[hidden]right- ConfigException
+DeckValidationException -[hidden]right- SaveCorruptedException
+ReplayDesyncException -[hidden]right- ScriptException
+CardDataException -[hidden]down- DeckValidationException
+DeckValidationException -[hidden]down- ReplayDesyncException
+ConfigException -[hidden]down- SaveCorruptedException
+SaveCorruptedException -[hidden]down- ScriptException
+@enduml

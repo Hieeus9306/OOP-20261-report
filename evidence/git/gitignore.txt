@@ -1,0 +1,21 @@
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+saves/
+.godot/
+data/scripts
+build/
+
+# Third-party card database: fetch with the in-app downloader (see data/README.md)
+data/cards.cdb
+
+# Local card images ({id}.jpg / {id}.png), not redistributed
+data/pics/
+
+# Local developer tools
+tools/
+
+# Downloaded card-script library (fetched by the game)
+data/scripts/

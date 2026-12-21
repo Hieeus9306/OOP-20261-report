@@ -1,0 +1,29 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GoatDuel.Domain -> D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\src\GoatDuel.Domain\bin\Debug\net10.0\GoatDuel.Domain.dll
+  GoatDuel.Scripting -> D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\src\GoatDuel.Scripting\bin\Debug\net10.0\GoatDuel.Scripting.dll
+  GoatDuel.AI -> D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\src\GoatDuel.AI\bin\Debug\net10.0\GoatDuel.AI.dll
+  GoatDuel.Infrastructure -> D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\src\GoatDuel.Infrastructure\bin\Debug\net10.0\GoatDuel.Infrastructure.dll
+  GoatDuel.Online -> D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\src\GoatDuel.Online\bin\Debug\net10.0\GoatDuel.Online.dll
+  GoatDuel.Cards -> D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\src\GoatDuel.Cards\bin\Debug\net10.0\GoatDuel.Cards.dll
+  GoatDuel.Duel -> D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\src\GoatDuel.Duel\bin\Debug\net10.0\GoatDuel.Duel.dll
+  GoatDuel.Composition -> D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\src\GoatDuel.Composition\bin\Debug\net10.0\GoatDuel.Composition.dll
+  GoatDuel.Tests -> D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\bin\Debug\net10.0\GoatDuel.Tests.dll
+Test run for D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\bin\Debug\net10.0\GoatDuel.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:08:57.51]     GoatDuel.Tests.Integration.NegationLockIntegrationTests.ImperialOrder_NegatesSpellsAndCostsLifePointsEachStandbyPhase [FAIL]
+  Failed GoatDuel.Tests.Integration.NegationLockIntegrationTests.ImperialOrder_NegatesSpellsAndCostsLifePointsEachStandbyPhase [25 s]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: Script
+Actual:   Unsupported
+  Stack Trace:
+     at GoatDuel.Tests.Integration.NegationLockIntegrationTests.Scripted(String name) in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\NegationLockIntegrationTests.cs:line 457
+   at GoatDuel.Tests.Integration.NegationLockIntegrationTests.ImperialOrder_NegatesSpellsAndCostsLifePointsEachStandbyPhase() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\NegationLockIntegrationTests.cs:line 342
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+Results File: D:\StudyMaterials\OOP\FinalTermProject\Report\Báo cáo\evidence\tests\trx-rerun-devmode\devmode.trx
+
+Failed!  - Failed:     1, Passed:    47, Skipped:     0, Total:    48, Duration: 12 m 14 s - GoatDuel.Tests.dll (net10.0)
+exit=1

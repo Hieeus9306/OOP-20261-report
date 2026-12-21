@@ -1,0 +1,63 @@
+% !TeX root = chuong4c.tex
+\documentclass[../main.tex]{subfiles}
+\begin{document}\begingroup\sloppy\emergencystretch=4em
+\subsection{Sản phẩm hoàn thiện}\label{sec:c4-sanpham}
+
+Giao diện được kiểm tại \texttt{069c194}, mới hơn mốc test/hiệu năng \texttt{df26a06}; chênh lệch chỉ ở tài liệu và UI, không đổi engine/tests. Project Godot build lại ngày 18/12/2026: 0 lỗi, 0 cảnh báo.
+
+Ảnh giao diện do trợ lý chụp ngày 18/12/2026 với thư mục người dùng thử nghiệm riêng và deck mặc định \texttt{ancient\_gears}, \texttt{zombies}. Các ảnh minh họa thao tác UI; thông tin deck mẫu được nêu ở Mục~I.\ref{sec:c1-chedo}.
+
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{images/screens/menu}
+\caption{Main Menu: các điểm vào chơi, xây deck, Online và dữ liệu người chơi}\label{fig:screen-menu}\end{figure}
+
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{images/screens/new-duel}
+\caption{New Duel: hai deck, độ khó và lựa chọn đi trước}\label{fig:screen-new-duel}\end{figure}
+
+Menu và New Duel tương ứng UC-03 (Mục~II.\ref{sec:c2-uc-chuanbi}); UI tách chọn hành động triệu hồi và chọn ô đích.
+
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{images/screens/duel-hud}
+\caption{HUD trong lượt đầu của ván đấu với AI Dễ}\label{fig:screen-duel-hud}\end{figure}
+
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{images/screens/card-actions}
+\caption{Lựa chọn Normal Summon hoặc Normal Set cho Sangan}\label{fig:screen-card-actions}\end{figure}
+
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{images/screens/pause}
+\caption{Menu tạm dừng trong chế độ đấu với AI}\label{fig:screen-pause}\end{figure}
+
+\textbf{Kiểm Save/Continue.} Sau khi Normal Summon Sangan vào ô Monster đầu, trợ lý chọn Save and Quit. Autosave có 3 command, hash \texttt{9ff9a992b3e80f5d}. Tiến trình mới dùng cùng thư mục người dùng nạp được ván sau khi tiến trình cũ thoát: lượt 1, Main 1, LP 8000/8000, Sangan trên sân, tay 5 card, deck 35 card. Autosave sao lưu trước/sau cùng SHA-256, khớp với trạng thái quan sát trên giao diện.
+
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{images/screens/summon-before-save}
+\caption{Trạng thái quan sát trước khi lưu: Sangan trong Monster Zone}\label{fig:screen-summon-before-save}\end{figure}
+
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{images/screens/duel-after-load}
+\caption{Trạng thái quan sát sau khi Continue trong tiến trình game mới}\label{fig:screen-duel-after-load}\end{figure}
+
+Đầu hàng sau Continue cho kết quả Defeat/Surrender, 1 lượt, 4 command (UC-09).
+
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{images/screens/result-surrender}
+\caption{Kết quả ván thử: thua do đầu hàng}\label{fig:screen-result-surrender}\end{figure}
+
+Replay bản ghi 4 command tới cùng kết quả Surrender, lượt 1, LP 8000/8000.
+
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{images/screens/replay}
+\caption{Replay của ván thử với thanh điều khiển phát lại}\label{fig:screen-replay}\end{figure}
+
+Deck Builder hiển thị 1703 card với bộ lọc rỗng. Biểu mẫu Online hiển thị cổng 7777. Settings cung cấp cấu hình người chơi, âm lượng và dữ liệu card. Statistics phản ánh 1 ván thua do đầu hàng; Replay không được tính thêm thành ván mới.
+
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{images/screens/deck-builder}
+\caption{Deck Builder: danh mục, thông tin card và cấu trúc deck}\label{fig:screen-deck-builder}\end{figure}
+
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{images/screens/online}
+\caption{Màn Online: tạo hoặc tham gia phòng}\label{fig:screen-online}\end{figure}
+
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{images/screens/settings}
+\caption{Settings: cấu hình người chơi, âm lượng và dữ liệu card}\label{fig:screen-settings}\end{figure}
+
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{images/screens/statistics}
+\caption{Statistics của thư mục người dùng thử nghiệm}\label{fig:screen-statistics}\end{figure}
+
+\textbf{Lưu và phát lại.} Continue dựng engine từ autosave rồi kiểm hash qua \texttt{DuelRestorer}. Replay có các điều khiển Pause, Step và tốc độ phát.
+
+\textbf{Âm thanh và dữ liệu.} \texttt{SfxPlayer} có hiệu ứng tổng hợp; Settings lưu âm lượng/tên/thư mục ảnh, Statistics đọc lịch sử trận.
+
+\endgroup\end{document}

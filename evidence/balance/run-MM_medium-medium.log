@@ -1,0 +1,29 @@
+# cmd: dotnet D:/Users/hieudt/Temp/claude/s/191218753678/scratchpad/gds-wt-balance/src/GoatDuel.Console/bin/Release/net10.0/GoatDuel.Console.dll --data D:/StudyMaterials/OOP/FinalTermProject/Goat-Duel-Simulator/data --user D:/Users/hieudt/Temp/claude/s/191218753678/scratchpad/user_q1 --deck1 goat_beatdown --deck2 goat_control --ai1 medium --ai2 medium --duels 8 --seed 2000 --max-commands 20000
+# start: 2026-12-17T23:10:44
+[   96.576s] Data: D:/StudyMaterials/OOP/FinalTermProject/Goat-Duel-Simulator/data
+[   96.577s] User: D:/Users/hieudt/Temp/claude/s/191218753678/scratchpad/user_q1
+[   96.637s] [1/8] seed=2000 Goat Beatdown (Medium) vs Goat Control (Medium)
+[  164.261s]   commands=116 hash=721827ebb1b38499
+[  164.266s]   winner=P1 reason=LifePointsZero turn=11
+[  164.266s] [2/8] seed=2001 Goat Beatdown (Medium) vs Goat Control (Medium)
+[  234.983s]   commands=168 hash=8643c3e0d2a1a362
+[  234.989s]   winner=P2 reason=LifePointsZero turn=16
+[  234.989s] [3/8] seed=2002 Goat Beatdown (Medium) vs Goat Control (Medium)
+[  295.672s]   commands=108 hash=d0a761a4064c7ffb
+[  295.676s]   winner=P1 reason=LifePointsZero turn=9
+[  295.676s] [4/8] seed=2003 Goat Beatdown (Medium) vs Goat Control (Medium)
+[  333.576s]   commands=101 hash=f4f667d7cb580a8e
+[  333.579s]   winner=P1 reason=LifePointsZero turn=9
+[  333.580s] [5/8] seed=2004 Goat Beatdown (Medium) vs Goat Control (Medium)
+[  378.262s]   commands=112 hash=3d6fde7482f25767
+[  378.264s]   winner=P2 reason=LifePointsZero turn=10
+[  378.264s] [6/8] seed=2005 Goat Beatdown (Medium) vs Goat Control (Medium)
+[  397.467s]   commands=83 hash=713874ea182dc4ab
+[  397.469s]   winner=P1 reason=LifePointsZero turn=7
+[  397.469s] [7/8] seed=2006 Goat Beatdown (Medium) vs Goat Control (Medium)
+[  436.952s]   commands=119 hash=f97d821c54c9b1bb
+[  436.955s]   winner=P1 reason=LifePointsZero turn=9
+[  436.955s] [8/8] seed=2007 Goat Beatdown (Medium) vs Goat Control (Medium)
+[  470.146s]   commands=119 hash=3c6402a345878599
+[  470.149s]   winner=P1 reason=LifePointsZero turn=9
+[  470.149s] Summary: 8 duel(s), 8 completed, 0 failed

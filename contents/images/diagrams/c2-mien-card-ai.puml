@@ -1,0 +1,94 @@
+@startuml
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam nodesep 18
+skinparam ranksep 24
+skinparam defaultFontSize 12
+skinparam style strictuml
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+top to bottom direction
+
+class CardDefinition <<value object>> {
+  +Id : CardId
+  +Name : string
+  +Type : CardType
+  +Level : int {1..12 với Monster}
+  +Attack : int {Attack >= 0}
+  +Defense : int {Defense >= 0}
+}
+class EffectDefinition <<value object>> {
+  +Speed : SpellSpeed
+  +Kind : EffectKind
+}
+class OperationSpec <<value object>> {
+  +Op : string
+  +Amount : int
+}
+class CardId <<value object>> {
+  +Value : int {Value > 0}
+}
+enum CardType <<enumeration>> {
+  Monster
+  Spell
+  Trap
+}
+class DeckList <<value object>> {
+  +Name : string
+  +Main : IReadOnlyList<CardId>
+  +Extra : IReadOnlyList<CardId>
+}
+class Banlist <<value object>> {
+  +Name : string
+  +GetStatus(id : CardId) : LimitStatus
+}
+enum LimitStatus <<enumeration>> {
+  Forbidden
+  Limited
+  SemiLimited
+  Unlimited
+}
+class DeckValidator {
+  +Validate(deck : DeckList) : IReadOnlyList<DeckViolation>
+}
+class DuelConfig <<value object>> {
+  +MinMainDeck : int
+  +MaxMainDeck : int
+  +MaxFusionDeck : int
+  +MaxCopies : int
+}
+class DuelSetup <<value object>> {
+  +Seed : DuelSeed
+}
+enum Difficulty <<enumeration>> {
+  Easy
+  Medium
+  Hard
+}
+interface IAIStrategy <<interface>> {
+  +Level : Difficulty
+  +Choose(request : DecisionRequest) : IDuelCommand
+}
+class DecisionRequest <<value object>> {
+  +Player : PlayerId
+  +Prompt : string
+  +LegalActions : IReadOnlyList<IDuelCommand>
+}
+
+CardDefinition -right-> "1" CardType
+CardDefinition "1" -down-> "1" CardId
+CardDefinition "1" o-down- "0..*" EffectDefinition
+EffectDefinition "1" *-down- "1..*" OperationSpec
+DeckList "1" o-up- "0..*" CardId
+DuelSetup "1" o-up- "2" DeckList
+DuelSetup -right-> "1" DuelConfig
+DeckValidator "1" -up-> "1" DuelConfig
+DeckValidator "1" -up-> "1" Banlist
+Banlist "1" -down-> "1" LimitStatus
+IAIStrategy -right-> "1" Difficulty
+IAIStrategy ..> DecisionRequest
+DuelConfig -[hidden]right- Banlist
+DeckValidator -[hidden]down- IAIStrategy
+@enduml

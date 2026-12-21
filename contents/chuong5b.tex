@@ -1,0 +1,100 @@
+% !TeX root = chuong5b.tex
+\documentclass[../main.tex]{subfiles}
+\begin{document}\begingroup\sloppy\emergencystretch=4em
+\subsection{Kết quả test, độ nhạy của bộ test và debug}\label{sec:c5-ketqua}
+
+Full run tại \texttt{df26a06}: 633 lượt, 609 PASS/24 FAIL/0 bỏ qua. TRX ghi 22:23:24--23:01:03 ngày 17/12/2026 (37 phút 39 giây); tính từ gọi lệnh/build lúc 22:19 khoảng 42 phút. Máy Windows 10, i5-6300U, RAM khoảng 8 GB, .NET SDK 10.0.400. Bảng~\ref{tab:c5-ketqua} ghi riêng kết quả của từng lần chạy.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{4.3cm}L{1cm}L{1cm}L{1cm}L{8cm}@{}}
+
+\toprule
+\textbf{Lần chạy} & \textbf{Tổng} & \textbf{PASS} & \textbf{FAIL} & \textbf{Diễn giải}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Lần chạy} & \textbf{Tổng} & \textbf{PASS} & \textbf{FAIL} & \textbf{Diễn giải}\\
+\midrule
+\endhead
+\bottomrule
+\caption{Kết quả test theo từng lần chạy}\phantomsection\label{tab:c5-ketqua}\\
+\endlastfoot
+Đầy đủ, 17/12 & 633 & 609 & 24 & Unit: 149/149 PASS; Integration: 460/484 PASS.\\
+Riêng ca host rời phòng & 1 & 1 & 0 & Ca host rời phòng PASS khi chạy riêng.\\
+Hai lớp dùng symlink, bật Developer Mode & 48 & 47 & 1 & 22 lượt SummonProcedure chuyển sang PASS; kết quả hai lớp là 47 PASS, 1 FAIL.\\
+\end{longtable}\endgroup
+
+Trong 24 FAIL, 23 liên quan quyền symlink, 1 thuộc host thoát Online. Bật Developer Mode rồi chạy lại hai lớp cho kết quả 47/48 PASS. Log và kết quả từng lượt được lưu để đối chiếu với môi trường chạy.
+
+\textbf{Lỗi tiêm.} Ngày 18/12/2026, trợ lý thử 3 lỗi trong worktree tạm, không đổi chỉ số/ruling card. Đây không phải thực hành của thành viên. Baseline trước tiêm: 44/44 PASS; Bảng~\ref{tab:c5-fault} giữ assertion thực tế từng ca.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{3cm}L{3.3cm}L{5.1cm}L{3.9cm}@{}}
+
+\toprule
+\textbf{Module và điểm sửa} & \textbf{Lỗi tiêm} & \textbf{Test chuyển FAIL} & \textbf{Kết quả lưu được}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Module và điểm sửa} & \textbf{Lỗi tiêm} & \textbf{Test chuyển FAIL} & \textbf{Kết quả lưu được}\\
+\midrule
+\endhead
+\bottomrule
+\caption{Đối chiếu lỗi tiêm và phản ứng của test}\phantomsection\label{tab:c5-fault}\\
+\endlastfoot
+\texttt{Chain.\allowbreak{}Pop\allowbreak{}Last} & Lấy và xóa mắt xích đầu thay cho mắt xích cuối. & \texttt{Chain\_\allowbreak{}Pop\allowbreak{}Last\_\allowbreak{}Returns\allowbreak{}Last\allowbreak{}Link\allowbreak{}And\allowbreak{}Removes\allowbreak{}It} & Source kỳ vọng 1, thực tế 0; đối chiếu theo log assertion.\\
+\texttt{Chain.\allowbreak{}Add\allowbreak{}Link} & Chỉ kiểm Spell Speed từ 1, bỏ ngưỡng của mắt xích kế. & \texttt{Chain\_\allowbreak{}Add\allowbreak{}Link\allowbreak{}With\allowbreak{}Lower\allowbreak{}Speed\_\allowbreak{}Throws\allowbreak{}Invalid\allowbreak{}Chain\allowbreak{}Link\allowbreak{}Exception} & 43 PASS, 1 FAIL trên 44; không ném ngoại lệ mong đợi.\\
+\texttt{Deck\allowbreak{}Validator.\allowbreak{}Validate} & Hạ ngưỡng Main Deck tối thiểu đi 10 card. & \texttt{Validate\_\allowbreak{}Deck\allowbreak{}With39\allowbreak{}Cards\_\allowbreak{}Returns\allowbreak{}Deck\allowbreak{}Too\allowbreak{}Small} & 43 PASS, 1 FAIL trên 44; deck 39 card không còn bị báo quá nhỏ.\\
+\end{longtable}\endgroup
+
+Ba ca xác nhận độ nhạy với thứ tự chain, Spell Speed và biên deck đã thử. Mốc trước tiêm là 44/44 PASS; Bảng~\ref{tab:c5-fault} trình bày kết quả sau tiêm.
+
+\textbf{Đối chiếu sơ đồ.} Đổi thứ tự chain tác động bước lấy mắt xích cuối SD-03; hạ ngưỡng Spell Speed kiểm chốt \texttt{Chain}, liên quan nhánh từ chối SD-02 (Mục~III.\ref{sec:c3-sd03}, \ref{sec:c3-sd02}). Các test được đối chiếu với mã lớp miền và bước xử lý trên sơ đồ.
+
+Kết quả từng lượt/truy vết ở Phụ lục~B; log/TRX gốc trong hồ sơ bàn giao.
+
+\subsection{Đánh giá cân bằng và độ khó}\label{sec:c5-canbang}
+
+Console Release tại \texttt{df26a06} chạy 81 trận, giữ luật/card: ghế 1 \texttt{goat\_beatdown}, ghế 2 \texttt{goat\_control}, seed từ 2000. Mỗi cặp mức đổi chiều ghế nên mỗi mức được chơi cả hai deck khi gộp; seed lặp giữa các cặp khiến các trận không hoàn toàn độc lập.
+
+Cặp cùng mức ghi tỷ lệ thắng ghế 1. Khoảng Wilson ở Hình~\ref{fig:chart-do-kho} mô tả bất định nhị thức của mẫu nhỏ trên hai deck và tập seed đã chọn.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{2.7cm}L{2.7cm}L{1.7cm}L{4.7cm}L{3.5cm}@{}}
+
+\toprule
+\textbf{AI ghế 1} & \textbf{AI ghế 2} & \textbf{Số trận} & \textbf{Thắng ghế 1 / ghế 2} & \textbf{Ghế 1 thắng}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{AI ghế 1} & \textbf{AI ghế 2} & \textbf{Số trận} & \textbf{Thắng ghế 1 / ghế 2} & \textbf{Ghế 1 thắng}\\
+\midrule
+\endhead
+\bottomrule
+\caption{Kết quả cân bằng trên hai deck cố định}\phantomsection\label{tab:c5-balancing}\\
+\endlastfoot
+Easy & Medium & 8 & 0 / 8 & 0\%\\
+Medium & Easy & 8 & 8 / 0 & 100\%\\
+Easy & Hard & 6 & 0 / 6 & 0\%\\
+Hard & Easy & 6 & 6 / 0 & 100\%\\
+Medium & Hard & 6 & 4 / 2 & 67\%\\
+Hard & Medium & 6 & 4 / 2 & 67\%\\
+Easy & Easy & 30 & 10 / 20 & 33\%\\
+Medium & Medium & 8 & 6 / 2 & 75\%\\
+Hard & Hard & 3 & 2 / 1 & 67\%\\
+\end{longtable}\endgroup
+
+\begin{figure}[H]\centering
+\includegraphics[width=.96\textwidth]{images/charts/chart-do-kho}
+\caption{So sánh khác mức trên 40 trận, gộp hai chiều ghế và khoảng Wilson 95\%; nguồn: bộ 81 trận Console tại \texttt{df26a06}, 17/12/2026}\label{fig:chart-do-kho}
+\end{figure}
+
+Easy thua 28/28 trước Medium/Hard. Medium--Hard có kết quả 6--6/12, khoảng Wilson 25--75\%. Ở seed 2003/2004, Hard--Medium trùng hash cuối và số command với Medium--Medium.
+
+Medium/Hard dùng chung đánh giá bàn đấu và heuristic, chọn nước theo điểm số; Hard thêm beam nhiều tầng và hạn giờ thực (Mục~II.\ref{sec:c2-ai3muc}).
+
+81/81 trận hoàn thành, không mã thoát lỗi: 57 do LP về 0, 24 do hết bài (đều Easy--Easy). Kết quả phản ánh các trận Console trên tập deck/seed đã đo.
+
+
+
+\endgroup\end{document}

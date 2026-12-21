@@ -1,0 +1,44 @@
+@startuml sd02-kich-hoat-chain
+!theme plain
+skinparam monochrome true
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 12
+skinparam sequenceMessageAlign center
+skinparam participantPadding 8
+hide footbox
+participant ": DuelSession" as DS
+participant ": IPlayerController" as PC
+participant ": DuelEngine" as DE
+participant ": ActivateScript\nEffectCommand" as CMD
+participant ": ChainResolver" as CR
+participant ": IScriptRuntime" as SR
+participant ": Chain" as CH
+loop chain đang mở
+  DS -> PC : RequestCommandAsync(request, ct)
+  PC --> DS : IDuelCommand
+  DS -> DE : Submit(command)
+  activate DE
+  alt Key không thuộc danh sách hợp lệ
+    DE --> DS : Reject("Invalid action")
+  else kích hoạt effect script (Mystical Space Typhoon đáp Heavy Storm)
+    DE -> CMD : Execute(ctx)
+    activate CMD
+    CMD -> CR : ActivateScripted(player, activation)
+    activate CR
+    CR -> SR : BeginActivation(activation, player)
+    SR --> CR : ScriptCompleted
+    CR -> CH : AddScriptedLink(player, card, speed, ...)
+    CH --> CR : ChainLink
+    CR --> CMD
+    deactivate CR
+    CMD --> DE
+    deactivate CMD
+    DE --> DS : Accept(events)
+  else PassPriorityCommand
+    ref over DS, DE, CR : SD-03
+  end
+  deactivate DE
+end
+@enduml

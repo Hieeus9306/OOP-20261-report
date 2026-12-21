@@ -1,0 +1,50 @@
+@startuml pat04-strategy
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam nodesep 18
+skinparam ranksep 24
+skinparam defaultFontSize 12
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+top to bottom direction
+hide empty members
+interface "IPlayerController" as IPlayerController <<interface>>
+class "AIController" as AIController {
+  +RequestCommandAsync(request : DecisionRequest,\n   cancellationToken) : Task<IDuelCommand>
+}
+interface "IAIStrategy" as IAIStrategy <<interface>> {
+  +Level : Difficulty {readOnly}
+  +Choose(request : DecisionRequest) : IDuelCommand
+}
+class "RandomFilteredStrategy" as RandomFilteredStrategy
+class "GreedyUtilityStrategy" as GreedyUtilityStrategy
+class "LookaheadStrategy" as LookaheadStrategy
+class "BoardEvaluator" as BoardEvaluator {
+  +Evaluate(state : IDuelStateView, me : PlayerId,\n   simulator : IDuelSimulator?) : double
+}
+interface "IActionHeuristic" as IActionHeuristic <<interface>> {
+  +Adjust(action : IDuelCommand, state : IDuelStateView,\n   me : PlayerId) : double
+}
+class "SpellSetHeuristic" as SpellSetHeuristic
+class "MonsterSummonHeuristic" as MonsterSummonHeuristic
+class "AttackOrderHeuristic" as AttackOrderHeuristic
+class "CardHintHeuristic" as CardHintHeuristic
+class "DecisionRequest" as DecisionRequest
+
+AIController .up.|> IPlayerController
+AIController "1" -down-> "1" IAIStrategy
+RandomFilteredStrategy .up.|> IAIStrategy
+GreedyUtilityStrategy .up.|> IAIStrategy
+LookaheadStrategy .up.|> IAIStrategy
+IAIStrategy .right.> DecisionRequest
+GreedyUtilityStrategy "1" --> "1" BoardEvaluator
+LookaheadStrategy "1" --> "1" BoardEvaluator
+GreedyUtilityStrategy "1" o-down- "0..*" IActionHeuristic
+LookaheadStrategy "1" o-down- "0..*" IActionHeuristic
+SpellSetHeuristic .up.|> IActionHeuristic
+MonsterSummonHeuristic .up.|> IActionHeuristic
+AttackOrderHeuristic .up.|> IActionHeuristic
+CardHintHeuristic .up.|> IActionHeuristic
+@enduml

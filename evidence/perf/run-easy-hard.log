@@ -1,0 +1,17 @@
+# cmd: dotnet D:/Users/hieudt/Temp/claude/s/191218753678/scratchpad/gds-wt-balance/src/GoatDuel.Console/bin/Release/net10.0/GoatDuel.Console.dll --data D:/StudyMaterials/OOP/FinalTermProject/Goat-Duel-Simulator/data --user D:/Users/hieudt/Temp/claude/s/191218753678/scratchpad/user_perf --deck1 goat_beatdown --deck2 goat_control --ai1 easy --ai2 hard --duels 4 --seed 2000 --max-commands 20000
+# start: 2026-12-18T12:51:27
+[   20.632s] Data: D:/StudyMaterials/OOP/FinalTermProject/Goat-Duel-Simulator/data
+[   20.633s] User: D:/Users/hieudt/Temp/claude/s/191218753678/scratchpad/user_perf
+[   20.664s] [1/4] seed=2000 Goat Beatdown (Easy) vs Goat Control (Hard)
+[   96.551s]   commands=124 hash=42c3c578292734c1
+[   96.561s]   winner=P2 reason=LifePointsZero turn=14
+[   96.561s] [2/4] seed=2001 Goat Beatdown (Easy) vs Goat Control (Hard)
+[  130.012s]   commands=92 hash=c2f4e2578f65ae28
+[  130.023s]   winner=P2 reason=LifePointsZero turn=8
+[  130.023s] [3/4] seed=2002 Goat Beatdown (Easy) vs Goat Control (Hard)
+[  184.172s]   commands=104 hash=2a131574e5a8a813
+[  184.178s]   winner=P2 reason=LifePointsZero turn=12
+[  184.179s] [4/4] seed=2003 Goat Beatdown (Easy) vs Goat Control (Hard)
+[  253.848s]   commands=105 hash=856d2bd69bab1cff
+[  253.850s]   winner=P2 reason=LifePointsZero turn=8
+[  253.851s] Summary: 4 duel(s), 4 completed, 0 failed

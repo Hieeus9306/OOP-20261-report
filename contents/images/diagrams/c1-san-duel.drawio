@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="26.0.0">
+  <diagram id="goat-field" name="Sân duel Goat Format">
+    <mxGraphModel dx="1000" dy="540" grid="1" gridSize="10" page="1" pageWidth="1000" pageHeight="540" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="opponent" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#aaaaaa;strokeWidth=1.4;fontColor=#202020;fontFamily=Arial;fontSize=20;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;container=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="10" y="52" width="980" height="202" />
+        </mxCell>
+        <mxCell id="opponent-label" value="ĐỐI THỦ" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=none;strokeColor=none;strokeWidth=1.4;fontColor=#202020;fontFamily=Arial;fontSize=22;fontStyle=1;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="opponent">
+          <mxGeometry as="geometry" x="350" y="10" width="280" height="26" />
+        </mxCell>
+        <mxCell id="opponent-monster" value="Monster Zone (5 ô)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#eeeeee;strokeColor=#4b4b4b;strokeWidth=1.4;fontColor=#202020;fontFamily=Arial;fontSize=22;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="opponent">
+          <mxGeometry as="geometry" x="200" y="130" width="580" height="52" />
+        </mxCell>
+        <mxCell id="opponent-spell" value="Spell/Trap Zone (5 ô)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#4b4b4b;strokeWidth=1.4;fontColor=#202020;fontFamily=Arial;fontSize=22;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="opponent">
+          <mxGeometry as="geometry" x="200" y="46" width="580" height="52" />
+        </mxCell>
+        <mxCell id="opponent-field" value="Field Zone" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#4b4b4b;strokeWidth=1.4;fontColor=#202020;fontFamily=Arial;fontSize=20;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="opponent">
+          <mxGeometry as="geometry" x="800" y="130" width="160" height="52" />
+        </mxCell>
+        <mxCell id="opponent-fusion" value="Fusion Deck" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#4b4b4b;strokeWidth=1.4;fontColor=#202020;fontFamily=Arial;fontSize=20;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="opponent">
+          <mxGeometry as="geometry" x="800" y="46" width="160" height="52" />
+        </mxCell>
+        <mxCell id="opponent-banished" value="Banished" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#4b4b4b;strokeWidth=1.4;fontColor=#202020;fontFamily=Arial;fontSize=20;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="opponent">
+          <mxGeometry as="geometry" x="20" y="142" width="160" height="40" />
+        </mxCell>
+        <mxCell id="opponent-graveyard" value="Graveyard" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#4b4b4b;strokeWidth=1.4;fontColor=#202020;fontFamily=Arial;fontSize=20;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="opponent">
+          <mxGeometry as="geometry" x="20" y="94" width="160" height="40" />
+        </mxCell>
+        <mxCell id="opponent-deck" value="Deck" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#4b4b4b;strokeWidth=1.4;fontColor=#202020;fontFamily=Arial;fontSize=20;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="opponent">
+          <mxGeometry as="geometry" x="20" y="46" width="160" height="40" />
+        </mxCell>
+        <mxCell id="opponent-hand" value="Hand (đối thủ)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1.4;fontColor=#202020;fontFamily=Arial;fontSize=22;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="210" y="8" width="580" height="34" />
+        </mxCell>
+        <mxCell id="player" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#aaaaaa;strokeWidth=1.4;fontColor=#202020;fontFamily=Arial;fontSize=20;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;container=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="10" y="286" width="980" height="202" />
+        </mxCell>
+        <mxCell id="player-label" value="NGƯỜI CHƠI" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=none;strokeColor=none;strokeWidth=1.4;fontColor=#202020;fontFamily=Arial;fontSize=22;fontStyle=1;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="player">
+          <mxGeometry as="geometry" x="350" y="166" width="280" height="26" />
+        </mxCell>
+        <mxCell id="player-monster" value="Monster Zone (5 ô)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#eeeeee;strokeColor=#4b4b4b;strokeWidth=1.4;fontColor=#202020;fontFamily=Arial;fontSize=22;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="player">
+          <mxGeometry as="geometry" x="200" y="20" width="580" height="52" />
+        </mxCell>
+        <mxCell id="player-spell" value="Spell/Trap Zone (5 ô)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#4b4b4b;strokeWidth=1.4;fontColor=#202020;fontFamily=Arial;fontSize=22;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="player">
+          <mxGeometry as="geometry" x="200" y="104" width="580" height="52" />
+        </mxCell>
+        <mxCell id="player-field" value="Field Zone" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#4b4b4b;strokeWidth=1.4;fontColor=#202020;fontFamily=Arial;fontSize=20;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="player">
+          <mxGeometry as="geometry" x="20" y="20" width="160" height="52" />
+        </mxCell>
+        <mxCell id="player-fusion" value="Fusion Deck" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#4b4b4b;strokeWidth=1.4;fontColor=#202020;fontFamily=Arial;fontSize=20;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="player">
+          <mxGeometry as="geometry" x="20" y="104" width="160" height="52" />
+        </mxCell>
+        <mxCell id="player-banished" value="Banished" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#4b4b4b;strokeWidth=1.4;fontColor=#202020;fontFamily=Arial;fontSize=20;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="player">
+          <mxGeometry as="geometry" x="800" y="20" width="160" height="40" />
+        </mxCell>
+        <mxCell id="player-graveyard" value="Graveyard" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#4b4b4b;strokeWidth=1.4;fontColor=#202020;fontFamily=Arial;fontSize=20;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="player">
+          <mxGeometry as="geometry" x="800" y="68" width="160" height="40" />
+        </mxCell>
+        <mxCell id="player-deck" value="Deck" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#4b4b4b;strokeWidth=1.4;fontColor=#202020;fontFamily=Arial;fontSize=20;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="player">
+          <mxGeometry as="geometry" x="800" y="116" width="160" height="40" />
+        </mxCell>
+        <mxCell id="player-hand" value="Hand (người chơi)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1.4;fontColor=#202020;fontFamily=Arial;fontSize=22;fontStyle=0;align=center;verticalAlign=middle;spacing=4;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="210" y="498" width="580" height="34" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

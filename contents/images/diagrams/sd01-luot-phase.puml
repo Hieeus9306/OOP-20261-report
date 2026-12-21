@@ -1,0 +1,30 @@
+@startuml sd01-luot-phase
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam nodesep 28
+skinparam ranksep 52
+skinparam defaultFontSize 12
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+hide empty description
+state "Duel đang diễn ra" as Duel {
+  state "Lượt của một người chơi" as Turn {
+    [*] --> Draw : BeginTurn
+    Draw -right-> Standby
+    Standby -down-> Main1
+    Main1 -left-> Battle : NextPhase\n[CanConductBattle]
+    Main1 -down-> End : NextPhase [bỏ Battle,\nkhông MustAttack]
+    Battle -down-> Main2 : NextPhase\n[hết đòn bắt buộc]
+    Battle -down-> End : NextPhase\n[hết đòn bắt buộc]
+    Main2 -right-> End : NextPhase
+    End --> End : Discard\n[CardsOverHandLimit > 0]
+    End --> [*] : [CardsOverHandLimit = 0]
+  }
+  [*] --> Turn
+  Turn --> Turn : BeginTurn(đối thủ)
+}
+[*] --> Duel
+Duel --> [*] : [LP <= 0, DeckOut,\nSurrender]
+@enduml

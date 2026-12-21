@@ -1,0 +1,92 @@
+[
+  {
+    "criterion": "1.1",
+    "commit": "069c194367cf7987452ba9bc16651e290fe52af7",
+    "path": "src/GoatDuel.Godot/Screens/Menu/NewDuelScreen.cs"
+  },
+  {
+    "criterion": "1.2",
+    "commit": "069c194367cf7987452ba9bc16651e290fe52af7",
+    "path": "src/GoatDuel.Duel/Session/DuelRestorer.cs"
+  },
+  {
+    "criterion": "1.3",
+    "commit": "069c194367cf7987452ba9bc16651e290fe52af7",
+    "path": "src/GoatDuel.AI/Strategies/Strategies.cs"
+  },
+  {
+    "criterion": "1.4",
+    "commit": "069c194367cf7987452ba9bc16651e290fe52af7",
+    "path": "README.md"
+  },
+  {
+    "criterion": "2.1",
+    "commit": "069c194367cf7987452ba9bc16651e290fe52af7",
+    "path": "src/GoatDuel.Godot/Screens/Duel/DuelScreen.cs"
+  },
+  {
+    "criterion": "2.2",
+    "commit": "069c194367cf7987452ba9bc16651e290fe52af7",
+    "path": "src/GoatDuel.Domain/Exceptions/GoatDuelException.cs"
+  },
+  {
+    "criterion": "2.3",
+    "commit": "069c194367cf7987452ba9bc16651e290fe52af7",
+    "path": "data/config/ai_profiles.json"
+  },
+  {
+    "criterion": "2.4",
+    "commit": "069c194367cf7987452ba9bc16651e290fe52af7",
+    "path": "GoatDuelSimulator.sln"
+  },
+  {
+    "criterion": "3.1",
+    "commit": "069c194367cf7987452ba9bc16651e290fe52af7",
+    "path": "src/GoatDuel.Duel/Phases/TurnManager.cs"
+  },
+  {
+    "criterion": "3.2",
+    "commit": "069c194367cf7987452ba9bc16651e290fe52af7",
+    "path": "src/GoatDuel.Domain/Duel/DuelState.cs"
+  },
+  {
+    "criterion": "3.3",
+    "commit": "069c194367cf7987452ba9bc16651e290fe52af7",
+    "path": "src/GoatDuel.Cards/Decks/DeckValidator.cs"
+  },
+  {
+    "criterion": "4.3",
+    "commit": "069c194367cf7987452ba9bc16651e290fe52af7",
+    "path": "src/GoatDuel.Composition/GoatDuel.Composition.csproj"
+  },
+  {
+    "criterion": "4.4",
+    "commit": "069c194367cf7987452ba9bc16651e290fe52af7",
+    "path": "src/GoatDuel.Domain/Contracts/DuelContracts.cs"
+  },
+  {
+    "criterion": "4.5",
+    "commit": "069c194367cf7987452ba9bc16651e290fe52af7",
+    "path": "src/GoatDuel.Composition/GameServices.cs"
+  },
+  {
+    "criterion": "4.6",
+    "commit": "069c194367cf7987452ba9bc16651e290fe52af7",
+    "path": "src/GoatDuel.AI/AIController.cs"
+  },
+  {
+    "criterion": "5.1",
+    "commit": "069c194367cf7987452ba9bc16651e290fe52af7",
+    "path": "tests/GoatDuel.Tests/GoatDuel.Tests.csproj"
+  },
+  {
+    "criterion": "5.2",
+    "commit": "069c194367cf7987452ba9bc16651e290fe52af7",
+    "path": "tests/GoatDuel.Tests/Integration/PersistenceReplayTests.cs"
+  },
+  {
+    "criterion": "5.3",
+    "commit": "069c194367cf7987452ba9bc16651e290fe52af7",
+    "path": "tests/GoatDuel.Tests/Integration/OnlineAiBehaviorTests.cs"
+  }
+]

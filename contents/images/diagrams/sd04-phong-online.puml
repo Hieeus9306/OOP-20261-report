@@ -1,0 +1,41 @@
+@startuml sd04-phong-online
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam nodesep 28
+skinparam ranksep 52
+skinparam defaultFontSize 12
+skinparam style strictuml
+hide circle
+skinparam classAttributeIconSize 0
+hide empty description
+state "Chủ phòng" as Host {
+  state "Nhàn rỗi" as HIdle
+  state "Chờ khách" as HWait
+  state "Bắt tay" as HShake
+  state "Đang chơi" as HPlay
+  state "Kết thúc" as HEnd
+  [*] --> HIdle
+  HIdle --> HWait : tạo phòng, mở listener
+  HWait --> HShake : có kết nối đến
+  HShake --> HWait : từ chối (sai mã phòng,\ndeck sai, quá 10 s)
+  HShake --> HPlay : welcome gửi xong,\nLaunch
+  HWait --> HEnd : hủy phòng
+  HPlay --> HEnd : DuelResult, PeerLinkEnd\n(Left, TimedOut, Disconnected)\nhoặc DesyncException
+  HEnd --> [*]
+}
+state "Khách" as Guest {
+  state "Nhàn rỗi" as GIdle
+  state "Đang kết nối" as GConn
+  state "Vào phòng" as GJoin
+  state "Đang chơi" as GPlay
+  state "Kết thúc" as GEnd
+  [*] --> GIdle
+  GIdle --> GConn : nhập mã phòng
+  GConn --> GJoin : kết nối TCP thành công
+  GJoin --> GPlay : welcome hợp lệ,\nLaunch
+  GJoin --> GEnd : bị từ chối\nhoặc quá 15 s
+  GPlay --> GEnd : DuelResult, PeerLinkEnd\n(Left, TimedOut, Disconnected)\nhoặc DesyncException
+  GEnd --> [*]
+}
+@enduml

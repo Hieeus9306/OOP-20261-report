@@ -1,0 +1,11 @@
+--- before
++++ after
+@@ -133,7 +133,7 @@
+         IReadOnlyDictionary<InstanceId, int>? targetZoneEntries = null)
+     {
+         // SEGOC: các Trigger cùng thời điểm được xếp chung chain bất kể Spell Speed 1.
+-        if (!simultaneousTrigger && speed < MinimumNextSpeed)
++        if (!simultaneousTrigger && speed < SpellSpeed.One)
+             throw new InvalidChainLinkException(
+                 $"Spell Speed {(int)speed} cannot chain to a Chain Link of Spell Speed {(int)_links[^1].Speed}.");
+         var link = new ChainLink(_links.Count + 1, controller, source, sourceEntry ?? new CardEntry(source, 0),

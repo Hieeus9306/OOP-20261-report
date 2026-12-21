@@ -1,0 +1,222 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="resolve-chain" name="Resolve chain">
+    <mxGraphModel page="1" pageWidth="866" pageHeight="680" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" value="" style="html=1;whiteSpace=wrap;fontFamily=Verdana;fontSize=12;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;ellipse;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="135" y="4" width="20" height="20" />
+        </mxCell>
+        <mxCell id="resolve" value="Bắt đầu resolve chain&lt;br&gt;(ResolveChain)" style="html=1;whiteSpace=wrap;fontFamily=Verdana;fontSize=12;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;rounded=1;arcSize=25;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="25" y="42" width="240" height="36" />
+        </mxCell>
+        <mxCell id="loop-merge" value="" style="html=1;whiteSpace=wrap;fontFamily=Verdana;fontSize=12;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;rhombus;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="135" y="98" width="20" height="20" />
+        </mxCell>
+        <mxCell id="chain-test" value="Chain còn Chain Link?" style="html=1;whiteSpace=wrap;fontFamily=Verdana;fontSize=12;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;shape=hexagon;size=12;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="55" y="143" width="180" height="26" />
+        </mxCell>
+        <mxCell id="pop" value="Lấy Chain Link cuối&lt;br&gt;(PopLast)" style="html=1;whiteSpace=wrap;fontFamily=Verdana;fontSize=12;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;rounded=1;arcSize=25;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="197" width="190" height="36" />
+        </mxCell>
+        <mxCell id="invalid-test" value="Bị vô hiệu hoặc card nguồn&lt;br&gt;không còn hợp lệ?" style="html=1;whiteSpace=wrap;fontFamily=Verdana;fontSize=12;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;shape=hexagon;size=12;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="10" y="260" width="270" height="42" />
+        </mxCell>
+        <mxCell id="skip" value="Bỏ qua effect" style="html=1;whiteSpace=wrap;fontFamily=Verdana;fontSize=12;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;rounded=1;arcSize=25;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="20" y="346" width="92" height="34" />
+        </mxCell>
+        <mxCell id="effect" value="Resolve effect&lt;br&gt;(BeginResolution)" style="html=1;whiteSpace=wrap;fontFamily=Verdana;fontSize=12;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;rounded=1;arcSize=25;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="155" y="346" width="150" height="42" />
+        </mxCell>
+        <mxCell id="effect-merge" value="" style="html=1;whiteSpace=wrap;fontFamily=Verdana;fontSize=12;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;rhombus;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="135" y="411" width="20" height="20" />
+        </mxCell>
+        <mxCell id="complete" value="Hoàn tất Chain Link&lt;br&gt;(CompleteLink)" style="html=1;whiteSpace=wrap;fontFamily=Verdana;fontSize=12;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;rounded=1;arcSize=25;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="455" width="230" height="36" />
+        </mxCell>
+        <mxCell id="cleanup" value="Dọn Spell/Trap thường&lt;br&gt;vào Graveyard" style="html=1;whiteSpace=wrap;fontFamily=Verdana;fontSize=12;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;rounded=1;arcSize=25;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="345" y="135" width="210" height="42" />
+        </mxCell>
+        <mxCell id="lp-test" value="LP của một bên về 0?" style="html=1;whiteSpace=wrap;fontFamily=Verdana;fontSize=12;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;shape=hexagon;size=12;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="354" y="220" width="192" height="26" />
+        </mxCell>
+        <mxCell id="end-duel" value="Kết thúc duel&lt;br&gt;(CheckLifePoints)" style="html=1;whiteSpace=wrap;fontFamily=Verdana;fontSize=12;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;rounded=1;arcSize=25;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="350" y="292" width="200" height="42" />
+        </mxCell>
+        <mxCell id="close" value="Đóng cửa sổ phản hồi&lt;br&gt;(CloseResponseWindow)" style="html=1;whiteSpace=wrap;fontFamily=Verdana;fontSize=12;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;rounded=1;arcSize=25;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="610" y="135" width="225" height="42" />
+        </mxCell>
+        <mxCell id="after" value="Mở cửa sổ Trigger&lt;br&gt;(AfterAction)" style="html=1;whiteSpace=wrap;fontFamily=Verdana;fontSize=12;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;rounded=1;arcSize=25;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="610" y="203" width="225" height="42" />
+        </mxCell>
+        <mxCell id="seal" value="Loại Trigger bỏ lỡ thời điểm&lt;br&gt;(SealTiming)" style="html=1;whiteSpace=wrap;fontFamily=Verdana;fontSize=12;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;rounded=1;arcSize=25;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="610" y="271" width="225" height="42" />
+        </mxCell>
+        <mxCell id="trigger-test" value="Còn Trigger cần xếp?" style="html=1;whiteSpace=wrap;fontFamily=Verdana;fontSize=12;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;shape=hexagon;size=12;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="630" y="348" width="185" height="26" />
+        </mxCell>
+        <mxCell id="add" value="Xếp Trigger theo SEGOC&lt;br&gt;(AddTriggerLink)" style="html=1;whiteSpace=wrap;fontFamily=Verdana;fontSize=12;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;rounded=1;arcSize=25;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="610" y="413" width="225" height="42" />
+        </mxCell>
+        <mxCell id="open" value="Mở cửa sổ phản hồi&lt;br&gt;cho chain mới&lt;br&gt;(OpenChainResponseWindow)" style="html=1;whiteSpace=wrap;fontFamily=Verdana;fontSize=12;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;rounded=1;arcSize=25;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="610" y="490" width="225" height="52" />
+        </mxCell>
+        <mxCell id="trigger-merge" value="" style="html=1;whiteSpace=wrap;fontFamily=Verdana;fontSize=12;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;rhombus;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="712.5" y="565" width="20" height="20" />
+        </mxCell>
+        <mxCell id="exit-merge" value="" style="html=1;whiteSpace=wrap;fontFamily=Verdana;fontSize=12;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;rhombus;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="570" y="605" width="20" height="20" />
+        </mxCell>
+        <mxCell id="final" value="" style="html=1;whiteSpace=wrap;fontFamily=Verdana;fontSize=12;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;ellipse;container=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="569" y="649" width="22" height="22" />
+        </mxCell>
+        <mxCell id="final-inner" value="" style="html=1;whiteSpace=wrap;fontFamily=Verdana;fontSize=12;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;ellipse;" vertex="1" parent="final">
+          <mxGeometry as="geometry" x="5" y="5" width="12" height="12" />
+        </mxCell>
+        <mxCell id="start-resolve" parent="1" source="start" target="resolve" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="resolve-loop" parent="1" source="resolve" target="loop-merge" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="loop-test" parent="1" source="loop-merge" target="chain-test" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="chain-pop" parent="1" source="chain-test" target="pop" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="chain-cleanup" parent="1" source="chain-test" target="cleanup" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="pop-test" parent="1" source="pop" target="invalid-test" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="invalid-skip" parent="1" source="invalid-test" target="skip" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="145" y="328" />
+              <mxPoint x="66" y="328" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="valid-effect" parent="1" source="invalid-test" target="effect" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=1.0;exitY=0.5;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="316" y="281" />
+              <mxPoint x="316" y="320" />
+              <mxPoint x="230" y="320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="skip-merge" parent="1" source="skip" target="effect-merge" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=1.0;entryX=0.0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="66" y="421" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="effect-merge-edge" parent="1" source="effect" target="effect-merge" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=1.0;entryX=1.0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="230" y="421" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="merge-complete" parent="1" source="effect-merge" target="complete" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="complete-loop" parent="1" source="complete" target="loop-merge" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=1.0;entryX=0.0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="145" y="512" />
+              <mxPoint x="0.5" y="512" />
+              <mxPoint x="0.5" y="108" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cleanup-lp" parent="1" source="cleanup" target="lp-test" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="lp-end" parent="1" source="lp-test" target="end-duel" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="lp-close" parent="1" source="lp-test" target="close" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="580" y="233" />
+              <mxPoint x="580" y="156" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="end-exit" parent="1" source="end-duel" target="exit-merge" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=1.0;entryX=0.0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="450" y="615" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="close-after" parent="1" source="close" target="after" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="after-seal" parent="1" source="after" target="seal" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="seal-trigger" parent="1" source="seal" target="trigger-test" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="trigger-add" parent="1" source="trigger-test" target="add" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="trigger-empty" parent="1" source="trigger-test" target="trigger-merge" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=1.0;exitY=0.5;entryX=1.0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="850" y="361" />
+              <mxPoint x="850" y="575" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="add-open" parent="1" source="add" target="open" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="open-merge" parent="1" source="open" target="trigger-merge" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="trigger-exit" parent="1" source="trigger-merge" target="exit-merge" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=1.0;entryX=1.0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="722.5" y="615" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="exit-final" parent="1" source="exit-merge" target="final" edge="1" style="endArrow=block;endFill=1;startArrow=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="guard-links" value="[còn]" vertex="1" parent="1" style="text;html=1;align=center;fontFamily=Verdana;fontSize=11;">
+          <mxGeometry as="geometry" x="151" y="174" width="49" height="16" />
+        </mxCell>
+        <mxCell id="guard-empty" value="[hết]" vertex="1" parent="1" style="text;html=1;align=center;fontFamily=Verdana;fontSize=11;">
+          <mxGeometry as="geometry" x="267" y="132" width="46" height="16" />
+        </mxCell>
+        <mxCell id="guard-invalid" value="[có]" vertex="1" parent="1" style="text;html=1;align=center;fontFamily=Verdana;fontSize=11;">
+          <mxGeometry as="geometry" x="82" y="305" width="43" height="16" />
+        </mxCell>
+        <mxCell id="guard-valid" value="[không]" vertex="1" parent="1" style="text;html=1;align=center;fontFamily=Verdana;fontSize=11;">
+          <mxGeometry as="geometry" x="244" y="305" width="62" height="14" />
+        </mxCell>
+        <mxCell id="guard-lp-zero" value="[có]" vertex="1" parent="1" style="text;html=1;align=center;fontFamily=Verdana;fontSize=11;">
+          <mxGeometry as="geometry" x="456" y="258" width="44" height="16" />
+        </mxCell>
+        <mxCell id="guard-lp-positive" value="[không]" vertex="1" parent="1" style="text;html=1;align=center;fontFamily=Verdana;fontSize=11;">
+          <mxGeometry as="geometry" x="521" y="202" width="56" height="16" />
+        </mxCell>
+        <mxCell id="guard-trigger" value="[còn]" vertex="1" parent="1" style="text;html=1;align=center;fontFamily=Verdana;fontSize=11;">
+          <mxGeometry as="geometry" x="728" y="385" width="46" height="16" />
+        </mxCell>
+        <mxCell id="guard-no-trigger" value="[hết]" vertex="1" parent="1" style="text;html=1;align=center;fontFamily=Verdana;fontSize=11;">
+          <mxGeometry as="geometry" x="809" y="329" width="45" height="16" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,215 @@
+Test run for D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\bin\Debug\net10.0\GoatDuel.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:01.57]     GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.EffectFusion_IsFusionSummonedFromTheNamedMaterials(name: "Gatling Dragon", materialNames: ["Barrel Dragon", "Blowback Dragon"]) [FAIL]
+[xUnit.net 00:00:01.61]     GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.EffectFusion_IsFusionSummonedFromTheNamedMaterials(name: "Elemental HERO Thunder Giant", materialNames: ["Elemental HERO Sparkman", "Elemental HERO Clayman"]) [FAIL]
+[xUnit.net 00:00:01.62]     GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.EffectFusion_IsFusionSummonedFromTheNamedMaterials(name: "Mokey Mokey King", materialNames: ["Mokey Mokey", "Mokey Mokey", "Mokey Mokey"]) [FAIL]
+[xUnit.net 00:00:01.62]     GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.EffectFusion_IsFusionSummonedFromTheNamedMaterials(name: "Dark Paladin", materialNames: ["Dark Magician", "Buster Blader"]) [FAIL]
+[xUnit.net 00:00:01.63]     GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.EffectFusion_IsFusionSummonedFromTheNamedMaterials(name: "Dark Blade the Dragon Knight", materialNames: ["Dark Blade", "King of the Swamp"]) [FAIL]
+[xUnit.net 00:00:01.63]     GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.EffectFusion_IsFusionSummonedFromTheNamedMaterials(name: "Elemental HERO Flame Wingman", materialNames: ["Elemental HERO Avian", "Elemental HERO Burstinatrix"]) [FAIL]
+[xUnit.net 00:00:01.63]     GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: "The Rock Spirit", first: Earth, second: Earth) [FAIL]
+[xUnit.net 00:00:01.64]     GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: "Inferno", first: Fire, second: Fire) [FAIL]
+[xUnit.net 00:00:01.67]     GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: "Soul of Purity and Light", first: Light, second: Light) [FAIL]
+  Failed GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.EffectFusion_IsFusionSummonedFromTheNamedMaterials(name: "Gatling Dragon", materialNames: ["Barrel Dragon", "Blowback Dragon"]) [1 ms]
+  Error Message:
+   System.IO.IOException : A required privilege is not held by the client. : 'D:\Users\hieudt\Temp\goat-summon-procedure-0gvrmksp.4gn\data\cards.cdb'.
+  Stack Trace:
+     at Interop.Kernel32.CreateSymbolicLink(String symlinkFileName, String targetFileName, Boolean isDirectory)
+   at System.IO.File.CreateSymbolicLink(String path, String pathToTarget)
+   at GoatDuel.Tests.Integration.SummonProcedureIntegrationTests..ctor() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\SummonProcedureIntegrationTests.cs:line 38
+   at System.RuntimeType.CreateInstanceDefaultCtor(Boolean publicOnly, Boolean wrapExceptions)
+  Failed GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.EffectFusion_IsFusionSummonedFromTheNamedMaterials(name: "Elemental HERO Thunder Giant", materialNames: ["Elemental HERO Sparkman", "Elemental HERO Clayman"]) [1 ms]
+  Error Message:
+   System.IO.IOException : A required privilege is not held by the client. : 'D:\Users\hieudt\Temp\goat-summon-procedure-askkgtio.syi\data\cards.cdb'.
+  Stack Trace:
+     at Interop.Kernel32.CreateSymbolicLink(String symlinkFileName, String targetFileName, Boolean isDirectory)
+   at System.IO.File.CreateSymbolicLink(String path, String pathToTarget)
+   at GoatDuel.Tests.Integration.SummonProcedureIntegrationTests..ctor() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\SummonProcedureIntegrationTests.cs:line 38
+   at System.RuntimeType.CreateInstanceDefaultCtor(Boolean publicOnly, Boolean wrapExceptions)
+  Failed GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.EffectFusion_IsFusionSummonedFromTheNamedMaterials(name: "Mokey Mokey King", materialNames: ["Mokey Mokey", "Mokey Mokey", "Mokey Mokey"]) [1 ms]
+  Error Message:
+   System.IO.IOException : A required privilege is not held by the client. : 'D:\Users\hieudt\Temp\goat-summon-procedure-sprtxvwk.x3d\data\cards.cdb'.
+  Stack Trace:
+     at Interop.Kernel32.CreateSymbolicLink(String symlinkFileName, String targetFileName, Boolean isDirectory)
+   at System.IO.File.CreateSymbolicLink(String path, String pathToTarget)
+   at GoatDuel.Tests.Integration.SummonProcedureIntegrationTests..ctor() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\SummonProcedureIntegrationTests.cs:line 38
+   at System.RuntimeType.CreateInstanceDefaultCtor(Boolean publicOnly, Boolean wrapExceptions)
+  Failed GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.EffectFusion_IsFusionSummonedFromTheNamedMaterials(name: "Dark Paladin", materialNames: ["Dark Magician", "Buster Blader"]) [1 ms]
+  Error Message:
+   System.IO.IOException : A required privilege is not held by the client. : 'D:\Users\hieudt\Temp\goat-summon-procedure-wcrnvfvm.hdf\data\cards.cdb'.
+  Stack Trace:
+     at Interop.Kernel32.CreateSymbolicLink(String symlinkFileName, String targetFileName, Boolean isDirectory)
+   at System.IO.File.CreateSymbolicLink(String path, String pathToTarget)
+   at GoatDuel.Tests.Integration.SummonProcedureIntegrationTests..ctor() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\SummonProcedureIntegrationTests.cs:line 38
+   at System.RuntimeType.CreateInstanceDefaultCtor(Boolean publicOnly, Boolean wrapExceptions)
+  Failed GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.EffectFusion_IsFusionSummonedFromTheNamedMaterials(name: "Dark Blade the Dragon Knight", materialNames: ["Dark Blade", "King of the Swamp"]) [1 ms]
+  Error Message:
+   System.IO.IOException : A required privilege is not held by the client. : 'D:\Users\hieudt\Temp\goat-summon-procedure-nrn0rty2.qxr\data\cards.cdb'.
+  Stack Trace:
+     at Interop.Kernel32.CreateSymbolicLink(String symlinkFileName, String targetFileName, Boolean isDirectory)
+   at System.IO.File.CreateSymbolicLink(String path, String pathToTarget)
+   at GoatDuel.Tests.Integration.SummonProcedureIntegrationTests..ctor() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\SummonProcedureIntegrationTests.cs:line 38
+   at System.RuntimeType.CreateInstanceDefaultCtor(Boolean publicOnly, Boolean wrapExceptions)
+  Failed GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.EffectFusion_IsFusionSummonedFromTheNamedMaterials(name: "Elemental HERO Flame Wingman", materialNames: ["Elemental HERO Avian", "Elemental HERO Burstinatrix"]) [1 ms]
+  Error Message:
+   System.IO.IOException : A required privilege is not held by the client. : 'D:\Users\hieudt\Temp\goat-summon-procedure-w5ev35ti.3jz\data\cards.cdb'.
+  Stack Trace:
+     at Interop.Kernel32.CreateSymbolicLink(String symlinkFileName, String targetFileName, Boolean isDirectory)
+   at System.IO.File.CreateSymbolicLink(String path, String pathToTarget)
+   at GoatDuel.Tests.Integration.SummonProcedureIntegrationTests..ctor() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\SummonProcedureIntegrationTests.cs:line 38
+   at System.RuntimeType.CreateInstanceDefaultCtor(Boolean publicOnly, Boolean wrapExceptions)
+  Failed GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: "The Rock Spirit", first: Earth, second: Earth) [1 ms]
+  Error Message:
+   System.IO.IOException : A required privilege is not held by the client. : 'D:\Users\hieudt\Temp\goat-summon-procedure-fijvskfj.zyi\data\cards.cdb'.
+  Stack Trace:
+     at Interop.Kernel32.CreateSymbolicLink(String symlinkFileName, String targetFileName, Boolean isDirectory)
+   at System.IO.File.CreateSymbolicLink(String path, String pathToTarget)
+   at GoatDuel.Tests.Integration.SummonProcedureIntegrationTests..ctor() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\SummonProcedureIntegrationTests.cs:line 38
+   at System.RuntimeType.CreateInstanceDefaultCtor(Boolean publicOnly, Boolean wrapExceptions)
+  Failed GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: "Inferno", first: Fire, second: Fire) [1 ms]
+  Error Message:
+   System.IO.IOException : A required privilege is not held by the client. : 'D:\Users\hieudt\Temp\goat-summon-procedure-zidasbf3.qjl\data\cards.cdb'.
+  Stack Trace:
+     at Interop.Kernel32.CreateSymbolicLink(String symlinkFileName, String targetFileName, Boolean isDirectory)
+   at System.IO.File.CreateSymbolicLink(String path, String pathToTarget)
+   at GoatDuel.Tests.Integration.SummonProcedureIntegrationTests..ctor() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\SummonProcedureIntegrationTests.cs:line 38
+   at System.RuntimeType.CreateInstanceDefaultCtor(Boolean publicOnly, Boolean wrapExceptions)
+  Failed GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: "Soul of Purity and Light", first: Light, second: Light) [1 ms]
+  Error Message:
+   System.IO.IOException : A required privilege is not held by the client. : 'D:\Users\hieudt\Temp\goat-summon-procedure-2ynulpou.0lm\data\cards.cdb'.
+  Stack Trace:
+     at Interop.Kernel32.CreateSymbolicLink(String symlinkFileName, String targetFileName, Boolean isDirectory)
+   at System.IO.File.CreateSymbolicLink(String path, String pathToTarget)
+   at GoatDuel.Tests.Integration.SummonProcedureIntegrationTests..ctor() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\SummonProcedureIntegrationTests.cs:line 38
+   at System.RuntimeType.CreateInstanceDefaultCtor(Boolean publicOnly, Boolean wrapExceptions)
+[xUnit.net 00:00:01.70]     GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: "Silpheed", first: Wind, second: Wind) [FAIL]
+[xUnit.net 00:00:01.71]     GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: "Chaos Emperor Dragon - Envoy of the End", first: Light, second: Dark) [FAIL]
+[xUnit.net 00:00:01.71]     GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: "Spirit of Flames", first: Fire, second: Fire) [FAIL]
+[xUnit.net 00:00:01.71]     GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: "Gigantes", first: Earth, second: Earth) [FAIL]
+[xUnit.net 00:00:01.72]     GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: "Garuda the Wind Spirit", first: Wind, second: Wind) [FAIL]
+[xUnit.net 00:00:01.72]     GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.TributeProcedure_TributesTheThreeNamedMonsters(name: "Gate Guardian", pieces: ["Sanga of the Thunder", "Kazejin", "Suijin"]) [FAIL]
+[xUnit.net 00:00:01.73]     GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.TributeProcedure_TributesTheThreeNamedMonsters(name: "Valkyrion the Magna Warrior", pieces: ["Alpha The Magnet Warrior", "Beta The Magnet Warrior", "Gamma The Magnet Warrior"]) [FAIL]
+[xUnit.net 00:00:01.73]     GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.TributeProcedure_TributesTheThreeNamedMonsters(name: "Red-Eyes Darkness Dragon", pieces: ["Red-Eyes Black Dragon"]) [FAIL]
+[xUnit.net 00:00:01.73]     GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.TributeProcedure_TributesTheThreeNamedMonsters(name: "Ocean Dragon Lord - Neo-Daedalus", pieces: ["Levia-Dragon - Daedalus"]) [FAIL]
+  Failed GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: "Silpheed", first: Wind, second: Wind) [1 ms]
+  Error Message:
+   System.IO.IOException : A required privilege is not held by the client. : 'D:\Users\hieudt\Temp\goat-summon-procedure-lptalkwz.mef\data\cards.cdb'.
+  Stack Trace:
+     at Interop.Kernel32.CreateSymbolicLink(String symlinkFileName, String targetFileName, Boolean isDirectory)
+   at System.IO.File.CreateSymbolicLink(String path, String pathToTarget)
+   at GoatDuel.Tests.Integration.SummonProcedureIntegrationTests..ctor() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\SummonProcedureIntegrationTests.cs:line 38
+   at System.RuntimeType.CreateInstanceDefaultCtor(Boolean publicOnly, Boolean wrapExceptions)
+  Failed GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: "Chaos Emperor Dragon - Envoy of the End", first: Light, second: Dark) [1 ms]
+  Error Message:
+   System.IO.IOException : A required privilege is not held by the client. : 'D:\Users\hieudt\Temp\goat-summon-procedure-lspblx2d.axa\data\cards.cdb'.
+  Stack Trace:
+     at Interop.Kernel32.CreateSymbolicLink(String symlinkFileName, String targetFileName, Boolean isDirectory)
+   at System.IO.File.CreateSymbolicLink(String path, String pathToTarget)
+   at GoatDuel.Tests.Integration.SummonProcedureIntegrationTests..ctor() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\SummonProcedureIntegrationTests.cs:line 38
+   at System.RuntimeType.CreateInstanceDefaultCtor(Boolean publicOnly, Boolean wrapExceptions)
+  Failed GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: "Spirit of Flames", first: Fire, second: Fire) [1 ms]
+  Error Message:
+   System.IO.IOException : A required privilege is not held by the client. : 'D:\Users\hieudt\Temp\goat-summon-procedure-iioogahg.rwd\data\cards.cdb'.
+  Stack Trace:
+     at Interop.Kernel32.CreateSymbolicLink(String symlinkFileName, String targetFileName, Boolean isDirectory)
+   at System.IO.File.CreateSymbolicLink(String path, String pathToTarget)
+   at GoatDuel.Tests.Integration.SummonProcedureIntegrationTests..ctor() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\SummonProcedureIntegrationTests.cs:line 38
+   at System.RuntimeType.CreateInstanceDefaultCtor(Boolean publicOnly, Boolean wrapExceptions)
+  Failed GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: "Gigantes", first: Earth, second: Earth) [1 ms]
+  Error Message:
+   System.IO.IOException : A required privilege is not held by the client. : 'D:\Users\hieudt\Temp\goat-summon-procedure-yettmzo3.crc\data\cards.cdb'.
+  Stack Trace:
+     at Interop.Kernel32.CreateSymbolicLink(String symlinkFileName, String targetFileName, Boolean isDirectory)
+   at System.IO.File.CreateSymbolicLink(String path, String pathToTarget)
+   at GoatDuel.Tests.Integration.SummonProcedureIntegrationTests..ctor() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\SummonProcedureIntegrationTests.cs:line 38
+   at System.RuntimeType.CreateInstanceDefaultCtor(Boolean publicOnly, Boolean wrapExceptions)
+  Failed GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.GraveyardBanishProcedure_SummonsProperlyAndBanishesTheChosenMaterials(name: "Garuda the Wind Spirit", first: Wind, second: Wind) [1 ms]
+  Error Message:
+   System.IO.IOException : A required privilege is not held by the client. : 'D:\Users\hieudt\Temp\goat-summon-procedure-1mzd0g1p.fjo\data\cards.cdb'.
+  Stack Trace:
+     at Interop.Kernel32.CreateSymbolicLink(String symlinkFileName, String targetFileName, Boolean isDirectory)
+   at System.IO.File.CreateSymbolicLink(String path, String pathToTarget)
+   at GoatDuel.Tests.Integration.SummonProcedureIntegrationTests..ctor() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\SummonProcedureIntegrationTests.cs:line 38
+   at System.RuntimeType.CreateInstanceDefaultCtor(Boolean publicOnly, Boolean wrapExceptions)
+  Failed GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.TributeProcedure_TributesTheThreeNamedMonsters(name: "Gate Guardian", pieces: ["Sanga of the Thunder", "Kazejin", "Suijin"]) [1 ms]
+  Error Message:
+   System.IO.IOException : A required privilege is not held by the client. : 'D:\Users\hieudt\Temp\goat-summon-procedure-fbtdomuc.ymg\data\cards.cdb'.
+  Stack Trace:
+     at Interop.Kernel32.CreateSymbolicLink(String symlinkFileName, String targetFileName, Boolean isDirectory)
+   at System.IO.File.CreateSymbolicLink(String path, String pathToTarget)
+   at GoatDuel.Tests.Integration.SummonProcedureIntegrationTests..ctor() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\SummonProcedureIntegrationTests.cs:line 38
+   at System.RuntimeType.CreateInstanceDefaultCtor(Boolean publicOnly, Boolean wrapExceptions)
+  Failed GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.TributeProcedure_TributesTheThreeNamedMonsters(name: "Valkyrion the Magna Warrior", pieces: ["Alpha The Magnet Warrior", "Beta The Magnet Warrior", "Gamma The Magnet Warrior"]) [1 ms]
+  Error Message:
+   System.IO.IOException : A required privilege is not held by the client. : 'D:\Users\hieudt\Temp\goat-summon-procedure-xjuffwo1.xba\data\cards.cdb'.
+  Stack Trace:
+     at Interop.Kernel32.CreateSymbolicLink(String symlinkFileName, String targetFileName, Boolean isDirectory)
+   at System.IO.File.CreateSymbolicLink(String path, String pathToTarget)
+   at GoatDuel.Tests.Integration.SummonProcedureIntegrationTests..ctor() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\SummonProcedureIntegrationTests.cs:line 38
+   at System.RuntimeType.CreateInstanceDefaultCtor(Boolean publicOnly, Boolean wrapExceptions)
+  Failed GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.TributeProcedure_TributesTheThreeNamedMonsters(name: "Red-Eyes Darkness Dragon", pieces: ["Red-Eyes Black Dragon"]) [1 ms]
+  Error Message:
+   System.IO.IOException : A required privilege is not held by the client. : 'D:\Users\hieudt\Temp\goat-summon-procedure-ws13udf1.mav\data\cards.cdb'.
+  Stack Trace:
+     at Interop.Kernel32.CreateSymbolicLink(String symlinkFileName, String targetFileName, Boolean isDirectory)
+   at System.IO.File.CreateSymbolicLink(String path, String pathToTarget)
+   at GoatDuel.Tests.Integration.SummonProcedureIntegrationTests..ctor() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\SummonProcedureIntegrationTests.cs:line 38
+   at System.RuntimeType.CreateInstanceDefaultCtor(Boolean publicOnly, Boolean wrapExceptions)
+  Failed GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.TributeProcedure_TributesTheThreeNamedMonsters(name: "Ocean Dragon Lord - Neo-Daedalus", pieces: ["Levia-Dragon - Daedalus"]) [1 ms]
+  Error Message:
+   System.IO.IOException : A required privilege is not held by the client. : 'D:\Users\hieudt\Temp\goat-summon-procedure-g3ejyewh.ihi\data\cards.cdb'.
+  Stack Trace:
+     at Interop.Kernel32.CreateSymbolicLink(String symlinkFileName, String targetFileName, Boolean isDirectory)
+   at System.IO.File.CreateSymbolicLink(String path, String pathToTarget)
+   at GoatDuel.Tests.Integration.SummonProcedureIntegrationTests..ctor() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\SummonProcedureIntegrationTests.cs:line 38
+   at System.RuntimeType.CreateInstanceDefaultCtor(Boolean publicOnly, Boolean wrapExceptions)
+[xUnit.net 00:00:01.79]     GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.MustBeSpecialSummonedMonster_IsNotARevivalTarget [FAIL]
+[xUnit.net 00:00:01.79]     GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.UltraEvolutionPill_TributesAReptileForADinosaurFromTheHand [FAIL]
+[xUnit.net 00:00:01.79]     GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.InfernalFlameEmperor_IsTributeSummoned [FAIL]
+[xUnit.net 00:00:01.79]     GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.ShareThePain_EachPlayerTributesAMonster [FAIL]
+  Failed GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.MustBeSpecialSummonedMonster_IsNotARevivalTarget [1 ms]
+  Error Message:
+   System.IO.IOException : A required privilege is not held by the client. : 'D:\Users\hieudt\Temp\goat-summon-procedure-peh25dkb.y0h\data\cards.cdb'.
+  Stack Trace:
+     at Interop.Kernel32.CreateSymbolicLink(String symlinkFileName, String targetFileName, Boolean isDirectory)
+   at System.IO.File.CreateSymbolicLink(String path, String pathToTarget)
+   at GoatDuel.Tests.Integration.SummonProcedureIntegrationTests..ctor() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\SummonProcedureIntegrationTests.cs:line 38
+   at System.RuntimeType.CreateInstanceDefaultCtor(Boolean publicOnly, Boolean wrapExceptions)
+  Failed GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.UltraEvolutionPill_TributesAReptileForADinosaurFromTheHand [1 ms]
+  Error Message:
+   System.IO.IOException : A required privilege is not held by the client. : 'D:\Users\hieudt\Temp\goat-summon-procedure-n014unka.wl1\data\cards.cdb'.
+  Stack Trace:
+     at Interop.Kernel32.CreateSymbolicLink(String symlinkFileName, String targetFileName, Boolean isDirectory)
+   at System.IO.File.CreateSymbolicLink(String path, String pathToTarget)
+   at GoatDuel.Tests.Integration.SummonProcedureIntegrationTests..ctor() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\SummonProcedureIntegrationTests.cs:line 38
+   at System.RuntimeType.CreateInstanceDefaultCtor(Boolean publicOnly, Boolean wrapExceptions)
+  Failed GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.InfernalFlameEmperor_IsTributeSummoned [1 ms]
+  Error Message:
+   System.IO.IOException : A required privilege is not held by the client. : 'D:\Users\hieudt\Temp\goat-summon-procedure-j3uto5sx.yye\data\cards.cdb'.
+  Stack Trace:
+     at Interop.Kernel32.CreateSymbolicLink(String symlinkFileName, String targetFileName, Boolean isDirectory)
+   at System.IO.File.CreateSymbolicLink(String path, String pathToTarget)
+   at GoatDuel.Tests.Integration.SummonProcedureIntegrationTests..ctor() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\SummonProcedureIntegrationTests.cs:line 38
+   at System.RuntimeType.CreateInstanceDefaultCtor(Boolean publicOnly, Boolean wrapExceptions)
+  Failed GoatDuel.Tests.Integration.SummonProcedureIntegrationTests.ShareThePain_EachPlayerTributesAMonster [1 ms]
+  Error Message:
+   System.IO.IOException : A required privilege is not held by the client. : 'D:\Users\hieudt\Temp\goat-summon-procedure-sfh4dxpt.rzm\data\cards.cdb'.
+  Stack Trace:
+     at Interop.Kernel32.CreateSymbolicLink(String symlinkFileName, String targetFileName, Boolean isDirectory)
+   at System.IO.File.CreateSymbolicLink(String path, String pathToTarget)
+   at GoatDuel.Tests.Integration.SummonProcedureIntegrationTests..ctor() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\SummonProcedureIntegrationTests.cs:line 38
+   at System.RuntimeType.CreateInstanceDefaultCtor(Boolean publicOnly, Boolean wrapExceptions)
+[xUnit.net 00:06:12.09]     GoatDuel.Tests.Integration.NegationLockIntegrationTests.ImperialOrder_NegatesSpellsAndCostsLifePointsEachStandbyPhase [FAIL]
+  Failed GoatDuel.Tests.Integration.NegationLockIntegrationTests.ImperialOrder_NegatesSpellsAndCostsLifePointsEachStandbyPhase [6 m 10 s]
+  Error Message:
+   System.IO.IOException : A required privilege is not held by the client. : 'D:\Users\hieudt\Temp\goat-negation-dbpwcilm.pjl\data\cards.cdb'.
+  Stack Trace:
+     at Interop.Kernel32.CreateSymbolicLink(String symlinkFileName, String targetFileName, Boolean isDirectory)
+   at System.IO.File.CreateSymbolicLink(String path, String pathToTarget)
+   at GoatDuel.Tests.Integration.NegationLockIntegrationTests.UnbanForTest(String name) in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\NegationLockIntegrationTests.cs:line 43
+   at GoatDuel.Tests.Integration.NegationLockIntegrationTests.ImperialOrder_NegatesSpellsAndCostsLifePointsEachStandbyPhase() in D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\Integration\NegationLockIntegrationTests.cs:line 341
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+Results File: D:\StudyMaterials\OOP\FinalTermProject\Report\Báo cáo\evidence\tests\trx-rerun-symlink\rerun-symlink.trx
+
+Failed!  - Failed:    23, Passed:     0, Skipped:     0, Total:    23, Duration: 6 m 10 s - GoatDuel.Tests.dll (net10.0)

@@ -1,0 +1,223 @@
+% !TeX root = chuong5a.tex
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\begingroup\sloppy\emergencystretch=4em
+\section{Kiểm thử và đánh giá}\label{ch:5}
+
+Kết quả chương này lấy từ lần chạy đầy đủ ngày 17/12/2026 tại \texttt{df26a06}.
+
+%==================================================================
+\subsection{Ma trận ca test và Unit Test}\label{sec:c5-unit}
+
+Test dùng xUnit~\cite{xunit}, NSubstitute~\cite{nsub} và FluentAssertions~\cite{fa}. Unit Test chạy logic Core, không dựng Godot. Mã R/INV/UC/ALG truy về luật, bất biến, Use Case và thuật toán ở Chương~I--II.
+
+Test theo AAA (Arrange--Act--Assert: dựng dữ liệu, thao tác, khẳng định), dùng phân lớp tương đương (Equivalence Partitioning, EP), phân tích giá trị biên (Boundary Value Analysis, BVA), như deck 39/61 card, và ca âm. Bốn tiêu chí F.I.R.S.T. quan sát được: Fast (149 lượt Unit cộng dồn khoảng 4,4 s), Independent (đối tượng riêng), Repeatable (seed cố định), Self-validating (assertion tự xác định kết quả).
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{2.5cm}L{3.1cm}L{7.7cm}L{2.0cm}@{}}
+
+\toprule
+\textbf{Nhóm} & \textbf{Mã ca} & \textbf{Phạm vi truy vết} & \textbf{Kết quả}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Nhóm} & \textbf{Mã ca} & \textbf{Phạm vi truy vết} & \textbf{Kết quả}\\
+\midrule
+\endhead
+\bottomrule
+\caption{Các nhóm ca Unit được chọn và truy vết}\phantomsection\label{tab:c5-matran-u}\\
+\endlastfoot
+Deck, catalog, tạo engine & TC-U-01--08 & R-01/02, ALG-01, INV-05, UC-05; biên deck, banlist, dữ liệu trùng và deck sai & 8/8 PASS\\
+Trạng thái miền & TC-U-09--11, 17 & INV-01/06/08, R-07/17; chuyển zone, quyền Normal Summon, LP không âm & 4/4 PASS\\
+Chain & TC-U-12--16 & R-22/23, INV-03; ngưỡng Spell Speed, resolve ngược và chain rỗng & 5/5 PASS\\
+AI & TC-U-18, 23 & ALG-04, R-20; điểm Exodia và heuristic Set Spell & 2/2 PASS\\
+Seed & TC-U-19 & UC-10/11; cùng seed cho cùng chuỗi ngẫu nhiên & PASS\\
+Online & TC-U-20--22 & UC-04; mã phòng, JSON lỗi và thứ tự cũ & 3/3 PASS\\
+\end{longtable}
+Chi tiết từng mã: Bảng~\ref{tab:app-tcu}; số ca trong bảng không phải số lượt Theory.
+\endgroup
+
+23 ca Unit được chọn đều PASS.
+
+149 lượt Unit được nhóm theo thành phần; mỗi dòng Theory là một lượt chạy.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{4.4cm}L{6.0cm}L{1.3cm}L{3.3cm}@{}}
+
+\toprule
+\textbf{Nhóm} & \textbf{Lớp test} & \textbf{Lượt} & \textbf{Kỹ thuật chính}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Nhóm} & \textbf{Lớp test} & \textbf{Lượt} & \textbf{Kỹ thuật chính}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Unit Test theo nhóm thành phần được kiểm}\phantomsection\label{tab:c5-nhom-unit}\\
+\endlastfoot
+Giá trị miền và cấu hình duel & \texttt{Value\allowbreak{}Object\allowbreak{}Tests} & 14 & BVA, ngoại lệ\\
+Banlist & \texttt{Banlist\allowbreak{}Tests} & 4 & EP\\
+Chain và Spell Speed & \texttt{Chain\allowbreak{}Tests} & 6 & EP, BVA, trạng thái cấm\\
+Trạng thái duel (zone, lượt, phase) & \texttt{Duel\allowbreak{}State\allowbreak{}Tests} & 6 & EP, trạng thái cấm\\
+Số ngẫu nhiên theo seed và xáo bài & \texttt{Seeded\allowbreak{}Random\allowbreak{}Tests} & 4 & EP, BVA, ngoại lệ\\
+Event miền và flag effect & \texttt{Domain\allowbreak{}Event\allowbreak{}Visitor\allowbreak{}Tests}, \texttt{Flag\allowbreak{}Effect\allowbreak{}State\allowbreak{}Tests} & 11 & EP\\
+Deck bất biến, cây ngoại lệ, nhà máy engine & \texttt{Deck\allowbreak{}List\allowbreak{}Invariant\allowbreak{}Tests}, \texttt{Exception\allowbreak{}Tree\allowbreak{}Tests}, \texttt{Duel\allowbreak{}Engine\allowbreak{}Factory\allowbreak{}Tests} & 5 & Ngoại lệ, Mock\\
+Kiểm tra deck & \texttt{Deck\allowbreak{}Validator\allowbreak{}Tests} & 7 & EP, BVA, trạng thái cấm\\
+Catalog card & \texttt{Card\allowbreak{}Catalog\allowbreak{}Tests} & 4 & EP, ngoại lệ\\
+Đánh giá bàn đấu của AI & \texttt{Board\allowbreak{}Evaluator\allowbreak{}Tests}, \texttt{Ai\allowbreak{}Evaluation\allowbreak{}Tests} & 32 & EP, BVA\\
+Heuristic hành động của AI & \texttt{Ai\allowbreak{}Heuristic\allowbreak{}Tests} & 25 & EP, BVA\\
+Quyết định và bộ điều khiển AI & \texttt{Ai\allowbreak{}Decision\allowbreak{}Tests}, \texttt{Ai\allowbreak{}Controller\allowbreak{}Tests} & 21 & Stub engine, kịch bản\\
+Giao thức Online & \texttt{Online\allowbreak{}Protocol\allowbreak{}Tests}, \texttt{Lockstep\allowbreak{}Sequencer\allowbreak{}Tests} & 10 & EP, BVA, ngoại lệ\\
+\end{longtable}
+\endgroup
+
+Ba nhóm AI chiếm 78/149 lượt. Unit dùng card/deck/catalog dựng trong bộ nhớ, không dùng dữ liệu card thật.
+
+Mock/Stub cô lập module qua interface Domain: test AI giả lập engine/state/command; test nhà máy giả catalog và bộ kiểm deck. Ngoài NSubstitute còn có \texttt{Scripted\allowbreak{}Simulator} giả engine và \texttt{Channel\allowbreak{}Transport} thay TCP bằng kênh trong bộ nhớ.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{3.6cm}L{4.2cm}L{1.5cm}L{5.7cm}@{}}
+
+\toprule
+\textbf{Mock hoặc Stub} & \textbf{Thay cho} & \textbf{Số lần tạo} & \textbf{Dùng trong lớp test}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mock hoặc Stub} & \textbf{Thay cho} & \textbf{Số lần tạo} & \textbf{Dùng trong lớp test}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Mock và Stub tạo bằng NSubstitute}\phantomsection\label{tab:c5-mock}\\
+\endlastfoot
+\texttt{ICard\allowbreak{}Catalog} & Danh mục card của package Cards & 11 & \texttt{Duel\allowbreak{}Engine\allowbreak{}Factory\allowbreak{}Tests}, \texttt{Duel\allowbreak{}Rule\allowbreak{}Flow\allowbreak{}Tests}\\
+\texttt{IDeck\allowbreak{}Validator} & Bộ kiểm tra deck của package Cards & 6 & \texttt{Duel\allowbreak{}Engine\allowbreak{}Factory\allowbreak{}Tests}, \texttt{Online\allowbreak{}Ai\allowbreak{}Behavior\allowbreak{}Tests}\\
+\texttt{IEffect\allowbreak{}Provider} & Nguồn effect của card (package Cards và Scripting) & 7 & \texttt{Duel\allowbreak{}Engine\allowbreak{}Factory\allowbreak{}Tests}, \texttt{Persistence\allowbreak{}Replay\allowbreak{}Tests}\\
+\texttt{IDuel\allowbreak{}Simulator}, \texttt{IDuel\allowbreak{}State\allowbreak{}View}, \texttt{IDuel\allowbreak{}Command} & Engine, trạng thái và lệnh của module luật duel & 13, 4, 15 & \texttt{Ai\allowbreak{}Controller\allowbreak{}Tests}, \texttt{Ai\allowbreak{}Heuristic\allowbreak{}Tests}, \texttt{Ai\allowbreak{}Decision\allowbreak{}Tests}\\
+\texttt{IAIStrategy}, \texttt{IAction\allowbreak{}Heuristic} & Chiến lược và heuristic của package AI & 1, 1 & \texttt{Ai\allowbreak{}Controller\allowbreak{}Tests}, \texttt{Ai\allowbreak{}Decision\allowbreak{}Tests}\\
+\texttt{IDuel\allowbreak{}Engine\allowbreak{}Factory}, \texttt{IDuel\allowbreak{}Engine} & Nhà máy và engine của module luật duel, trong test phiên Online & 7, 2 & \texttt{Online\allowbreak{}Ai\allowbreak{}Behavior\allowbreak{}Tests}\\
+\texttt{ICard\allowbreak{}Database\allowbreak{}Fetcher}, \texttt{IScript\allowbreak{}Library\allowbreak{}Fetcher} & Phần tải card database và thư viện script từ mạng (package Infrastructure) & 57, 57 & \texttt{Ai\allowbreak{}Action\allowbreak{}Grouping\allowbreak{}Tests}, \texttt{Shared\allowbreak{}Gate\allowbreak{}Smoke\allowbreak{}Tests}\\
+\end{longtable}
+\endgroup
+
+Hai mock được tạo nhiều nhất thuộc Infrastructure vì test dựng \texttt{GameServices} phải thay phần tải dữ liệu mạng.
+
+Hai ví dụ AAA ở Bảng~\ref{tab:c5-aaa} kiểm nhánh sai Spell Speed (R-23/INV-03) và dừng tạo engine ngay khi deck vi phạm, trước khi đọc catalog (INV-05).
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{3.5cm}L{4.3cm}L{2.8cm}L{4.3cm}@{}}
+
+\toprule
+\textbf{Test} & \textbf{Arrange} & \textbf{Act} & \textbf{Assert}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Test} & \textbf{Arrange} & \textbf{Act} & \textbf{Assert}\\
+\midrule
+\endhead
+\bottomrule
+
+\caption{Hai test tiêu biểu theo Arrange, Act, Assert}\phantomsection\label{tab:c5-aaa}\\
+\endlastfoot
+\texttt{Chain\_\allowbreak{}Add\allowbreak{}Link\allowbreak{}With\allowbreak{}Lower\allowbreak{}Speed\_\allowbreak{}Throws\allowbreak{}Invalid\allowbreak{}Chain\allowbreak{}Link\allowbreak{}Exception} & Tạo \texttt{Chain} rỗng, thêm một mắt xích Spell Speed 2 của người chơi thứ nhất. & Thêm mắt xích Spell Speed 1 của người chơi thứ hai. & Ném \texttt{Invalid\allowbreak{}Chain\allowbreak{}Link\allowbreak{}Exception}, thông điệp nhắc đến Spell Speed.\\
+\addlinespace
+\texttt{Create\_\allowbreak{}Second\allowbreak{}Deck\allowbreak{}Has\allowbreak{}Violation\_\allowbreak{}Throws\allowbreak{}With\allowbreak{}That\allowbreak{}Violation\allowbreak{}And\allowbreak{}Never\allowbreak{}Reads\allowbreak{}Catalog} & Tạo \texttt{DuelSetup} với hai deck 40 card; \texttt{IDeck\allowbreak{}Validator} giả trả danh sách rỗng cho deck thứ nhất và một \texttt{DeckViolation} cho deck thứ hai; \texttt{ICardCatalog} giả; dựng \texttt{Duel\allowbreak{}Engine\allowbreak{}Factory}. & Gọi \texttt{Create(setup)}. & Ném \texttt{Deck\allowbreak{}Validation\allowbreak{}Exception} chứa đúng vi phạm đó; \texttt{ICardCatalog} giả không nhận lời gọi nào.\\
+\end{longtable}
+\endgroup
+
+%==================================================================
+\subsection{Playtest và Bug Log}\label{sec:c5-playtest}
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{2.5cm}L{3.1cm}L{7.0cm}L{2.7cm}@{}}
+
+\toprule
+\textbf{Khu vực} & \textbf{Mã PT} & \textbf{Nội dung chính} & \textbf{Số ca dự kiến}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Khu vực} & \textbf{Mã PT} & \textbf{Nội dung chính} & \textbf{Số ca dự kiến}\\
+\midrule
+\endhead
+\bottomrule
+\caption{Các nhóm trong kế hoạch playtest}\phantomsection\label{tab:c5-playtest}\\
+\endlastfoot
+Xây deck & PT-01/02/05/09/10 & Tạo/lưu/tải deck, Fusion Deck, biên số card và banlist & 5 ca\\
+Đấu với AI & PT-03/16 & Ba mức AI và nhịp hiển thị event & 2 ca\\
+Luật duel & PT-06/07/08/11/15 & Phase, triệu hồi/tấn công, chain, LP về 0 và thao tác cấm & 5 ca\\
+Online & PT-04/14 & Hai client, action cũ và ngắt kết nối & 2 ca\\
+Save/Replay & PT-12/13 & Phát cùng bản ghi hai lần và Save hỏng & 2 ca\\
+\end{longtable}
+
+\endgroup
+
+Kế hoạch gồm 16 ca; kịch bản đầy đủ ở Bảng~\ref{tab:app-playtest}. Bug Log được tổng hợp từ các ván thử deck thật theo thông điệp commit.
+
+Bug Log có 13 lỗi từ 13 commit \texttt{fix}; loại \texttt{3f20f37} vì chỉ đổi kết thúc dòng của hai tệp. Tái hiện/nguyên nhân lấy từ thông điệp; phần suy từ diff được đánh dấu.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{2.2cm}L{3.5cm}L{6.3cm}L{3.3cm}@{}}
+
+\toprule
+\textbf{Nhóm} & \textbf{Mã BUG} & \textbf{Nguyên nhân chính} & \textbf{Tình trạng}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Nhóm} & \textbf{Mã BUG} & \textbf{Nguyên nhân chính} & \textbf{Tình trạng}\\
+\midrule
+\endhead
+\bottomrule
+\caption{Bug Log theo nhóm nguyên nhân và tình trạng hồi quy}\phantomsection\label{tab:c5-buglog}\\
+\endlastfoot
+AI (8 lỗi) & BUG-02/04/06--11 & Hành động vô ích, bùng nhánh; dùng thông tin ẩn, chấm trước khi hành động hoàn tất hoặc so nhánh khác độ sâu & Đã sửa; hồi quy PASS, TC-I-26/28/30--35\\
+Script (2 lỗi) & BUG-01/05 & Xử lý đăng ký lock và API/trạng thái script & Đã sửa; hồi quy PASS, TC-I-25/29\\
+Liên module (1 lỗi) & BUG-03 & Xử lý API, vòng tự tham chiếu khi truy vấn luật và prompt lặp card & Đã sửa; hồi quy PASS, TC-I-27\\
+Save/hoàn tác (2 lỗi) & BUG-12/13 & Suy từ diff: kiểm phát lại/toàn vẹn, giải phóng engine và hoàn tác khi script lỗi & Đã sửa; đối chiếu diff của commit\\
+\end{longtable}
+Chi tiết từng mã: Bảng~\ref{tab:app-bug-detail} và \ref{tab:app-bug-test} (tái hiện, Expected/Actual, commit, test).
+\endgroup
+
+11 lỗi ngày 15--16/12/2026 có test hồi quy tương ứng. BUG-12/13 (28/11) được đối chiếu qua diff của các commit sửa lỗi.
+
+AI thường chấm trước kết quả hành động: trước chọn target (07), trước battle resolve (10/11), hoặc khác độ sâu (09). Các lỗi script (01/03/05) liên quan API và dạng đăng ký.
+
+%==================================================================
+\subsection{Integration và Regression Test}\label{sec:c5-integration}
+
+Save/Load dùng thư mục tạm; Online dùng kênh trong bộ nhớ, không dựng UI.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{2.5cm}L{2.7cm}L{6.6cm}L{3.5cm}@{}}
+
+\toprule
+\textbf{Nhóm} & \textbf{Mã TC-I} & \textbf{Phạm vi và liên kết} & \textbf{Kết quả full run}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Nhóm} & \textbf{Mã TC-I} & \textbf{Phạm vi và liên kết} & \textbf{Kết quả full run}\\
+\midrule
+\endhead
+\bottomrule
+\caption{Các nhóm ca Integration và Regression được chọn}\phantomsection\label{tab:c5-tci}\\
+\endlastfoot
+Save/Load & TC-I-01--10 & UC-10/11/12; vòng ghi/nạp, khôi phục hash, từ chối Save sai, Replay và thống kê & 10 PASS\\
+Online & TC-I-11--18 & UC-04/09; bắt tay, phòng, thông điệp cũ, timeout và rời phiên & 7 PASS, 1 FAIL (TC-I-18); ca này PASS khi chạy riêng\\
+Liên module & TC-I-19--22 & UC-06/07/08, PAT-04, INV-02, R-20/21; AI qua interface, quyền hành động, chain và Exodia & 4 PASS\\
+Hủy/tái tạo & TC-I-23/24 & PAT-05/07; Clone độc lập và hủy handler đúng đối tượng & 2 PASS\\
+Regression & TC-I-25--35 & Truy vết BUG-01--11; không bao gồm BUG-12/13 & 11 PASS\\
+\end{longtable}
+Chi tiết từng mã: Bảng~\ref{tab:app-tci}, \ref{tab:app-regression}; đây là 35 ca được chọn, không phải toàn bộ 484 lượt Integration.
+\endgroup
+
+Save/Load kiểm vòng ghi/đọc và khôi phục cùng hash/log. Ba ca từ chối log/hash/fingerprint sai đi qua nhánh BUG-12 sửa nhưng không phải test của commit đó. Save sai JSON, thiếu \texttt{Version} hoặc không tồn tại phải báo \texttt{Save\allowbreak{}Corrupted\allowbreak{}Exception}.
+
+Online kiểm bắt tay, sai mã/fingerprint, kết nối im lặng, thông điệp cũ và rời/mất kết nối. Kênh \texttt{Channel\allowbreak{}Transport} dùng ping 20 ms, timeout 300 ms. Kết quả TC-I-18 được ghi theo từng lần chạy ở Phụ lục~B.
+
+\texttt{Duel\allowbreak{}State.\allowbreak{}Clone} được kiểm độc lập với bản gốc; hủy đăng ký chỉ gỡ đúng handler, kể cả khi đang phát event. Bốn test Fork kiểm chuyển Battle--Main2--End, Normal Summon, ô đích đặt Monster và ô Special Summon sau preparation; so bản sao với engine gốc (Mục~III.\ref{sec:c3-pat}).
+
+\texttt{Regression\allowbreak{}Tests} có REG-01--03 kiểm LP không âm, chain đảo thứ tự và mã phòng loại ký tự dễ nhầm. Nhãn BUG-001--003 trong mã không gắn commit \texttt{fix}, nên không thuộc Bug Log.
+
+Nhóm Integration có 66 lớp, 484 lượt. 35 ca TC-I tuyển chọn theo chức năng/hồi quy gồm 28 lượt Integration và 7 lượt Unit của AI. 22 tệp dựng \texttt{GameServices} với card database và Lua thật, chỉ stub tải mạng. Tổng nhóm Integration có 24/484 FAIL; phân tích và chạy lại ở Mục~V.\ref{sec:c5-ketqua}.
+\endgroup
+\end{document}

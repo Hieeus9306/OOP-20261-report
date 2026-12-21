@@ -1,0 +1,435 @@
+diff --git a/src/GoatDuel.Domain/Chains/Chain.cs b/src/GoatDuel.Domain/Chains/Chain.cs
+index d55931e..391d42b 100644
+--- a/src/GoatDuel.Domain/Chains/Chain.cs
++++ b/src/GoatDuel.Domain/Chains/Chain.cs
+@@ -1,215 +1,215 @@
+-using GoatDuel.Domain.Cards;
+-using GoatDuel.Domain.Contracts;
+-using GoatDuel.Domain.Duel;
+-using GoatDuel.Domain.Exceptions;
+-
+-namespace GoatDuel.Domain.Chains;
+-
+-/// <summary>Một mắt xích: effect của một lá, đã chốt người kích hoạt và target.</summary>
+-public sealed class ChainLink
+-{
+-    public LinkId Id { get; internal init; }
+-    public EventActivation? Activation { get; internal init; }
+-    public int Number { get; }
+-    public PlayerId Controller { get; }
+-    public InstanceId Source { get; }
+-    public CardEntry SourceEntry { get; }
+-    public CardId CardId { get; }
+-    public int EffectIndex { get; }
+-    public SpellSpeed Speed { get; }
+-    public IReadOnlyList<InstanceId> Targets { get; private set; }
+-    /// <summary>Các target đang ngửa trên sân lúc mắt xích được thêm (Spirit Reaper xét điều kiện này).</summary>
+-    public IReadOnlySet<InstanceId> FaceUpFieldTargets { get; private set; }
+-    public NegationStatus Negation { get; private set; }
+-    public bool Negated => Negation != NegationStatus.None;
+-    /// <summary>EffectId (từ 1) của effect script; 0 khi mắt xích dùng effect JSON (<see cref="EffectIndex"/>).</summary>
+-    public int EffectId { get; internal init; }
+-    public bool IsScripted => EffectId > 0;
+-    public bool IsSpellIgnition { get; internal init; }
+-    public bool RequiresFaceUpSource { get; internal init; }
+-    /// <summary>ZoneEntry của từng target lúc bị nhắm (script xét target còn liên quan tới effect hay không).</summary>
+-    public IReadOnlyDictionary<InstanceId, int> TargetZoneEntries { get; internal set; } = new Dictionary<InstanceId, int>();
+-    public IReadOnlyList<LinkOperation> Operations { get; internal init; } = [];
+-    /// <summary>Người chơi và tham số script đặt lúc kích hoạt (Duel.SetTargetPlayer/SetTargetParam).</summary>
+-    public PlayerId? TargetPlayer { get; internal init; }
+-    public int TargetParam { get; internal init; }
+-    /// <summary>Zone of the source card when the link was added (CHAININFO_TRIGGERING_LOCATION); null for JSON links.</summary>
+-    public ZoneType? TriggeringZone { get; internal init; }
+-    public TriggeringCardState? TriggeringCard { get; internal init; }
+-
+-    internal ChainLink(int number, PlayerId controller, InstanceId source, CardEntry sourceEntry, CardId cardId, int effectIndex,
+-        SpellSpeed speed, IReadOnlyList<InstanceId> targets, IReadOnlySet<InstanceId> faceUpFieldTargets,
+-        NegationStatus negation = NegationStatus.None)
+-    {
+-        FaceUpFieldTargets = faceUpFieldTargets;
+-        Number = number;
+-        Controller = controller;
+-        Source = source;
+-        SourceEntry = sourceEntry;
+-        CardId = cardId;
+-        EffectIndex = effectIndex;
+-        Speed = speed;
+-        Targets = targets;
+-        Negation = negation;
+-    }
+-
+-    internal void ChangeTargets(IReadOnlyList<CardEntry> targets, IReadOnlySet<InstanceId> faceUpFieldTargets)
+-    {
+-        Targets = targets.Select(target => target.Instance).ToArray();
+-        TargetZoneEntries = targets.ToDictionary(target => target.Instance, target => target.ZoneEntry);
+-        FaceUpFieldTargets = faceUpFieldTargets;
+-    }
+-
+-    internal bool TryNegate(NegationStatus negation)
+-    {
+-        if (Negation != NegationStatus.None) return false;
+-        Negation = negation;
+-        return true;
+-    }
+-
+-    internal void Negate() => TryNegate(NegationStatus.Activation);
+-
+-    internal ChainLink Clone() => new(Number, Controller, Source, SourceEntry, CardId, EffectIndex, Speed, Targets, FaceUpFieldTargets, Negation)
+-    {
+-        Id = Id,
+-        Activation = Activation,
+-        EffectId = EffectId,
+-        IsSpellIgnition = IsSpellIgnition,
+-        RequiresFaceUpSource = RequiresFaceUpSource,
+-        TargetZoneEntries = TargetZoneEntries,
+-        Operations = Operations,
+-        TargetPlayer = TargetPlayer,
+-        TargetParam = TargetParam,
+-        TriggeringZone = TriggeringZone,
+-        TriggeringCard = TriggeringCard
+-    };
+-}
+-
+-/// <summary>
+-/// Chain đang dựng. Ruling Goat: chain dựng xong mới resolve ngược (mắt xích cuối trước);
+-/// mắt xích sau phải có Spell Speed ≥ mắt xích trước và ≥ 2 (INV-03).
+-/// </summary>
+-public sealed class Chain
+-{
+-    private readonly List<ChainLink> _links = new();
+-    private readonly List<ChainResponseLimit> _responseLimits = [];
+-    private long _nextLinkId;
+-
+-    public IReadOnlyList<ChainLink> Links => _links;
+-    public IReadOnlyList<ChainResponseLimit> ResponseLimits => _responseLimits;
+-    public long LastLinkId => _nextLinkId;
+-    public bool IsEmpty => _links.Count == 0;
+-
+-    public bool ChangeTargets(LinkId id, IReadOnlyList<CardEntry> targets, IReadOnlySet<InstanceId> faceUpFieldTargets)
+-    {
+-        var link = _links.FirstOrDefault(candidate => candidate.Id == id);
+-        if (link == null || link.Negated || targets.Count != link.Targets.Count) return false;
+-        link.ChangeTargets(targets, faceUpFieldTargets);
+-        return true;
+-    }
+-
+-    public int AddResponseLimit(CardEntry source, int effectId, PlayerId player, bool untilChainEnd)
+-    {
+-        int id = _responseLimits.Count == 0 ? 1 : _responseLimits[^1].Id + 1;
+-        _responseLimits.Add(new ChainResponseLimit(id, source, effectId, player, untilChainEnd));
+-        return id;
+-    }
+-
+-    public IReadOnlyList<ChainResponseLimit> ExpireResponseLimits(bool chainEnded)
+-    {
+-        var expired = _responseLimits.Where(limit => chainEnded || !limit.UntilChainEnd).ToArray();
+-        _responseLimits.RemoveAll(limit => chainEnded || !limit.UntilChainEnd);
+-        return expired;
+-    }
+-
+-    /// <summary>Spell Speed tối thiểu cho mắt xích tiếp theo.</summary>
+-    public SpellSpeed MinimumNextSpeed => IsEmpty
+-        ? SpellSpeed.One
+-        : (SpellSpeed)Math.Max((int)SpellSpeed.Two, (int)_links[^1].Speed);
+-
+-    public ChainLink AddLink(PlayerId controller, InstanceId source, CardId cardId, int effectIndex,
+-        SpellSpeed speed, IReadOnlyList<InstanceId> targets, IReadOnlySet<InstanceId>? faceUpFieldTargets = null,
+-        bool simultaneousTrigger = false, CardEntry? sourceEntry = null,
+-        IReadOnlyDictionary<InstanceId, int>? targetZoneEntries = null)
+-    {
+-        // SEGOC: các Trigger cùng thời điểm được xếp chung chain bất kể Spell Speed 1.
+-        if (!simultaneousTrigger && speed < MinimumNextSpeed)
+-            throw new InvalidChainLinkException(
+-                $"Spell Speed {(int)speed} cannot chain to a Chain Link of Spell Speed {(int)_links[^1].Speed}.");
+-        var link = new ChainLink(_links.Count + 1, controller, source, sourceEntry ?? new CardEntry(source, 0),
+-            cardId, effectIndex, speed, targets,
+-            faceUpFieldTargets ?? new HashSet<InstanceId>())
+-        {
+-            Id = new LinkId(++_nextLinkId),
+-            TargetZoneEntries = targetZoneEntries ?? new Dictionary<InstanceId, int>()
+-        };
+-        _links.Add(link);
+-        return link;
+-    }
+-
+-    /// <summary>
+-    /// Thêm mắt xích của effect script (<paramref name="effectId"/> ≥ 1). Cùng luật Spell Speed với <see cref="AddLink"/>;
+-    /// <c>EffectIndex</c> của mắt xích này là -1 (không dùng effect JSON).
+-    /// </summary>
+-    public ChainLink AddScriptedLink(PlayerId controller, InstanceId source, CardId cardId, int effectId, SpellSpeed speed,
+-        IReadOnlyList<InstanceId> targets, IReadOnlyDictionary<InstanceId, int> targetZoneEntries,
+-        IReadOnlySet<InstanceId> faceUpFieldTargets, PlayerId? targetPlayer, int targetParam,
+-        bool simultaneousTrigger = false, EventActivation? activation = null, CardEntry? sourceEntry = null,
+-        IReadOnlyList<LinkOperation>? operations = null, ZoneType? triggeringZone = null,
+-        bool isSpellIgnition = false, bool requiresFaceUpSource = false, TriggeringCardState? triggeringCard = null)
+-    {
+-        if (effectId < 1) throw new InvalidChainLinkException($"Script effect id must be at least 1 (was {effectId}).");
+-        if (!simultaneousTrigger && speed < MinimumNextSpeed)
+-            throw new InvalidChainLinkException(
+-                $"Spell Speed {(int)speed} cannot chain to a Chain Link of Spell Speed {(int)_links[^1].Speed}.");
+-        var link = new ChainLink(_links.Count + 1, controller, source, sourceEntry ?? new CardEntry(source, 0),
+-            cardId, -1, speed, targets, faceUpFieldTargets)
+-        {
+-            Id = new LinkId(++_nextLinkId),
+-            Activation = activation,
+-            EffectId = effectId,
+-            IsSpellIgnition = isSpellIgnition,
+-            RequiresFaceUpSource = requiresFaceUpSource,
+-            TargetZoneEntries = targetZoneEntries,
+-            Operations = operations ?? [],
+-            TargetPlayer = targetPlayer,
+-            TargetParam = targetParam,
+-            TriggeringZone = triggeringCard?.Zone ?? triggeringZone,
+-            TriggeringCard = triggeringCard
+-        };
+-        _links.Add(link);
+-        return link;
+-    }
+-
+-    /// <summary>Lấy mắt xích cuối ra để resolve (LIFO).</summary>
+-    public ChainLink PopLast()
+-    {
+-        if (IsEmpty) throw new IllegalActionException("Chain is empty, nothing to resolve.");
+-        var last = _links[^1];
+-        _links.RemoveAt(_links.Count - 1);
+-        return last;
+-    }
+-
+-    public void Negate(int linkNumber)
+-    {
+-        var link = _links.FirstOrDefault(l => l.Number == linkNumber)
+-                   ?? throw new IllegalActionException($"No Chain Link {linkNumber}.");
+-        link.Negate();
+-    }
+-
+-    public bool Negate(LinkId id, NegationStatus kind, ChainLink? resolving = null)
+-    {
+-        var link = _links.FirstOrDefault(candidate => candidate.Id == id);
+-        if (link == null && kind == NegationStatus.Effect && resolving?.Id == id)
+-            link = resolving;
+-        return link != null && link.TryNegate(kind);
+-    }
+-
+-    public Chain Clone()
+-    {
+-        var copy = new Chain { _nextLinkId = _nextLinkId };
+-        copy._links.AddRange(_links.Select(l => l.Clone()));
+-        copy._responseLimits.AddRange(_responseLimits);
+-        return copy;
+-    }
+-}
++using GoatDuel.Domain.Cards;
++using GoatDuel.Domain.Contracts;
++using GoatDuel.Domain.Duel;
++using GoatDuel.Domain.Exceptions;
++
++namespace GoatDuel.Domain.Chains;
++
++/// <summary>Một mắt xích: effect của một lá, đã chốt người kích hoạt và target.</summary>
++public sealed class ChainLink
++{
++    public LinkId Id { get; internal init; }
++    public EventActivation? Activation { get; internal init; }
++    public int Number { get; }
++    public PlayerId Controller { get; }
++    public InstanceId Source { get; }
++    public CardEntry SourceEntry { get; }
++    public CardId CardId { get; }
++    public int EffectIndex { get; }
++    public SpellSpeed Speed { get; }
++    public IReadOnlyList<InstanceId> Targets { get; private set; }
++    /// <summary>Các target đang ngửa trên sân lúc mắt xích được thêm (Spirit Reaper xét điều kiện này).</summary>
++    public IReadOnlySet<InstanceId> FaceUpFieldTargets { get; private set; }
++    public NegationStatus Negation { get; private set; }
++    public bool Negated => Negation != NegationStatus.None;
++    /// <summary>EffectId (từ 1) của effect script; 0 khi mắt xích dùng effect JSON (<see cref="EffectIndex"/>).</summary>
++    public int EffectId { get; internal init; }
++    public bool IsScripted => EffectId > 0;
++    public bool IsSpellIgnition { get; internal init; }
++    public bool RequiresFaceUpSource { get; internal init; }
++    /// <summary>ZoneEntry của từng target lúc bị nhắm (script xét target còn liên quan tới effect hay không).</summary>
++    public IReadOnlyDictionary<InstanceId, int> TargetZoneEntries { get; internal set; } = new Dictionary<InstanceId, int>();
++    public IReadOnlyList<LinkOperation> Operations { get; internal init; } = [];
++    /// <summary>Người chơi và tham số script đặt lúc kích hoạt (Duel.SetTargetPlayer/SetTargetParam).</summary>
++    public PlayerId? TargetPlayer { get; internal init; }
++    public int TargetParam { get; internal init; }
++    /// <summary>Zone of the source card when the link was added (CHAININFO_TRIGGERING_LOCATION); null for JSON links.</summary>
++    public ZoneType? TriggeringZone { get; internal init; }
++    public TriggeringCardState? TriggeringCard { get; internal init; }
++
++    internal ChainLink(int number, PlayerId controller, InstanceId source, CardEntry sourceEntry, CardId cardId, int effectIndex,
++        SpellSpeed speed, IReadOnlyList<InstanceId> targets, IReadOnlySet<InstanceId> faceUpFieldTargets,
++        NegationStatus negation = NegationStatus.None)
++    {
++        FaceUpFieldTargets = faceUpFieldTargets;
++        Number = number;
++        Controller = controller;
++        Source = source;
++        SourceEntry = sourceEntry;
++        CardId = cardId;
++        EffectIndex = effectIndex;
++        Speed = speed;
++        Targets = targets;
++        Negation = negation;
++    }
++
++    internal void ChangeTargets(IReadOnlyList<CardEntry> targets, IReadOnlySet<InstanceId> faceUpFieldTargets)
++    {
++        Targets = targets.Select(target => target.Instance).ToArray();
++        TargetZoneEntries = targets.ToDictionary(target => target.Instance, target => target.ZoneEntry);
++        FaceUpFieldTargets = faceUpFieldTargets;
++    }
++
++    internal bool TryNegate(NegationStatus negation)
++    {
++        if (Negation != NegationStatus.None) return false;
++        Negation = negation;
++        return true;
++    }
++
++    internal void Negate() => TryNegate(NegationStatus.Activation);
++
++    internal ChainLink Clone() => new(Number, Controller, Source, SourceEntry, CardId, EffectIndex, Speed, Targets, FaceUpFieldTargets, Negation)
++    {
++        Id = Id,
++        Activation = Activation,
++        EffectId = EffectId,
++        IsSpellIgnition = IsSpellIgnition,
++        RequiresFaceUpSource = RequiresFaceUpSource,
++        TargetZoneEntries = TargetZoneEntries,
++        Operations = Operations,
++        TargetPlayer = TargetPlayer,
++        TargetParam = TargetParam,
++        TriggeringZone = TriggeringZone,
++        TriggeringCard = TriggeringCard
++    };
++}
++
++/// <summary>
++/// Chain đang dựng. Ruling Goat: chain dựng xong mới resolve ngược (mắt xích cuối trước);
++/// mắt xích sau phải có Spell Speed ≥ mắt xích trước và ≥ 2 (INV-03).
++/// </summary>
++public sealed class Chain
++{
++    private readonly List<ChainLink> _links = new();
++    private readonly List<ChainResponseLimit> _responseLimits = [];
++    private long _nextLinkId;
++
++    public IReadOnlyList<ChainLink> Links => _links;
++    public IReadOnlyList<ChainResponseLimit> ResponseLimits => _responseLimits;
++    public long LastLinkId => _nextLinkId;
++    public bool IsEmpty => _links.Count == 0;
++
++    public bool ChangeTargets(LinkId id, IReadOnlyList<CardEntry> targets, IReadOnlySet<InstanceId> faceUpFieldTargets)
++    {
++        var link = _links.FirstOrDefault(candidate => candidate.Id == id);
++        if (link == null || link.Negated || targets.Count != link.Targets.Count) return false;
++        link.ChangeTargets(targets, faceUpFieldTargets);
++        return true;
++    }
++
++    public int AddResponseLimit(CardEntry source, int effectId, PlayerId player, bool untilChainEnd)
++    {
++        int id = _responseLimits.Count == 0 ? 1 : _responseLimits[^1].Id + 1;
++        _responseLimits.Add(new ChainResponseLimit(id, source, effectId, player, untilChainEnd));
++        return id;
++    }
++
++    public IReadOnlyList<ChainResponseLimit> ExpireResponseLimits(bool chainEnded)
++    {
++        var expired = _responseLimits.Where(limit => chainEnded || !limit.UntilChainEnd).ToArray();
++        _responseLimits.RemoveAll(limit => chainEnded || !limit.UntilChainEnd);
++        return expired;
++    }
++
++    /// <summary>Spell Speed tối thiểu cho mắt xích tiếp theo.</summary>
++    public SpellSpeed MinimumNextSpeed => IsEmpty
++        ? SpellSpeed.One
++        : (SpellSpeed)Math.Max((int)SpellSpeed.Two, (int)_links[^1].Speed);
++
++    public ChainLink AddLink(PlayerId controller, InstanceId source, CardId cardId, int effectIndex,
++        SpellSpeed speed, IReadOnlyList<InstanceId> targets, IReadOnlySet<InstanceId>? faceUpFieldTargets = null,
++        bool simultaneousTrigger = false, CardEntry? sourceEntry = null,
++        IReadOnlyDictionary<InstanceId, int>? targetZoneEntries = null)
++    {
++        // SEGOC: các Trigger cùng thời điểm được xếp chung chain bất kể Spell Speed 1.
++        if (!simultaneousTrigger && speed < SpellSpeed.One)
++            throw new InvalidChainLinkException(
++                $"Spell Speed {(int)speed} cannot chain to a Chain Link of Spell Speed {(int)_links[^1].Speed}.");
++        var link = new ChainLink(_links.Count + 1, controller, source, sourceEntry ?? new CardEntry(source, 0),
++            cardId, effectIndex, speed, targets,
++            faceUpFieldTargets ?? new HashSet<InstanceId>())
++        {
++            Id = new LinkId(++_nextLinkId),
++            TargetZoneEntries = targetZoneEntries ?? new Dictionary<InstanceId, int>()
++        };
++        _links.Add(link);
++        return link;
++    }
++
++    /// <summary>
++    /// Thêm mắt xích của effect script (<paramref name="effectId"/> ≥ 1). Cùng luật Spell Speed với <see cref="AddLink"/>;
++    /// <c>EffectIndex</c> của mắt xích này là -1 (không dùng effect JSON).
++    /// </summary>
++    public ChainLink AddScriptedLink(PlayerId controller, InstanceId source, CardId cardId, int effectId, SpellSpeed speed,
++        IReadOnlyList<InstanceId> targets, IReadOnlyDictionary<InstanceId, int> targetZoneEntries,
++        IReadOnlySet<InstanceId> faceUpFieldTargets, PlayerId? targetPlayer, int targetParam,
++        bool simultaneousTrigger = false, EventActivation? activation = null, CardEntry? sourceEntry = null,
++        IReadOnlyList<LinkOperation>? operations = null, ZoneType? triggeringZone = null,
++        bool isSpellIgnition = false, bool requiresFaceUpSource = false, TriggeringCardState? triggeringCard = null)
++    {
++        if (effectId < 1) throw new InvalidChainLinkException($"Script effect id must be at least 1 (was {effectId}).");
++        if (!simultaneousTrigger && speed < MinimumNextSpeed)
++            throw new InvalidChainLinkException(
++                $"Spell Speed {(int)speed} cannot chain to a Chain Link of Spell Speed {(int)_links[^1].Speed}.");
++        var link = new ChainLink(_links.Count + 1, controller, source, sourceEntry ?? new CardEntry(source, 0),
++            cardId, -1, speed, targets, faceUpFieldTargets)
++        {
++            Id = new LinkId(++_nextLinkId),
++            Activation = activation,
++            EffectId = effectId,
++            IsSpellIgnition = isSpellIgnition,
++            RequiresFaceUpSource = requiresFaceUpSource,
++            TargetZoneEntries = targetZoneEntries,
++            Operations = operations ?? [],
++            TargetPlayer = targetPlayer,
++            TargetParam = targetParam,
++            TriggeringZone = triggeringCard?.Zone ?? triggeringZone,
++            TriggeringCard = triggeringCard
++        };
++        _links.Add(link);
++        return link;
++    }
++
++    /// <summary>Lấy mắt xích cuối ra để resolve (LIFO).</summary>
++    public ChainLink PopLast()
++    {
++        if (IsEmpty) throw new IllegalActionException("Chain is empty, nothing to resolve.");
++        var last = _links[^1];
++        _links.RemoveAt(_links.Count - 1);
++        return last;
++    }
++
++    public void Negate(int linkNumber)
++    {
++        var link = _links.FirstOrDefault(l => l.Number == linkNumber)
++                   ?? throw new IllegalActionException($"No Chain Link {linkNumber}.");
++        link.Negate();
++    }
++
++    public bool Negate(LinkId id, NegationStatus kind, ChainLink? resolving = null)
++    {
++        var link = _links.FirstOrDefault(candidate => candidate.Id == id);
++        if (link == null && kind == NegationStatus.Effect && resolving?.Id == id)
++            link = resolving;
++        return link != null && link.TryNegate(kind);
++    }
++
++    public Chain Clone()
++    {
++        var copy = new Chain { _nextLinkId = _nextLinkId };
++        copy._links.AddRange(_links.Select(l => l.Clone()));
++        copy._responseLimits.AddRange(_responseLimits);
++        return copy;
++    }
++}
