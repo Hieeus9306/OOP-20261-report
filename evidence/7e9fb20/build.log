@@ -1,0 +1,10 @@
+﻿HEAD 7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b
+2026-12-23T23:10:20.8518618+07:00
+10.0.400
+dotnet build GoatDuelSimulator.sln -c Release --nologo -p:NuGetAudit=false --verbosity quiet
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:03:54.28

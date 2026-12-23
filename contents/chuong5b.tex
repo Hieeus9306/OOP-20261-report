@@ -3,7 +3,7 @@
 \begin{document}\begingroup\sloppy\emergencystretch=4em
 \subsection{Kết quả test, độ nhạy của bộ test và debug}\label{sec:c5-ketqua}
 
-Full run tại \texttt{df26a06}: 633 lượt, 609 PASS/24 FAIL/0 bỏ qua. TRX ghi 22:23:24--23:01:03 ngày 17/12/2026 (37 phút 39 giây); tính từ gọi lệnh/build lúc 22:19 khoảng 42 phút. Máy Windows 10, i5-6300U, RAM khoảng 8 GB, .NET SDK 10.0.400. Bảng~\ref{tab:c5-ketqua} ghi riêng kết quả của từng lần chạy.
+Bản \texttt{7e9fb20} được dựng bằng .NET SDK 10.0.400 và kiểm thử ở cấu hình Release. Từ 23 giờ 15 ngày 23/12 đến 0 giờ 05 ngày 24/12/2026, 534 phương thức thuộc 95 lớp sinh 800 lượt thực thi. Cả 800 lượt đều đạt, không có lượt bỏ qua. Mỗi bộ tham số của một phương thức \texttt{Theory} được tính thành một lượt.
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}L{4.3cm}L{1cm}L{1cm}L{1cm}L{8cm}@{}}
@@ -19,14 +19,14 @@ Full run tại \texttt{df26a06}: 633 lượt, 609 PASS/24 FAIL/0 bỏ qua. TRX g
 \bottomrule
 \caption{Kết quả test theo từng lần chạy}\phantomsection\label{tab:c5-ketqua}\\
 \endlastfoot
-Đầy đủ, 17/12 & 633 & 609 & 24 & Unit: 149/149 PASS; Integration: 460/484 PASS.\\
-Riêng ca host rời phòng & 1 & 1 & 0 & Ca host rời phòng PASS khi chạy riêng.\\
-Hai lớp dùng symlink, bật Developer Mode & 48 & 47 & 1 & 22 lượt SummonProcedure chuyển sang PASS; kết quả hai lớp là 47 PASS, 1 FAIL.\\
+Ngoài Integration & 153 & 153 & 0 & 108 phương thức, trong đó 20 phương thức nhận dữ liệu tham số.\\
+Integration & 647 & 647 & 0 & 426 phương thức, gồm cả ca chủ phòng rời phiên. Hai lớp có tên Regression đóng góp 19 lượt trong số này.\\
+Xuất CSV riêng & 1 & 0 & 1 & Chạy lại một ca khi bật ghi bảng độ phủ, tách khỏi tổng 800 lượt.\\
 \end{longtable}\endgroup
 
-Trong 24 FAIL, 23 liên quan quyền symlink, 1 thuộc host thoát Online. Bật Developer Mode rồi chạy lại hai lớp cho kết quả 47/48 PASS. Log và kết quả từng lượt được lưu để đối chiếu với môi trường chạy.
+Ở lượt chạy mặc định, \texttt{WriteCoverage} trả về ngay khi chưa đặt thư mục xuất. Khi bật xuất, phép kiểm tra tại dòng 349 của \texttt{CardPoolAcceptanceTests.cs} yêu cầu 1.700 dòng. Tệp thực tế gồm 1.703 ID phân biệt và một tiêu đề, tức 1.704 dòng. Tập tên trùng với danh mục. Lỗi đếm dòng xảy ra sau khi ghi tệp và khiến các kiểm tra tiếp theo trong hàm chưa được thực hiện.
 
-\textbf{Lỗi tiêm.} Ngày 18/12/2026, trợ lý thử 3 lỗi trong worktree tạm, không đổi chỉ số/ruling card. Đây không phải thực hành của thành viên. Baseline trước tiêm: 44/44 PASS; Bảng~\ref{tab:c5-fault} giữ assertion thực tế từng ca.
+\textbf{Thử nghiệm lịch sử.} Ngày 18/12/2026, ba lỗi được tiêm bằng công cụ trên bản sao tạm. Trước khi tiêm, cả 44 lượt đều đạt. Bảng~\ref{tab:c5-fault} ghi lại phản ứng của các phép kiểm tra ở lần thử đó. Cần kiểm chứng trực tiếp trên phiên bản hiện tại khi vấn đáp.
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}L{3cm}L{3.3cm}L{5.1cm}L{3.9cm}@{}}
@@ -55,7 +55,24 @@ Kết quả từng lượt/truy vết ở Phụ lục~B; log/TRX gốc trong h�
 
 \subsection{Đánh giá cân bằng và độ khó}\label{sec:c5-canbang}
 
-Console Release tại \texttt{df26a06} chạy 81 trận, giữ luật/card: ghế 1 \texttt{goat\_beatdown}, ghế 2 \texttt{goat\_control}, seed từ 2000. Mỗi cặp mức đổi chiều ghế nên mỗi mức được chơi cả hai deck khi gộp; seed lặp giữa các cặp khiến các trận không hoàn toàn độc lập.
+\textbf{Thử nghiệm trên bản \texttt{7e9fb20}.} Cả hai ghế dùng Goat Beatdown để loại bỏ khác biệt thành phần deck. Mỗi cặp mức AI đấu với ba seed 42, 43, 44, sau đó đổi ghế và lặp lại ba seed. Mỗi ván dùng seed của ván cho AI ở ghế 1 và tăng một đơn vị cho ghế 2. Do đó, khi đổi ghế, bộ sinh số riêng của Easy cũng đổi seed. Cả 18 trận đều kết thúc do LP về 0. Tệp \path{evidence/7e9fb20/matches.csv} ghi kết quả, số lượt, số lệnh và hash cuối từng ván.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Cặp A và B & A ở ghế 1 & A ở ghế 2 & Tổng thắng A--B\\
+\midrule
+Easy và Medium & 0--3 & 0--3 & 0--6\\
+Easy và Hard & 0--3 & 0--3 & 0--6\\
+Medium và Hard & 1--2 & 2--1 & 3--3\\
+\bottomrule
+\end{tabular}
+\caption{Số trận thắng theo thứ tự A--B ở cả hai chiều ghế trên bản \texttt{7e9fb20}}\label{tab:c5-doighe}
+\end{table}
+
+Easy thua cả 12 trận. Medium thắng 3 và Hard thắng 3 trận khi đối đầu trực tiếp. Ở chiều Medium đi trước, Hard thắng với seed 42 và 43 nhưng thua ở seed 44. Với seed 43, hai ván Easy gặp Medium và Easy gặp Hard đều kết thúc sau 72 lệnh ở lượt 6 với cùng hash \texttt{185a94b4bd5fc26e}. Hash cuối trùng nhau chưa chứng minh các lệnh đã đi giống nhau. Ba seed lặp lại trên một deck chưa đủ để kết luận về độ khó của toàn bộ 66 deck. Thời gian mỗi tiến trình trong log bao gồm nạp dữ liệu và ba ván, nên không dùng để suy ra độ trễ giao diện.
+
+\textbf{Đối chứng lịch sử.} Console Release tại \texttt{df26a06} chạy 81 trận, giữ luật/card: ghế 1 \texttt{goat\_beatdown}, ghế 2 \texttt{goat\_control}, seed từ 2000. Mỗi cặp mức đổi chiều ghế nên mỗi mức được chơi cả hai deck khi gộp; seed lặp giữa các cặp khiến các trận không hoàn toàn độc lập.
 
 Cặp cùng mức ghi tỷ lệ thắng ghế 1. Khoảng Wilson ở Hình~\ref{fig:chart-do-kho} mô tả bất định nhị thức của mẫu nhỏ trên hai deck và tập seed đã chọn.
 
@@ -71,7 +88,7 @@ Cặp cùng mức ghi tỷ lệ thắng ghế 1. Khoảng Wilson ở Hình~\ref{
 \midrule
 \endhead
 \bottomrule
-\caption{Kết quả cân bằng trên hai deck cố định}\phantomsection\label{tab:c5-balancing}\\
+\caption{Đối chứng lịch sử trên hai deck cố định tại \texttt{df26a06}}\phantomsection\label{tab:c5-balancing}\\
 \endlastfoot
 Easy & Medium & 8 & 0 / 8 & 0\%\\
 Medium & Easy & 8 & 8 / 0 & 100\%\\
@@ -93,7 +110,7 @@ Easy thua 28/28 trước Medium/Hard. Medium--Hard có kết quả 6--6/12, kho�
 
 Medium/Hard dùng chung đánh giá bàn đấu và heuristic, chọn nước theo điểm số; Hard thêm beam nhiều tầng và hạn giờ thực (Mục~II.\ref{sec:c2-ai3muc}).
 
-81/81 trận hoàn thành, không mã thoát lỗi: 57 do LP về 0, 24 do hết bài (đều Easy--Easy). Kết quả phản ánh các trận Console trên tập deck/seed đã đo.
+81/81 trận hoàn thành, không mã thoát lỗi: 57 do LP về 0, 24 do hết bài (đều Easy--Easy). Kết quả phản ánh các trận Console trên tập deck/seed đã đo. Các kết quả này thuộc bản cũ, trước khi hạn mềm của Hard tăng lên 4 giây.
 
 
 

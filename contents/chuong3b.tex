@@ -114,7 +114,7 @@ Client & \texttt{Action\allowbreak{}Generator} đọc cờ và \texttt{NextPhase
 \midrule
 Command & \texttt{IDuelCommand} (\texttt{Player}, \texttt{Kind}, \texttt{Key}, \texttt{Description}, \texttt{Source}, \texttt{Targets}); \texttt{IExecutable\allowbreak{}Command} thêm \texttt{Execute} nhận \texttt{DuelContext}\\
 Lớp nền & \texttt{Duel\allowbreak{}Command\allowbreak{}Base}: dựng \texttt{Key} dạng người chơi và thân khóa, cố định với cùng tình huống\\
-Concrete Command & 24 lớp kế thừa \texttt{Duel\allowbreak{}Command\allowbreak{}Base}, như \texttt{Normal\allowbreak{}Summon\allowbreak{}Command}, \texttt{Activate\allowbreak{}Script\allowbreak{}Effect\allowbreak{}Command}, \texttt{Pass\allowbreak{}Priority\allowbreak{}Command}\\
+Concrete Command & 25 lớp kế thừa \texttt{Duel\allowbreak{}Command\allowbreak{}Base}, như \texttt{Normal\allowbreak{}Summon\allowbreak{}Command}, \texttt{Activate\allowbreak{}Script\allowbreak{}Effect\allowbreak{}Command}, \texttt{Pass\allowbreak{}Priority\allowbreak{}Command}\\
 Client & \texttt{Action\allowbreak{}Generator} và \texttt{TriggerWindow} tạo các command hợp lệ; \texttt{Decision\allowbreak{}Request.\allowbreak{}Legal\allowbreak{}Actions} giữ danh sách trả cho controller\\
 Invoker & \texttt{Duel\allowbreak{}Engine.\allowbreak{}Submit}: kiểm đúng người quyết định, kiểm khóa thuộc danh sách hợp lệ, gọi \texttt{Execute}, rồi ghi khóa vào log lệnh\\
 Receiver & \texttt{DuelContext} cùng các thành phần nó giữ (mutator, chain, trigger)\\
@@ -152,12 +152,12 @@ Lệnh từ xa qua \texttt{PeerLink} được phiên Online tìm theo \texttt{Ke
 \toprule
 \textbf{Vai trong mẫu} & \textbf{Lớp đảm nhận}\\
 \midrule
-Context & \texttt{AIController}: giữ một \texttt{IAIStrategy}, gọi \texttt{Choose} trên thread pool và tránh chọn lại đúng lá vừa chọn\\
-Strategy & \texttt{IAIStrategy}: \texttt{Level} và \texttt{Choose} nhận \texttt{Decision\allowbreak{}Request}, trả \texttt{IDuelCommand}\\
+Context & \texttt{AIController}: giữ một \texttt{IAIStrategy}, gọi \texttt{Choose} trên thread pool và tránh chọn lại lá vừa chọn khi còn lựa chọn khác\\
+Strategy & \texttt{IAIStrategy}: \texttt{Choose} nhận \texttt{Decision\allowbreak{}Request}, trả \texttt{IDuelCommand}\\
 Concrete Strategy & \texttt{Random\allowbreak{}Filtered\allowbreak{}Strategy} (Dễ), \texttt{Greedy\allowbreak{}Utility\allowbreak{}Strategy} (Vừa), \texttt{Lookahead\allowbreak{}Strategy} (Khó)\\
 Thành phần dùng chung & \texttt{Board\allowbreak{}Evaluator.\allowbreak{}Evaluate} chấm điểm thế bàn cho hai chiến thuật Vừa và Khó\\
 Strategy cấp hai & \texttt{IAction\allowbreak Heuristic} với \texttt{Spell\allowbreak{}Set\allowbreak{}Heuristic}, \texttt{Monster\allowbreak{}Summon\allowbreak{}Heuristic}, \texttt{Attack\allowbreak{}Order\allowbreak{}Heuristic}, \texttt{Card\allowbreak{}Hint\allowbreak{}Heuristic}: cộng hoặc trừ điểm của từng lệnh\\
-Client & \texttt{GameServices.\allowbreak CreateAi} chọn lớp chiến thuật theo \texttt{Difficulty}\\
+Client & \texttt{GameServices.\allowbreak{}Create\allowbreak{}Resumable\allowbreak{}Ai} chọn lớp chiến thuật theo \texttt{Difficulty}\\
 \bottomrule
 \end{tabular}
 \caption{Vai trong mẫu Strategy và lớp đảm nhận}\label{tab:c3-pat04}
@@ -169,7 +169,7 @@ Client & \texttt{GameServices.\allowbreak CreateAi} chọn lớp chiến thuật
   \caption{Sơ đồ lớp của mẫu Strategy}\label{fig:pat04-strategy}
 \end{figure}
 
-Hai chiến thuật Vừa và Khó dùng chung \texttt{Board\allowbreak{}Evaluator} và danh sách \texttt{IAction\allowbreak{}Heuristic}.
+Hai chiến thuật Vừa và Khó dùng chung kiểu \texttt{Board\allowbreak{}Evaluator} và bộ luật \texttt{IAction\allowbreak{}Heuristic}. Khi khởi tạo mức Khó, \texttt{GameServices} bật \texttt{seeFaceDown} để hàm đánh giá xét cả thông tin bài úp. Ở mức Vừa, ngân sách một giây chỉ giới hạn việc thử nhiều câu trả lời. Mức Khó tìm sâu dần đến độ sâu 7, giữ tối đa 6 nhánh mỗi lần mở rộng và dừng theo ngân sách 12.000 nút hoặc hạn mềm 4 giây.
 
 \textbf{Lợi ích:} \texttt{AIController} chỉ xử lý bất đồng bộ và lọc lệnh lặp (SRP); chiến thuật mới không sửa controller (OCP). Heuristic dùng chung cho Vừa và Khó.
 
@@ -302,13 +302,13 @@ Effect card có hai đường: Lua là chính, effect JSON là đường dự ph
 \midrule
 Effect card mới chạy bằng script & Không có lớp C\#; thêm script Lua của card và bản ghi card trong dữ liệu & Thư viện script được \texttt{GameServices} quét một lần khi khởi tạo; một số nhóm card còn cần khai báo trong danh sách script được chứng nhận (tệp cấu hình dữ liệu) & Không có, nếu script chỉ gọi hàm API Lua đã có hoặc hàm API mới nằm trong một lớp API mới có phương thức tĩnh gắn \texttt{LuaApi\allowbreak Attribute} (\texttt{ScriptHost} quét bằng reflection). Thêm vào lớp API có sẵn là sửa lớp đó\\
 Thao tác effect mới cho card mô tả bằng JSON & Một lớp cài \texttt{IEffect\allowbreak{}Operation} & Danh sách khởi tạo của \texttt{Effect\allowbreak Operation\allowbreak Registry.\allowbreak CreateDefault}; khóa thao tác ghi trong dữ liệu effect của card & \texttt{Effect\allowbreak Operation\allowbreak Registry}: thêm một dòng. \texttt{DataDriven\allowbreak Effect}, \texttt{Effect\allowbreak Provider}, \texttt{Chain\allowbreak Resolver} giữ nguyên\\
-Chiến thuật AI mới & Một lớp cài \texttt{IAIStrategy} & Nhánh \texttt{switch} theo \texttt{Difficulty} trong \texttt{GameServices.\allowbreak CreateAi} & \texttt{GameServices}: thêm một nhánh. Với mức độ khó mới còn sửa enum \texttt{Difficulty}, \texttt{GameServices.\allowbreak DifficultyName} và danh sách mức của bộ chọn độ khó trên màn hình tạo duel mới. \texttt{AIController}, \texttt{DuelSession}, \texttt{DuelEngine} giữ nguyên\\
+Chiến thuật AI mới & Một lớp cài \texttt{IAIStrategy} & Nhánh \texttt{switch} theo \texttt{Difficulty} trong \texttt{GameServices.\allowbreak{}Create\allowbreak{}Resumable\allowbreak{}Ai} & \texttt{GameServices}: thêm một nhánh. Với mức độ khó mới còn sửa enum \texttt{Difficulty}, \texttt{GameServices.\allowbreak DifficultyName} và danh sách mức của bộ chọn độ khó trên màn hình tạo duel mới. \texttt{AIController}, \texttt{DuelSession}, \texttt{DuelEngine} giữ nguyên\\
 \bottomrule
 \end{tabular}
 \caption{Hai kịch bản mở rộng: thay đổi, lớp mới, nơi đăng ký và lớp hiện có phải sửa}\label{tab:c3-morong}
 \end{table}
 
-Effect Lua mới không cần sửa lớp nếu chỉ dùng API đã có. Effect JSON cần đăng ký ở \texttt{Effect\allowbreak{}Operation\allowbreak{}Registry.\allowbreak{}Create\allowbreak{}Default}; AI mới cần sửa \texttt{Game\allowbreak{}Services.\allowbreak{}Create\allowbreak{}Ai}. Việc đăng ký tập trung tại các điểm lắp ráp; registry tra khóa hỗ trợ lựa chọn thao tác effect.
+Effect Lua mới không cần sửa lớp nếu chỉ dùng API đã có. Effect JSON cần đăng ký ở \texttt{Effect\allowbreak{}Operation\allowbreak{}Registry.\allowbreak{}Create\allowbreak{}Default}; AI mới cần sửa \texttt{Game\allowbreak{}Services.\allowbreak{}Create\allowbreak{}Resumable\allowbreak{}Ai}. Việc đăng ký tập trung tại các điểm lắp ráp; registry tra khóa hỗ trợ lựa chọn thao tác effect.
 
 \FloatBarrier
 \end{document}

@@ -232,8 +232,8 @@ Năm chế độ dùng chung luật, khác ở đối thủ, cách chọn nướ
 \caption{Các chế độ chơi}\phantomsection\label{tab:c1-chedo}\\
 \endlastfoot
 CD-01 & Người đấu AI mức Dễ & AI chọn ngẫu nhiên trong các nước đi hợp lý, sau khi loại các nước hiển nhiên xấu. & AI mức Dễ & Người chơi chọn deck của mình và deck của AI, chọn đi trước hoặc sau.\\
-CD-02 & Người đấu AI mức Vừa & AI chọn nước đi cải thiện thế bàn nhiều nhất ở thời điểm hiện tại (tham lam một bước). & AI mức Vừa & Như CD-01.\\
-CD-03 & Người đấu AI mức Khó & AI xem trước nhiều nước đi rồi mới chọn. & AI mức Khó & Như CD-01.\\
+CD-02 & Người đấu AI mức Vừa & AI mô phỏng từng nước đi, trả lời các lựa chọn phát sinh và chấm thế bàn cuối lượt. & AI mức Vừa & Như CD-01.\\
+CD-03 & Người đấu AI mức Khó & AI tìm kiếm sâu dần, có xét bài trên tay và bài úp của đối thủ. & AI mức Khó & Có thể chọn Mystery Deck để hệ thống chọn ngẫu nhiên một deck Ambush hợp lệ.\\
 CD-04 & Xem AI đấu AI & Không có người chơi; có tạm dừng, bước từng nước, chỉnh tốc độ và hiển thị bài của cả hai bên. & Hai AI, mỗi bên một mức & Chọn deck và mức AI cho từng bên.\\
 CD-05 & Online PvP hai người & Đối thủ là người thật trên máy khác trong phòng riêng, vào bằng mã phòng. & Người chơi khác & Mỗi người chọn deck của mình; hạt giống chung quyết định người đi trước.\\
 \end{longtable}
@@ -270,14 +270,14 @@ Card database & Cơ sở dữ liệu card SQLite của Project Ignis BabelCDB~\c
 Card pool & Tổng 1703 card, gồm bốn card ngoài Goat phục vụ deck mẫu. & Giới hạn card dùng được.\\
 Effect và script & Mô tả effect dạng dữ liệu cho một phần card; script Lua của Project Ignis CardScripts~\cite{cardscripts}, cố định theo revision, cùng các script điều chỉnh theo ruling Goat. & Kích hoạt và resolve effect.\\
 Banlist & Danh sách giới hạn TCG tháng 4/2005: 17 card Forbidden, 41 card Limited, 15 card Semi-Limited. & Kiểm tra deck.\\
-Deck & 64 deck mẫu và các deck người chơi tự lưu. & Dựng deck, chọn deck cho duel.\\
+Deck & 66 deck mẫu khác nhau về thành phần và các deck người chơi tự lưu. & Dựng deck, chọn deck cho duel.\\
 Cấu hình luật duel & LP ban đầu, số card tay đầu, giới hạn tay, kích thước deck, số bản tối đa, luật lượt đầu. & Thiết lập duel.\\
 Cấu hình AI & Trọng số đánh giá thế bàn và gợi ý theo từng card. & AI ba mức.\\
-Save & Bản lưu tự động của ván đấu với AI: hạt giống, hai deck và chuỗi hành động. & Tiếp tục duel.\\
+Save & Bản lưu v7 của ván đấu với AI gồm cấu hình, hạt giống, hai deck, nhật ký lệnh, mã băm và trạng thái AI. & Tiếp tục duel.\\
 Replay & Bản ghi ván gần nhất cùng cấu trúc với Save. & Xem Replay.\\
 Thống kê & Danh sách kết quả từng ván: chế độ, đối thủ, thắng hoặc thua, lý do, số lượt. & Xem thống kê.\\
-Cài đặt & Tên người chơi, tốc độ AI, âm lượng, toàn màn hình, thư mục ảnh, cổng Online, deck gần nhất, chế độ hỏi chain. & Cài đặt, khởi động.\\
-Âm thanh & Mười hiệu ứng âm thanh tổng hợp bằng chương trình. & Phản hồi thao tác và kết quả duel.\\
+Cài đặt & Tên người chơi, tốc độ AI, âm lượng, toàn màn hình, thư mục ảnh, cổng Online, deck gần nhất, chế độ hỏi chain, mặt lưng bài và nền sân. & Cài đặt, khởi động.\\
+Âm thanh & Nhạc nền và hiệu ứng dùng chung mức âm lượng. & Phản hồi thao tác và kết quả duel.\\
 Ảnh card & Đọc từ thư mục ảnh do người chơi chỉ định; dùng khung hiển thị khi cần. & Hiển thị card.\\
 \end{longtable}
 \endgroup

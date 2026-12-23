@@ -108,7 +108,7 @@ Godot chỉ có cảnh \texttt{Main.tscn}; các màn hình C\# dựng node bằn
 \caption{Use Case và nơi hiện thực}\phantomsection\label{tab:c4-uc}\\
 \endlastfoot
 UC-01 & \texttt{DeckBuilder.\allowbreak DeckBuilderScreen} & \texttt{Deck\allowbreak Validator.\allowbreak Validate}; \texttt{IDeck\allowbreak{}Repository} & \texttt{decks/*.json}, \texttt{banlist.json}\\
-UC-02 & \texttt{Settings.\allowbreak SettingsScreen} & \texttt{User\allowbreak Settings\allowbreak Store}; \texttt{Game\allowbreak App.\allowbreak Apply\allowbreak Settings} & \texttt{settings.json} (thư mục người dùng)\\
+UC-02 & \texttt{SettingsScreen}, \texttt{Appearance\allowbreak{}Shop} & \texttt{User\allowbreak{}Settings\allowbreak{}Store}, \texttt{Appearance\allowbreak{}Unlocks}, \texttt{GameApp} & \texttt{settings.json} và \texttt{statistics.json}\\
 UC-03 & \texttt{Menu.\allowbreak MainMenuScreen}, \texttt{Menu.\allowbreak NewDuelScreen} & \texttt{Duel\allowbreak Launcher.\allowbreak Vs\allowbreak Ai}, \texttt{Duel\allowbreak Launcher.\allowbreak Watch}; \texttt{Game\allowbreak Services.\allowbreak Create\allowbreak Ai} & Deck đã lưu, mức \texttt{Difficulty}\\
 UC-04 & \texttt{Online.\allowbreak OnlineScreen} & \texttt{OnlineRoom}, \texttt{Online\allowbreak Host\allowbreak Session}, \texttt{Online\allowbreak Guest\allowbreak Session}, \texttt{PeerLink} & Mã phòng, \texttt{Compatibility\allowbreak Fingerprint}\\
 UC-05 & \texttt{Duel.\allowbreak DuelScreen} & \texttt{IDuel\allowbreak Engine\allowbreak Factory.\allowbreak Create}, \texttt{Duel\allowbreak Engine.\allowbreak Start}, \texttt{Duel\allowbreak Session.\allowbreak Run\allowbreak Async} & \texttt{DuelSetup}, \texttt{DuelConfig}\\
@@ -180,7 +180,7 @@ ALG-04 & \texttt{Board\allowbreak Evaluator.\allowbreak Evaluate}, \texttt{Rando
 
 Các lớp miền chung nằm trong Domain, để hai module dùng mà không tham chiếu nhau.
 
-Đã đối chiếu 25 lớp/interface trong ba Class Diagram với tên, loại, truy cập, member và quan hệ tương ứng trong mã. Sơ đồ rút gọn \texttt{DuelEngine}: ngoài \texttt{IDuelEngine}, mã còn cài \texttt{IDuel\allowbreak{}Simulator} và \texttt{IDuel\allowbreak{}Event\allowbreak{}Stream}.
+Khi đối chiếu Class Diagram với mã, cần phân biệt các lớp thực thi với các interface mà chúng hiện thực. Sơ đồ rút gọn \texttt{DuelEngine}: ngoài \texttt{IDuelEngine}, mã còn cài \texttt{IDuel\allowbreak{}Simulator} và \texttt{IDuel\allowbreak{}Event\allowbreak{}Stream}.
 
 %------------------------------------------------------------------
 \FloatBarrier
@@ -272,13 +272,15 @@ Tệp & Tên tệp là tên lớp; một số tệp gom nhóm lớp cùng vai & 
 \texttt{Player} & LP, các zone, quyền Normal Summon & Constructor \texttt{internal}; \texttt{LifePoints} và \texttt{Normal\allowbreak Summon\allowbreak Used} có setter \texttt{private}; \texttt{SetLifePoints}, \texttt{Use\allowbreak{}Normal\allowbreak{}Summon}, \texttt{ResetTurn} là \texttt{internal}\\
 \texttt{LifePoints} & Giá trị LP & Kiểu \texttt{readonly record struct}; constructor kẹp giá trị âm về 0; phép cộng, trừ trả về giá trị mới\\
 \texttt{Chain} & Danh sách mắt xích & Field \texttt{\_links} là \texttt{private}; \texttt{Links} kiểu \texttt{IReadOnlyList}; mắt xích mới chỉ vào qua \texttt{AddLink} hoặc \texttt{Add\allowbreak{}Scripted\allowbreak{}Link}, hai method này kiểm Spell Speed\\
-\texttt{DuelState} & Toàn bộ trạng thái duel & Các collection nội bộ là \texttt{private}; thuộc tính trạng thái có setter \texttt{private}; bên ngoài nhận \texttt{IDuel\allowbreak{}State\allowbreak{}View} (chỉ đọc) từ \texttt{IDuel\allowbreak Engine.\allowbreak State}; \texttt{Clone} tạo bản sao cho AI\\
-\texttt{Card\allowbreak{}Definition}, \texttt{Banlist} & Dữ liệu card và giới hạn banlist & \texttt{Card\allowbreak{}Definition} là \texttt{record} với thuộc tính chỉ có \texttt{get}; \texttt{Banlist} giữ bảng giới hạn \texttt{private}, bên ngoài chỉ tra qua \texttt{GetStatus}\\
-\texttt{DuelEngine} & Danh sách hành động hợp lệ & Từ bên ngoài chỉ nhận command qua \texttt{Submit}; engine tra command theo khóa trong danh sách hợp lệ nội bộ và chạy bản của chính nó\\
+\texttt{DuelState} & Toàn bộ trạng thái duel & \texttt{IDuel\allowbreak{}State\allowbreak{}View} giới hạn các thao tác được gọi qua hợp đồng. \texttt{Clone} tạo bản sao cho AI\\
+\texttt{Card\allowbreak{}Definition}, \texttt{Banlist} & Dữ liệu card và giới hạn banlist & \texttt{Card\allowbreak{}Definition} là \texttt{record} với thuộc tính chỉ đọc hoặc gán khi khởi tạo; \texttt{Banlist} giữ bảng giới hạn \texttt{private}, bên ngoài chỉ tra qua \texttt{GetStatus}\\
+\texttt{DuelEngine} & Danh sách hành động hợp lệ & Với lệnh thông thường, \texttt{Submit} tra khóa và chạy lệnh nội bộ. Lệnh đầu hàng ngắt luồng có nhánh xử lý riêng\\
 \end{longtable}
 \endgroup
 
 \texttt{Zone}/\texttt{Player} giấu thao tác sửa dữ liệu; chuyển zone qua \texttt{DuelState}, command qua \texttt{Submit}. Các module đọc trạng thái thông qua hợp đồng \texttt{IDuel\allowbreak{}State\allowbreak{}View}.
+
+\textbf{Giới hạn của cơ chế đóng gói.} Khi thử trực tiếp \texttt{ReorderHand} và \texttt{ReorderDeck} trên vùng bài có hai mã thực thể \([0,1]\), cả hai hàm đều nhận \([0,0]\). Nếu đầu vào chính là \texttt{zone.Cards}, danh sách bị xóa trước khi chép lại. Ngoài ra, năm danh sách trong giao diện đọc trạng thái vẫn cho phép ghi qua \texttt{IList}. Ví dụ, thêm một phần tử vào \texttt{Pending\allowbreak{}Summon\allowbreak{}Attempts} làm thay đổi trạng thái mà không qua lệnh. Các tình huống trên được tái hiện ở API miền, chưa xác định được thao tác tương ứng trên giao diện.
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}
 \FloatBarrier
@@ -325,7 +327,7 @@ INV-08 & Constructor của \texttt{LifePoints} & Trừ LP quá số LP hiện c�
   \caption{Hợp đồng người chơi và chiến thuật AI: interface, lớp Concrete và nơi dùng}\label{fig:c4-da-hinh-b}
 \end{figure}
 
-Người, AI và Replay cùng cung cấp command bằng \texttt{Request\allowbreak{}Command\allowbreak{}Async} rồi qua \texttt{Submit}. Không thấy ép/kiểm kiểu cụ thể đối với command, controller, strategy hay effect trong Duel, AI, Cards, Online. Mã vẫn kiểm kiểu kết quả script/chuẩn bị triệu hồi ở \texttt{DuelContext} và tra event bằng \texttt{GetType()}; đây là các luồng khác.
+Người, AI và Replay cùng cung cấp command bằng \texttt{Request\allowbreak{}Command\allowbreak{}Async} rồi qua \texttt{Submit}. Ở luồng thông thường, \texttt{Submit} tra khóa trong tập lệnh hợp lệ rồi gọi \texttt{Execute}. Khi người chơi đầu hàng để ngắt một quyết định đang chờ, \texttt{DuelEngine} kiểm tra trực tiếp kiểu \texttt{SurrenderCommand} trước bước kiểm tra lượt. Ngoài ra, \texttt{ScriptRuntime} dùng \texttt{as LuaFunctionHandle} khi lấy hàm xử lý từ hiệu ứng Lua.
 
 %==================================================================
 \FloatBarrier
@@ -353,7 +355,7 @@ SRP & \texttt{DuelEngine} và các thành phần \texttt{TurnManager}, \texttt{A
 SRP & \texttt{AIController}, \texttt{IAIStrategy}, \texttt{Board\allowbreak{}Evaluator} & \texttt{AIController} chỉ đưa quyết định vào hợp đồng điều khiển; chọn nước đi thuộc chiến thuật; chấm điểm thế bài thuộc \texttt{Board\allowbreak{}Evaluator}\\
 SRP & \texttt{Json\allowbreak{}Save\allowbreak{}Storage}, \texttt{Atomic\allowbreak File\allowbreak Writer}, \texttt{Json\allowbreak Statistics\allowbreak Repository} & Lưu Save, ghi tệp an toàn và lưu thống kê là các lớp riêng\\
 ISP & \texttt{IDuelEngine}, \texttt{IDuel\allowbreak{}Simulator}, \texttt{IDuel\allowbreak Event\allowbreak Stream} & \texttt{DuelEngine} cài cả ba, nhưng mỗi bên dùng đúng phần cần: AI chỉ thấy \texttt{IDuel\allowbreak{}Simulator}, giao diện đăng ký event qua \texttt{IDuel\allowbreak Event\allowbreak Stream}\\
-ISP & \texttt{IPlayer\allowbreak Controller}, \texttt{IAIStrategy}, \texttt{ISaveStorage}, \texttt{IStatistics\allowbreak Repository} & Mỗi interface chỉ có hai đến ba thành viên\\
+ISP & \texttt{IPlayer\allowbreak Controller}, \texttt{IAIStrategy}, \texttt{ISaveStorage}, \texttt{IStatistics\allowbreak Repository} & Mỗi hợp đồng tập trung vào một nhóm thao tác\\
 DIP & \texttt{Duel\allowbreak Engine\allowbreak Factory}, \texttt{DuelEngine}, \texttt{DeckValidator} & Nhận \texttt{ICardCatalog}, \texttt{IEffect\allowbreak{}Provider}, \texttt{IDeck\allowbreak{}Validator}, \texttt{IScript\allowbreak Runtime\allowbreak Factory} qua constructor, không \texttt{new} lớp của Cards hay Scripting\\
 DIP & \texttt{PeerLink}, \texttt{Online\allowbreak Guest\allowbreak Session}, \texttt{DuelRestorer} & Nhận \texttt{ITransport}, \texttt{IDuel\allowbreak Engine\allowbreak Factory} qua constructor; Online không biết \texttt{TcpTransport}\\
 \end{longtable}
@@ -387,7 +389,7 @@ DIP & \texttt{PeerLink}, \texttt{Online\allowbreak Guest\allowbreak Session}, \t
 \texttt{ISaveStorage} & \texttt{Json\allowbreak{}Save\allowbreak{}Storage} & Thư mục \texttt{saves} & ---\\
 \texttt{IStatistics\allowbreak Repository} & \texttt{Json\allowbreak Statistics\allowbreak Repository} & Đường dẫn \texttt{statistics.\allowbreak{}json} & ---\\
 \texttt{IClock} & \texttt{SystemClock} & Không có & ---\\
-\texttt{IPlayer\allowbreak Controller} (qua \texttt{CreateAi}) & \texttt{AIController} & \texttt{IAIStrategy} do \texttt{CreateAi} chọn theo \texttt{Difficulty} & PAT-04\\
+\texttt{IPlayer\allowbreak Controller} (qua \texttt{CreateAi}) & \texttt{AIController} & \texttt{IAIStrategy} do \texttt{Create\allowbreak{}Resumable\allowbreak{}Ai} chọn theo \texttt{Difficulty} & PAT-04\\
 \texttt{IAIStrategy} & \texttt{Random\allowbreak Filtered\allowbreak Strategy}, \texttt{Greedy\allowbreak Utility\allowbreak Strategy}, \texttt{Lookahead\allowbreak Strategy} & \texttt{Board\allowbreak{}Evaluator}, danh sách \texttt{IAction\allowbreak Heuristic} (hai mức sau) & PAT-04\\
 \end{longtable}
 \endgroup
@@ -404,12 +406,12 @@ Các biến thể được ghép khi chạy:
 
 \begin{itemize}[leftmargin=*]
   \item \textbf{Nguồn command:} người, AI, Replay thay nhau qua \texttt{IPlayer\allowbreak{}Controller} trong \texttt{DuelSession}. Online thay phiên bằng \texttt{Online\allowbreak{}Host\allowbreak{}Session}/\texttt{Online\allowbreak{}Guest\allowbreak{}Session}, không phải controller đối thủ.
-  \item \textbf{AI:} \texttt{Game\allowbreak{}Services.\allowbreak{}Create\allowbreak{}Ai} chọn một trong ba \texttt{IAIStrategy} theo \texttt{Difficulty} rồi bọc bằng \texttt{AIController}.
+  \item \textbf{AI:} \texttt{Game\allowbreak{}Services.\allowbreak{}Create\allowbreak{}Resumable\allowbreak{}Ai} chọn một trong ba \texttt{IAIStrategy} theo \texttt{Difficulty} rồi bọc bằng \texttt{AIController}.
 \end{itemize}
 
 
 
-Card Lua không cần sửa C\# khi API hiện có và dữ liệu/chứng nhận đã đủ; API mới được cài đặt trong Scripting. JSON op mới cần lớp \texttt{IEffect\allowbreak{}Operation} và đăng ký vào registry hiện có 32 op. AI mới cần \texttt{IAIStrategy} và nhánh \texttt{CreateAi}; thêm mức khó còn đổi \texttt{Difficulty}, \texttt{Difficulty\allowbreak{}Name} và bộ chọn UI. \texttt{AIController}, \texttt{DuelSession}, \texttt{DuelEngine} không đổi.
+Card Lua không cần sửa C\# khi API hiện có và dữ liệu/chứng nhận đã đủ; API mới được cài đặt trong Scripting. JSON op mới cần lớp \texttt{IEffect\allowbreak{}Operation} và đăng ký vào registry hiện có 32 op. AI mới cần \texttt{IAIStrategy} và nhánh chọn trong \texttt{CreateResumableAi}; thêm mức khó còn đổi \texttt{Difficulty}, \texttt{Difficulty\allowbreak{}Name} và bộ chọn UI. \texttt{AIController}, \texttt{DuelSession}, \texttt{DuelEngine} không đổi.
 
 \FloatBarrier
 \end{document}

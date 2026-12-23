@@ -1,7 +1,7 @@
 @startuml c3-class-tong
 ' Semantic source; report layout retains every relation in four views.
 ' Repeated type names refer to the same original type.
-' python agent-work/tools/refine_diagram_layout.py c3-class-tong
+' python render-overview.py
 !theme plain
 skinparam monochrome true
 skinparam linetype polyline
@@ -35,6 +35,10 @@ package "Domain" as pkDomain {
   interface "IAIStrategy" as IAIStrategy <<interface>>
   class "DuelState" as DuelState
   class "Chain" as Chain
+  class "Player" as Player
+  class "Zone" as Zone
+  class "CardInstance" as CardInstance
+  class "ChainLink" as ChainLink
   interface "ITransport" as ITransport <<interface>>
 }
 package "Cards" as pkCards {
@@ -43,6 +47,7 @@ package "Cards" as pkCards {
 package "AI" as pkAI {
   class "AIController" as AIController
   class "GreedyUtilityStrategy" as GreedyUtilityStrategy
+  class "LookaheadStrategy" as LookaheadStrategy
 }
 package "Online" as pkOnline {
   class "PeerLink" as PeerLink
@@ -52,6 +57,11 @@ package "Infrastructure" as pkInfrastructure {
   class "TcpTransport" as TcpTransport
 }
 DuelEngine ..|> IDuelEngine
+LookaheadStrategy ..|> IAIStrategy
+DuelState "1" *-- "2" Player
+Player "1" *-- "9" Zone
+DuelState "1" *-- "0..*" CardInstance
+Chain --> ChainLink
 DrawPhaseState ..|> IPhaseState
 DuelCommandBase ..|> IExecutableCommand
 IExecutableCommand --|> IDuelCommand

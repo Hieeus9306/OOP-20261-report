@@ -1,0 +1,7 @@
+﻿pid=16288 stage=read fingerprint=ef7aa48335a4fe9a1ec2b83b3c21a312fbdac981bb0f764272f2c89cebd090bf
+PT05 PASS Control40
+continue PASS hash=e62f1826980d4948 turn=1 phase=Main1 v=7
+PT12-1 PASS hash=d4132e91068f6fe0 result=Surrender remaining=0
+PT12-2 PASS hash=d4132e91068f6fe0 result=Surrender remaining=0
+PT13 PASS { Corrupted save file (D:/Users/hieudt/Temp/Goat-Audit-7e9fb20-c41339/phase2/profile\saves\broken.json): malformed JSON.
+PT13 PASS {} Corrupted save file (D:/Users/hieudt/Temp/Goat-Audit-7e9fb20-c41339/phase2/profile\saves\broken.json): missing required Version.

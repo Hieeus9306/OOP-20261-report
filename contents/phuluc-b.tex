@@ -3,7 +3,7 @@
 \begin{document}\begingroup\sloppy\emergencystretch=4em
 \clearpage\section*{Phụ lục B. Bảng chi tiết}\phantomsection\label{app:b}\addcontentsline{toc}{section}{Phụ lục B. Bảng chi tiết và dữ liệu kiểm chứng}
 
-Kết quả test ở đây thuộc lần chạy đầy đủ ngày 17/12/2026 tại \texttt{df26a06}; kết quả chạy riêng không ghi đè FAIL của lần này. CSV/TRX giữ từng lượt và tham số Theory.
+Kết quả kiểm thử mặc định thuộc bản \texttt{7e9fb20}, chạy ngày 23--24/12/2026. Mỗi dòng kết quả ghi một lượt thực thi. Các phép thử bổ sung trên bản sao được ghi riêng.
 
 \textbf{B.1. Bảng luật.}
 
@@ -77,7 +77,7 @@ TC-U-01 & \texttt{Validate\_\allowbreak{}Valid\allowbreak{}Deck40\allowbreak{}Ca
 TC-U-02 & \texttt{Validate\_\allowbreak{}Deck\allowbreak{}With39\allowbreak{}Cards\_\allowbreak{}Returns\allowbreak{}Deck\allowbreak{}Too\allowbreak{}Small} & R-01: Main Deck dưới 40 card & BVA\\
 TC-U-03 & \texttt{Validate\_\allowbreak{}Deck\allowbreak{}With61\allowbreak{}Cards\_\allowbreak{}Returns\allowbreak{}Deck\allowbreak{}Too\allowbreak{}Large} & R-01: Main Deck trên 60 card & BVA\\
 TC-U-04 & \texttt{Validate\_\allowbreak{}Fusion\allowbreak{}Monster\allowbreak{}In\allowbreak{}Main\allowbreak{}Deck\_\allowbreak{}Returns\allowbreak{}Fusion\allowbreak{}In\allowbreak{}Main} & R-01: Monster Fusion nằm trong Main Deck & Trạng thái cấm\\
-TC-U-05 & \texttt{Validate\_\allowbreak{}Two\allowbreak{}Copies\allowbreak{}Of\allowbreak{}Limited\allowbreak{}Card\_\allowbreak{}Returns\allowbreak{}Too\allowbreak{}Many\allowbreak{}Copies} & R-02: hai bản của card Limited & EP\\
+TC-U-05 & \texttt{Validate\_\allowbreak{}Two\allowbreak{}Copies\allowbreak{}Of\allowbreak{}Limited\allowbreak{}Card\_\allowbreak{}Returns\allowbreak{}Too\allowbreak{}Many\allowbreak{}Copies} & R-02: hai bản của card Limited, đối chiếu thêm PT-10 để loại ảnh hưởng của card nền & EP\\
 TC-U-06 & \texttt{Validate\_\allowbreak{}Forbidden\allowbreak{}Card\_\allowbreak{}Returns\allowbreak{}Banned\allowbreak{}Violation} & R-02: card Forbidden & EP\\
 TC-U-07 & \texttt{Catalog\_\allowbreak{}Duplicate\allowbreak{}Card\allowbreak{}Id\_\allowbreak{}Throws\allowbreak{}Card\allowbreak{}Data\allowbreak{}Exception} & Catalog card: hai card trùng mã & Ngoại lệ\\
 TC-U-08 & \texttt{Create\_\allowbreak{}Second\allowbreak{}Deck\allowbreak{}Has\allowbreak{}Violation\_\allowbreak{}Throws\allowbreak{}With\allowbreak{}That\allowbreak{}Violation\allowbreak{}And\allowbreak{}Never\allowbreak{}Reads\allowbreak{}Catalog} & INV-05, UC-05: deck thứ hai vi phạm thì không dựng engine & Ngoại lệ, Mock\\
@@ -112,7 +112,7 @@ TC-U-23 & \texttt{Spell\allowbreak{}Set\_\allowbreak{}Penalizes\allowbreak{}Sett
 \bottomrule
 \caption{Truy vết chi tiết các ca tích hợp đã chọn}\phantomsection\label{tab:app-tci}\\
 \endlastfoot
-TC-I-01 & \texttt{Save\allowbreak{}Load\_\allowbreak{}Round\allowbreak{}Trip\_\allowbreak{}Restores\allowbreak{}All\allowbreak{}Fields} & Lưu rồi đọc lại một Save qua JsonSaveStorage; mọi trường khớp; UC-10 & PASS\\
+TC-I-01 & \texttt{Save\allowbreak{}Load\_\allowbreak{}Round\allowbreak{}Trip\_\allowbreak{}Restores\allowbreak{}All\allowbreak{}Fields} & Lưu rồi đọc lại một Save qua JsonSaveStorage; đối chiếu thiết lập, log lệnh và hash; UC-10 & PASS\\
 TC-I-02 & \texttt{Load\_\allowbreak{}Malformed\allowbreak{}Json\_\allowbreak{}Throws\allowbreak{}Save\allowbreak{}Corrupted\allowbreak{}Exception} & Tệp Save sai cú pháp JSON; UC-10 & PASS\\
 TC-I-03 & \texttt{Load\_\allowbreak{}Missing\allowbreak{}Version\allowbreak{}Field\_\allowbreak{}Throws\allowbreak{}Save\allowbreak{}Corrupted\allowbreak{}Exception} & Tệp Save thiếu trường Version; UC-10 & PASS\\
 TC-I-04 & \texttt{Load\_\allowbreak{}Non\allowbreak{}Existent\allowbreak{}Slot\_\allowbreak{}Throws\allowbreak{}Save\allowbreak{}Corrupted\allowbreak{}Exception} & Đọc ô lưu không tồn tại; UC-10 & PASS\\
@@ -120,16 +120,16 @@ TC-I-05 & \texttt{Save\allowbreak{}Load\_\allowbreak{}Restores\allowbreak{}Duel\
 TC-I-06 & \texttt{Restore\_\allowbreak{}Rejects\allowbreak{}Tampered\allowbreak{}Command\allowbreak{}Log} & Log lệnh bị sửa: từ chối nạp; UC-10 & PASS\\
 TC-I-07 & \texttt{Restore\_\allowbreak{}Rejects\allowbreak{}Tampered\allowbreak{}State\allowbreak{}Hash} & Hash trạng thái bị sửa: từ chối nạp; UC-10 & PASS\\
 TC-I-08 & \texttt{Restore\_\allowbreak{}Rejects\allowbreak{}Different\allowbreak{}Compatibility\allowbreak{}Fingerprint} & Dấu vân tay tương thích khác: từ chối nạp; UC-10 & PASS\\
-TC-I-09 & \texttt{Replay\allowbreak{}Controller\_\allowbreak{}Can\allowbreak{}Replay\allowbreak{}Same\allowbreak{}Recording\allowbreak{}Twice\allowbreak{}With\allowbreak{}Fresh\allowbreak{}Queue} & Phát lại cùng một bản ghi hai lần; UC-11 & PASS\\
+TC-I-09 & \texttt{Replay\allowbreak{}Controller\_\allowbreak{}Can\allowbreak{}Replay\allowbreak{}Same\allowbreak{}Recording\allowbreak{}Twice\allowbreak{}With\allowbreak{}Fresh\allowbreak{}Queue} & Tạo hai hàng đợi độc lập từ cùng bản ghi; UC-11 & PASS\\
 TC-I-10 & \texttt{Statistics\_\allowbreak{}Malformed\allowbreak{}File\_\allowbreak{}Throws\allowbreak{}Without\allowbreak{}Overwriting\allowbreak{}It} & Tệp thống kê hỏng: báo lỗi, không ghi đè; UC-12 & PASS\\
 TC-I-11 & \texttt{Host\allowbreak{}And\allowbreak{}Guest\_\allowbreak{}Exchange\allowbreak{}Matching\allowbreak{}Setup\allowbreak{}Through\allowbreak{}Transport} & Host và guest trao đổi setup khớp nhau qua transport; UC-04 & PASS\\
 TC-I-12 & \texttt{Host\_\allowbreak{}Rejects\allowbreak{}Guest\allowbreak{}With\allowbreak{}Different\allowbreak{}Fingerprint} & Guest khác dấu vân tay bị cả hai phía từ chối; UC-04 & PASS\\
 TC-I-13 & \texttt{Room\_\allowbreak{}After\allowbreak{}AGuest\allowbreak{}With\allowbreak{}The\allowbreak{}Wrong\allowbreak{}Code\_\allowbreak{}Stays\allowbreak{}Open\allowbreak{}And\allowbreak{}Accepts\allowbreak{}The\allowbreak{}Next\allowbreak{}Guest} & Guest nhập sai mã phòng; phòng vẫn mở cho guest kế; UC-04 & PASS\\
 TC-I-14 & \texttt{Room\_\allowbreak{}Drops\allowbreak{}AConnection\allowbreak{}That\allowbreak{}Never\allowbreak{}Says\allowbreak{}Hello\_\allowbreak{}And\allowbreak{}Accepts\allowbreak{}The\allowbreak{}Next\allowbreak{}Guest} & Kết nối im lặng bị bỏ; phòng nhận guest kế; UC-04 & PASS\\
-TC-I-15 & \texttt{Lockstep\allowbreak{}Sequencer\_\allowbreak{}Rejects\allowbreak{}Stale\allowbreak{}Message\_\allowbreak{}Protects\allowbreak{}Correct\allowbreak{}Turn\allowbreak{}Order} & Thông điệp dựa trên thứ tự cũ bị từ chối; UC-04 & PASS\\
+TC-I-15 & \texttt{Lockstep\allowbreak{}Sequencer\_\allowbreak{}Rejects\allowbreak{}Stale\allowbreak{}Message\_\allowbreak{}Protects\allowbreak{}Correct\allowbreak{}Turn\allowbreak{}Order} & Thông điệp dựa trên thứ tự cũ được nhận diện là lỗi thời; UC-04 & PASS\\
 TC-I-16 & \texttt{Peer\allowbreak{}Link\_\allowbreak{}When\allowbreak{}The\allowbreak{}Peer\allowbreak{}Sends\allowbreak{}Nothing\_\allowbreak{}Reports\allowbreak{}The\allowbreak{}Connection\allowbreak{}Lost\allowbreak{}After\allowbreak{}The\allowbreak{}Timeout} & Đối phương không gửi gì: báo mất kết nối sau hạn chờ; UC-04 & PASS\\
 TC-I-17 & \texttt{Guest\allowbreak{}Session\_\allowbreak{}When\allowbreak{}The\allowbreak{}Host\allowbreak{}Leaves\allowbreak{}While\allowbreak{}The\allowbreak{}Guest\allowbreak{}Is\allowbreak{}Thinking\_\allowbreak{}Ends\allowbreak{}With\allowbreak{}The\allowbreak{}Guest\allowbreak{}Winning\allowbreak{}By\allowbreak{}Surrender} & Host rời phòng khi guest đang nghĩ: guest thắng do đối phương đầu hàng; UC-09 & PASS\\
-TC-I-18 & \texttt{Host\allowbreak{}Session\_\allowbreak{}When\allowbreak{}The\allowbreak{}Local\allowbreak{}Player\allowbreak{}Quits\_\allowbreak{}Tells\allowbreak{}The\allowbreak{}Guest\allowbreak{}It\allowbreak{}Left} & Host thoát: guest nhận tín hiệu đối phương đã rời; UC-09 & FAIL một lần ở lần chạy đầy đủ; PASS khi chạy riêng\\
+TC-I-18 & \texttt{Host\allowbreak{}Session\_\allowbreak{}When\allowbreak{}The\allowbreak{}Local\allowbreak{}Player\allowbreak{}Quits\_\allowbreak{}Tells\allowbreak{}The\allowbreak{}Guest\allowbreak{}It\allowbreak{}Left} & Host thoát: guest nhận tín hiệu đối phương đã rời; UC-09 & PASS\\
 TC-I-19 & \texttt{AIStrategy\_\allowbreak{}Receives\allowbreak{}Decision\allowbreak{}Request\allowbreak{}From\allowbreak{}Engine\_\allowbreak{}Without\allowbreak{}Cast} & Chiến lược AI nhận DecisionRequest từ engine giả, chọn lệnh qua interface; UC-07, PAT-04 & PASS\\
 TC-I-20 & \texttt{Submit\_\allowbreak{}Other\allowbreak{}Players\allowbreak{}Action\_\allowbreak{}Rejects\allowbreak{}Without\allowbreak{}Changing\allowbreak{}State} & Lệnh của người không có quyền quyết định bị từ chối, hash trạng thái không đổi; INV-02, UC-06 & PASS\\
 TC-I-21 & \texttt{Chain\allowbreak{}Owner\_\allowbreak{}Can\allowbreak{}Add\allowbreak{}Second\allowbreak{}Link\allowbreak{}After\allowbreak{}Opponent\allowbreak{}Passes} & Chủ chain thêm mắt xích thứ hai sau khi đối thủ nhường quyền; UC-07, R-21 & PASS\\
@@ -157,14 +157,14 @@ TC-I-26 & \texttt{Medium\_\allowbreak{}Does\allowbreak{}Not\allowbreak{}Change\a
 TC-I-27 & \texttt{Big\allowbreak{}Shield\allowbreak{}Gardna\_\allowbreak{}Face\allowbreak{}Down\_\allowbreak{}Negates\allowbreak{}ASpell\allowbreak{}That\allowbreak{}Targets\allowbreak{}It}\newline Test hồi quy của BUG-03 (và 3 test cùng commit) & BUG-03 & PASS\\\
 TC-I-28 & \texttt{Medium\_\allowbreak{}With\allowbreak{}Time\allowbreak{}Left\_\allowbreak{}Tries\allowbreak{}Every\allowbreak{}Answer\allowbreak{}To\allowbreak{}Its\allowbreak{}Own\allowbreak{}Prompt}\newline Test hồi quy của BUG-04 (và 1 test cùng commit) & BUG-04 & PASS\\\
 TC-I-29 & \texttt{Non\allowbreak{}Aggression\allowbreak{}Area\_\allowbreak{}Stops\allowbreak{}The\allowbreak{}Opponent\allowbreak{}From\allowbreak{}Summoning\allowbreak{}During\allowbreak{}Its\allowbreak{}Next\allowbreak{}Turn}\newline Test hồi quy của BUG-05 (và 1 test cùng commit) & BUG-05 & PASS\\\
-TC-I-30 & \texttt{Hard\_\allowbreak{}Does\allowbreak{}Not\allowbreak{}Let\allowbreak{}The\allowbreak{}Opponent\allowbreak{}Activate\allowbreak{}ACard\allowbreak{}It\allowbreak{}Cannot\allowbreak{}See}\newline Test hồi quy của BUG-06 (và 1 test cùng commit) & BUG-06 & PASS\\\
+TC-I-30 & \texttt{Medium\_\allowbreak{}Scores\allowbreak{}Every\allowbreak{}Branch\allowbreak{}At\allowbreak{}The\allowbreak{}End\allowbreak{}Of\allowbreak{}The\allowbreak{}Turn}\newline Kiểm mốc chấm điểm cuối lượt của Medium & BUG-06 & PASS\\
 TC-I-31 & \texttt{Medium\_\allowbreak{}Answers\allowbreak{}Its\allowbreak{}Own\allowbreak{}Target\allowbreak{}Prompt\allowbreak{}Before\allowbreak{}Scoring\allowbreak{}An\allowbreak{}Activation}\newline Test hồi quy của BUG-07 (và 2 test cùng commit) & BUG-07 & PASS\\\
 TC-I-32 & \texttt{Ignoring\allowbreak{}Slot\_\allowbreak{}Keeps\allowbreak{}One\allowbreak{}Placement\allowbreak{}Per\allowbreak{}Card\allowbreak{}And\allowbreak{}Action\allowbreak{}Kind\_\allowbreak{}For\allowbreak{}Real\allowbreak{}Engine\allowbreak{}Actions}\newline Test hồi quy của BUG-08 (và 1 test cùng commit) & BUG-08 & PASS\\\
 TC-I-33 & \texttt{Hard\_\allowbreak{}Does\allowbreak{}Not\allowbreak{}Stall\allowbreak{}With\allowbreak{}AUseless\allowbreak{}Move\_\allowbreak{}To\allowbreak{}Keep\allowbreak{}The\allowbreak{}Opponents\allowbreak{}Turn\allowbreak{}Out\allowbreak{}Of\allowbreak{}Sight}\newline Test hồi quy của BUG-09 (và 1 test cùng commit) & BUG-09 & PASS\\\
 TC-I-34 & \texttt{Hard\_\allowbreak{}Does\allowbreak{}Not\allowbreak{}Attack\allowbreak{}Into\allowbreak{}AStronger\allowbreak{}Monster\_\allowbreak{}When\allowbreak{}The\allowbreak{}Search\allowbreak{}Stops\allowbreak{}Mid\allowbreak{}Battle}\newline Test hồi quy của BUG-10 & BUG-10 & PASS\\\
 TC-I-35 & \texttt{Medium\_\allowbreak{}Does\allowbreak{}Not\allowbreak{}Attack\allowbreak{}Into\allowbreak{}AStronger\allowbreak{}Monster\_\allowbreak{}When\allowbreak{}Its\allowbreak{}Own\allowbreak{}Priority\allowbreak{}Comes\allowbreak{}First}\newline Test hồi quy của BUG-11 & BUG-11 & PASS\\\
 \end{longtable}\endgroup
-\textbf{B.3. Bug Log đầy đủ.} BUG-01--11 được liên kết với test hồi quy; BUG-12/13 được đối chiếu từ diff của các commit sửa lỗi.
+\textbf{B.3. Bug Log.} Các dòng sau mô tả hành vi tại thời điểm phát hiện lỗi. Bảng~\ref{tab:app-bug-test} phân biệt bằng chứng hồi quy hiện tại và thay đổi lịch sử.
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}L{1.3cm}L{3.3cm}L{5.4cm}L{5.3cm}@{}}
@@ -214,7 +214,7 @@ BUG-02 & \texttt{b5e4cb5} & \texttt{Medium\_\allowbreak{}Does\allowbreak{}Not\al
 BUG-03 & \texttt{a4eb4b7} & \texttt{Big\allowbreak{}Shield\allowbreak{}Gardna\_\allowbreak{}Face\allowbreak{}Down\_\allowbreak{}Negates\allowbreak{}ASpell\allowbreak{}That\allowbreak{}Targets\allowbreak{}It}; \texttt{Mirror\allowbreak{}Wall\_\allowbreak{}Halves\allowbreak{}The\allowbreak{}Attackers\allowbreak{}Attack\_\allowbreak{}For\allowbreak{}The\allowbreak{}Direct\allowbreak{}Attack\allowbreak{}Damage}; \texttt{Request\allowbreak{}Command\_\allowbreak{}Right\allowbreak{}After\allowbreak{}Picking\allowbreak{}ACard\_\allowbreak{}Does\allowbreak{}Not\allowbreak{}Pick\allowbreak{}The\allowbreak{}Same\allowbreak{}Card\allowbreak{}Again}; \texttt{Request\allowbreak{}Command\_\allowbreak{}When\allowbreak{}The\allowbreak{}Same\allowbreak{}Card\allowbreak{}Is\allowbreak{}The\allowbreak{}Only\allowbreak{}Choice\_\allowbreak{}Still\allowbreak{}Picks\allowbreak{}It} & PASS ở lần chạy đầy đủ.\\
 BUG-04 & \texttt{fa3e83c} & \texttt{Medium\_\allowbreak{}With\allowbreak{}Time\allowbreak{}Left\_\allowbreak{}Tries\allowbreak{}Every\allowbreak{}Answer\allowbreak{}To\allowbreak{}Its\allowbreak{}Own\allowbreak{}Prompt}; \texttt{Medium\_\allowbreak{}Out\allowbreak{}Of\allowbreak{}Time\_\allowbreak{}Answers\allowbreak{}Its\allowbreak{}Own\allowbreak{}Prompt\allowbreak{}With\allowbreak{}The\allowbreak{}First\allowbreak{}Option\allowbreak{}Only} & PASS ở lần chạy đầy đủ.\\
 BUG-05 & \texttt{7fe5fb5} & \texttt{Non\allowbreak{}Aggression\allowbreak{}Area\_\allowbreak{}Stops\allowbreak{}The\allowbreak{}Opponent\allowbreak{}From\allowbreak{}Summoning\allowbreak{}During\allowbreak{}Its\allowbreak{}Next\allowbreak{}Turn}; \texttt{DDAssailant\_\allowbreak{}Destroyed\allowbreak{}By\allowbreak{}An\allowbreak{}Opponents\allowbreak{}Attacker\_\allowbreak{}Banishes\allowbreak{}The\allowbreak{}Attacker} & PASS ở lần chạy đầy đủ.\\
-BUG-06 & \texttt{38ef103} & \texttt{Hard\_\allowbreak{}Does\allowbreak{}Not\allowbreak{}Let\allowbreak{}The\allowbreak{}Opponent\allowbreak{}Activate\allowbreak{}ACard\allowbreak{}It\allowbreak{}Cannot\allowbreak{}See}; \texttt{Medium\_\allowbreak{}Scores\allowbreak{}Every\allowbreak{}Branch\allowbreak{}At\allowbreak{}The\allowbreak{}End\allowbreak{}Of\allowbreak{}The\allowbreak{}Turn} & PASS ở lần chạy đầy đủ.\\
+BUG-06 & \texttt{38ef103} & \texttt{Medium\_\allowbreak{}Scores\allowbreak{}Every\allowbreak{}Branch\allowbreak{}At\allowbreak{}The\allowbreak{}End\allowbreak{}Of\allowbreak{}The\allowbreak{}Turn} & PASS với Medium. Test cũ về thông tin ẩn của Hard không còn trong bộ hiện tại.\\
 BUG-07 & \texttt{8df21e6} & \texttt{Medium\_\allowbreak{}Answers\allowbreak{}Its\allowbreak{}Own\allowbreak{}Target\allowbreak{}Prompt\allowbreak{}Before\allowbreak{}Scoring\allowbreak{}An\allowbreak{}Activation}; \texttt{Hard\_\allowbreak{}Answers\allowbreak{}Its\allowbreak{}Own\allowbreak{}Target\allowbreak{}Prompt\allowbreak{}Before\allowbreak{}Scoring\allowbreak{}An\allowbreak{}Activation}; \texttt{Medium\_\allowbreak{}Finishes\allowbreak{}ALong\allowbreak{}Prompt\allowbreak{}Chain\allowbreak{}Before\allowbreak{}Scoring} & PASS ở lần chạy đầy đủ.\\
 BUG-08 & \texttt{e0a6e26} & \texttt{Ignoring\allowbreak{}Slot\_\allowbreak{}Keeps\allowbreak{}One\allowbreak{}Placement\allowbreak{}Per\allowbreak{}Card\allowbreak{}And\allowbreak{}Action\allowbreak{}Kind\_\allowbreak{}For\allowbreak{}Real\allowbreak{}Engine\allowbreak{}Actions}; \texttt{Hard\_\allowbreak{}Ranks\allowbreak{}Root\allowbreak{}Beam\allowbreak{}With\allowbreak{}Heuristics\_\allowbreak{}So\allowbreak{}APenalized\allowbreak{}Action\allowbreak{}Cannot\allowbreak{}Crowd\allowbreak{}Out\allowbreak{}The\allowbreak{}Rest} & PASS ở lần chạy đầy đủ.\\
 BUG-09 & \texttt{2bd4f9a} & \texttt{Hard\_\allowbreak{}Does\allowbreak{}Not\allowbreak{}Stall\allowbreak{}With\allowbreak{}AUseless\allowbreak{}Move\_\allowbreak{}To\allowbreak{}Keep\allowbreak{}The\allowbreak{}Opponents\allowbreak{}Turn\allowbreak{}Out\allowbreak{}Of\allowbreak{}Sight}; \texttt{Hard\_\allowbreak{}Does\allowbreak{}Not\allowbreak{}Stall\_\allowbreak{}To\allowbreak{}Keep\allowbreak{}The\allowbreak{}Opponents\allowbreak{}Free\allowbreak{}Priority\allowbreak{}Window\allowbreak{}Out\allowbreak{}Of\allowbreak{}Sight} & PASS ở lần chạy đầy đủ.\\
@@ -223,39 +223,46 @@ BUG-11 & \texttt{31a98f1} & \texttt{Medium\_\allowbreak{}Does\allowbreak{}Not\al
 BUG-12 & \texttt{f7e5802} & đã xóa ở a25fe16 (DuelRestorerTests, ForkTests, ScriptedSaveLoadTests / RejectedCommandTests) & Hành vi đối chiếu từ diff của commit.\\
 BUG-13 & \texttt{bce3dc9} & đã xóa ở a25fe16 (DuelRestorerTests, ForkTests, ScriptedSaveLoadTests / RejectedCommandTests) & Hành vi đối chiếu từ diff của commit.\\
 \end{longtable}\endgroup
-\textbf{B.4. Kế hoạch playtest chéo.} Gồm 16 kịch bản với thao tác và kết quả mong đợi. Ảnh minh họa thao tác giao diện được trình bày ở Mục~IV.\ref{sec:c4-sanpham}.
+\textbf{B.4. Kế hoạch playtest chéo.} Cả 16 kịch bản đều chờ biên bản chơi chéo. Cột cuối chỉ ghi nhận kiểm tra kỹ thuật liên quan. Kết quả ở API không xác nhận thao tác, thời gian phản hồi hay âm thanh trên giao diện Godot.
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}L{1.3cm}L{2.4cm}L{4.4cm}L{4.6cm}L{2.6cm}@{}}
 
 \toprule
-\textbf{Mã} & \textbf{Khu vực/loại} & \textbf{Kịch bản} & \textbf{Mong đợi} & \textbf{Thực tế / BUG}\\
+\textbf{Mã} & \textbf{Khu vực/loại} & \textbf{Kịch bản} & \textbf{Mong đợi} & \textbf{Kiểm tra kỹ thuật}\\
 \midrule
 \endfirsthead
 \toprule
-\textbf{Mã} & \textbf{Khu vực/loại} & \textbf{Kịch bản} & \textbf{Mong đợi} & \textbf{Thực tế / BUG}\\
+\textbf{Mã} & \textbf{Khu vực/loại} & \textbf{Kịch bản} & \textbf{Mong đợi} & \textbf{Kiểm tra kỹ thuật}\\
 \midrule
 \endhead
 \bottomrule
 \caption{Playtest: kịch bản, kỳ vọng và thực tế}\phantomsection\label{tab:app-playtest}\\
 \endlastfoot
-PT-01 & Xây deck; Chuẩn & Tạo deck Main 40 card hợp lệ rồi lưu & Deck Builder lưu và Validator chấp nhận & Kế hoạch playtest.\\
-PT-02 & Xây deck; Chuẩn & Thêm Monster Fusion hợp lệ vào Fusion Deck & Không đưa Fusion vào Main & Kế hoạch playtest.\\
-PT-05 & Xây deck; Chuẩn & Lưu rồi tải lại deck & Đúng tên, Main và Fusion Deck & Kế hoạch playtest.\\
-PT-09 & Xây deck; Biên & Deck 39, 40, 60 và 61 card & Chỉ 40 và 60 đạt giới hạn kích thước & Kế hoạch playtest.\\
-PT-10 & Xây deck; Biên & Card Limited một và hai bản, card Forbidden & Lý do banlist đúng; card vẫn có trong catalog & Kế hoạch playtest.\\
-PT-03 & Đấu với AI; Chuẩn & AI Dễ, Vừa, Khó cùng thế bài; ghi nước đi và thời gian đáp ứng & Ghi nước đi và thời gian đáp ứng từng mức & Kế hoạch playtest.\\
-PT-16 & Đấu với AI; Chuẩn & Đấu với AI sau thay đổi nhịp hiển thị event (16/12/2026): xáo deck, đối thủ úp Spell/Trap, Normal Summon ngửa & Xáo deck không khựng; card úp của đối thủ có nhịp dừng thấy được; Normal Summon của mình không trễ & Kế hoạch playtest.\\
-PT-06 & Luật trong duel; Chuẩn & Đi qua sáu phase của một lượt & Thứ tự Draw đến End đúng luật & Kế hoạch playtest.\\
-PT-07 & Luật trong duel; Chuẩn & Normal Summon rồi tấn công trong lượt hợp lệ & Zone, sát thương và LP đúng & Kế hoạch playtest.\\
-PT-08 & Luật trong duel; Chuẩn & Kích hoạt hai effect trong một chain & Resolve ngược, state và log khớp & Kế hoạch playtest.\\
-PT-11 & Luật trong duel; Biên & LP giảm đúng về 0 & Duel kết thúc đúng người thắng & Kế hoạch playtest.\\
-PT-15 & Luật trong duel; Lỗi & Normal Summon lần hai và hành động sai lượt & Guard từ chối, state không đổi & Kế hoạch playtest.\\
-PT-04 & Online; Chuẩn & Hai client tạo và tham gia phòng & Cùng setup, lượt và kết quả & Kế hoạch playtest.\\
-PT-14 & Online; Lỗi & Gửi lại action cũ và ngắt kết nối giữa ván & Không áp dụng lặp; hai client không lệch kết quả & Kế hoạch playtest.\\
-PT-12 & Save và Replay; Biên & Replay cùng một duel hai lần & Hash/state cuối giống nhau, không sót state & Kế hoạch playtest.\\
-PT-13 & Save và Replay; Lỗi & Save thiếu Version hoặc sai cú pháp JSON & Báo lỗi thân thiện, không crash & Kế hoạch playtest.\\
+PT-01 & Xây deck; Chuẩn & Tạo deck Main 40 card hợp lệ rồi lưu & Deck Builder lưu và Validator chấp nhận & API nhận 40 card\\
+PT-02 & Xây deck; Chuẩn & Thêm Monster Fusion hợp lệ vào Fusion Deck & Không đưa Fusion vào Main & Chỉ nhận ở Extra\\
+PT-05 & Xây deck; Chuẩn & Lưu rồi tải lại deck & Đúng tên, Main và Fusion Deck & Đọc lại đúng\\
+PT-09 & Xây deck; Biên & Deck 39, 40, 60 và 61 card & Chỉ 40 và 60 đạt giới hạn kích thước & Chỉ nhận 40, 60\\
+PT-10 & Xây deck; Biên & Card Limited một và hai bản, card Forbidden & Lý do banlist đúng; card vẫn có trong catalog & Đúng ba trường hợp\\
+PT-03 & Đấu với AI; Chuẩn & AI Dễ, Vừa, Khó cùng thế bài; ghi nước đi và thời gian đáp ứng & Ghi nước đi và thời gian đáp ứng từng mức & Ba lệnh hợp lệ\\
+PT-16 & Đấu với AI; Chuẩn & Đấu với AI sau thay đổi nhịp hiển thị event (16/12/2026): xáo deck, đối thủ úp Spell/Trap, Normal Summon ngửa & Xáo deck không khựng; card úp của đối thủ có nhịp dừng thấy được; Normal Summon của mình không trễ & 13 lượt thử logic nhịp\\
+PT-06 & Luật trong duel; Chuẩn & Đi qua sáu phase của một lượt & Thứ tự Draw đến End đúng luật & Đã thử giới hạn lượt đầu\\
+PT-07 & Luật trong duel; Chuẩn & Normal Summon rồi tấn công trong lượt hợp lệ & Zone, sát thương và LP đúng & Có ca triệu hồi và battle\\
+PT-08 & Luật trong duel; Chuẩn & Kích hoạt hai effect trong một chain & Resolve ngược, state và log khớp & Có ca kiểm tra LIFO\\
+PT-11 & Luật trong duel; Biên & LP giảm đúng về 0 & Duel kết thúc đúng người thắng & Đã thử trừ quá LP\\
+PT-15 & Luật trong duel; Lỗi & Normal Summon lần hai và hành động sai lượt & Guard từ chối, state không đổi & Có ca từ chối lệnh\\
+PT-04 & Online; Chuẩn & Hai client tạo và tham gia phòng & Cùng setup, lượt và kết quả & Đã thử kênh bộ nhớ\\
+PT-14 & Online; Lỗi & Gửi lại action cũ và ngắt kết nối giữa ván & Không áp dụng lặp; hai client không lệch kết quả & Nhận biết thứ tự cũ\\
+PT-12 & Save và Replay; Biên & Replay cùng một duel hai lần & Hash/state cuối giống nhau, không sót state & Hai hash khớp\\
+PT-13 & Save và Replay; Lỗi & Save thiếu Version hoặc sai cú pháp JSON & Báo lỗi thân thiện, không crash & Báo ngoại lệ cả hai tệp\\
 \end{longtable}\endgroup
+
+Hai tiến trình riêng ghi và đọc dữ liệu trong thư mục tạm. Ở PT-09, 61 mã card nền có mã luật phân biệt. Main Deck 39 và 61 card lần lượt bị từ chối vì thiếu và thừa card. Ở PT-10, mỗi deck có 40 card. Một Reflect Bounder hợp lệ, hai bản vượt giới hạn và Yata-Garasu bị cấm. Super Roboyarou hợp lệ trong Fusion Deck và bị từ chối trong Main Deck. Deck đã lưu giữ đúng tên và thành phần khi đọc lại.
+
+Ở PT-03, hai bên dùng Goat Control với seed 42. Cùng trạng thái \texttt{38cabb0f0fd157ae}, Easy chọn triệu hồi thực thể 3 vào ô 2 sau 5,9~ms. Medium và Hard cùng chọn thực thể 1 vào ô 0 sau 787,1 và 4\,127,5~ms. Đây là một lần gọi cho mỗi mức, chưa tách chi phí khởi tạo và tải máy.
+
+Sau lệnh đầu tiên, Save phiên bản 7 được khôi phục ở Main 1 lượt 1 với hash \texttt{e62f1826980d4948}. Ván kết thúc bằng đầu hàng sau hai lệnh. Hai lần phát lại đều dùng hết hàng đợi lệnh và cho hash cuối \texttt{d4132e91068f6fe0}. Tệp sai cú pháp và tệp thiếu Version đều gây \texttt{SaveCorruptedException}. Các bước ghi và đọc được lưu trong \texttt{write.log} và \texttt{read.log}.
+
 \textbf{B.5. Đặc tả trường card, Save và Replay.} Bảng phân biệt trường lưu trực tiếp với giá trị tính toán suy ra.
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}
@@ -356,7 +363,7 @@ PT-13 & Save và Replay; Lỗi & Save thiếu Version hoặc sai cú pháp JSON 
 
 \caption{Cấu trúc bản ghi Save và Replay (\texttt{SaveGame})}\phantomsection\label{tab:app-save}\\
 \endlastfoot
-\texttt{Version} & \texttt{int} & Phiên bản định dạng; bản hiện hành là 6 & Bắt buộc, là số nguyên; \texttt{DuelRestorer} chỉ nhận 6 và 5\\
+\texttt{Version} & \texttt{int} & Định dạng hiện hành là 7 & \texttt{DuelRestorer} nhận 5, 6 và 7.\\
 \texttt{Mode} & \texttt{string} & Chế độ: vs AI, AI vs AI hoặc Online & Lưu nhãn chế độ\\
 \texttt{Difficulty} & \texttt{string?} & Tên mức AI của ván đấu với AI & Rỗng với ván không có AI\\
 \texttt{Setup} & \texttt{DuelSetupDto} & Hai deck, seed và cấu hình duel (Bảng~\ref{tab:c3-setup}) & Bắt buộc; kiểm kiểu từng trường\\
@@ -364,7 +371,9 @@ PT-13 & Save và Replay; Lỗi & Save thiếu Version hoặc sai cú pháp JSON 
 \texttt{StateHash} & \texttt{string} & Hash trạng thái duel sau command cuối & Không rỗng\\
 \texttt{SavedAt} & \texttt{Date\allowbreak{}Time\allowbreak{}Offset} & Thời điểm ghi & Không có\\
 \texttt{HumanPlayer} & \texttt{int} & Chỉ số người chơi người (hoặc máy cục bộ trong Online) & Mặc định 0\\
-\texttt{Compatibility\-Fingerprint} & \texttt{string} & Dấu vân tay SHA-256 của phiên bản luật, card database, card pool, banlist, script và ánh xạ effect & Bắt buộc không rỗng từ phiên bản 6; \texttt{DuelRestorer} từ chối bản rỗng hoặc khác dấu vân tay hiện tại\\
+\texttt{Compatibility\-Fingerprint} & \texttt{string} & Dấu vân tay SHA-256 của phiên bản luật, card database, card pool, banlist, script và ánh xạ effect & Phải khớp giá trị hiện hành khi khôi phục.\\
+\texttt{AiState} & \texttt{AiDecision\-State?} & Khóa lựa chọn gần nhất và trạng thái bộ sinh số của AI & Ván đấu với AI phiên bản 7 cần trường này. Chỉ Easy có \texttt{RandomState}.\\
+\texttt{Finished} & \texttt{bool} & Ván đã có kết quả khi ghi bản lưu & Mặc định false. Khi phát lại, kiểm tra kết quả cuối, số lệnh còn lại và hash.\\
 \end{longtable}
 \endgroup
 
@@ -431,11 +440,13 @@ PT-13 & Save và Replay; Lỗi & Save thiếu Version hoặc sai cú pháp JSON 
 \caption{Các cấu trúc dữ liệu đầu vào liên quan}\phantomsection\label{tab:app-input}\\
 \endlastfoot
 \texttt{pool.\allowbreak{}name}; \texttt{pool.\allowbreak{}script} & Tên; mã tùy chọn & Chọn card từ database; chỉ định script khi có. & Có trong pool không đồng nghĩa mọi effect đã xác minh.\\
-\texttt{banlist.\allowbreak{}name}; \texttt{forbidden/\allowbreak{}limited/\allowbreak{}semi\allowbreak{}Limited} & Tên; danh sách mã & Tên banlist và ba nhóm giới hạn số bản. & Kiểm cùng RulesCode; giới hạn lần lượt 0/1/2.\\
+\texttt{banlist.\allowbreak{}name}; \texttt{forbidden/\allowbreak{}limited/\allowbreak{}semi\allowbreak{}Limited} & Tên và danh sách tên card & Tên banlist và ba nhóm giới hạn số bản. & Kiểm cùng RulesCode; giới hạn lần lượt 0/1/2.\\
 \texttt{deck.\allowbreak{}name}; \texttt{main/\allowbreak{}extra} & Tên; danh sách mã và số bản & Mô tả Main Deck và Fusion Deck. & Validator kiểm kích thước, loại card và banlist.\\
 \texttt{Save\allowbreak{}Game} cho Replay & Cùng DTO với Save & Setup, seed và Commands được phát lại. & Kiểm tra command trong quá trình phát lại; xem Mục~III.\ref{sec:c3-dulieu}.\\
 \end{longtable}\endgroup
-\textbf{B.6. Tổng hợp toàn bộ kết quả test.} Bảng gộp theo lớp, giữ đủ 633 lượt của lần chạy đầy đủ. Tên phương thức, tham số, thời gian và kết quả từng lượt ở \texttt{evidence/tests/tests-all.csv} và \texttt{evidence/tests/trx-full/full.trx}.
+\textbf{B.6. Tổng hợp toàn bộ kết quả test.} Có 534 phương thức thuộc 95 lớp, thực thi 800 lượt. Nhãn Unit trong bảng chỉ các lớp ngoài thư mục Integration. Tệp \texttt{full.trx} và \texttt{test-runs.csv} trong \texttt{evidence/7e9fb20} ghi chi tiết từng lượt. Tệp \texttt{test-selection.csv} ghi mẫu 18 phương thức logic và 10 phương thức tích hợp, tương ứng 23 và 16 lượt đều đạt.
+
+Khi đặt biến môi trường xuất CSV, ca kiểm tra danh mục ghi 1\,703 ID và một dòng tiêu đề. Hàm \texttt{WriteCoverage} đòi đúng 1\,700 dòng nên phép thử riêng thất bại ở dòng 349 của \texttt{CardPoolAcceptanceTests.cs}. Lượt này được lưu ở \texttt{coverage.trx}. Khi không đặt biến, hàm trả về trước phép so sánh số dòng.
 
 Các TC được chọn ở B.2 có ánh xạ R/UC/INV/ALG thủ công; danh mục thực thi ghi từng phương thức và kết quả chạy.
 
@@ -448,7 +459,7 @@ Các TC được chọn ở B.2 có ánh xạ R/UC/INV/ALG thủ công; danh m�
 \caption{Kết quả toàn bộ lớp test trong lần chạy đầy đủ}\phantomsection\label{tab:app-all-tests}\\
 \endlastfoot
 Unit & \texttt{Ai\allowbreak{}Controller\allowbreak{}Tests} & 2 & 0\\
-Unit & \texttt{Ai\allowbreak{}Decision\allowbreak{}Tests} & 19 & 0\\
+Unit & \texttt{Ai\allowbreak{}Decision\allowbreak{}Tests} & 22 & 0\\
 Unit & \texttt{Ai\allowbreak{}Evaluation\allowbreak{}Tests} & 27 & 0\\
 Unit & \texttt{Ai\allowbreak{}Heuristic\allowbreak{}Tests} & 25 & 0\\
 Unit & \texttt{Banlist\allowbreak{}Tests} & 4 & 0\\
@@ -459,20 +470,23 @@ Unit & \texttt{Deck\allowbreak{}List\allowbreak{}Invariant\allowbreak{}Tests} & 
 Unit & \texttt{Deck\allowbreak{}Validator\allowbreak{}Tests} & 7 & 0\\
 Unit & \texttt{Domain\allowbreak{}Event\allowbreak{}Visitor\allowbreak{}Tests} & 7 & 0\\
 Unit & \texttt{Duel\allowbreak{}Engine\allowbreak{}Factory\allowbreak{}Tests} & 2 & 0\\
-Unit & \texttt{Duel\allowbreak{}State\allowbreak{}Tests} & 6 & 0\\
+Unit & \texttt{Duel\allowbreak{}State\allowbreak{}Tests} & 7 & 0\\
 Unit & \texttt{Exception\allowbreak{}Tree\allowbreak{}Tests} & 1 & 0\\
 Unit & \texttt{Flag\allowbreak{}Effect\allowbreak{}State\allowbreak{}Tests} & 4 & 0\\
 Unit & \texttt{Lockstep\allowbreak{}Sequencer\allowbreak{}Tests} & 2 & 0\\
 Unit & \texttt{Online\allowbreak{}Protocol\allowbreak{}Tests} & 8 & 0\\
 Unit & \texttt{Seeded\allowbreak{}Random\allowbreak{}Tests} & 4 & 0\\
 Unit & \texttt{Value\allowbreak{}Object\allowbreak{}Tests} & 14 & 0\\
-Integration & \texttt{Action\allowbreak{}Menu\allowbreak{}Model\allowbreak{}Tests} & 7 & 0\\
-Integration & \texttt{Ai\allowbreak{}Action\allowbreak{}Grouping\allowbreak{}Tests} & 2 & 0\\
+Integration & \texttt{Action\allowbreak{}Menu\allowbreak{}Model\allowbreak{}Tests} & 32 & 0\\
+Integration & \texttt{Ai\allowbreak{}Action\allowbreak{}Grouping\allowbreak{}Tests} & 3 & 0\\
+Integration & \texttt{Ai\allowbreak{}Continuation\allowbreak{}Tests} & 6 & 0\\
 Integration & \texttt{Alternate\allowbreak{}Win\allowbreak{}Integration\allowbreak{}Tests} & 5 & 0\\
+Integration & \texttt{Ambush\allowbreak{}Deck\allowbreak{}Tests} & 2 & 0\\
 Integration & \texttt{Attack\allowbreak{}Redirect\allowbreak{}Integration\allowbreak{}Tests} & 10 & 0\\
 Integration & \texttt{Battle\allowbreak{}Mechanics\allowbreak{}Integration\allowbreak{}Tests} & 4 & 0\\
 Integration & \texttt{Battle\allowbreak{}Permission\allowbreak{}Integration\allowbreak{}Tests} & 9 & 0\\
 Integration & \texttt{Battle\allowbreak{}Position\allowbreak{}Integration\allowbreak{}Tests} & 4 & 0\\
+Integration & \texttt{Board\allowbreak{}Decision\allowbreak{}Tests} & 3 & 0\\
 Integration & \texttt{Card\allowbreak{}Pool\allowbreak{}Acceptance\allowbreak{}Tests} & 4 & 0\\
 Integration & \texttt{Chain\allowbreak{}Event\allowbreak{}Handler\allowbreak{}Integration\allowbreak{}Tests} & 31 & 0\\
 Integration & \texttt{Continuous\allowbreak{}Event\allowbreak{}Integration\allowbreak{}Tests} & 4 & 0\\
@@ -482,16 +496,19 @@ Integration & \texttt{Counter\allowbreak{}Card\allowbreak{}Integration\allowbrea
 Integration & \texttt{Cross\allowbreak{}Module\allowbreak{}Integration\allowbreak{}Tests} & 3 & 0\\
 Integration & \texttt{Damage\allowbreak{}Calculation\allowbreak{}Integration\allowbreak{}Tests} & 5 & 0\\
 Integration & \texttt{Dark\allowbreak{}Necrofear\allowbreak{}Integration\allowbreak{}Tests} & 2 & 0\\
+Integration & \texttt{Deck\allowbreak{}Match\allowbreak{}Regression\allowbreak{}Tests} & 13 & 0\\
 Integration & \texttt{Deck\allowbreak{}Summon\allowbreak{}Procedure\allowbreak{}Tests} & 4 & 0\\
 Integration & \texttt{Defender\allowbreak{}Target\allowbreak{}Integration\allowbreak{}Tests} & 6 & 0\\
 Integration & \texttt{Delayed\allowbreak{}Phase\allowbreak{}Integration\allowbreak{}Tests} & 2 & 0\\
 Integration & \texttt{Delayed\allowbreak{}Script\allowbreak{}Registration\allowbreak{}Integration\allowbreak{}Tests} & 6 & 0\\
 Integration & \texttt{Duel\allowbreak{}Engine\allowbreak{}Flow\allowbreak{}Tests} & 7 & 0\\
-Integration & \texttt{Duel\allowbreak{}Rule\allowbreak{}Flow\allowbreak{}Tests} & 10 & 0\\
+Integration & \texttt{Duel\allowbreak{}Launch\allowbreak{}Tests} & 9 & 0\\
+Integration & \texttt{Duel\allowbreak{}Rule\allowbreak{}Flow\allowbreak{}Tests} & 11 & 0\\
+Integration & \texttt{Duel\allowbreak{}Session\allowbreak{}Pause\allowbreak{}Tests} & 6 & 0\\
 Integration & \texttt{Equip\allowbreak{}Control\allowbreak{}Integration\allowbreak{}Tests} & 6 & 0\\
 Integration & \texttt{Equip\allowbreak{}Transfer\allowbreak{}Integration\allowbreak{}Tests} & 5 & 0\\
 Integration & \texttt{Equipped\allowbreak{}Union\allowbreak{}Integration\allowbreak{}Tests} & 7 & 0\\
-Integration & \texttt{Event\allowbreak{}Pacing\allowbreak{}Tests} & 7 & 0\\
+Integration & \texttt{Event\allowbreak{}Pacing\allowbreak{}Tests} & 13 & 0\\
 Integration & \texttt{Exodia\allowbreak{}Chain\allowbreak{}Timing\allowbreak{}Integration\allowbreak{}Tests} & 2 & 0\\
 Integration & \texttt{Extra\allowbreak{}Attack\allowbreak{}Integration\allowbreak{}Tests} & 2 & 0\\
 Integration & \texttt{Eyes\allowbreak{}Restrict\allowbreak{}Integration\allowbreak{}Tests} & 4 & 0\\
@@ -499,7 +516,7 @@ Integration & \texttt{Face\allowbreak{}Down\allowbreak{}Banish\allowbreak{}Integ
 Integration & \texttt{Field\allowbreak{}Adjustment\allowbreak{}Integration\allowbreak{}Tests} & 12 & 0\\
 Integration & \texttt{Flag\allowbreak{}Effect\allowbreak{}Integration\allowbreak{}Tests} & 1 & 0\\
 Integration & \texttt{Fusion\allowbreak{}Integration\allowbreak{}Tests} & 6 & 0\\
-Integration & \texttt{Hand\allowbreak{}Visibility\allowbreak{}Integration\allowbreak{}Tests} & 8 & 0\\
+Integration & \texttt{Hand\allowbreak{}Visibility\allowbreak{}Integration\allowbreak{}Tests} & 12 & 0\\
 Integration & \texttt{Insect\allowbreak{}Queen\allowbreak{}Integration\allowbreak{}Tests} & 1 & 0\\
 Integration & \texttt{Kishido\allowbreak{}Spirit\allowbreak{}Integration\allowbreak{}Tests} & 2 & 0\\
 Integration & \texttt{Lingering\allowbreak{}Effect\allowbreak{}Integration\allowbreak{}Tests} & 11 & 0\\
@@ -507,32 +524,36 @@ Integration & \texttt{Lingering\allowbreak{}Stat\allowbreak{}Layer\allowbreak{}T
 Integration & \texttt{Linked\allowbreak{}Control\allowbreak{}Integration\allowbreak{}Tests} & 10 & 0\\
 Integration & \texttt{Linked\allowbreak{}Summon\allowbreak{}Integration\allowbreak{}Tests} & 3 & 0\\
 Integration & \texttt{Mirage\allowbreak{}Knight\allowbreak{}Integration\allowbreak{}Tests} & 2 & 0\\
-Integration & \texttt{Missing\allowbreak{}Api\allowbreak{}Integration\allowbreak{}Tests} & 29 & 0\\
+Integration & \texttt{Missing\allowbreak{}Api\allowbreak{}Integration\allowbreak{}Tests} & 39 & 0\\
 Integration & \texttt{Moth\allowbreak{}Summon\allowbreak{}Integration\allowbreak{}Tests} & 4 & 0\\
 Integration & \texttt{Movement\allowbreak{}Event\allowbreak{}Integration\allowbreak{}Tests} & 2 & 0\\
 Integration & \texttt{Multi\allowbreak{}Attribute\allowbreak{}Integration\allowbreak{}Tests} & 2 & 0\\
-Integration & \texttt{Negation\allowbreak{}Lock\allowbreak{}Integration\allowbreak{}Tests} & 25 & 1\\
-Integration & \texttt{Online\allowbreak{}Ai\allowbreak{}Behavior\allowbreak{}Tests} & 9 & 1\\
+Integration & \texttt{Negation\allowbreak{}Lock\allowbreak{}Integration\allowbreak{}Tests} & 26 & 0\\
+Integration & \texttt{Online\allowbreak{}Ai\allowbreak{}Behavior\allowbreak{}Tests} & 11 & 0\\
 Integration & \texttt{Online\allowbreak{}And\allowbreak{}Determinism\allowbreak{}Integration\allowbreak{}Tests} & 3 & 0\\
 Integration & \texttt{Original\allowbreak{}Toon\allowbreak{}Integration\allowbreak{}Tests} & 4 & 0\\
-Integration & \texttt{Persistence\allowbreak{}Replay\allowbreak{}Tests} & 9 & 0\\
+Integration & \texttt{Persistence\allowbreak{}Replay\allowbreak{}Tests} & 24 & 0\\
 Integration & \texttt{Player\allowbreak{}Effect\allowbreak{}Integration\allowbreak{}Tests} & 13 & 0\\
 Integration & \texttt{Position\allowbreak{}Effect\allowbreak{}Integration\allowbreak{}Tests} & 11 & 0\\
 Integration & \texttt{Possessed\allowbreak{}Dark\allowbreak{}Soul\allowbreak{}Integration\allowbreak{}Tests} & 2 & 0\\
+Integration & \texttt{Presented\allowbreak{}Attack\allowbreak{}Tests} & 6 & 0\\
+Integration & \texttt{Presented\allowbreak{}Pile\allowbreak{}Tests} & 15 & 0\\
 Integration & \texttt{Priority\allowbreak{}Window\allowbreak{}Integration\allowbreak{}Tests} & 3 & 0\\
 Integration & \texttt{Regression\allowbreak{}Tests} & 6 & 0\\
 Integration & \texttt{Remain\allowbreak{}On\allowbreak{}Field\allowbreak{}Integration\allowbreak{}Tests} & 12 & 0\\
+Integration & \texttt{Replay\allowbreak{}Validation\allowbreak{}Tests} & 14 & 0\\
 Integration & \texttt{Ritual\allowbreak{}Integration\allowbreak{}Tests} & 6 & 0\\
 Integration & \texttt{Save\allowbreak{}Load\allowbreak{}Integration\allowbreak{}Tests} & 4 & 0\\
-Integration & \texttt{Shared\allowbreak{}Gate\allowbreak{}Smoke\allowbreak{}Tests} & 27 & 0\\
+Integration & \texttt{Shared\allowbreak{}Gate\allowbreak{}Smoke\allowbreak{}Tests} & 34 & 0\\
 Integration & \texttt{Shared\allowbreak{}Lua\allowbreak{}Support\allowbreak{}Tests} & 10 & 0\\
 Integration & \texttt{Special\allowbreak{}Win\allowbreak{}Integration\allowbreak{}Tests} & 2 & 0\\
 Integration & \texttt{Spell\allowbreak{}Target\allowbreak{}Negation\allowbreak{}Integration\allowbreak{}Tests} & 8 & 0\\
 Integration & \texttt{Spell\allowbreak{}Trap\allowbreak{}Restriction\allowbreak{}Integration\allowbreak{}Tests} & 6 & 0\\
-Integration & \texttt{Summon\allowbreak{}Lock\allowbreak{}Integration\allowbreak{}Tests} & 19 & 0\\
-Integration & \texttt{Summon\allowbreak{}Procedure\allowbreak{}Integration\allowbreak{}Tests} & 0 & 22\\
+Integration & \texttt{Summon\allowbreak{}Lock\allowbreak{}Integration\allowbreak{}Tests} & 22 & 0\\
+Integration & \texttt{Summon\allowbreak{}Procedure\allowbreak{}Integration\allowbreak{}Tests} & 22 & 0\\
 Integration & \texttt{Token\allowbreak{}Integration\allowbreak{}Tests} & 2 & 0\\
-\midrule\textbf{Tổng} & \textbf{633 lượt; 0 bỏ qua} & \textbf{609} & \textbf{24}\\
+Integration & \texttt{User\allowbreak{}Settings\allowbreak{}Appearance\allowbreak{}Tests} & 16 & 0\\
+\midrule\textbf{Tổng} & \textbf{800 lượt, 0 bỏ qua} & \textbf{800} & \textbf{0}\\
 \end{longtable}\endgroup
 
 \endgroup\end{document}

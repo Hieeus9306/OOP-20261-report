@@ -6,8 +6,8 @@ skinparam style strictuml
 hide circle
 skinparam classAttributeIconSize 0
 top to bottom direction
-skinparam nodesep 18
-skinparam ranksep 24
+skinparam nodesep 48
+skinparam ranksep 54
 skinparam defaultFontSize 12
 hide empty members
 
@@ -18,7 +18,7 @@ hide empty members
     +Player : PlayerId {readOnly}
   }
   interface "IAIStrategy" as IAIStrategy <<interface>> {
-    +Level : Difficulty {readOnly}
+    +Choose(request : DecisionRequest)\n  : IDuelCommand
   }
   interface "ITransport" as ITransport <<interface>>
   interface "ICardCatalog" as ICardCatalog <<interface>> {
@@ -28,7 +28,7 @@ hide empty members
     +Name : string {readOnly}
   }
   class "GreedyUtilityStrategy" as GreedyUtilityStrategy {
-    +Level : Difficulty {readOnly}
+    +Choose(request : DecisionRequest)\n  : IDuelCommand
   }
   class "CardCatalog" as CardCatalog {
     +Get(id : CardId) : CardDefinition

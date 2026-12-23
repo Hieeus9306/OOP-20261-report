@@ -3,7 +3,7 @@
 \begin{document}\begingroup\sloppy\emergencystretch=4em
 \clearpage\section*{Phụ lục A. Hồ sơ bàn giao}\phantomsection\label{app:a}\addcontentsline{toc}{section}{Phụ lục A. Quy trình phát triển và hồ sơ bàn giao}
 
-\textbf{Nguồn và phiên bản.} Repo: \url{https://github.com/dracognize/Goat-Duel-Simulator}. Mã nguồn và link chốt tại \texttt{069c194}, đã kiểm remote HEAD ngày 18/12/2026. Số liệu Git, test, cân bằng và hiệu năng giữ mốc \texttt{df26a06}; chênh lệch chỉ ở README, tài liệu và Godot, không đổi engine, AI hoặc tests.
+\textbf{Nguồn và phiên bản.} Mã tại \href{https://github.com/dracognize/Goat-Duel-Simulator/tree/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b}{Goat Duel Simulator, commit \texttt{7e9fb20}} ngày 23/12/2026. Dữ liệu Git được lấy từ nhánh master cục bộ. Bộ minh chứng mới nằm trong \path{evidence/7e9fb20/}.
 
 \textbf{Git.} Lịch sử có các nhánh chức năng và merge, trong đó xác định được PR số 1 đã hợp nhất.
 
@@ -21,19 +21,26 @@
 \bottomrule
 \caption{Thống kê Git tại mốc đo}\phantomsection\label{tab:app-git}\\
 \endlastfoot
-Commit & 187 tổng; 178 không merge; 9 merge & Đếm lịch sử đến df26a06, không lấy số hiện tại thay mốc đo.\\
-Khoảng phát triển & 23/11--16/12/2026; 4 tuần ISO có commit & Theo thời gian tác giả; W48 đến W51.\\
-48 giờ cuối & 30/178 commit không merge (16,9\%) & Cửa sổ tính lùi từ thời điểm commit cuối của mốc đo.\\
-Tài khoản Hieeus31205 & 73 commit không merge; 79 kể cả merge & Không tự ánh xạ sang thành viên.\\
-Tài khoản Tong Manh Hung & 105 commit không merge; 107 kể cả merge & Tài khoản dracognize có 1 merge PR, không có commit không merge.\\
-Blame mã logic & 23.547 dòng; Hieeus31205 41,3\%, Tong Manh Hung 58,7\% & Các tệp C\# trong src, loại Godot, Console và tệp sinh tự động; chỉ loại dòng trống, vẫn tính chú thích và XML-doc.\\
+Commit & 199 tổng cộng, 189 không merge và 10 merge & Có 138 commit không merge thay đổi mã C\# trong src.\\
+Khoảng phát triển & 23/11--23/12/2026 & Năm tuần ISO có hoạt động, từ W48 đến W52.\\
+48 giờ trước mốc chốt & 10/189 commit thường và 1 merge & Cửa sổ tính từ thời điểm commit cuối, chưa quy đổi sang hạn nộp.\\
+Mẫu đối chiếu & 34 commit & Tệp \path{git-sample.csv} ghi thay đổi và tệp C\# chính để tra cứu.\\
+Blame & 176 tệp logic, 23.878 dòng không trống & Loại Godot, Console và mã kiểm thử. Giữ chú thích và dấu ngoặc.\\
+Nhánh cục bộ & Hai nhánh & master tại \texttt{7e9fb20} và nhánh kiểm thử tại \texttt{df26a06}.\\
 PR có thể xác nhận & PR số 1, merge 8b7b7d3 & Theo thông điệp merge; không khẳng định đây là tổng số PR trên GitHub.\\
 \end{longtable}\endgroup
 
-\begin{figure}[H]\centering\includegraphics[width=.96\textwidth]{images/charts/chart-commit-tuan}
-\caption{Commit không merge theo tuần tại \texttt{df26a06}; nguồn: lịch sử Git thu ngày 17/12/2026}\label{fig:chart-commit-tuan}\end{figure}
+\begin{figure}[H]\centering\small
+\begin{tabular}{@{}lrl@{}}
+W48 & 72 & \rule{9cm}{1.6ex}\\
+W49 & 20 & \rule{2.5cm}{1.6ex}\\
+W50 & 56 & \rule{7cm}{1.6ex}\\
+W51 & 31 & \rule{3.875cm}{1.6ex}\\
+W52 & 10 & \rule{1.25cm}{1.6ex}\\
+\end{tabular}
+\caption{189 commit không merge theo tuần đến \texttt{7e9fb20}, tính theo ngày tác giả}\label{fig:chart-commit-tuan}\end{figure}
 
-Ngày 09/12 có 56 commit và một revert; số commit không đo thời gian lao động. Blame chỉ ghi người chạm dòng cuối, không đo chất lượng hoặc toàn bộ công sức; phương pháp ở \texttt{evidence/git/blame-method.md}, chi tiết ở \texttt{blame.csv}. \texttt{.gitignore} loại sản phẩm build, cache, Save, kết quả test và dữ liệu tải về; card database và script được nạp theo quy trình cài đặt.
+Git blame với các tùy chọn \texttt{-w -M -C} quy dòng theo lịch sử thay đổi. Số dòng còn lại ở mốc chốt không đo thời gian lao động. Các tệp \path{git-weeks.csv} và \path{git-blame-files.csv} ghi chi tiết theo tuần và theo tệp.
 
 \textbf{Cài đặt.} Cần .NET SDK 10 và Godot 4.7.2 .NET. Quy trình theo README:
 \begin{enumerate}[leftmargin=*]
@@ -44,7 +51,7 @@ Ngày 09/12 có 56 commit và một revert; số commit không đo thời gian l
 \item Chạy \texttt{tests/GoatDuel.Tests/GoatDuel.Tests.csproj}, giữ log/TRX và kiểm tổng PASS/FAIL.
 \end{enumerate}
 
-Build giao diện ngày 18/12/2026 có 0 lỗi, 0 cảnh báo trên máy phát triển.
+Bản dựng Release của solution ngày 23/12/2026 có 0 lỗi và 0 cảnh báo. Solution ánh xạ riêng dự án Godot sang Debug. Thời gian biên dịch cục bộ không dùng để đánh giá khởi động trên máy sạch.
 
 Chuột trái chọn; chuột phải hủy target hoặc gỡ một bản card trong Deck Builder. Space nhường priority/chuyển phase; Esc tạm dừng hoặc quay lại. Continue nạp autosave của ván đấu AI; Replay phát ván gần nhất. Dữ liệu người dùng tách khỏi dữ liệu cài sẵn.
 
@@ -67,14 +74,14 @@ Chuột trái chọn; chuột phải hủy target hoặc gỡ một bản card t
 Báo cáo PDF và LaTeX & \texttt{Báo cáo/\allowbreak{}outputs/\allowbreak{}main.\allowbreak{}pdf}; \texttt{Báo cáo/\allowbreak{}main.\allowbreak{}tex}; \texttt{contents/\allowbreak{}} & Có bản PDF biên dịch từ các subfile.\\
 Hướng dẫn sản phẩm & \texttt{README.\allowbreak{}md} trong repo game & Hướng dẫn cài đặt, chạy và kiểm thử.\\
 Sơ đồ lớp, package, sơ đồ động & \texttt{contents/\allowbreak{}images/\allowbreak{}diagrams/\allowbreak{}} & Có nguồn .puml và bản xuất PDF/SVG.\\
-Biểu đồ và dữ liệu cân bằng & \texttt{contents/\allowbreak{}images/\allowbreak{}charts/\allowbreak{}}; \texttt{evidence/\allowbreak{}balance/\allowbreak{}} & Dữ liệu 81 trận so sánh ba mức AI.\\
-Test và truy vết & \texttt{evidence/\allowbreak{}tests/\allowbreak{}}; Phụ lục~B & Có log/TRX/CSV theo từng lần chạy.\\
+Cân bằng & \path{evidence/7e9fb20/} và \path{evidence/balance/} & Nhật ký theo cặp AI và bộ 81 trận lịch sử.\\
+Test và truy vết & \path{evidence/7e9fb20/} và Phụ lục~B & Kết quả TRX mặc định, xuất CSV riêng và kiểm chứng qua hai tiến trình.\\
 Bug Log và playtest & Mục~V.\ref{sec:c5-playtest}; Phụ lục~B & 13 mục Bug Log; kế hoạch 16 ca playtest.\\
-Thông tin phiên bản nguồn & \texttt{evidence/\allowbreak{}source/\allowbreak{}} & Commit, SHA-256 của repomix và danh sách tệp thay đổi.\\
+Thông tin phiên bản & \path{evidence/7e9fb20/build.log} & Commit và phiên bản SDK của lần dựng.\\
 
-Slide trình bày & \path{Slides/HUST-Beamer-Theme (1)/test_deck.pdf} trong thư mục dự án & Bản PDF 53 trang.\\
+Slide trình bày & \path{Slides/HUST-Beamer-Theme (1)/test_deck.pdf} trong thư mục dự án & Bản PDF trình chiếu.\\
 
-Ma trận phân công & Phần đầu báo cáo & Đã chốt hai thành viên, phạm vi công việc và định mức riêng cho từng người.\\
+Kiểm tra bàn giao & Bản Windows và video & Cần xác nhận thời gian khởi động trên máy sạch và bổ sung video demo 3--5 phút.\\
 \end{longtable}\endgroup
 
 \endgroup\end{document}

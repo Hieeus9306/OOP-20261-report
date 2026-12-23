@@ -2,8 +2,8 @@
 !theme plain
 skinparam monochrome true
 skinparam linetype ortho
-skinparam nodesep 18
-skinparam ranksep 24
+skinparam nodesep 48
+skinparam ranksep 54
 skinparam defaultFontSize 12
 skinparam style strictuml
 hide circle
@@ -68,7 +68,6 @@ enum Difficulty <<enumeration>> {
   Hard
 }
 interface IAIStrategy <<interface>> {
-  +Level : Difficulty
   +Choose(request : DecisionRequest) : IDuelCommand
 }
 class DecisionRequest <<value object>> {
@@ -87,7 +86,9 @@ DuelSetup -right-> "1" DuelConfig
 DeckValidator "1" -up-> "1" DuelConfig
 DeckValidator "1" -up-> "1" Banlist
 Banlist "1" -down-> "1" LimitStatus
-IAIStrategy -right-> "1" Difficulty
+class GameServices <<service>>
+GameServices ..> Difficulty
+GameServices ..> IAIStrategy
 IAIStrategy ..> DecisionRequest
 DuelConfig -[hidden]right- Banlist
 DeckValidator -[hidden]down- IAIStrategy

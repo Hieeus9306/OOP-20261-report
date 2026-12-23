@@ -159,7 +159,7 @@ Effect được mô tả bằng thao tác JSON hoặc script Lua, tách khỏi d
 
 \caption{Các nhóm card và effect}\phantomsection\label{tab:c2-nhom}\\
 \endlastfoot
-Effect chủ động Spell Speed 1 & Chỉ kích hoạt khi chủ động; không dùng để phản hồi chain. & Main Phase ở trạng thái mở; Spell Speed 1 & Pot of Greed, Raigeki, Dark Hole\\
+Effect chủ động Spell Speed 1 & Chỉ kích hoạt khi chủ động; không dùng để phản hồi chain. & Main Phase ở trạng thái mở; Spell Speed 1 & Pot of Greed, Graceful Charity, Dian Keto the Cure Master\\
 Spell hoặc Trap Spell Speed 2 & Kích hoạt khi có priority hoặc theo sự kiện; được phản hồi chain. & Có priority hoặc theo sự kiện; Spell Speed 2 & Mirror Force, Trap Hole, Mystical Space Typhoon\\
 Counter Trap & Chỉ Spell Speed 3 mới đáp được; chuyên phủ nhận effect hoặc kích hoạt. & Phản hồi chain; Spell Speed 3 & Solemn Judgment, Magic Jammer, Seven Tools of the Bandit\\
 Trigger Effect & Không kích hoạt chủ động; xếp vào chain theo SEGOC. & Sau sự kiện Flip hoặc rời sân; Spell Speed 1 & Magician of Faith, Morphing Jar, Sangan\\
@@ -181,9 +181,9 @@ Khi một card có cả effect JSON và Lua, hệ thống ưu tiên Lua. Bảng~
 \textbf{Cách chạy effect} & \textbf{Số card} & \textbf{Ghi chú}\\
 \midrule
 Script Lua & 1320 & Đường chạy chính\\
-Thao tác effect JSON & 0 & Mọi card có JSON đều đã có script\\
+Thao tác effect JSON & 0 & Các card có thao tác JSON trong catalog đều dùng script\\
 Monster thường, không effect riêng & 345 & Không cần effect\\
-Triệu hồi Fusion hoặc Ritual theo thủ tục chuẩn & 38 & Thủ tục dùng chung\\
+Triệu hồi Fusion hoặc Ritual theo thủ tục chuẩn & 38 & Thủ tục dùng chung, không dùng Lua\\
 \bottomrule
 \end{tabular}
 \caption{Cách chạy effect của các card trong catalog}\label{tab:c2-nguon}
@@ -493,15 +493,15 @@ Kết quả & \texttt{IDuelCommand} & Lệnh được chọn, thuộc danh sách
 \textbf{Quy tắc quyết định:}
 
 \begin{itemize}[leftmargin=*]
-  \item \textbf{Mô phỏng trên bản sao:} Mức Vừa và mức Khó gọi \texttt{IDuel\allowbreak{}Simulator.\allowbreak{}Fork} để thử từng lệnh trên một bản sao rồi cho ván trôi tới hết lượt; duel thật không bị ảnh hưởng.
+  \item \textbf{Mô phỏng trên bản sao.} Mức Vừa và mức Khó dùng \texttt{IDuel\allowbreak{}Simulator.\allowbreak{}Fork} để thử lệnh. Mức Vừa chấm các ứng viên ở cùng mốc cuối lượt. Mức Khó mở rộng cây tìm kiếm và mô phỏng thêm phản ứng của đối thủ trước khi chấm nút lá.
   \item \textbf{Chấm bàn đấu:} Theo chênh lệch LP, sức mạnh Monster, số card, tiến độ Exodia/kế hoạch deck và nguy cơ hết bài. LP trên ngưỡng có hệ số giảm; ván kết thúc nhận điểm thắng/thua/hòa cố định.
   \item \textbf{Điều chỉnh:} Cộng thiên vị theo loại lệnh và các \texttt{IAction\allowbreak{}Heuristic} về Set Spell, triệu hồi, thứ tự tấn công và gợi ý card.
   \item \textbf{Gộp lệnh trùng ý nghĩa:} Các lệnh chỉ khác nhau ở ô đặt Monster được gộp thành một ứng viên để giảm số nhánh.
 \end{itemize}
 
-\textbf{Độ phức tạp:} Gọi n là số card trên bàn, A là số lệnh hợp lệ, F là chi phí một lần fork cùng chạy ván trôi tới hết lượt. \texttt{Board\allowbreak{}Evaluator.\allowbreak{}Evaluate} tốn O(n). Mức Dễ tốn O(A) và không fork. Mức Vừa tốn O(A·(F + n)), chưa tính hằng số của nhánh câu hỏi (tối đa 6 lựa chọn, sâu 2 mức). Mức Khó tốn O(N·(F + n)) với N là số lần fork.
+\textbf{Độ phức tạp.} Gọi \(A\) là số lệnh hợp lệ, \(F\) là chi phí sao chép trạng thái, áp lệnh, mô phỏng và chấm điểm một nhánh. Mức Dễ lọc lệnh trong \(O(A)\) khi mỗi lần tra cứu có chi phí hằng số. Mức Vừa tốn \(O(A F)\) khi cố định giới hạn trả lời câu hỏi ở 6 lựa chọn và 2 mức sâu.
 
-N xấp xỉ ngân sách 400 nút cộng một sai số cỡ A, vì khi mở rộng một nút, mọi ứng viên của nút đó đều được fork mà không kiểm tra lại ngân sách; hạn 1 s chỉ chặn thêm. Bộ nhớ tỉ lệ số bản mô phỏng đang giữ, cỡ K·d với K = 5 là độ rộng beam và d = 3 là độ sâu. Chi phí F tăng theo độ dài ván khi duel có script, vì bản sao phải dựng lại từ lịch sử lệnh.
+Mức Khó mở rộng từng nút, chấm và sắp xếp các nhánh trước khi giữ tối đa 6 nhánh. Với \(N\) lần thử nhánh và tối đa \(B\) ứng viên tại một nút, chi phí là \(O(N(F+\log(B+1)))\), chưa kể các lần lọc lệnh. Bộ nhớ phụ thuộc cả vào số bản sao đang giữ trên đường tìm kiếm lẫn số ứng viên tạm thời trước khi lọc. Chi phí sao chép tăng nếu cần dựng lại ván từ lịch sử lệnh.
 
 \begin{table}[H]
 \centering\small
@@ -510,8 +510,8 @@ N xấp xỉ ngân sách 400 nút cộng một sai số cỡ A, vì khi mở r�
 \toprule
 \textbf{Ca biên} & \textbf{Cách xử lý}\\
 \midrule
-Hết hạn 1 s & Không fork thêm; các nhánh còn lại chấm tĩnh và trả nước tốt nhất đã thấy\\
-Hết ngân sách 400 nút (mức Khó) & Không đi sâu thêm; nút hiện tại được chấm ở mốc hết lượt\\
+Hết 1 s ở mức Vừa & Vẫn xét các nước đi còn lại, nhưng chỉ dùng câu trả lời đầu tiên khi gặp câu hỏi trong mô phỏng\\
+Hết 4 s hoặc 12\,000 nút ở mức Khó & Bỏ kết quả vòng tìm kiếm dở dang. Nếu chưa hoàn tất vòng đầu, dùng lệnh đứng đầu sau khi xếp hạng ở gốc\\
 Câu hỏi bắt buộc của script trong mô phỏng & Mức Vừa thử tối đa 6 lựa chọn, sâu 2 mức; quá giới hạn thì chọn lựa chọn đầu\\
 Thua trong lượt thử của đối thủ & Điểm của bàn trước lượt thử bị trừ nửa điểm thắng, thay vì nhận điểm thua, vì đó là dự đoán\\
 Duel đã có kết quả trong nhánh & Điểm cố định: thắng, thua hoặc hòa\\
@@ -522,7 +522,7 @@ Vừa chọn một card ở câu hỏi chọn-bỏ chọn & \texttt{AIController
 \caption{Ca biên của chọn nước đi AI}\label{tab:c2-alg04-bien}
 \end{table}
 
-Ở mức Khó, hạn 1 s được kiểm tra giữa các lần fork; ở mức Vừa, hạn này điều khiển việc thử các câu trả lời nối tiếp.
+Mức Khó tăng dần độ sâu từ 1 đến 7, dùng chung ngân sách qua các vòng. Hạn 4 s là hạn mềm vì một lần mô phỏng đã bắt đầu có thể kết thúc sau mốc này.
 
 \textbf{Nơi dùng:} AI nhận lệnh từ ALG-02 và trả lựa chọn cho \texttt{Submit} trong đấu với AI hoặc xem AI đấu AI.
 
@@ -547,12 +547,12 @@ Vừa chọn một card ở câu hỏi chọn-bỏ chọn & \texttt{AIController
 \caption{So sánh ba mức AI}\phantomsection\label{tab:c2-ai3muc}\\
 \endlastfoot
 Dễ (\texttt{Random\-Filtered\-Strategy}) & Mọi lệnh hợp lệ, bỏ đầu hàng và tấn công tự sát & Không đánh giá & Ngẫu nhiên, bộ số ngẫu nhiên có seed & Không mô phỏng, không fork\\
-Vừa (\texttt{Greedy\-Utility\-Strategy}) & Lệnh hợp lệ sau khi gộp lệnh chỉ khác ô đặt & Fork, áp lệnh, ván trôi hết lượt; \texttt{Board\allowbreak{}Evaluator} và luật kinh nghiệm & Điểm cao nhất; hòa thì giữ lệnh đầu & Hạn 1 s; 6 lựa chọn mỗi câu, sâu 2 mức\\
-Khó (\texttt{Lookahead\-Strategy}) & Như mức Vừa; lượt đối thủ bỏ lệnh dùng card ẩn & Minimax trên nút lá sau khi ván trôi hết lượt (xem ghi chú) & Nhỏ nhất khi AI tấn công hoặc chain đang mở; ngược lại lớn nhất & Sâu 3, beam 5, 400 nút, hạn 1 s\\
+Vừa (\texttt{Greedy\-Utility\-Strategy}) & Lệnh hợp lệ sau khi gộp lệnh chỉ khác ô đặt & Fork, áp lệnh, ván trôi hết lượt; \texttt{Board\allowbreak{}Evaluator} và luật kinh nghiệm & Điểm cao nhất; hòa thì giữ lệnh đầu & Thử nhiều câu trả lời trong 1 s, 6 lựa chọn mỗi câu, sâu 2 mức\\
+Khó (\texttt{Lookahead\-Strategy}) & Gộp lệnh khác ô đặt, loại đầu hàng và xếp hạng nhánh & Minimax sâu dần, mô phỏng phản ứng của đối thủ & Lấy điểm lớn nhất khi AI chọn và nhỏ nhất khi đối thủ chọn & Sâu 1--7, beam 6, 12\,000 nút, hạn mềm 4 s\\
 \end{longtable}
 \endgroup
 
-Hard chấm nút lá sau cửa sổ phản hồi và lượt đáp của đối thủ bằng Monster đang thấy; lấy điểm nhỏ nhất khi AI tấn công hoặc chain đang mở.
+Ở mức Khó, \texttt{GameServices.CreateResumableAi} bật \texttt{seeFaceDown} cho bộ đánh giá. Khi mở rộng nút của đối thủ, thuật toán bỏ các lệnh có nguồn trong Deck. Bộ đánh giá có thể xét thông tin ẩn, nhưng lệnh đưa vào duel thật vẫn phải thuộc danh sách hợp lệ.
 
 Các giới hạn trong Bảng~\ref{tab:c2-ai3muc} là tham số, không phải thời gian đo. Ba mức được chọn qua \texttt{IAIStrategy} khi dựng \texttt{AIController}.
 

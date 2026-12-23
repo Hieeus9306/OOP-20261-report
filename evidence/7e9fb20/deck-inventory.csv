@@ -1,0 +1,67 @@
+﻿file,name,main,extra,distinct
+ambush_power.json,Ambush Power,40,0,20
+ambush_removal.json,Ambush Removal,40,0,20
+ancient_gears.json,Ancient Gears,41,0,29
+archfiends.json,Archfiends,42,0,31
+armed_dragons.json,Armed Dragons,41,0,30
+beast_monarchs.json,Beast Monarchs,41,2,28
+beastdown.json,Beastdown,40,0,31
+ben_kei_otk.json,Ben Kei OTK,41,0,30
+brain_control_monarchs.json,Brain Control Monarchs,40,0,29
+chaos_necromancer.json,Chaos Necromancer,40,0,20
+d_d_limiter_otk.json,D.D. Limiter OTK,41,2,26
+dark_scorpions.json,Dark Scorpions,42,0,31
+dimension_cannon.json,Dimension Cannon,40,0,18
+don_con.json,Don Con,41,0,32
+earth_swarm.json,Earth Swarm,40,0,31
+empty_jar.json,Empty Jar,40,0,19
+fiends.json,Fiends,40,0,33
+gearfried_control.json,Gearfried Control,40,0,31
+goat_beatdown.json,Goat Beatdown,40,0,24
+goat_control.json,Goat Control,40,0,27
+goat_control_2005.json,Goat Control,40,2,34
+gravekeeper_chaos.json,Gravekeeper Chaos,41,2,34
+gravekeepers.json,Gravekeepers,42,0,29
+harpies.json,Harpies,40,0,32
+horus_chaos.json,Horus Chaos,40,2,29
+horus_dragons.json,Horus Dragons,41,0,32
+insects.json,Insects,40,0,28
+last_turn.json,Last Turn,40,0,25
+light.json,Light,40,0,33
+machine_chaos.json,Machine Chaos,40,0,28
+maju_beats.json,Maju Beats,40,0,31
+manticore_exodia.json,Manticore Exodia,40,0,23
+mask_lock.json,Mask Lock,40,0,29
+mataza_double_tap.json,Mataza Double Tap,42,0,33
+modern_goat_control.json,Modern Goat Control,40,2,29
+mystic_sword.json,Mystic Sword,41,0,31
+ninja_monarchs.json,Ninja Monarchs,42,0,34
+pacman.json,PACMAN,40,0,20
+panda_beastdown.json,Panda Beastdown,40,0,29
+phoenix_chaos.json,Phoenix Chaos,40,2,36
+prison_burn.json,Prison Burn,42,0,24
+relinquished_control.json,Relinquished Control,40,2,29
+rescue_cat_otk.json,Rescue Cat OTK,40,0,25
+reversal_quiz.json,Reversal Quiz,40,0,19
+silent_sword.json,Silent Sword,41,0,33
+skill_drain_beats.json,Skill Drain Beats,41,0,27
+soul_control.json,Soul Control,40,2,32
+space_lock.json,Space Lock,40,0,25
+speed_burn.json,Speed Burn,40,0,23
+spellcasters.json,Spellcasters,41,0,30
+swordmaster.json,Swordmaster,41,0,33
+tax_burn.json,Tax Burn,42,0,22
+the_answer.json,The Answer,40,0,31
+traditional_beats.json,Traditional Beats,40,0,31
+traditional_chaos.json,Traditional Chaos,40,0,35
+traditional_dragons.json,Traditional Dragons,40,0,28
+traditional_exodia.json,Traditional Exodia,40,0,26
+traditional_machines.json,Traditional Machines,40,0,33
+traditional_warriors.json,Traditional Warriors,40,0,33
+vanilla_beats.json,Vanilla Beats,41,0,24
+warrior_chaos.json,Warrior Chaos,41,0,32
+water.json,Water,41,0,35
+xyz_machines.json,XYZ Machines,41,0,31
+zombie_chaos.json,Zombie Chaos,41,0,32
+zombie_phoenix.json,Zombie Phoenix,40,0,32
+zombies.json,Zombies,41,0,31

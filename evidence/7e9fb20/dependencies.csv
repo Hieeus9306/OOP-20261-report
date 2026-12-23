@@ -1,0 +1,16 @@
+﻿project,requires
+GoatDuel.AI,GoatDuel.Domain
+GoatDuel.Cards,GoatDuel.Domain
+GoatDuel.Composition,GoatDuel.Domain
+GoatDuel.Composition,GoatDuel.Duel
+GoatDuel.Composition,GoatDuel.Cards
+GoatDuel.Composition,GoatDuel.AI
+GoatDuel.Composition,GoatDuel.Online
+GoatDuel.Composition,GoatDuel.Infrastructure
+GoatDuel.Composition,GoatDuel.Scripting
+GoatDuel.Console,GoatDuel.Composition
+GoatDuel.Duel,GoatDuel.Domain
+GoatDuel.Godot,GoatDuel.Composition
+GoatDuel.Infrastructure,GoatDuel.Domain
+GoatDuel.Online,GoatDuel.Domain
+GoatDuel.Scripting,GoatDuel.Domain

@@ -109,18 +109,22 @@ Tên người chơi, độ trễ AI, âm lượng, toàn màn hình, cổng Onli
 Nhịp ping, thời gian chờ tối đa của kết nối & 3 s, 15 s & Hằng trong mã & \texttt{PeerLink\-Timing.\allowbreak Default}\\
 Hạn bắt tay mỗi kết nối, hạn guest vào phòng & 10 s, 15 s & Hằng trong mã & \texttt{OnlineRoom}, \texttt{OnlineScreen}\\
 Kích thước thông điệp mạng tối đa & 1 MiB & Hằng trong mã & \texttt{TcpTransport}\\
-Hạn giờ, độ sâu, độ rộng beam, ngân sách node của AI Khó & 1000 ms, 3, 5, 400 & Tham số mặc định của constructor & \texttt{Lookahead\-Strategy}\\
+Hạn giờ, độ sâu, độ rộng beam, ngân sách node của AI Khó & 4000 ms, 7, 6, 12\,000 & Tham số mặc định của constructor & \texttt{Lookahead\-Strategy}\\
 Hạn giờ thử câu trả lời của AI Vừa & 1000 ms & Hằng trong mã & \texttt{GreedyUtility\-Strategy}\\
 \end{longtable}
 \endgroup
 
 Luật và trọng số AI dùng config ngoài; thời gian mạng và ngân sách tính toán AI được xác định bằng các hằng số và tham số khởi tạo ở bảng trên.
 
-\textbf{AI và giao diện.} \texttt{AIController.\allowbreak{}Request\allowbreak{}Command\allowbreak{}Async} chạy \texttt{IAIStrategy.\allowbreak{}Choose} trên thread pool qua \texttt{Task.Run}, tách khỏi luồng Godot. Hard dùng \texttt{Default\allowbreak{}Deadline} 1000 ms, kiểm \texttt{TimeUp} trước mỗi \texttt{Fork}, cùng ngân sách node/độ sâu ở Bảng~\ref{tab:c4-config}. Medium dùng hạn giờ để điều khiển việc thử các câu trả lời nối tiếp.
+\textbf{Giới hạn khi thêm bài.} Bộ kiểm tra deck đọc các giới hạn từ cấu hình. Khi thêm bài, Deck Builder còn áp trần 60 lá chính và 20 lá Fusion. Với cấu hình mặc định, các giới hạn thực tế là 60 và 15. Màn hình đếm theo từng mã card, trong khi bộ kiểm tra tính chung các mã có cùng \texttt{RulesCode}, chẳng hạn Umi và A Legendary Ocean. Vì vậy, một lựa chọn có thể vượt qua bước thêm bài nhưng bị từ chối khi kiểm cả deck.
+
+\textbf{AI và giao diện.} \texttt{AIController.\allowbreak{}Request\allowbreak{}Command\allowbreak{}Async} chạy \texttt{IAIStrategy.\allowbreak{}Choose} trên thread pool qua \texttt{Task.Run}, tách khỏi luồng Godot. Mức Khó có hạn mềm 4000 ms cho tìm kiếm sâu dần. Mức Vừa giới hạn thời gian thử nhiều câu trả lời ở 1000 ms và vẫn chấm các nước đi còn lại khi hết thời gian.
 
 \textbf{Giải phóng tài nguyên.} \texttt{Duel\allowbreak{}Screen.\allowbreak{}On\allowbreak{}Closed} hủy token của ván, gọi \texttt{Events.\allowbreak{}Unsubscribe\allowbreak{}All} và gỡ ba handler quyết định/chấp nhận/từ chối command. \texttt{RunDuelAsync} luôn \texttt{Engine.\allowbreak{}Dispose} trong \texttt{finally}; hộp thoại được \texttt{QueueFree}. Online đóng \texttt{ITransport} trong \texttt{finally}; các bản \texttt{Fork} của AI được \texttt{Dispose}.
 
-\textbf{Số đo.} Console Release tại \texttt{df26a06}, ngày 18/12/2026, chạy AI với deck \texttt{goat\_beatdown} gặp \texttt{goat\_control}, seed từ 2000, mỗi lần một tiến trình. Máy: i5-6300U (2 nhân/4 luồng), RAM 7,89 GB, Windows 10, .NET SDK 10.0.400; CPU nền 60--100\%. Thời gian duel từ dòng bắt đầu đến kết quả, gồm dựng engine, hai AI và toàn ván, không gồm khởi động tiến trình. Easy--Easy đo 10 ván, mỗi cặp còn lại 4 ván.
+\textbf{Thời gian chọn lệnh ở bản \texttt{7e9fb20}.} Với cùng hai deck \texttt{goat\_control}, seed 42 và cùng thế mở đầu, thời gian từ khi gọi \texttt{RequestCommandAsync} đến lúc nhận lệnh là 5,9 ms ở mức Dễ, 787,1 ms ở mức Vừa và 4127,5 ms ở mức Khó. Cả ba lệnh đều hợp lệ. Mã băm của ván gốc không đổi sau từng lần hỏi. Mỗi mức chỉ được đo một lần, chưa tính thời gian hiển thị trên Godot.
+
+\textbf{Số đo ở phiên bản trước.} Console Release tại \texttt{df26a06}, ngày 18/12/2026, chạy AI với deck \texttt{goat\_beatdown} gặp \texttt{goat\_control}, seed từ 2000, mỗi lần một tiến trình. Máy: i5-6300U (2 nhân/4 luồng), RAM 7,89 GB, Windows 10, .NET SDK 10.0.400; CPU nền 60--100\%. Thời gian duel từ dòng bắt đầu đến kết quả, gồm dựng engine, hai AI và toàn ván, không gồm khởi động tiến trình. Easy--Easy đo 10 ván, mỗi cặp còn lại 4 ván. Lúc đó mức Khó dùng hạn 1 s. Các số đo dưới đây chỉ mô tả bản cũ.
 
 \begingroup\small\setlength{\tabcolsep}{4pt}
 \FloatBarrier

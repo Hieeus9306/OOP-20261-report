@@ -1,0 +1,13 @@
+﻿Data: D:/Users/hieudt/Temp/Goat-Audit-7e9fb20-c41339/data
+User: D:/Users/hieudt/Temp/Goat-Audit-7e9fb20-c41339/bench/Hard-Medium
+[1/3] seed=42 Goat Beatdown (Hard) vs Goat Beatdown (Medium)
+  commands=196 hash=2ce2b56c9822a40b
+  winner=P2 reason=LifePointsZero turn=18
+[2/3] seed=43 Goat Beatdown (Hard) vs Goat Beatdown (Medium)
+  commands=254 hash=ecefa9f947b52265
+  winner=P2 reason=LifePointsZero turn=26
+[3/3] seed=44 Goat Beatdown (Hard) vs Goat Beatdown (Medium)
+  commands=119 hash=1312d7aada37fc15
+  winner=P1 reason=LifePointsZero turn=9
+Summary: 3 duel(s), 3 completed, 0 failed
+wall_ms=808635

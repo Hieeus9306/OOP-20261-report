@@ -1,0 +1,19 @@
+﻿pid=2140 stage=write fingerprint=ef7aa48335a4fe9a1ec2b83b3c21a312fbdac981bb0f764272f2c89cebd090bf
+PT09-base PASS distinct=61
+PT09-39 PASS main=39 extra=0 errors=[DECK_TOO_SMALL]
+PT09-40 PASS main=40 extra=0 errors=[]
+PT09-60 PASS main=60 extra=0 errors=[]
+PT09-61 PASS main=61 extra=0 errors=[DECK_TOO_LARGE]
+PT01 PASS main=40 extra=0 errors=[]
+Fusion=Super Roboyarou id=1412158
+PT02-extra PASS main=40 extra=1 errors=[]
+PT02-main PASS main=40 extra=0 errors=[FUSION_IN_MAIN]
+PT10-Reflect Bounder-2851070-1 PASS main=40 extra=0 errors=[]
+PT10-Reflect Bounder-2851070-2 PASS main=40 extra=0 errors=[TOO_MANY_COPIES]
+PT10-Yata-Garasu-3078576-1 PASS main=40 extra=0 errors=[BANNED_CARD]
+PT03-Easy PASS hash=38cabb0f0fd157ae action=P1:summon:3::slot2 ms=5.9
+PT03-Medium PASS hash=38cabb0f0fd157ae action=P1:summon:1::slot0 ms=787.1
+PT03-Hard PASS hash=38cabb0f0fd157ae action=P1:summon:1::slot0 ms=4127.5
+move PASS P1:summon:3::slot2
+checkpoint hash=e62f1826980d4948 turn=1 phase=Main1
+end hash=d4132e91068f6fe0 commands=2 result=Surrender

@@ -1,0 +1,200 @@
+﻿hash,date,account,parents,title
+7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b,2026-12-23T22:15:48+07:00,Hieeus31205,3450ee807a65cb2b31d935350e9a26e9c1f0fa80,"Debug Cyber Jar, modify Card display UIUX and modify events mechanics UI"
+3450ee807a65cb2b31d935350e9a26e9c1f0fa80,2026-12-23T20:35:40+07:00,Hieeus31205,54440fa8c7d2abc292a7aa4c2ef858873b14246e,Clean code + Debug tests
+54440fa8c7d2abc292a7aa4c2ef858873b14246e,2026-12-23T20:35:11+07:00,Hieeus31205,4e5825be8beb3e551a1295e7604fdf6ad5e78024,Clean code + Debug test
+4e5825be8beb3e551a1295e7604fdf6ad5e78024,2026-12-23T19:07:11+07:00,Hieeus31205,ef78d1aa7a559825cdc9d3bbab14e9f27e553c39,"Debug Reveal, Excavate, Special summon mechanics"
+ef78d1aa7a559825cdc9d3bbab14e9f27e553c39,2026-12-23T18:17:47+07:00,Hieeus31205,02f3391d4318ed4bd396ac3633e3410bb0aa01ed,"Modify DuelScreen UIUX, control buttons"
+02f3391d4318ed4bd396ac3633e3410bb0aa01ed,2026-12-23T16:01:44+07:00,Hieeus31205,1b7bf21057923b1863ec1939ec1ccb07df8aac73,modify uiux + gamplay mechanics
+1b7bf21057923b1863ec1939ec1ccb07df8aac73,2026-12-22T23:24:10+07:00,Tong Manh Hung,44a8e3540f760b6b82c20ae5d14800dc2f302fd0,Deepen Hard AI search and offer randomized Ambush decks
+44a8e3540f760b6b82c20ae5d14800dc2f302fd0,2026-12-22T16:38:17+07:00,Tong Manh Hung,811f9b3199b71e116d94831793e1d6e9ad93b776,Verify Premature Burial attack position and Spear Cretin revival choices
+811f9b3199b71e116d94831793e1d6e9ad93b776,2026-12-22T16:31:13+07:00,Tong Manh Hung,13eca91984e1e3f9ff86804c708803341f33543f,"Improve duel controls, deck inspection, animation pacing and rendering performance"
+13eca91984e1e3f9ff86804c708803341f33543f,2026-12-22T00:22:51+07:00,Tong Manh Hung,d526b475c0fc50ecdbf9d4d9490de1b9e434215c 069c194367cf7987452ba9bc16651e290fe52af7,Merge remote duel UI improvements with field selection and pile browsing
+d526b475c0fc50ecdbf9d4d9490de1b9e434215c,2026-12-22T00:20:16+07:00,Tong Manh Hung,df26a069af891a7ac2d2b07e0af8d8c538c23426,"Fix duel script failures, chain timing and field selection, and add pile browsing"
+069c194367cf7987452ba9bc16651e290fe52af7,2026-12-18T18:57:58+07:00,Hieeus31205,df26a069af891a7ac2d2b07e0af8d8c538c23426,modify card + duel UIUX
+df26a069af891a7ac2d2b07e0af8d8c538c23426,2026-12-16T23:09:20+07:00,Tong Manh Hung,1944ed9f85a1c1f68620031f26342e8140684e86,chore: remove local tooling notes
+1944ed9f85a1c1f68620031f26342e8140684e86,2026-12-16T23:06:44+07:00,Tong Manh Hung,f135349fb08c5b5b33a0cca585d73872b10d6012 3f20f37f19ca6208e3dceee02cdb0181a847f3f2,Merge branch 'refactor/rubric-cleanup'
+3f20f37f19ca6208e3dceee02cdb0181a847f3f2,2026-12-16T19:31:14+07:00,Tong Manh Hung,2d9f04b69caefa095dfdd2f8cfb97c4ea256d7d4,fix: restore CRLF line endings in DuelContext and DuelEngine
+2d9f04b69caefa095dfdd2f8cfb97c4ea256d7d4,2026-12-16T19:30:43+07:00,Tong Manh Hung,c7083a604875f62e7702956b451fb2fbce87d753,docs(tests): refresh traceability matrix counts and new cases
+c7083a604875f62e7702956b451fb2fbce87d753,2026-12-16T19:27:10+07:00,Tong Manh Hung,fedd133c6342dab4e980a334186501ea7c9630b6,refactor: route invariant and CLI errors through the GoatDuelException tree
+fedd133c6342dab4e980a334186501ea7c9630b6,2026-12-16T19:25:18+07:00,Tong Manh Hung,b9635bc3c3d473d430b0cc256a7f570be0f98875,refactor(ui): move event pacing out of DuelScreen into testable EventPacing
+b9635bc3c3d473d430b0cc256a7f570be0f98875,2026-12-16T19:22:13+07:00,Tong Manh Hung,603d6a792c0b074b7767f97b552350ae30a3c491,refactor(duel): classify destroyed events via visitor in TriggerCollector
+603d6a792c0b074b7767f97b552350ae30a3c491,2026-12-16T19:19:27+07:00,Tong Manh Hung,18b4be271858fc574d3225dd888757d8e921b21d,feat(domain): add Visitor for classifying domain events without type checks
+18b4be271858fc574d3225dd888757d8e921b21d,2026-12-16T19:17:29+07:00,Tong Manh Hung,f135349fb08c5b5b33a0cca585d73872b10d6012,test(tv1): mock TV2 deck validator in engine factory tests; drop flaky heartbeat test
+f135349fb08c5b5b33a0cca585d73872b10d6012,2026-12-16T16:50:27+07:00,Tong Manh Hung,a72f44bdd948e8789030e475257d0ffb94ce1e11,feat(ai): race the deck as soon as the deck is recognised
+a72f44bdd948e8789030e475257d0ffb94ce1e11,2026-12-16T13:39:53+07:00,Tong Manh Hung,1dfd0e35651da80eadfc5f62f7be7395e4e64075,feat(ai): give combo decks a game plan
+1dfd0e35651da80eadfc5f62f7be7395e4e64075,2026-12-16T03:51:07+07:00,Tong Manh Hung,de849e033586f7ad9bd189d784eb7004c22bd149,"feat(ai): see Exodia and deck-out, and learn combos from card hints"
+de849e033586f7ad9bd189d784eb7004c22bd149,2026-12-16T03:51:07+07:00,Tong Manh Hung,e1900b5e07ac0143a37eb9f76d0e6512d136757d,fix(scripting): support player locks that last for the rest of the duel
+e1900b5e07ac0143a37eb9f76d0e6512d136757d,2026-12-16T02:25:59+07:00,Tong Manh Hung,b5e4cb571eeb715d8e0e733591498d972c9ed615,feat(data): add the remaining five guide decks
+b5e4cb571eeb715d8e0e733591498d972c9ed615,2026-12-16T02:25:59+07:00,Tong Manh Hung,c41778028ee73cc1defaa1d55aaa08ab693a3e33,fix(ai): do not change a monster's position when the board is no better
+c41778028ee73cc1defaa1d55aaa08ab693a3e33,2026-12-16T00:59:52+07:00,Tong Manh Hung,a4eb4b749561432dbe20811df28ff2615fec55e9,feat(data): add 57 tournament decks from the Goat Format guide
+a4eb4b749561432dbe20811df28ff2615fec55e9,2026-12-16T00:59:52+07:00,Tong Manh Hung,fa3e83cf2c3e96d0ed1a81c5aa816d47b435e841,fix: engine and AI problems found by playing tournament decks
+fa3e83cf2c3e96d0ed1a81c5aa816d47b435e841,2026-12-15T23:52:32+07:00,Tong Manh Hung,7fe5fb5ec499021209077d70cf6ca156fc8ff14f,fix(ai): give Medium a one-second budget for trying prompt answers
+7fe5fb5ec499021209077d70cf6ca156fc8ff14f,2026-12-15T23:52:32+07:00,Tong Manh Hung,b0ed221e1f43255db0ce4f476242a8e081c3bdda,fix(scripting): support conditional player locks and STATUS_OPPO_BATTLE
+b0ed221e1f43255db0ce4f476242a8e081c3bdda,2026-12-15T18:43:34+07:00,Tong Manh Hung,38ef103a6388d3b5e437750d9230c40d2e069d5b,feat(ai): bait set cards with the weakest attacker and play on when lost
+38ef103a6388d3b5e437750d9230c40d2e069d5b,2026-12-15T18:35:15+07:00,Tong Manh Hung,5d0b4d7631b96b7af60e25eb8b0519d19a4d5c2e,fix(ai): keep hidden cards hidden from Hard and score Medium at turn end
+5d0b4d7631b96b7af60e25eb8b0519d19a4d5c2e,2026-12-15T18:25:39+07:00,Tong Manh Hung,f63074e0679563430047216e558e607db75086a7,"feat(ai): value life points, tokens and per-card hints more realistically"
+f63074e0679563430047216e558e607db75086a7,2026-12-15T17:57:19+07:00,Tong Manh Hung,8df21e692879efb1d7d0274f215c551d38a043c9,feat(ai): let Hard see what the opponent's visible board does next turn
+8df21e692879efb1d7d0274f215c551d38a043c9,2026-12-15T17:47:44+07:00,Tong Manh Hung,e0a6e261060fcb7a167aff887d5e1acadd0011bd,fix(ai): score activations after Medium answers its own prompts
+e0a6e261060fcb7a167aff887d5e1acadd0011bd,2026-12-15T17:42:33+07:00,Tong Manh Hung,2bd4f9ab483d03bd850882316c73eb3686e61a5d,fix(ai): stop slot variants from filling Hard's root beam
+2bd4f9ab483d03bd850882316c73eb3686e61a5d,2026-12-15T17:42:20+07:00,Tong Manh Hung,758ee56fbddae1717e6ac2afae200b69906e4e53,fix(ai): compare Hard search leaves at the end of the current turn
+758ee56fbddae1717e6ac2afae200b69906e4e53,2026-12-15T17:13:05+07:00,Tong Manh Hung,6c3c811085c8f2674ac28a3cc9d3121a81f74e28,feat(ai): avoid summoning monsters that the opponent can run over
+6c3c811085c8f2674ac28a3cc9d3121a81f74e28,2026-12-15T16:32:46+07:00,Tong Manh Hung,ab322dba4c0e94a91530403adcc087570dd311fc,feat(ai): add action heuristics and stop setting Normal Spells
+ab322dba4c0e94a91530403adcc087570dd311fc,2026-12-15T16:23:52+07:00,Tong Manh Hung,31a98f19ceef730a0ca68fa3509d99b8c552e006,fix(ai): evaluate Hard search leaves after the battle resolves
+31a98f19ceef730a0ca68fa3509d99b8c552e006,2026-12-15T16:23:41+07:00,Tong Manh Hung,2383bba26759b765d8d48fbbe443cee904d6e2ec,fix(ai): let Medium see the outcome of its own attacks
+2383bba26759b765d8d48fbbe443cee904d6e2ec,2026-12-15T16:14:06+07:00,Tong Manh Hung,83622f3a63e18093849fd42dd15fc924d314de33,docs(license): mark script overrides as AGPL and drop copied rulings
+83622f3a63e18093849fd42dd15fc924d314de33,2026-12-09T22:58:26+07:00,Tong Manh Hung,f33575d82d35670916388e03277504ebbe08686e,docs(coverage): update card and Lua reports
+f33575d82d35670916388e03277504ebbe08686e,2026-12-09T22:58:26+07:00,Tong Manh Hung,20bf066e3ad3cd67c56691eaa63b59df02f569f1,test(integration): cover API special cards and online
+20bf066e3ad3cd67c56691eaa63b59df02f569f1,2026-12-09T22:58:26+07:00,Tong Manh Hung,2988c23e0e0b27e9b07e7d4186e2bfebb0b68e63,test(cards): cover negation and summon locks
+2988c23e0e0b27e9b07e7d4186e2bfebb0b68e63,2026-12-09T22:58:26+07:00,Tong Manh Hung,f3c51e9b7d06139d541ba50b32f04114a9976bf7,test(cards): cover field and player effects
+f3c51e9b7d06139d541ba50b32f04114a9976bf7,2026-12-09T22:58:26+07:00,Tong Manh Hung,9bafe2da3470d14efcefd60d9c8f81eaed043ab2,test(cards): cover counter equip and control effects
+9bafe2da3470d14efcefd60d9c8f81eaed043ab2,2026-12-09T22:58:26+07:00,Tong Manh Hung,11d581f7374120fc687ecba165abed233a18d804,feat(cards): add GOAT card script overrides II
+11d581f7374120fc687ecba165abed233a18d804,2026-12-09T22:58:25+07:00,Tong Manh Hung,fd7587ee8a8b85d83d78965dc6e3b31c324b2bd3,feat(cards): add GOAT card script overrides I
+fd7587ee8a8b85d83d78965dc6e3b31c324b2bd3,2026-12-09T22:58:25+07:00,Tong Manh Hung,184b4c763b3d830f90016a4d913a52c57ba91985,feat(godot): present duel and online state
+184b4c763b3d830f90016a4d913a52c57ba91985,2026-12-09T22:58:25+07:00,Tong Manh Hung,41f62fc99c2925d00e3eef1aa62a241f5fdc95ac,feat(online): stabilize peer session and transport
+41f62fc99c2925d00e3eef1aa62a241f5fdc95ac,2026-12-09T22:58:25+07:00,Tong Manh Hung,afa834305fad8415367c6f39fbb3ae5a4c1c469d,feat(scripting): implement control and support runtime
+afa834305fad8415367c6f39fbb3ae5a4c1c469d,2026-12-09T22:58:25+07:00,Tong Manh Hung,dc948f3143f639e54bd62353afcec7b7f0d805ce,feat(scripting): implement player and field effects
+dc948f3143f639e54bd62353afcec7b7f0d805ce,2026-12-09T22:58:25+07:00,Tong Manh Hung,8ba1d600e570dbe0028e19c7f42fb6431f858f41,feat(scripting): bind action and effect APIs
+8ba1d600e570dbe0028e19c7f42fb6431f858f41,2026-12-09T22:58:24+07:00,Tong Manh Hung,adb0fa40d784e2aaa5314af4642648afa8fb35b0,feat(scripting): expose card state and query APIs
+adb0fa40d784e2aaa5314af4642648afa8fb35b0,2026-12-09T22:58:24+07:00,Tong Manh Hung,7366474d63d64d8f715cb206d9c14de7d20fd88c,feat(cards): update catalog schema and script exclusions
+7366474d63d64d8f715cb206d9c14de7d20fd88c,2026-12-09T20:45:56+07:00,Hieeus31205,bdf32fad8cd755ff76de1ca5a93f102c0262d756,test(duel): exercise shared gate through duel
+bdf32fad8cd755ff76de1ca5a93f102c0262d756,2026-12-09T20:45:55+07:00,Hieeus31205,0bd1c659f0bb5a053a401b4a1ed7ce91ee515fca,test(duel): cover summon procedures and special cards
+0bd1c659f0bb5a053a401b4a1ed7ce91ee515fca,2026-12-09T20:45:53+07:00,Hieeus31205,d93ac345314414d14a06269983b2764fe603202a,test(duel): cover chain timing and lingering effects
+d93ac345314414d14a06269983b2764fe603202a,2026-12-09T20:45:52+07:00,Hieeus31205,b2b8a3eab13b3b25ad945bddfb00c65070c7d0fe,test(duel): cover battle targeting and damage
+b2b8a3eab13b3b25ad945bddfb00c65070c7d0fe,2026-12-09T20:45:50+07:00,Hieeus31205,4a524776d5803e9d4905e1c195ca2f3d1729c0de,feat(scripting): add more GOAT card rulings
+4a524776d5803e9d4905e1c195ca2f3d1729c0de,2026-12-09T20:45:47+07:00,Hieeus31205,5e143845d45dcca3835dc39c039d61e4bffc6ae4,feat(scripting): add GOAT prelude and card rulings
+5e143845d45dcca3835dc39c039d61e4bffc6ae4,2026-12-09T20:45:43+07:00,Hieeus31205,aef4b0d7bd4a5e6ea186efe482f52fe904bd5e34,feat(scripting): support summon and phase procedures
+aef4b0d7bd4a5e6ea186efe482f52fe904bd5e34,2026-12-09T20:45:42+07:00,Hieeus31205,a57ee0460b34c8d3aadfbbbe6e6b08781ad3f47f,feat(scripting): handle battle and chain runtime events
+a57ee0460b34c8d3aadfbbbe6e6b08781ad3f47f,2026-12-09T20:45:40+07:00,Hieeus31205,4613794979c00b7ec117bd7ddb5170774e97d5e1,feat(duel): collect triggers across turn phases
+4613794979c00b7ec117bd7ddb5170774e97d5e1,2026-12-09T20:45:38+07:00,Hieeus31205,c95a9f21f769a9949a749467117964b9a8153495,feat(duel): resolve battle chains and legal actions
+c95a9f21f769a9949a749467117964b9a8153495,2026-12-09T20:45:37+07:00,Hieeus31205,74054b7b6e7be1a9c7033876286aadd3f4f391ba,feat(duel): connect script ports and mutation flow
+74054b7b6e7be1a9c7033876286aadd3f4f391ba,2026-12-09T20:45:36+07:00,Hieeus31205,dc8768735f40cc34d717f70cac2895ec4f20cee5,feat(domain): track duel state and deterministic events
+dc8768735f40cc34d717f70cac2895ec4f20cee5,2026-12-09T20:45:33+07:00,Hieeus31205,95a18360af903e48ec5f25f9cee148c14a063e2e,feat(domain): extend effect and summon contracts
+95a18360af903e48ec5f25f9cee148c14a063e2e,2026-12-09T18:42:10+07:00,Hieeus31205,016acff212277b236c64e18025a38bb3355523b2,revert: restore source tree to clean code (3916223)
+016acff212277b236c64e18025a38bb3355523b2,2026-12-09T15:39:37+07:00,Tong Manh Hung,55223981b20ec864ffe9011e5ad06ba51037e4a5,test(duel): verify player effects and summon procedures
+55223981b20ec864ffe9011e5ad06ba51037e4a5,2026-12-09T15:39:37+07:00,Tong Manh Hung,a72ccd9105ffe0de417f0200210c2c9017b9620e,test(duel): exercise shared Lua gate through real duels
+a72ccd9105ffe0de417f0200210c2c9017b9620e,2026-12-09T15:39:37+07:00,Tong Manh Hung,65219243d60b794d5ed4d6af69f5b11bd8aad312,test(duel): cover effect negation and summon locks
+65219243d60b794d5ed4d6af69f5b11bd8aad312,2026-12-09T15:39:37+07:00,Tong Manh Hung,dfa318aa23a035c8f3fc361b7ea9925ccaedc51b,test(duel): cover continuous state and control expiry
+dfa318aa23a035c8f3fc361b7ea9925ccaedc51b,2026-12-09T15:39:37+07:00,Tong Manh Hung,3049e121b23c6e33b04c9b96839f02438954f611,test(duel): cover chain response and trigger timing
+3049e121b23c6e33b04c9b96839f02438954f611,2026-12-09T15:39:37+07:00,Tong Manh Hung,067d292048d2585cb629e2727b535a9e33d03acc,test(duel): cover battle targets and damage outcomes
+067d292048d2585cb629e2727b535a9e33d03acc,2026-12-09T15:39:19+07:00,Tong Manh Hung,623313fb7afacf90ad34186a58a0356ec64c05f0,feat(ui): present duel state and card spotlight
+623313fb7afacf90ad34186a58a0356ec64c05f0,2026-12-09T15:39:07+07:00,Tong Manh Hung,8c9240a69f15eebcf24d4833d869216ad3d6d787,feat(duel): expose battle and response rules to Lua
+8c9240a69f15eebcf24d4833d869216ad3d6d787,2026-12-09T15:38:57+07:00,Tong Manh Hung,4fd9415ff1c8df766058d72e7b20ba5d339c69b6,feat(duel): apply scripted actions through engine ports
+4fd9415ff1c8df766058d72e7b20ba5d339c69b6,2026-12-09T15:38:49+07:00,Tong Manh Hung,7a4f4d4c278783309f40c2e5201f40d2e023cebc,feat(duel): enforce battle permissions and damage rules
+7a4f4d4c278783309f40c2e5201f40d2e023cebc,2026-12-09T15:38:42+07:00,Tong Manh Hung,dad706b3d37276cbbcaab8df15177e2e36f9ef66,feat(duel): resolve chain and delayed trigger windows
+dad706b3d37276cbbcaab8df15177e2e36f9ef66,2026-12-09T15:38:33+07:00,Tong Manh Hung,21d73e3a1347e8e56de74cd9692fe7abee4a0483,feat(duel): track card state and deterministic effect changes
+21d73e3a1347e8e56de74cd9692fe7abee4a0483,2026-12-09T15:38:27+07:00,Tong Manh Hung,f744899a0deb8a2555e4d0f9c65413357de63159,feat(domain): extend duel and script contracts for shared effects
+f744899a0deb8a2555e4d0f9c65413357de63159,2026-12-09T14:43:46+07:00,Hieeus31205,7847f3ff6bfc34fcde2a2c09cc7cf5097a85c806,docs(coverage): record card ID verification and remaining gaps
+7847f3ff6bfc34fcde2a2c09cc7cf5097a85c806,2026-12-09T14:34:16+07:00,Hieeus31205,37d6a167369ee5ec98049ae940dae3d20263b532,test(online): verify peer and AI behavior
+37d6a167369ee5ec98049ae940dae3d20263b532,2026-12-09T14:34:15+07:00,Hieeus31205,b12358da428a4386035405f3d4c58f2b4a66050e,test(lua): verify shared APIs and card rulings
+b12358da428a4386035405f3d4c58f2b4a66050e,2026-12-09T14:34:15+07:00,Hieeus31205,00ab58bcdddf27084f2e1d7e12eaad3e59d04330,test(cards): verify equip and control card families
+00ab58bcdddf27084f2e1d7e12eaad3e59d04330,2026-12-09T14:34:15+07:00,Hieeus31205,697ef8f7d16bd7abda182272720dc820609411a4,test(cards): verify catalog and summon card families
+697ef8f7d16bd7abda182272720dc820609411a4,2026-12-09T14:34:15+07:00,Hieeus31205,71d55685ddd78f0ceb4180cf1e388774c757de8a,feat(online): handle peer sessions and duel messages
+71d55685ddd78f0ceb4180cf1e388774c757de8a,2026-12-09T14:33:55+07:00,Hieeus31205,d4a849de9ef1d621ae7bfa804fc6766ec73c5558,feat(lua): execute special summon and fusion procedures
+d4a849de9ef1d621ae7bfa804fc6766ec73c5558,2026-12-09T14:33:55+07:00,Hieeus31205,ba6228402434359afcd4d18f1c670277dd35ef69,feat(lua): support card movement and equip interactions
+ba6228402434359afcd4d18f1c670277dd35ef69,2026-12-09T14:33:54+07:00,Hieeus31205,9bff7a96edc96cb22efccf5a0062dfa8ce5e2bf5,feat(lua): resolve player effects and delayed events
+9bff7a96edc96cb22efccf5a0062dfa8ce5e2bf5,2026-12-09T14:33:54+07:00,Hieeus31205,a4b2d1da7cb9fe645457a731d358b20eccf4d6ed,feat(lua): evaluate continuous modifiers and locks
+a4b2d1da7cb9fe645457a731d358b20eccf4d6ed,2026-12-09T14:33:31+07:00,Hieeus31205,9d6932b6e335e643237dd91fe275342fcde0fe2b,feat(lua): register supported scripts and report API gaps
+9d6932b6e335e643237dd91fe275342fcde0fe2b,2026-12-09T14:33:30+07:00,Hieeus31205,9737d8d7f35808cdaa5ef15dd1d4585f052382ec,feat(lua): execute shared card actions and queries
+9737d8d7f35808cdaa5ef15dd1d4585f052382ec,2026-12-09T14:33:02+07:00,Hieeus31205,fe9ab480bc35e3b3dd5880c4bc0be2a0f20f4e70,feat(lua): add duel action and effect APIs
+fe9ab480bc35e3b3dd5880c4bc0be2a0f20f4e70,2026-12-09T14:33:02+07:00,Hieeus31205,a481397f068822a795714dc767020529f6e488bc,feat(lua): expose card identity and state queries
+a481397f068822a795714dc767020529f6e488bc,2026-12-09T14:32:07+07:00,Hieeus31205,3916223aa7b05f8e52979e332ec0bf2bf97dbc20,feat(cards): load token data and validate shared card limits
+3916223aa7b05f8e52979e332ec0bf2bf97dbc20,2026-12-04T04:23:25+07:00,Hieeus31205,7d7f9c3b2e8b2302cc015d03a5380c73fb792df3,clean code
+7d7f9c3b2e8b2302cc015d03a5380c73fb792df3,2026-12-04T01:56:42+07:00,Hieeus31205,5886ed6e239b1ca719132dbfd78d8cd805acce33,Modify  mechanics proccessing
+5886ed6e239b1ca719132dbfd78d8cd805acce33,2026-12-03T23:18:11+07:00,Hieeus31205,65ff6b645401c788f63fe39f3a3c579ffc30f252,Smooth Duel animations
+65ff6b645401c788f63fe39f3a3c579ffc30f252,2026-12-03T22:19:43+07:00,Hieeus31205,6be36e2b6696f3162d2601a06ff1ae1a33370fb1,modify Match Duel gameplay UIUX
+6be36e2b6696f3162d2601a06ff1ae1a33370fb1,2026-12-03T02:06:05+07:00,Hieeus31205,c2cc3b43f68d3085bf6d347caa1e76f3ed542eb6,modify Deck Builder
+c2cc3b43f68d3085bf6d347caa1e76f3ed542eb6,2026-12-03T00:29:58+07:00,Hieeus31205,00dc443079694a47745cb4e14fe7305d1513c1a9,modify Duel Screen Interface
+00dc443079694a47745cb4e14fe7305d1513c1a9,2026-12-02T03:02:07+07:00,Tong Manh Hung,c63547edc6286facff4b786612853f8f7fea8b62,Enable shared Lua battle position effects
+c63547edc6286facff4b786612853f8f7fea8b62,2026-12-02T02:06:20+07:00,Tong Manh Hung,98845d35ee77205896aa72272a69d4bf042642fb,Preserve starting battle positions for Lua triggers
+98845d35ee77205896aa72272a69d4bf042642fb,2026-12-02T02:02:24+07:00,Tong Manh Hung,b8ba559ddd266a7d35924c974208e1e018976629,Support standard Fusion recipes and material substitutes
+b8ba559ddd266a7d35924c974208e1e018976629,2026-12-02T01:49:57+07:00,Tong Manh Hung,76c465614319c7bbbab7a9e42e635eeb1b0bf7b2,Run standard Ritual summons through shared Lua adapter
+76c465614319c7bbbab7a9e42e635eeb1b0bf7b2,2026-12-02T01:25:41+07:00,Tong Manh Hung,2ea8eaaaf88003edbadcc586c9e85b44fd6d81ef,Support shared Lua monster control and phase expiry
+2ea8eaaaf88003edbadcc586c9e85b44fd6d81ef,2026-12-02T01:20:07+07:00,Tong Manh Hung,5f80bd71277d29f81f3d078aa39686157c32457e,Extend shared Lua chain and deck operations
+5f80bd71277d29f81f3d078aa39686157c32457e,2026-12-02T01:06:05+07:00,Tong Manh Hung,cdb03be3f23ae175776853023dff62215f252706,Expand shared Lua support and verify 891 deck entries
+cdb03be3f23ae175776853023dff62215f252706,2026-12-02T00:55:05+07:00,Tong Manh Hung,12b6caa7bb2c5088144d4981caf7b8faa8e3525b,Support shared Lua effect flags and count limits
+12b6caa7bb2c5088144d4981caf7b8faa8e3525b,2026-12-02T00:21:18+07:00,Tong Manh Hung,aed189768d3c1b9ed034106f09cfefe4e6a4961d bc3b3f78e16b065aeb2b776c71c1e4cbc74875d8,Merge remote-tracking branch 'origin/master'
+aed189768d3c1b9ed034106f09cfefe4e6a4961d,2026-12-02T00:20:04+07:00,Tong Manh Hung,a3030741a2b0d292317aceac05bcd52d35d860fa,Expose equip target and grave cost Lua queries
+bc3b3f78e16b065aeb2b776c71c1e4cbc74875d8,2026-12-01T21:24:20+07:00,Hieeus31205,207260db86fe8d2fa932f2a5e9e022ea37f871cd,modify board side view + modify build/run
+207260db86fe8d2fa932f2a5e9e022ea37f871cd,2026-12-01T17:09:07+07:00,Hieeus31205,b6f7449e1588c9ad1a16606f14520c01c3d48c7c,Modify README.md
+b6f7449e1588c9ad1a16606f14520c01c3d48c7c,2026-12-01T17:08:36+07:00,Hieeus31205,06b21fc1438d5d05a4ff61867aca9f85c03c4b30,update auto tests
+06b21fc1438d5d05a4ff61867aca9f85c03c4b30,2026-11-30T15:04:33+07:00,Hieeus31205,a25fe16898da07f2302f20d2607f0663a036f7bd,modify UIUX
+a25fe16898da07f2302f20d2607f0663a036f7bd,2026-11-30T12:42:52+07:00,Hieeus31205,a3030741a2b0d292317aceac05bcd52d35d860fa,clean code + modify deck builder UIUX
+a3030741a2b0d292317aceac05bcd52d35d860fa,2026-11-29T19:45:37+07:00,Tong Manh Hung,31b4a1781df409257a5a76a3dad4be1dfc8031ad,Expand verified GOAT Lua card families
+31b4a1781df409257a5a76a3dad4be1dfc8031ad,2026-11-29T17:55:33+07:00,Tong Manh Hung,b8e5f4723e84d1ce636b4eac027be5ed5202b135,Track Lua card move reasons and dispatch battle destruction triggers
+b8e5f4723e84d1ce636b4eac027be5ed5202b135,2026-11-29T17:48:12+07:00,Tong Manh Hung,6d1e020be64b33bb0cfe37c315816830a4844735,Share Lua card predicates and report GOAT API gaps
+6d1e020be64b33bb0cfe37c315816830a4844735,2026-11-29T16:18:55+07:00,Tong Manh Hung,6d426f4f84ffec317b6ed87f9421d193e4b5d214,TV2: integrate Lua field effects and Extra Deck queries
+6d426f4f84ffec317b6ed87f9421d193e4b5d214,2026-11-29T15:56:57+07:00,Tong Manh Hung,e26beb39d502bf9cec4b83fdc921c37acc8b76b8,"Integrate TV2 Lua race effects, Extra Deck transport and coverage audit"
+e26beb39d502bf9cec4b83fdc921c37acc8b76b8,2026-11-29T14:51:37+07:00,Hieeus31205,42b565099830d77399dc40eec518c9d65bd9cde9,TV1: G6
+42b565099830d77399dc40eec518c9d65bd9cde9,2026-11-29T14:07:24+07:00,Hieeus31205,ea6bb735e5a12a7fb49a15ee58ba868711855e80 54798fa025b77b81f94b95539f87b4900c898b44,Merge branch 'master' of https://github.com/dracognize/Goat-Duel-Simulator
+ea6bb735e5a12a7fb49a15ee58ba868711855e80,2026-11-29T13:55:44+07:00,Hieeus31205,0eb299112f54fc19b8b93f54965937f9c8699919,TV1: G4 + G5
+54798fa025b77b81f94b95539f87b4900c898b44,2026-11-29T13:32:12+07:00,Tong Manh Hung,0eb299112f54fc19b8b93f54965937f9c8699919,"Complete G3 scripted triggers, summon timing and online certification"
+0eb299112f54fc19b8b93f54965937f9c8699919,2026-11-29T11:38:09+07:00,Hieeus31205,a393c46de758064eff2fbd64ea4837130c322b0f,"complete G3: add event to Trigger, timing, quick effect, negate"
+a393c46de758064eff2fbd64ea4837130c322b0f,2026-11-29T09:18:41+07:00,Hieeus31205,2bd8bbd380d8f6c57c94728d843ff8a84c651697,"complete G3: add events to Trigger, timing, quick effect, negate"
+2bd8bbd380d8f6c57c94728d843ff8a84c651697,2026-11-29T02:34:05+07:00,Hieeus31205,d9a459a0f7decf062259df3fd7d1a3d31cbf6f0d,ignore card scripts
+d9a459a0f7decf062259df3fd7d1a3d31cbf6f0d,2026-11-29T01:36:00+07:00,Tong Manh Hung,b71a28ca29f26ef2340b164e10949654502a9841,docs: chốt hợp đồng phối hợp TV1/TV2 cho G3-G6
+b71a28ca29f26ef2340b164e10949654502a9841,2026-11-29T01:26:48+07:00,Hieeus31205,8b7b7d37a0a681ff09994adf0794d3fd91a18481,modify cardpool
+8b7b7d37a0a681ff09994adf0794d3fd91a18481,2026-11-28T23:33:33+07:00,dracognize,3a2a6da21612d45dd585a01590cea2ea179777ba 9a5c3af867efb1c9464dc6471ad81b9bcb012d54,Merge pull request #1 from dracognize/tv1/phase2-rule-duel
+9a5c3af867efb1c9464dc6471ad81b9bcb012d54,2026-11-28T23:24:48+07:00,Tong Manh Hung,c0febb90cd3335b0117a828de2ea1f1a02d4746a,docs: record phase 2 handoff and later phase ownership
+c0febb90cd3335b0117a828de2ea1f1a02d4746a,2026-11-28T23:24:48+07:00,Tong Manh Hung,1e2e6a1d146129635429900a43dadac81ea3c3f5,feat(game): integrate TV2 Lua card support through phase 2
+1e2e6a1d146129635429900a43dadac81ea3c3f5,2026-11-28T22:08:06+07:00,Hieeus31205,75606901dcc6e3f0f9107ba3da8d46db331c28ac,test(integration): verify scripted duel replay
+75606901dcc6e3f0f9107ba3da8d46db331c28ac,2026-11-28T22:05:33+07:00,Hieeus31205,522d8969a089da9eaef8a074959a3d3ff33a2055,test(duel): cover script actions and restoration
+522d8969a089da9eaef8a074959a3d3ff33a2055,2026-11-28T22:03:13+07:00,Hieeus31205,f7e5802e2456aaa7ac52eb7132af6e78b64040e7,test(domain): cover script contracts and fakes
+f7e5802e2456aaa7ac52eb7132af6e78b64040e7,2026-11-28T22:01:01+07:00,Hieeus31205,bce3dc965b4c733966a45b614549bdb2b0831d7f,fix(duel): reject invalid scripted save replay
+bce3dc965b4c733966a45b614549bdb2b0831d7f,2026-11-28T21:58:41+07:00,Hieeus31205,c133ab51cec843eb4b6769ddb1f92d23d1ccb80f,fix(duel): roll back rejected script commands
+c133ab51cec843eb4b6769ddb1f92d23d1ccb80f,2026-11-28T21:56:24+07:00,Hieeus31205,28442ada7da686ed80de7a3ca2b66b79544504f5,feat(duel): resume script card selections
+28442ada7da686ed80de7a3ca2b66b79544504f5,2026-11-28T21:54:07+07:00,Hieeus31205,cd2079ce104dc4bf9785b6dc57297c1dac87a710,feat(duel): generate legal script actions
+cd2079ce104dc4bf9785b6dc57297c1dac87a710,2026-11-28T21:51:47+07:00,Hieeus31205,e27a897818e20a35c1ab8636a477260c71f4f2c8,feat(duel): activate and resolve scripted effects
+e27a897818e20a35c1ab8636a477260c71f4f2c8,2026-11-28T21:49:31+07:00,Hieeus31205,4cd5f98b133ea26c1c380fce34955e46f6b44bd9,feat(duel): add script port and state mutator
+4cd5f98b133ea26c1c380fce34955e46f6b44bd9,2026-11-28T21:46:59+07:00,Hieeus31205,884ed4e32233055d9d3d61cd58b52acb35b5bd2e,feat(domain): hash scripted duel state
+884ed4e32233055d9d3d61cd58b52acb35b5bd2e,2026-11-28T21:44:44+07:00,Hieeus31205,109b1fffabbd5f311a450142707c58e19fd1dae3,feat(domain): model chain decisions and events
+109b1fffabbd5f311a450142707c58e19fd1dae3,2026-11-28T21:43:59+07:00,Hieeus31205,cd3ccc9deacd4c5f31c2a30189893c5b42988efd,feat(domain): track card instances and zones
+cd3ccc9deacd4c5f31c2a30189893c5b42988efd,2026-11-28T21:41:07+07:00,Hieeus31205,3a2a6da21612d45dd585a01590cea2ea179777ba,feat(domain): define script effect contracts
+3a2a6da21612d45dd585a01590cea2ea179777ba,2026-11-25T17:07:04+07:00,Tong Manh Hung,399b15cf0a62c94597e2b7ab5528b888f54a2e6f,docs(rulings): add Goat Format rules and individual card rulings
+399b15cf0a62c94597e2b7ab5528b888f54a2e6f,2026-11-25T17:07:04+07:00,Tong Manh Hung,45221cdbe509288b271fe741ad2b5eb1d471f2cf,feat(monster-effects): implement Goat Format monster effect and trigger system
+45221cdbe509288b271fe741ad2b5eb1d471f2cf,2026-11-25T11:51:07+07:00,Tong Manh Hung,489dbe709e4e6c463b71ad17b58105866e2d828b,feat(godot): auto-download cards.cdb on first launch
+489dbe709e4e6c463b71ad17b58105866e2d828b,2026-11-25T11:23:49+07:00,Tong Manh Hung,f819b3c76fc3b4227048c1b2c57b23ff457121bd,chore(godot): add missing script UID files and normalize project settings
+f819b3c76fc3b4227048c1b2c57b23ff457121bd,2026-11-25T11:23:46+07:00,Tong Manh Hung,b3fb511beb46a863405dd35f4439435d82933239,docs: add third-party notices and project README
+b3fb511beb46a863405dd35f4439435d82933239,2026-11-25T11:23:44+07:00,Tong Manh Hung,f705e6f652a9ef64f9e4ed24f819d671d43015de,feat(data): fetch cards.cdb from BabelCDB with checksum verification
+f705e6f652a9ef64f9e4ed24f819d671d43015de,2026-11-25T02:30:11+07:00,Hieeus31205,8768c6d87f05ada6ede4a1d5e73901fff3876024,update field spell mechanics & modify Field UIUX
+8768c6d87f05ada6ede4a1d5e73901fff3876024,2026-11-24T22:54:10+07:00,Hieeus31205,bccd3ff491866084bbd45a9dd1359ee0d31f4c9b,modify game language and debug Integratoin.Test
+bccd3ff491866084bbd45a9dd1359ee0d31f4c9b,2026-11-24T21:52:13+07:00,Hieeus31205,f924862706a2d3c68d954e229af0ce08582a2ac7,modify game language
+f924862706a2d3c68d954e229af0ce08582a2ac7,2026-11-24T17:27:19+07:00,Tong Manh Hung,1d305678cab6897934f714d8b34ceba80a506ccd,"Add unit tests for DeckValidator and extended operations, including card validation and operation effects"
+1d305678cab6897934f714d8b34ceba80a506ccd,2026-11-24T17:20:20+07:00,Tong Manh Hung,999b05a97457b3c5d91ab207b630e0fde040be83,"Add unit tests for AI strategies, including greedy and lookahead decision-making"
+999b05a97457b3c5d91ab207b630e0fde040be83,2026-11-24T17:15:56+07:00,Tong Manh Hung,939b178c7292e5faf7e14e27c27d09b821b78d58,"Add integration tests for SqliteCardDataSource, covering card loading and effect mapping"
+939b178c7292e5faf7e14e27c27d09b821b78d58,2026-11-24T17:14:55+07:00,Tong Manh Hung,af979af1461703925a58a457d476327caaffca4d,Add unit tests for activation timing of traps and monster effects in DuelEngine
+af979af1461703925a58a457d476327caaffca4d,2026-11-24T17:12:54+07:00,Tong Manh Hung,8fcb799e0b8d7d52df81110f1cb8ee7d5c323c33,"Add unit tests for DuelEngine functionality, including turn management, summon actions, and game state validation"
+8fcb799e0b8d7d52df81110f1cb8ee7d5c323c33,2026-11-24T17:12:05+07:00,Tong Manh Hung,e1be993521282ea9539ca28ba435395e95378090,"Add unit tests for LifePoints, ValueObject validation, Chain functionality, DuelState, and Determinism"
+e1be993521282ea9539ca28ba435395e95378090,2026-11-24T17:10:16+07:00,Tong Manh Hung,96fe950ab543ee00b6ce005a669f1bcb11a55ec4,Implement GuiHumanController for player decision handling and CardDetailPanel and CardView for card display and interaction
+96fe950ab543ee00b6ce005a669f1bcb11a55ec4,2026-11-24T17:08:14+07:00,Tong Manh Hung,fd406e30fb2328bf55703e4a952e0b5af40c4d7b,"Implement DuelLauncher for local and AI duel modes, including autosave and replay functionality"
+fd406e30fb2328bf55703e4a952e0b5af40c4d7b,2026-11-24T17:05:08+07:00,Tong Manh Hung,6cfa0b33ed926d7e00f3520cbacdb50ca3d37580,Implement DuelLogView for displaying event logs with styled output and PlaybackBar for controlling replay speed and actions
+6cfa0b33ed926d7e00f3520cbacdb50ca3d37580,2026-11-24T17:03:52+07:00,Tong Manh Hung,58b17983c6f6a49cfafc1dce14b3b38c1ca56304,Implement ActionPanel and BoardSideView classes for duel UI management and player actions
+58b17983c6f6a49cfafc1dce14b3b38c1ca56304,2026-11-24T17:02:13+07:00,Tong Manh Hung,cc1b5b3d82254ee3619f488e092255943cd10998,Implement GameServices and DuelScreen classes for managing duel state and UI interactions
+cc1b5b3d82254ee3619f488e092255943cd10998,2026-11-24T16:59:16+07:00,Tong Manh Hung,799f626a2910a422ec404a06735b87d556c39209,Implement DuelEngineFactory and WinConditionChecker for duel mechanics
+799f626a2910a422ec404a06735b87d556c39209,2026-11-24T16:57:56+07:00,Tong Manh Hung,0bfd60cb3fcc532f471f71e4ed2d9b614c79fd10,Implement ChainResolver for managing chains and resolving effects in duel mechanics
+0bfd60cb3fcc532f471f71e4ed2d9b614c79fd10,2026-11-24T16:56:45+07:00,Tong Manh Hung,f53dfb74f605a1c45ac6e42cd1dfa72a6e760a91,Implement BattleResolver and DuelContext classes for duel mechanics
+f53dfb74f605a1c45ac6e42cd1dfa72a6e760a91,2026-11-24T16:55:26+07:00,Tong Manh Hung,40732785c62c75cd8e2bc46ea463125dd2b0c712,Implement TurnManager and phase states for duel mechanics
+40732785c62c75cd8e2bc46ea463125dd2b0c712,2026-11-24T16:54:39+07:00,Tong Manh Hung,7704e53b1b26938487281058dac7f3b0acd17761,"Implement DuelMutator class with methods for game mechanics including drawing cards, dealing damage, gaining life points, and managing card states."
+7704e53b1b26938487281058dac7f3b0acd17761,2026-11-24T16:54:22+07:00,Tong Manh Hung,49ac856a8801a05ba4e3c400e864d6c0e38283f5,"Implement duel command classes for game mechanics, including Normal Summon, Flip Summon, and others"
+49ac856a8801a05ba4e3c400e864d6c0e38283f5,2026-11-24T16:52:52+07:00,Hieeus31205,ed117f8482d5719e5929f27723f0e827ac0b62a3 126f94cea2cca392c3f334f93e96957604d47928,Merge branch 'master' of https://github.com/dracognize/Goat-Duel-Simulator
+ed117f8482d5719e5929f27723f0e827ac0b62a3,2026-11-24T16:52:39+07:00,Hieeus31205,d97a9e2c0fc36be59c70de89ae800a8cbc50d3bc,remove temp tests
+126f94cea2cca392c3f334f93e96957604d47928,2026-11-24T16:52:32+07:00,Tong Manh Hung,15156064c2dffb385a0efa670caaa1ec63d9f729,Add duel command interface and action generator for game mechanics
+15156064c2dffb385a0efa670caaa1ec63d9f729,2026-11-24T16:49:21+07:00,Tong Manh Hung,d97a9e2c0fc36be59c70de89ae800a8cbc50d3bc,"Add domain contracts for duel mechanics, including event streaming, simulation, and game state management"
+d97a9e2c0fc36be59c70de89ae800a8cbc50d3bc,2026-11-24T16:44:54+07:00,Hieeus31205,87706bfb583c1653d802d25e86281af6fd0bfb56,add banlist + card_catalog
+87706bfb583c1653d802d25e86281af6fd0bfb56,2026-11-24T16:44:20+07:00,Hieeus31205,b00ed852773ad5317574c6264af9511c4dd25d15 63717eb35e6bbd824136bfaa66252358329cc081,Merge branch 'master' of https://github.com/dracognize/Goat-Duel-Simulator
+b00ed852773ad5317574c6264af9511c4dd25d15,2026-11-24T16:44:15+07:00,Hieeus31205,8b3627a72cc7e9fce97506d769c0f9d78ad37685,add pause overlay and paced controller
+63717eb35e6bbd824136bfaa66252358329cc081,2026-11-24T16:44:07+07:00,Tong Manh Hung,8b3627a72cc7e9fce97506d769c0f9d78ad37685,Implement SeededRandom and StateHasher classes with hashing and random number generation functionality
+8b3627a72cc7e9fce97506d769c0f9d78ad37685,2026-11-24T16:43:07+07:00,Hieeus31205,3ed3348b1c2179bcb994ef231f038c34636860b9 85dc3d524343b69d7564be359de82e353d28c19d,Merge branch 'master' of https://github.com/dracognize/Goat-Duel-Simulator
+3ed3348b1c2179bcb994ef231f038c34636860b9,2026-11-24T16:43:01+07:00,Hieeus31205,cb1c59574ba5d903284fec6afbaf5f5ea6419e08,"add settings, UI shell, audio, and app startup"
+85dc3d524343b69d7564be359de82e353d28c19d,2026-11-24T16:41:30+07:00,Tong Manh Hung,cb1c59574ba5d903284fec6afbaf5f5ea6419e08,Implement Chain and ChainLink classes with SpellSpeed enumeration and exception handling
+cb1c59574ba5d903284fec6afbaf5f5ea6419e08,2026-11-24T16:39:31+07:00,Hieeus31205,b2a64a4de8ec037769b268da1ea9d07620be3cc0,"add deck builder, online, and results screens"
+b2a64a4de8ec037769b268da1ea9d07620be3cc0,2026-11-24T16:38:07+07:00,Hieeus31205,a70948df20f721eb1bc8aece0964db40b6ac08dd,"add card data, save storage, deck repository, and config"
+a70948df20f721eb1bc8aece0964db40b6ac08dd,2026-11-24T16:36:39+07:00,Hieeus31205,806a939d45f9152c3e1c54a228808404a4059be1 f2ef9dc0711fd31004569ace553c71927e256026,Merge branch 'master' of https://github.com/dracognize/Goat-Duel-Simulator
+806a939d45f9152c3e1c54a228808404a4059be1,2026-11-24T16:36:33+07:00,Hieeus31205,985e6e88bdb6845a4bd055086d75974ce877de94,add network messages and room codes & add host and guest session coordination
+f2ef9dc0711fd31004569ace553c71927e256026,2026-11-24T16:36:10+07:00,Tong Manh Hung,985e6e88bdb6845a4bd055086d75974ce877de94,"Implement core game mechanics: add CardInstance, DuelState, Player, and supporting value objects"
+985e6e88bdb6845a4bd055086d75974ce877de94,2026-11-24T16:35:06+07:00,Hieeus31205,37b6800764a0d77faa298661e1e7823bc0330aef,add difficulty strategies and board evaluation
+37b6800764a0d77faa298661e1e7823bc0330aef,2026-11-24T16:29:31+07:00,Hieeus31205,a320e0177d86373282e7ce5cf12d3eb8bf9aa36a 1f39ee4f38540070706e1a08285a8cada1a03277,Merge branch 'master' of https://github.com/dracognize/Goat-Duel-Simulator
+a320e0177d86373282e7ce5cf12d3eb8bf9aa36a,2026-11-24T16:29:27+07:00,Hieeus31205,102c484c9c685262c7a3d5ab9eebfd26780bcc35,"add op registry, standard op, extended op, effect provider, card catalog and deck validation"
+1f39ee4f38540070706e1a08285a8cada1a03277,2026-11-24T16:23:10+07:00,Tong Manh Hung,102c484c9c685262c7a3d5ab9eebfd26780bcc35,Add test module
+102c484c9c685262c7a3d5ab9eebfd26780bcc35,2026-11-24T16:19:30+07:00,Hieeus31205,5d84750a976deea8f9204a779a9e6e5fa1c32c21,"add card definitions, enums, effects, IDs, and banlist"
+5d84750a976deea8f9204a779a9e6e5fa1c32c21,2026-11-24T15:29:58+07:00,Hieeus31205,677d91229d3d0428dc81b0d4c3965a9437167337,Rearrange project file structure
+677d91229d3d0428dc81b0d4c3965a9437167337,2026-11-23T21:09:30+07:00,Tong Manh Hung,,Initial Commit

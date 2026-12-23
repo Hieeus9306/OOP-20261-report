@@ -117,7 +117,7 @@ Luồng chính & \begin{enumerate}[leftmargin=1.3em,nosep,topsep=0pt]
 \end{enumerate}\\
 \addlinespace[3pt]
 Luồng ngoại lệ & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
-  \item \textbf{Card bị cấm hoặc quá số bản:} Hệ thống từ chối thêm và nêu lý do (R-02).
+  \item \textbf{Card bị cấm hoặc quá số bản:} Deck Builder kiểm từng mã card khi thêm. Với các mã dùng chung tên theo luật, bộ kiểm tra deck còn cộng số bản theo \texttt{RulesCode} (R-02).
   \item \textbf{Deck đã đầy:} Hệ thống từ chối thêm card vào Main Deck hoặc Fusion Deck khi đạt kích thước tối đa (R-01).
   \item \textbf{Deck chưa hợp lệ khi lưu:} Hệ thống vẫn lưu, báo số lỗi và đánh dấu deck không dùng được cho duel (R-01, R-02).
   \item \textbf{Tên rỗng hoặc trùng:} Hệ thống yêu cầu nhập tên, hoặc hỏi xác nhận ghi đè.
@@ -125,7 +125,7 @@ Luồng ngoại lệ & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
   \item \textbf{Card ngoài danh mục Goat:} Hệ thống hiển thị card dạng không xác định để người chơi gỡ ra.
 \end{itemize}\\
 \addlinespace[3pt]
-Kết quả & Deck được lưu cùng trạng thái hợp lệ hoặc danh sách lỗi.\\
+Kết quả & Tệp deck giữ tên và thành phần hai vùng bài. Hệ thống hiển thị các lỗi còn lại để người chơi sửa.\\
 \end{longtable}
 \endgroup
 
@@ -150,7 +150,7 @@ Mã và tên & UC-02 --- Thiết lập cài đặt trò chơi\\
 \addlinespace[3pt]
 Tác nhân & Người chơi.\\
 \addlinespace[3pt]
-Mô tả & Người chơi đổi tên hiển thị, tốc độ AI và Replay, âm lượng, chế độ toàn màn hình, thư mục ảnh card, cổng Online mặc định, và tải lại dữ liệu card hoặc script.\\
+Mô tả & Người chơi đổi tên hiển thị, tốc độ AI và Replay, âm lượng, mặt lưng bài, nền sân, chế độ toàn màn hình, thư mục ảnh card, cổng Online mặc định, và tải lại dữ liệu card hoặc script.\\
 \addlinespace[3pt]
 Tiền điều kiện & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
   \item Người chơi đang ở menu chính.
@@ -158,8 +158,9 @@ Tiền điều kiện & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
 \addlinespace[3pt]
 Luồng chính & \begin{enumerate}[leftmargin=1.3em,nosep,topsep=0pt]
   \item Người chơi mở Settings; hệ thống hiển thị giá trị hiện tại.
-  \item Người chơi chỉnh các trường; với âm lượng, người chơi có thể nghe thử.
-  \item Người chơi bấm Save; hệ thống lưu cài đặt và áp dụng ngay chế độ toàn màn hình, âm lượng và thư mục ảnh.
+  \item Người chơi chỉnh các trường và nghe thử âm lượng chung của nhạc nền và hiệu ứng.
+  \item Trong Appearance Shop, người chơi chọn riêng mặt lưng bài và nền sân. Hệ thống đếm các trận thắng AI Khó trong lịch sử, mở mặt lưng Crescent từ trận thắng thứ nhất và nền Tide từ trận thắng thứ ba.
+  \item Người chơi bấm Save để lưu các lựa chọn. Khi thoát mà chưa lưu, âm lượng trở về mức đã lưu.
   \item Khi cần, người chơi bấm tải hoặc sửa dữ liệu card, hoặc dữ liệu script; hệ thống tải bản cố định theo revision, kiểm tra mã băm rồi ghi vào thư mục dữ liệu và yêu cầu khởi động lại game.
 \end{enumerate}\\
 \addlinespace[3pt]
@@ -168,6 +169,7 @@ Luồng ngoại lệ & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
   \item \textbf{Tải dữ liệu thất bại:} Hệ thống hiển thị lý do lỗi và giữ nguyên dữ liệu cũ.
   \item \textbf{Không mở được thư mục người dùng:} Hệ thống hiển thị đường dẫn để người chơi mở thủ công.
   \item \textbf{Khôi phục mặc định:} Hệ thống đặt lại các trường về giá trị mặc định nhưng chưa lưu cho đến khi người chơi bấm Save.
+  \item \textbf{Lỗi lịch sử trận.} Hệ thống thông báo Appearance Shop tạm thời không khả dụng.
 \end{itemize}\\
 \addlinespace[3pt]
 Kết quả & Cài đặt được lưu và dùng cho các lần chạy sau.\\
@@ -205,6 +207,7 @@ Luồng chính & \begin{enumerate}[leftmargin=1.3em,nosep,topsep=0pt]
   \item Người chơi chọn Play vs AI (CD-01 đến CD-03) hoặc Watch AI Duel (CD-04) ở menu chính.
   \item Hệ thống hiển thị danh sách deck và kết quả kiểm tra deck cho từng bên.
   \item Với Play vs AI, người chơi chọn deck của mình, deck của AI, mức Dễ, Vừa hoặc Khó và đi trước hay đi sau. Với Watch AI Duel, người chơi chọn deck và mức AI cho cả hai bên.
+  \item Ở mức Khó, nếu có deck Ambush, người chơi có thể chọn Mystery Deck (Ambush). Khi bắt đầu, hệ thống chọn ngẫu nhiên trong các deck hợp lệ thuộc hai mẫu \texttt{ambush\_power} và \texttt{ambush\_removal}.
   \item Hệ thống hiển thị mô tả ngắn của mức AI đang chọn.
   \item Khi cả hai deck hợp lệ, hệ thống bật nút Start; người chơi bấm Start và UC-05 bắt đầu.
 \end{enumerate}\\
@@ -539,16 +542,16 @@ Tiền điều kiện & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
 \end{itemize}\\
 \addlinespace[3pt]
 Luồng chính & \begin{enumerate}[leftmargin=1.3em,nosep,topsep=0pt]
-  \item Người chơi nhấn phím Esc; hệ thống mở menu tạm dừng gồm Continue, Surrender, Save and Quit to Menu và Quit to Menu.
-  \item Người chơi chọn Save and Quit to Menu hoặc Quit to Menu; hệ thống dừng duel và trở về menu, bản lưu tự động đã phản ánh hành động cuối cùng.
-  \item Hệ thống chỉ bật nút Continue Duel ở menu chính khi có ván dở.
+  \item Người chơi nhấn Esc để mở menu tạm dừng.
+  \item Khi ván đang chờ quyết định, người chơi chọn Save and Quit to Menu để ghi lại mốc hiện tại rồi thoát. Quit to Menu chỉ thoát về menu. Khi đó việc tiếp tục phụ thuộc vào lần lưu tự động thành công gần nhất.
+  \item Hệ thống kiểm tra bản lưu và bản phát lại gần nhất để tránh mở lại ván đã kết thúc. Nếu bản lưu bị hỏng, người chơi vẫn có thể bấm Continue Duel để xem thông báo lỗi.
   \item Người chơi bấm Continue Duel; hệ thống nạp bản lưu, kiểm tra phiên bản và độ tương thích dữ liệu, dựng lại duel bằng cách chạy lại các hành động đã ghi rồi so khớp mã băm trạng thái.
-  \item Hệ thống mở màn hình duel tại đúng vị trí đã dừng.
+  \item Với bản lưu v7, hệ thống khôi phục khóa lựa chọn của AI và trạng thái bộ sinh số ngẫu nhiên riêng của mức Dễ. Các bản v5 và v6 vẫn được hỗ trợ nhưng không lưu đủ trạng thái AI như v7.
 \end{enumerate}\\
 \addlinespace[3pt]
 Luồng ngoại lệ & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
   \item \textbf{Không có ván dở:} Nút Continue Duel bị khóa hoặc hệ thống thông báo không có ván để tiếp tục.
-  \item \textbf{Bản lưu hỏng, bị sửa hoặc khác phiên bản, khác dữ liệu:} Hệ thống từ chối nạp và hiển thị lỗi.
+  \item \textbf{Bản lưu hỏng, sai mã băm, phiên bản không được hỗ trợ hoặc dữ liệu không tương thích.} Hệ thống từ chối nạp và hiển thị lỗi.
   \item \textbf{Ván đã kết thúc:} Hệ thống không tiếp tục ván đó.
 \end{itemize}\\
 \addlinespace[3pt]

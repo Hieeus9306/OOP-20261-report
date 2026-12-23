@@ -91,6 +91,9 @@
 
 
 \begin{document}
+    \setlength{\headheight}{15pt}
+    \addtolength{\topmargin}{-3pt}
+    \hypersetup{pageanchor=false}
 	\maketitlepage
 	\begin{tikzpicture}[overlay, remember picture, shift=(current page.north west), x={(current page.north east)}, y={(current page.south west)}]
 		\node at (current page.north east)[below right, xshift = -0.4785*0.8\paperwidth, yshift = -0.16\paperheight, align = left, color=FamiBlue, font=\sffamily, scale=1.15*0.8]{\large \textbf{KHOA TOÁN - TIN}\\[1pt]Faculty of Mathematics and Informatics};
@@ -99,13 +102,14 @@
 	\thispagestyle{empty}
 	\newpage
 	\setcounter{page}{1}
+    \hypersetup{pageanchor=true}
 	\subfile{contents/abstract.tex}
 	\subfile{contents/checklist}
 	\subfile{contents/phancong}
 	\newpage
 	\thispagestyle{empty}
 	\setcounter{tocdepth}{2}
-	\tableofcontents
+	{\small\setlength{\parskip}{0pt}\renewcommand{\baselinestretch}{0.92}\selectfont\tableofcontents}
 	\clearpage\listoffigures
 	\clearpage\listoftables
 

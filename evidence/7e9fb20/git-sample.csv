@@ -1,0 +1,35 @@
+﻿commit,date,title,files,added,deleted,largest_change
+7e9fb20,2026-12-23,"Debug Cyber Jar, modify Card display UIUX and modify events mechanics UI",20,301,118,src/GoatDuel.Godot/Screens/Duel/DuelScreen.cs
+4e5825b,2026-12-23,"Debug Reveal, Excavate, Special summon mechanics",10,187,23,src/GoatDuel.Godot/Screens/Duel/EventPacing.cs
+1b7bf21,2026-12-22,Deepen Hard AI search and offer randomized Ambush decks,4,113,51,src/GoatDuel.AI/Strategies/Strategies.cs
+fedd133,2026-12-16,refactor(ui): move event pacing out of DuelScreen into testable EventPacing,2,119,52,src/GoatDuel.Godot/Screens/Duel/EventPacing.cs
+f135349,2026-12-16,feat(ai): race the deck as soon as the deck is recognised,1,12,6,src/GoatDuel.AI/Evaluation/BoardEvaluator.cs
+de849e0,2026-12-16,fix(scripting): support player locks that last for the rest of the duel,1,5,1,src/GoatDuel.Scripting/Runtime/ScriptRuntime.PlayerEffects.cs
+fa3e83c,2026-12-15,fix(ai): give Medium a one-second budget for trying prompt answers,1,14,2,src/GoatDuel.AI/Strategies/Strategies.cs
+38ef103,2026-12-15,fix(ai): keep hidden cards hidden from Hard and score Medium at turn end,1,19,5,src/GoatDuel.AI/Strategies/Strategies.cs
+8df21e6,2026-12-15,fix(ai): score activations after Medium answers its own prompts,1,39,2,src/GoatDuel.AI/Strategies/Strategies.cs
+758ee56,2026-12-15,feat(ai): avoid summoning monsters that the opponent can run over,2,25,1,src/GoatDuel.AI/Heuristics/MonsterSummonHeuristic.cs
+31a98f1,2026-12-15,fix(ai): let Medium see the outcome of its own attacks,1,23,4,src/GoatDuel.AI/Strategies/Strategies.cs
+41f62fc,2026-12-09,feat(scripting): implement control and support runtime,11,1004,27,src/GoatDuel.Scripting/Runtime/ScriptSupport.cs
+8ba1d60,2026-12-09,feat(scripting): expose card state and query APIs,9,807,69,src/GoatDuel.Scripting/Api/CardQueryApi.cs
+5e14384,2026-12-09,feat(scripting): support summon and phase procedures,7,822,18,src/GoatDuel.Scripting/Runtime/ScriptSummonProcedureRuntime.cs
+4613794,2026-12-09,feat(duel): resolve battle chains and legal actions,4,809,168,src/GoatDuel.Duel/Battle/BattleResolver.cs
+623313f,2026-12-09,feat(duel): expose battle and response rules to Lua,8,751,0,src/GoatDuel.Scripting/Runtime/ScriptRuntime.BattleEffects.cs
+7a4f4d4,2026-12-09,feat(duel): resolve chain and delayed trigger windows,5,404,51,src/GoatDuel.Duel/Triggers/TriggerCollector.cs
+697ef8f,2026-12-09,feat(online): handle peer sessions and duel messages,5,400,93,src/GoatDuel.Online/Sessions/OnlineSessions.cs
+ba62284,2026-12-09,feat(lua): resolve player effects and delayed events,7,1393,0,src/GoatDuel.Scripting/Runtime/ScriptRuntime.PlayerEffects.cs
+9d6932b,2026-12-09,feat(lua): execute shared card actions and queries,2,1068,161,src/GoatDuel.Scripting/Runtime/ScriptRuntime.cs
+a481397,2026-12-09,feat(cards): load token data and validate shared card limits,4,73,9,src/GoatDuel.Infrastructure/Data/SqliteCardDataSource.cs
+98845d3,2026-12-02,Support standard Fusion recipes and material substitutes,15,307,24,src/GoatDuel.Scripting/Runtime/StandardFusionRuntime.cs
+2ea8eaa,2026-12-02,Extend shared Lua chain and deck operations,10,115,16,src/GoatDuel.Scripting/Api/ChainApi.cs
+aed1897,2026-12-02,Expose equip target and grave cost Lua queries,2,15,0,src/GoatDuel.Scripting/Api/CardQueryApi.cs
+b8e5f47,2026-11-29,Share Lua card predicates and report GOAT API gaps,3,14,1,src/GoatDuel.Scripting/Api/CardQueryApi.cs
+0eb2991,2026-11-29,"complete G3: add event to Trigger, timing, quick effect, negate",34,574,123,src/GoatDuel.Duel/Engine/DuelEngine.cs
+c133ab5,2026-11-28,feat(duel): resume script card selections,1,48,0,src/GoatDuel.Duel/Commands/ScriptAnswerCommands.cs
+e27a897,2026-11-28,feat(duel): add script port and state mutator,4,214,26,src/GoatDuel.Duel/Engine/DuelMutator.cs
+109b1ff,2026-11-28,feat(domain): track card instances and zones,5,58,3,src/GoatDuel.Domain/Duel/DuelState.cs
+45221cd,2026-11-25,feat(godot): auto-download cards.cdb on first launch,1,88,37,src/GoatDuel.Godot/Main.cs
+e1be993,2026-11-24,Implement GuiHumanController for player decision handling and CardDetailPanel and CardView for card display and interaction,3,511,0,src/GoatDuel.Godot/Ui/CardView.cs
+799f626,2026-11-24,Implement ChainResolver for managing chains and resolving effects in duel mechanics,3,180,0,src/GoatDuel.Duel/Chaining/ChainResolver.cs
+4073278,2026-11-24,"Implement DuelMutator class with methods for game mechanics including drawing cards, dealing damage, gaining life points, and managing card states.",1,87,0,src/GoatDuel.Duel/Engine/DuelMutator.cs
+63717eb,2026-11-24,Implement SeededRandom and StateHasher classes with hashing and random number generation functionality,4,200,0,src/GoatDuel.Domain/Events/DomainEvents.cs

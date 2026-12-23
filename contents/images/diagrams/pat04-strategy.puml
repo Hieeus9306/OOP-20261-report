@@ -2,8 +2,8 @@
 !theme plain
 skinparam monochrome true
 skinparam linetype ortho
-skinparam nodesep 18
-skinparam ranksep 24
+skinparam nodesep 48
+skinparam ranksep 54
 skinparam defaultFontSize 12
 skinparam style strictuml
 hide circle
@@ -15,7 +15,6 @@ class "AIController" as AIController {
   +RequestCommandAsync(request : DecisionRequest,\n   cancellationToken) : Task<IDuelCommand>
 }
 interface "IAIStrategy" as IAIStrategy <<interface>> {
-  +Level : Difficulty {readOnly}
   +Choose(request : DecisionRequest) : IDuelCommand
 }
 class "RandomFilteredStrategy" as RandomFilteredStrategy

@@ -1,0 +1,49 @@
+﻿Test run for D:\Users\hieudt\Temp\Goat-Audit-7e9fb20-c41339\tests\GoatDuel.Tests\bin\Release\net10.0\GoatDuel.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.06] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.11)
+[xUnit.net 00:00:00.74]   Discovering: GoatDuel.Tests
+[xUnit.net 00:00:03.63]   Discovered:  GoatDuel.Tests
+[xUnit.net 00:00:03.70]   Starting:    GoatDuel.Tests
+[xUnit.net 00:08:45.73]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:08:45.73]       Expected: 1700
+[xUnit.net 00:08:45.73]       Actual:   1704
+[xUnit.net 00:08:45.73]       Stack Trace:
+[xUnit.net 00:08:45.73]         D:\Users\hieudt\Temp\Goat-Audit-7e9fb20-c41339\tests\GoatDuel.Tests\Integration\CardPoolAcceptanceTests.cs(349,0): at GoatDuel.Tests.Integration.CardPoolAcceptanceTests.WriteCoverage(GameServices services, IReadOnlySet`1 admitted, IReadOnlySet`1 verified)
+[xUnit.net 00:08:45.74]         D:\Users\hieudt\Temp\Goat-Audit-7e9fb20-c41339\tests\GoatDuel.Tests\Integration\CardPoolAcceptanceTests.cs(250,0): at GoatDuel.Tests.Integration.CardPoolAcceptanceTests.CardPool_ValidatesAtLeast800DeckEntriesAndSummonsEveryLegalNormalMonster()
+[xUnit.net 00:08:45.74]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:08:45.74]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:08:45.74]       Output:
+[xUnit.net 00:08:45.74]         Ritual pairs verified through Duel: 21
+[xUnit.net 00:08:45.74]         Fusion monsters verified through Duel: 48; substitutes exercised: 8
+[xUnit.net 00:08:45.74]         Deck admitted: 1686 (1303 Lua, 345 normal, 38 procedure); scenario IDs: 455
+[xUnit.net 00:08:45.83]   Finished:    GoatDuel.Tests
+dotnet : [xUnit.net 00:08:45.72]     GoatDuel.Tests.Integration.CardPoolAcceptanceTests.CardPool_ValidatesAtLeast800Dec
+kEntriesAndSummonsEveryLegalNormalMonster [FAIL]
+At line:2 char:673
++ ... 'Continue'; dotnet test tests/GoatDuel.Tests/GoatDuel.Tests.csproj -c ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([xUnit.net 00:0...lMonster [FAIL]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  Failed GoatDuel.Tests.Integration.CardPoolAcceptanceTests.CardPool_ValidatesAtLeast800DeckEntriesAndSummonsEveryLegalNormalMonster [8 m 41 s]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 1700
+Actual:   1704
+  Stack Trace:
+     at GoatDuel.Tests.Integration.CardPoolAcceptanceTests.WriteCoverage(GameServices services, IReadOnlySet`1 admitted, IReadOnlySet`1 verified) in D:\Users\hieudt\Temp\Goat-Audit-7e9fb20-c41339\tests\GoatDuel.Tests\Integration\CardPoolAcceptanceTests.cs:line 349
+   at GoatDuel.Tests.Integration.CardPoolAcceptanceTests.CardPool_ValidatesAtLeast800DeckEntriesAndSummonsEveryLegalNormalMonster() in D:\Users\hieudt\Temp\Goat-Audit-7e9fb20-c41339\tests\GoatDuel.Tests\Integration\CardPoolAcceptanceTests.cs:line 250
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Standard Output Messages:
+ Ritual pairs verified through Duel: 21
+ Fusion monsters verified through Duel: 48; substitutes exercised: 8
+ Deck admitted: 1686 (1303 Lua, 345 normal, 38 procedure); scenario IDs: 455
+
+
+Results File: D:\Users\hieudt\Temp\Goat-Audit-7e9fb20-c41339\coverage\coverage.trx
+
+Test Run Failed.
+Total tests: 1
+     Failed: 1
+ Total time: 8.8572 Minutes

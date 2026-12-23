@@ -1,0 +1,25 @@
+﻿bug,commit,method,file,line,runs,passed,status
+BUG-01,de849e0,CursedSeal_NegatesASpell_AndThatSpellCannotBeActivatedAgain,tests/GoatDuel.Tests/Integration/ChainEventHandlerIntegrationTests.cs,543,1,1,Passed
+BUG-02,b5e4cb5,Medium_DoesNotChangeAPosition_ThatLeavesTheBoardScoreUnchanged,tests/GoatDuel.Tests/TV2/AiDecisionTests.cs,187,1,1,Passed
+BUG-02,b5e4cb5,Hard_DoesNotChangeAPosition_ThatLeavesTheBoardScoreUnchanged,tests/GoatDuel.Tests/TV2/AiDecisionTests.cs,201,1,1,Passed
+BUG-03,a4eb4b7,BigShieldGardna_FaceDown_NegatesASpellThatTargetsIt,tests/GoatDuel.Tests/Integration/ChainEventHandlerIntegrationTests.cs,502,1,1,Passed
+BUG-03,a4eb4b7,MirrorWall_HalvesTheAttackersAttack_ForTheDirectAttackDamage,tests/GoatDuel.Tests/Integration/ChainEventHandlerIntegrationTests.cs,522,1,1,Passed
+BUG-03,a4eb4b7,RequestCommand_RightAfterPickingACard_DoesNotPickTheSameCardAgain,tests/GoatDuel.Tests/TV2/AiControllerTests.cs,36,1,1,Passed
+BUG-03,a4eb4b7,RequestCommand_WhenTheSameCardIsTheOnlyChoice_StillPicksIt,tests/GoatDuel.Tests/TV2/AiControllerTests.cs,52,1,1,Passed
+BUG-04,fa3e83c,Medium_WithTimeLeft_TriesEveryAnswerToItsOwnPrompt,tests/GoatDuel.Tests/TV2/AiDecisionTests.cs,611,1,1,Passed
+BUG-04,fa3e83c,Medium_OutOfTime_AnswersItsOwnPromptWithTheFirstOptionOnly,tests/GoatDuel.Tests/TV2/AiDecisionTests.cs,627,1,1,Passed
+BUG-05,7fe5fb5,NonAggressionArea_StopsTheOpponentFromSummoningDuringItsNextTurn,tests/GoatDuel.Tests/Integration/PlayerEffectIntegrationTests.cs,292,1,1,Passed
+BUG-05,7fe5fb5,DDAssailant_DestroyedByAnOpponentsAttacker_BanishesTheAttacker,tests/GoatDuel.Tests/Integration/ChainEventHandlerIntegrationTests.cs,482,1,1,Passed
+BUG-06,38ef103,Hard_DoesNotLetTheOpponentActivateACardItCannotSee,,,0,0,absent
+BUG-06,38ef103,Medium_ScoresEveryBranchAtTheEndOfTheTurn,tests/GoatDuel.Tests/TV2/AiDecisionTests.cs,501,1,1,Passed
+BUG-07,8df21e6,Medium_AnswersItsOwnTargetPromptBeforeScoringAnActivation,tests/GoatDuel.Tests/TV2/AiDecisionTests.cs,335,1,1,Passed
+BUG-07,8df21e6,Hard_AnswersItsOwnTargetPromptBeforeScoringAnActivation,tests/GoatDuel.Tests/TV2/AiDecisionTests.cs,349,1,1,Passed
+BUG-07,8df21e6,Medium_FinishesALongPromptChainBeforeScoring,tests/GoatDuel.Tests/TV2/AiDecisionTests.cs,366,1,1,Passed
+BUG-08,e0a6e26,IgnoringSlot_KeepsOnePlacementPerCardAndActionKind_ForRealEngineActions,tests/GoatDuel.Tests/Integration/AiActionGroupingTests.cs,38,1,1,Passed
+BUG-08,e0a6e26,Hard_RanksRootBeamWithHeuristics_SoAPenalizedActionCannotCrowdOutTheRest,tests/GoatDuel.Tests/TV2/AiDecisionTests.cs,305,1,1,Passed
+BUG-09,2bd4f9a,Hard_DoesNotStallWithAUselessMove_ToKeepTheOpponentsTurnOutOfSight,tests/GoatDuel.Tests/TV2/AiDecisionTests.cs,247,1,1,Passed
+BUG-09,2bd4f9a,Hard_DoesNotStall_ToKeepTheOpponentsFreePriorityWindowOutOfSight,tests/GoatDuel.Tests/TV2/AiDecisionTests.cs,275,1,1,Passed
+BUG-10,ab322db,Hard_DoesNotAttackIntoAStrongerMonster_WhenTheSearchStopsMidBattle,tests/GoatDuel.Tests/TV2/AiDecisionTests.cs,148,1,1,Passed
+BUG-11,31a98f1,Medium_DoesNotAttackIntoAStrongerMonster_WhenItsOwnPriorityComesFirst,tests/GoatDuel.Tests/TV2/AiDecisionTests.cs,133,1,1,Passed
+BUG-12,f7e5802,,,,0,0,no current citation
+BUG-13,bce3dc9,,,,0,0,no current citation

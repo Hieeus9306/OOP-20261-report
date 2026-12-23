@@ -30,9 +30,9 @@ Banlist & JSON & Tên card theo ba nhóm Forbidden, Limited, Semi-Limited & \tex
 Deck & JSON & Tên deck, Main Deck và Fusion Deck (mã card và số bản) & \texttt{DeckList}\\
 Cấu hình luật & JSON & LP đầu, số card tay đầu, giới hạn tay, cỡ Main Deck, số bản tối đa, cờ lượt đầu & \texttt{DuelConfig}\\
 Cấu hình AI & JSON & Trọng số đánh giá bàn đấu, kế hoạch thắng, gợi ý theo từng card (Mục~II.\ref{sec:c2-ai3muc}) & \texttt{Evaluation\-Weights}, \texttt{CardHint\-Set}\\
-Save và Replay & JSON & Setup, nhật ký command, hash trạng thái, dấu vân tay dữ liệu & \texttt{SaveGame}, \texttt{DuelSetupDto}\\
+Save và Replay & JSON & Setup, nhật ký command, hash, dấu vân tay, trạng thái AI và cờ kết thúc & \texttt{SaveGame}, \texttt{DuelSetupDto}\\
 Thống kê & JSON & Một bản ghi cho mỗi ván đã chơi & \texttt{MatchRecord}\\
-Cài đặt người chơi & JSON & Tên, tốc độ AI, âm lượng, toàn màn hình, thư mục ảnh card, cổng Online & \texttt{UserSettings}\\
+Cài đặt người chơi & JSON & Tên, tốc độ AI, âm lượng, toàn màn hình, mặt lưng bài, nền sân, thư mục ảnh card, cổng Online & \texttt{UserSettings}\\
 \end{longtable}
 \endgroup
 
@@ -52,7 +52,7 @@ Card dùng SQLite; effect dùng JSON hoặc Lua; dữ liệu người chơi dùn
 \caption{Dữ liệu chính của card và bản ghi khôi phục}\phantomsection\label{tab:c3-card}\label{tab:c3-savegame}\label{tab:c3-setup}\\
 \endlastfoot
 \texttt{Card\allowbreak{}Definition} & Định danh, loại, chỉ số, tên/mô tả, effect JSON, script và mã bản in & Tên không rỗng; Level 1--12 với Monster; ATK/DEF không âm. Trường và kiểu: Bảng~\ref{tab:app-card}, \ref{tab:app-effect}.\\
-\texttt{SaveGame} & Version, Mode, Difficulty, Setup, Commands, StateHash, thời điểm, ghế người chơi và dấu vân tay & Nạp kiểm hình dạng; Restorer nhận v5/v6, bắt buộc dấu vân tay trùng ở cả hai và so hash sau phát lại. Chi tiết: Bảng~\ref{tab:app-save}.\\
+\texttt{SaveGame} & Phiên bản, chế độ, độ khó, setup, lệnh, hash, thời điểm, ghế, dấu vân tay, trạng thái AI và cờ kết thúc & Phiên bản hiện tại là v7. Bộ khôi phục nhận cả v5 và v6, đối chiếu dấu vân tay và hash. Xem Bảng~\ref{tab:app-save}.\\
 \texttt{DuelSetupDto} & Tên và mã card của hai Main/Fusion Deck, seed, cấu hình luật & Deck hợp lệ trước khi tạo engine; seed không âm; ngưỡng cấu hình hợp lệ. Chi tiết: Bảng~\ref{tab:app-setup}, \ref{tab:app-config}.\\
 \end{longtable}\endgroup
 
@@ -90,7 +90,7 @@ Save, Replay và Online dùng chung \texttt{Key} để định danh command. Con
 
 \texttt{Key} xác định một hành động trong tập lệnh hợp lệ tại thời điểm đó. \texttt{DuelSetupDto} là dạng phẳng của \texttt{DuelSetup} để ghi JSON.
 
-\textbf{Ghi và nạp.} \texttt{Json\allowbreak{}Save\allowbreak{}Storage} dùng \texttt{Atomic\allowbreak{}File\allowbreak{}Writer} ghi tệp tạm rồi thay bản cũ. JSON sai, thiếu trường bắt buộc hoặc slot không tồn tại gây \texttt{Save\allowbreak{}Corrupted\allowbreak{}Exception}, được \texttt{ScreenRouter} hiển thị. \texttt{DuelRestorer} chỉ nhận v6 (hash hiện hành) và v5 (hash cũ), đều phải có dấu vân tay không rỗng, khớp dữ liệu hiện tại.
+\textbf{Ghi và nạp.} \texttt{Json\allowbreak{}Save\allowbreak{}Storage} dùng \texttt{Atomic\allowbreak{}File\allowbreak{}Writer} ghi tệp tạm rồi thay bản cũ. JSON sai, thiếu trường bắt buộc hoặc slot không tồn tại gây \texttt{Save\allowbreak{}Corrupted\allowbreak{}Exception}, được \texttt{ScreenRouter} hiển thị. \texttt{DuelRestorer} dùng hash cũ cho v5 và hash đầy đủ cho v6, v7. Cả ba phiên bản đều phải có dấu vân tay khớp dữ liệu hiện tại.
 
 \textbf{Continue:}
 
@@ -98,16 +98,19 @@ Save, Replay và Online dùng chung \texttt{Key} để định danh command. Con
   \item Đọc slot \texttt{autosave}, kiểm hình dạng bản ghi.
   \item Kiểm phiên bản và dấu vân tay theo điều kiện trên.
   \item Tạo engine từ \texttt{Setup} qua \texttt{IDuel\allowbreak{}Engine\allowbreak{}Factory.\allowbreak{}Create}, rồi \texttt{Start}.
-  \item \sloppy Tìm từng \texttt{Key} trong \texttt{Pending\allowbreak{}Decision} và gọi \texttt{Submit}; khóa thiếu hoặc command bị từ chối gây \texttt{Save\allowbreak{}Corrupted\allowbreak{}Exception}.
+  \item \sloppy Giải mã từng \texttt{Key} qua \texttt{RecordedCommand.Resolve}, kể cả lệnh đầu hàng ngắt quyết định, rồi gọi \texttt{Submit}. Khóa thiếu hoặc command bị từ chối gây \texttt{Save\allowbreak{}Corrupted\allowbreak{}Exception}.
   \item So \texttt{StateHash}; lệch hash gây \texttt{Save\allowbreak{}Corrupted\allowbreak{}Exception}. Engine khôi phục lỗi được giải phóng.
   \item Nếu chưa có kết quả, dựng lại phiên đấu AI; nếu đã kết thúc, không tiếp tục ván.
 \end{enumerate}
 
-\textbf{Autosave.} Chỉ ván người đấu AI ghi slot \texttt{autosave} sau mỗi command được chấp nhận, kể cả trạng thái cuối. Save and Quit to Menu chỉ dừng ván vì đã lưu tự động.
+\textbf{Autosave.} Khi đấu AI, mỗi lệnh được chấp nhận tạo một mốc lưu ở \texttt{autosave}. Save and Quit to Menu ghi lại mốc gần nhất, hoặc trạng thái ban đầu nếu chưa có lệnh. Ván mới không tự ghi đè ván cũ ngay khi mở. Cờ \texttt{Finished} đánh dấu ván đã kết thúc.
 
-\textbf{Replay.} Ván kết thúc ở chế độ AI, AI đấu AI hoặc Online ghi \texttt{SaveGame} vào \texttt{last\_replay}. Engine mới chạy lại \texttt{Setup}; hai \texttt{Replay\allowbreak{}Controller} dùng chung hàng đợi \texttt{Key}, đưa lệnh qua \texttt{DuelSession}. \texttt{Paced\allowbreak{}Controller} và \texttt{Playback\allowbreak{}Control} hỗ trợ tạm dừng, bước từng command và đổi độ trễ; cả hai tay bài đều hiện. Replay lưu command, không lưu event hiển thị.
+\textbf{Khôi phục AI.} Bản v7 lưu khóa lựa chọn gần nhất của AI và, riêng ở mức Dễ, trạng thái bộ sinh số ngẫu nhiên. Khi tiếp tục, bộ khôi phục kiểm tra khóa đã lưu với nhật ký lệnh. Với v5 và v6, khóa được suy ra từ nhật ký nhưng không có trạng thái bộ sinh số riêng để bảo đảm AI Dễ chọn tiếp giống hệt.
 
-Bản ghi ván gần nhất được lưu trong \texttt{last\_replay}; command được kiểm tra qua danh sách hành động hợp lệ khi phát lại.
+\textbf{Replay.} Khi engine có kết quả hợp lệ ở chế độ đấu AI, xem AI đấu hoặc Online, hệ thống ghi \texttt{SaveGame} vào \texttt{last\_replay}. Nếu đối thủ rời phòng trước khi engine có kết quả, ứng dụng không ghi Replay dở. Engine mới chạy lại \texttt{Setup}; hai \texttt{Replay\allowbreak{}Controller} dùng chung hàng đợi \texttt{Key}, đưa lệnh qua \texttt{DuelSession}. \texttt{Paced\allowbreak{}Controller} và \texttt{Playback\allowbreak{}Control} hỗ trợ tạm dừng, bước từng command và đổi độ trễ; cả hai tay bài đều hiện. Khi phát xong, \texttt{VerifyReplay} kiểm tra kết quả ván, hàng đợi rỗng, nhật ký lệnh khớp và hash cuối.
+
+
+\textbf{Mở khóa ngoại hình.} \texttt{AppearanceUnlocks} đếm các trận thắng AI Khó trong lịch sử, loại các trận hòa. Một trận thắng mở mặt lưng Crescent, ba trận mở nền sân Tide. Người chơi chọn riêng hai mẫu trong cửa hàng ở phần cài đặt. Hệ thống lưu lựa chọn và kiểm lại điều kiện mở khóa khi đọc lịch sử.
 
 \textbf{Dữ liệu người chơi.} Deck, cài đặt và thống kê nằm trong thư mục người dùng, tách khỏi dữ liệu cài sẵn.
 
@@ -129,11 +132,11 @@ Bản ghi ván gần nhất được lưu trong \texttt{last\_replay}; command �
 \endlastfoot
 Deck & Tên deck; danh sách Main Deck và Fusion Deck, mỗi phần tử gồm mã card và số bản & Một bản ghi mỗi deck do \texttt{Json\allowbreak{}Deck\allowbreak{}Repository} quản lý; lần chạy đầu sao chép các deck mẫu cài sẵn sang thư mục người dùng\\
 \texttt{MatchRecord} & \texttt{Mode}, \texttt{Opponent}, \texttt{Won}, \texttt{Draw}, \texttt{Reason} (\texttt{DuelEndReason}), \texttt{Turns} & Một danh sách duy nhất do \texttt{Json\allowbreak{}Statistics\allowbreak{}Repository} giữ; \texttt{Append} đọc toàn bộ, thêm một bản ghi rồi ghi nguyên tử\\
-\texttt{UserSettings} & \texttt{PlayerName}, \texttt{AiDelayMs}, \texttt{Fullscreen}, \texttt{MasterVolume}, \texttt{Card\allowbreak{}Image\allowbreak{}Folder}, \texttt{LastDeck}, \texttt{OnlinePort}, \texttt{ChainMode} & Một bản ghi do \texttt{User\allowbreak{}Settings\allowbreak{}Store} ghi nguyên tử; thiếu bản ghi thì dùng giá trị mặc định\\
+\texttt{UserSettings} & \texttt{PlayerName}, \texttt{AiDelayMs}, \texttt{Fullscreen}, \texttt{MasterVolume}, \texttt{Card\allowbreak{}Image\allowbreak{}Folder}, \texttt{LastDeck}, \texttt{OnlinePort}, \texttt{ChainMode}, \texttt{CardBackId}, \texttt{BackgroundId} & Một bản ghi do \texttt{User\allowbreak{}Settings\allowbreak{}Store} ghi nguyên tử; thiếu bản ghi thì dùng giá trị mặc định\\
 \end{longtable}
 \endgroup
 
-Ván kết thúc thêm \texttt{MatchRecord}, trừ lỗi nội bộ script hoặc tính toàn vẹn. Thống kê hỏng gây \texttt{Card\allowbreak{}Data\allowbreak{}Exception} và được giữ nguyên; \texttt{Statistics\allowbreak{}Screen} đọc dữ liệu để tính tỷ lệ thắng.
+Khi đấu AI hoặc Online, hệ thống ghi kết quả vào \texttt{MatchRecord}, trừ lỗi nội bộ script hoặc tính toàn vẹn. Thống kê hỏng gây \texttt{Card\allowbreak{}Data\allowbreak{}Exception} và được giữ nguyên; \texttt{Statistics\allowbreak{}Screen} đọc dữ liệu để tính tỷ lệ thắng.
 
 \FloatBarrier
 \subsection{Thiết kế đồng bộ Online PvP}\label{sec:c3-online}
@@ -264,7 +267,7 @@ Sơ đồ chia thành ba phần; các nút cùng tên ở các phần chỉ cùn
 \texttt{MainMenu\-Screen} & UC-03 & Các nút chọn chế độ; Continue Duel và Watch Last Replay chỉ bật khi có ván dở hoặc có replay; chân trang ghi phiên bản và số card được hỗ trợ & \texttt{ISaveStorage}, \texttt{ICardCatalog}; không nhận event\\
 \texttt{NewDuel\-Screen} & UC-03 & Chọn deck cho mỗi bên và mức AI (Easy, Medium, Hard) cho bên AI, hoặc cho cả hai bên khi xem AI đấu AI; tùy chọn đi trước ở ván đấu với AI; trạng thái kiểm deck; nút Start bị khóa khi deck sai & \texttt{IDeck\allowbreak{}Repository}, \texttt{IDeck\allowbreak{}Validator}; không nhận event\\
 \texttt{DeckBuilder\-Screen} & UC-01 & Kho card với bộ lọc (loại, thuộc tính, chủng tộc, Level, ATK, DEF, banlist), chi tiết card, deck đang dựng và lỗi kiểm deck & \texttt{ICardCatalog}, \texttt{IDeck\allowbreak{}Validator}, \texttt{IDeck\allowbreak{}Repository}; không nhận event\\
-\texttt{Settings\-Screen} & UC-02 & Tên, tốc độ AI, âm lượng, toàn màn hình, thư mục ảnh card, cổng Online, tải lại card database và script & \texttt{User\allowbreak{}Settings\allowbreak{}Store}, \texttt{ICard\allowbreak{}Database\allowbreak{}Fetcher}, \texttt{IScript\allowbreak{}Library\allowbreak{}Fetcher}; không nhận event\\
+\texttt{Settings\-Screen} & UC-02 & Tên, tốc độ AI, âm lượng, toàn màn hình, mặt lưng bài, nền sân, thư mục ảnh card, cổng Online, tải lại card database và script & \texttt{User\allowbreak{}Settings\allowbreak{}Store}, \texttt{ICard\allowbreak{}Database\allowbreak{}Fetcher}, \texttt{IScript\allowbreak{}Library\allowbreak{}Fetcher}; không nhận event\\
 \texttt{Online\-Screen} & UC-04 & Hai tab Create Room và Join Room; mã phòng, địa chỉ LAN, trạng thái chờ hoặc kết nối & \texttt{OnlineRoom}, \texttt{Online\allowbreak{}Guest\allowbreak{}Session}; event C\# \texttt{GuestRejected}, \texttt{Rejected}\\
 \texttt{DuelScreen} & UC-05 đến UC-08, UC-11 & Sân hai bên, LP, phase, chain, log, thông tin card, menu lệnh; thanh phát lại khi xem AI hoặc Replay & \texttt{IDuel\allowbreak{}Event\allowbreak{}Stream}, các event được trình chiếu: \texttt{PhaseChanged}, \texttt{Chain\allowbreak{}Link\allowbreak{}Added}, \texttt{Chain\allowbreak{}Link\allowbreak{}Resolved}, \texttt{Attack\allowbreak{}Declared}, \texttt{TurnStarted}, \texttt{Monster\allowbreak{}Summoned}, \texttt{CardDestroyed}, \texttt{Life\allowbreak{}Points\allowbreak{}Changed}; \texttt{Decision\allowbreak{}Request}\\
 \texttt{Pause\-Overlay} & UC-09, UC-10 & Continue; Surrender (khi có người chơi); Save and Quit to Menu (chỉ ván đấu với AI); Quit to Menu & Không nhận event; điều khiển \texttt{DuelScreen}\\

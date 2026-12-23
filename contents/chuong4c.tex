@@ -3,9 +3,9 @@
 \begin{document}\begingroup\sloppy\emergencystretch=4em
 \subsection{Sản phẩm hoàn thiện}\label{sec:c4-sanpham}
 
-Giao diện được kiểm tại \texttt{069c194}, mới hơn mốc test/hiệu năng \texttt{df26a06}; chênh lệch chỉ ở tài liệu và UI, không đổi engine/tests. Project Godot build lại ngày 18/12/2026: 0 lỗi, 0 cảnh báo.
+Các ảnh ở mục này ghi lại giao diện tại \texttt{069c194} ngày 18/12/2026. Phần mô tả chức năng mới hơn dựa trên mã \texttt{7e9fb20}.
 
-Ảnh giao diện do trợ lý chụp ngày 18/12/2026 với thư mục người dùng thử nghiệm riêng và deck mặc định \texttt{ancient\_gears}, \texttt{zombies}. Các ảnh minh họa thao tác UI; thông tin deck mẫu được nêu ở Mục~I.\ref{sec:c1-chedo}.
+Ván minh họa dùng thư mục người dùng thử nghiệm riêng với hai deck \texttt{ancient\_gears} và \texttt{zombies}.
 
 \begin{figure}[H]\centering\includegraphics[width=\textwidth]{images/screens/menu}
 \caption{Main Menu: các điểm vào chơi, xây deck, Online và dữ liệu người chơi}\label{fig:screen-menu}\end{figure}
@@ -58,6 +58,6 @@ Deck Builder hiển thị 1703 card với bộ lọc rỗng. Biểu mẫu Online
 
 \textbf{Lưu và phát lại.} Continue dựng engine từ autosave rồi kiểm hash qua \texttt{DuelRestorer}. Replay có các điều khiển Pause, Step và tốc độ phát.
 
-\textbf{Âm thanh và dữ liệu.} \texttt{SfxPlayer} có hiệu ứng tổng hợp; Settings lưu âm lượng/tên/thư mục ảnh, Statistics đọc lịch sử trận.
+\textbf{Âm thanh và ngoại hình.} Nhạc nền và hiệu ứng dùng chung mức âm lượng. Settings cho phép nghe thử, lưu lựa chọn hoặc thoát để trở về mức cũ. Ở bản \texttt{7e9fb20}, Appearance Shop trong Settings đọc lịch sử thắng AI Khó để mở mặt lưng Crescent và nền sân Tide theo UC-02. Hai lựa chọn được lưu độc lập.
 
 \endgroup\end{document}

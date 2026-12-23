@@ -1,0 +1,36 @@
+﻿Declarations 558 unique 526 nested 33 test methods 534
+Class 266
+Record 129
+Interface 41
+Enum 61
+RecordStruct 29
+GoatDuel.AI 16
+GoatDuel.Cards 48
+GoatDuel.Composition 5
+GoatDuel.Console 2
+GoatDuel.Domain 230
+GoatDuel.Duel 56
+GoatDuel.Godot 72
+GoatDuel.Infrastructure 26
+GoatDuel.Online 13
+GoatDuel.Scripting 58
+Hand reversed accepted [1,0]
+Hand alien rejected [0,1]
+Hand duplicate accepted [0,0]
+Hand same-reference accepted []
+Deck reversed accepted [1,0]
+Deck alien rejected [0,1]
+Deck duplicate accepted [0,0]
+Deck same-reference accepted []
+DraftOperations IsReadOnly=False
+PendingSummonAttempts IsReadOnly=False
+Injected null on isolated object only. Count=1
+PendingChainCleanup IsReadOnly=False
+ResponseActivations IsReadOnly=False
+UnclassifiedEvents IsReadOnly=False
+DraftTargets IsReadOnly=True
+PendingTriggers IsReadOnly=True
+PickedSoFar IsReadOnly=True
+LegalActions IsReadOnly=True before=62
+rejected
+LegalActions after=62

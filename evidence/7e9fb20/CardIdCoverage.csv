@@ -1,0 +1,1704 @@
+CardId,Name,NoOwnEffect,ScriptMapped,DslEffect,ProcedureRequired,DuelVerified,LuaEnabled,DeckAdmitted,Banlist,StandardRitual,StandardFusion,FusionSubstitute
+32864,"The 13th Grave",True,False,False,False,True,False,True,Unlimited,False,False,False
+62121,"Castle of Dark Illusions",False,True,False,False,False,True,True,Unlimited,False,False,False
+102380,"Lava Golem",False,True,False,True,False,True,True,Unlimited,False,False,False
+126218,"Skull Dice",False,True,False,False,False,True,True,Unlimited,False,False,False
+218704,"Fenrir",False,True,False,True,False,True,True,Unlimited,False,False,False
+242146,"Ballista of Rampart Smashing",False,True,False,False,False,True,True,Unlimited,False,False,False
+295517,"A Legendary Ocean",False,True,False,False,False,True,True,Unlimited,False,False,False
+296499,"The Regulation of Tribe",False,True,False,False,False,True,True,Unlimited,False,False,False
+303660,"Amplifier",False,True,False,False,False,True,True,Unlimited,False,False,False
+403847,"The A. Forces",False,True,False,False,False,True,True,Unlimited,False,False,False
+423705,"Gearfried the Iron Knight",False,True,False,False,False,True,True,Unlimited,False,False,False
+425934,"Goblin of Greed",False,True,False,False,False,True,True,Unlimited,False,False,False
+473469,"Driving Snow",False,True,False,False,False,True,True,Unlimited,False,False,False
+549481,"Prevent Rat",True,False,False,False,True,False,True,Unlimited,False,False,False
+596051,"Snake Fang",False,True,False,False,False,True,True,Unlimited,False,False,False
+759393,"Hiita the Fire Charmer",False,True,False,False,False,True,True,Unlimited,False,False,False
+967928,"Penalty Game!",False,True,False,False,False,True,True,Unlimited,False,False,False
+980973,"Armed Dragon LV3",False,True,False,False,False,True,True,Unlimited,False,False,False
+1082946,"Pyro Clock of Destiny",False,True,False,False,False,True,True,Unlimited,False,False,False
+1102515,"Dark Mimic LV3",False,True,False,False,False,True,True,Unlimited,False,False,False
+1184620,"Kojikocy",True,False,False,False,True,False,True,Unlimited,False,False,False
+1248895,"Chain Destruction",False,True,False,False,False,True,True,Unlimited,False,False,False
+1347977,"Mysterious Guard",False,True,False,False,False,True,True,Unlimited,False,False,False
+1412158,"Super Roboyarou",False,True,False,True,True,True,True,Unlimited,False,True,False
+1434352,"Chaos Necromancer",False,True,False,False,False,True,True,Unlimited,False,False,False
+1435851,"Dragon Treasure",False,True,False,False,False,True,True,Unlimited,False,False,False
+1525329,"The Hunter with 7 Weapons",False,True,False,False,False,True,True,Unlimited,False,False,False
+1557499,"Silver Bow and Arrow",False,True,False,False,False,True,True,Unlimited,False,False,False
+1571945,"White Ninja",False,True,False,False,False,True,True,Unlimited,False,False,False
+1641882,"Fusionist",False,False,False,True,True,False,True,Unlimited,False,True,False
+1669772,"Spell Purification",False,True,False,False,False,True,True,Unlimited,False,False,False
+1689516,"The Big March of Animals",False,True,False,False,False,True,True,Unlimited,False,False,False
+1761063,"Nekogal #1",True,False,False,False,True,False,True,Unlimited,False,False,False
+1781310,"Fuh-Rin-Ka-Zan",False,True,False,False,False,True,True,Unlimited,False,False,False
+1784619,"Uraby",True,False,False,False,True,False,True,Unlimited,False,False,False
+1801154,"Centrifugal Field",False,True,False,False,False,True,True,Unlimited,False,False,False
+1804528,"Dark Coffin",False,True,False,False,True,True,True,Unlimited,False,False,False
+1918087,"Minor Goblin Official",False,True,False,False,False,True,True,Unlimited,False,False,False
+1965724,"Mokey Mokey Smackdown",False,True,False,False,False,True,True,Unlimited,False,False,False
+1995985,"Silent Swordsman LV3",False,True,False,False,False,True,True,Unlimited,False,False,False
+2111707,"XY-Dragon Cannon",False,True,False,True,False,True,True,Unlimited,False,False,False
+2118022,"Hyosube",True,False,False,False,True,False,True,Unlimited,False,False,False
+2130625,"Numinous Healer",False,True,False,False,False,True,True,Unlimited,False,False,False
+2134346,"Asura Priest",False,True,False,False,False,True,True,Unlimited,False,False,False
+2204140,"Book of Life",False,True,False,False,False,True,True,Unlimited,False,False,False
+2311603,"Overdrive",True,False,False,False,True,False,True,Unlimited,False,False,False
+2314238,"Dark Magic Attack",False,True,False,False,False,True,True,Unlimited,False,False,False
+2326738,"Des Lacooda",False,True,False,False,True,True,True,Unlimited,False,False,False
+2356994,"Great Long Nose",False,True,False,False,False,True,True,Unlimited,False,False,False
+2370081,"Steel Shell",False,True,False,False,False,True,True,Unlimited,False,False,False
+2460565,"Marauding Captain",False,True,False,False,False,True,True,SemiLimited,False,False,False
+2468169,"Sealmaster Meisei",True,False,False,False,True,False,True,Unlimited,False,False,False
+2483611,"Water Omotics",True,False,False,False,True,False,True,Unlimited,False,False,False
+2504891,"Skull Knight",False,False,False,True,True,False,True,Unlimited,False,True,False
+2671330,"Hyper Hammerhead",False,True,False,False,False,True,True,Unlimited,False,False,False
+2694423,"Medusa Worm",False,True,False,False,False,True,True,Unlimited,False,False,False
+2792265,"Servant of Catabolism",False,True,False,False,False,True,True,Unlimited,False,False,False
+2833249,"D. Tribe",False,True,False,False,False,True,True,Unlimited,False,False,False
+2851070,"Reflect Bounder",False,True,False,False,False,True,True,Limited,False,False,False
+2863439,"Fiend Reflection #2",True,False,False,False,True,False,True,Unlimited,False,False,False
+2903036,"Tribute Doll",False,True,False,False,False,True,True,Unlimited,False,False,False
+2926176,"Curse of Royal",False,True,False,False,False,True,True,Unlimited,False,False,False
+2964201,"Ryu-Ran",True,False,False,False,True,False,True,Unlimited,False,False,False
+3027001,"Fake Trap",False,True,False,False,False,True,True,Unlimited,False,False,False
+3055837,"Trap of Board Eraser",False,True,False,False,False,True,True,Unlimited,False,False,False
+3056267,"Invader of the Throne",False,True,False,False,False,True,True,Unlimited,False,False,False
+3078576,"Yata-Garasu",False,True,False,False,False,True,False,Forbidden,False,False,False
+3134241,"Flying Kamakiri #2",True,False,False,False,True,False,True,Unlimited,False,False,False
+3136426,"Level Limit - Area B",False,True,False,False,False,True,True,SemiLimited,False,False,False
+3149764,"Tutan Mask",False,True,False,False,False,True,True,Unlimited,False,False,False
+3170832,"Takuhee",True,False,False,False,True,False,True,Unlimited,False,False,False
+3493978,"Don Turtle",False,True,False,False,False,True,True,Unlimited,False,False,False
+3510565,"Stealth Bird",False,True,False,False,False,True,True,Unlimited,False,False,False
+3549275,"Dice Jar",False,True,False,False,False,True,True,Unlimited,False,False,False
+3573512,"Swordsman of Landstar",True,False,False,False,True,False,True,Unlimited,False,False,False
+3627449,"Skull Guardian",False,False,False,True,True,False,True,Unlimited,True,False,False
+3643300,"The Legendary Fisherman",False,True,False,False,False,True,True,Unlimited,False,False,False
+3682106,"Double Snare",False,True,False,False,False,True,True,Unlimited,False,False,False
+3773196,"D.D. Scout Plane",False,True,False,False,False,True,True,Unlimited,False,False,False
+3797883,"Slot Machine",True,False,False,False,True,False,True,Unlimited,False,False,False
+3810071,"Monk Fighter",False,True,False,False,False,True,True,Unlimited,False,False,False
+3819470,"Seven Tools of the Bandit",False,True,True,False,False,True,True,Unlimited,False,False,False
+4031928,"Change of Heart",False,True,False,False,False,True,False,Forbidden,False,False,False
+4035199,"Shapesnatch",True,False,False,False,True,False,True,Unlimited,False,False,False
+4041838,"Ninja Grandmaster Sasuke",False,True,False,False,False,True,True,Unlimited,False,False,False
+4042268,"Island Turtle",True,False,False,False,True,False,True,Unlimited,False,False,False
+4081094,"The Second Sarcophagus",False,True,False,False,False,True,True,Unlimited,False,False,False
+4149689,"Goblin Fan",False,True,False,False,False,True,True,Unlimited,False,False,False
+4178474,"Raigeki Break",False,True,False,False,False,True,True,Unlimited,False,False,False
+4179849,"Queen of Autumn Leaves",True,False,False,False,True,False,True,Unlimited,False,False,False
+4206964,"Trap Hole",False,True,True,False,False,True,True,Unlimited,False,False,False
+4259068,"Spell Economics",False,True,False,False,False,True,True,Unlimited,False,False,False
+4266839,"Kiseitai",False,True,False,False,False,True,True,Unlimited,False,False,False
+4335645,"Newdoria",False,True,False,False,False,True,True,Unlimited,False,False,False
+4542651,"Yellow Luster Shield",False,True,False,False,False,True,True,Unlimited,False,False,False
+4614116,"Dark Energy",False,True,False,False,False,True,True,Unlimited,False,False,False
+4732017,"Molten Zombie",False,True,False,False,False,True,True,Unlimited,False,False,False
+4849037,"Performance of Sword",False,False,False,True,True,False,True,Unlimited,True,False,False
+4861205,"Call of the Mummy",False,True,False,False,False,True,True,Unlimited,False,False,False
+4869446,"Judgment of the Desert",False,True,False,False,False,True,True,Unlimited,False,False,False
+4896788,"Spirit of the Pot of Greed",False,True,False,False,False,True,True,Unlimited,False,False,False
+4920010,"Souls of the Forgotten",True,False,False,False,True,False,True,Unlimited,False,False,False
+4929256,"Mobius the Frost Monarch",False,True,False,False,False,True,True,Unlimited,False,False,False
+5053103,"Battle Ox",True,False,False,False,True,False,True,Unlimited,False,False,False
+5257687,"Jowls of Dark Demise",False,True,False,False,False,True,True,Unlimited,False,False,False
+5265750,"Skull Mariner",True,False,False,False,True,False,True,Unlimited,False,False,False
+5318639,"Mystical Space Typhoon",False,True,True,False,True,True,True,Limited,False,False,False
+5371656,"Sword of the Soul-Eater",False,True,False,False,False,True,True,Unlimited,False,False,False
+5388481,"Darkfire Soldier #1",True,False,False,False,True,False,True,Unlimited,False,False,False
+5405694,"Black Luster Soldier",False,False,False,True,True,False,True,Unlimited,True,False,False
+5434080,"Headless Knight",True,False,False,False,True,False,True,Unlimited,False,False,False
+5464695,"Blazing Inpachi",True,False,False,False,True,False,True,Unlimited,False,False,False
+5494820,"Cyclon Laser",False,True,False,False,False,True,True,Unlimited,False,False,False
+5556668,"Exchange",False,True,False,False,False,True,True,Unlimited,False,False,False
+5600127,"Humanoid Worm Drake",False,False,False,True,True,False,True,Unlimited,False,True,False
+5616412,"Destruction Punch",False,True,False,False,False,True,True,Unlimited,False,False,False
+5628232,"Flying Penguin",True,False,False,False,True,False,True,Unlimited,False,False,False
+5703682,"Thousand Energy",False,True,False,False,False,True,True,Unlimited,False,False,False
+5758500,"Soul Release",False,True,False,False,False,True,True,Unlimited,False,False,False
+5818798,"Gazelle the King of Mythical Beasts",True,False,False,False,True,False,True,Unlimited,False,False,False
+5901497,"Queen's Double",False,True,False,False,False,True,True,Unlimited,False,False,False
+5990062,"Reversal Quiz",False,True,False,False,False,True,True,Unlimited,False,False,False
+6103294,"Emissary of the Oasis",False,True,False,False,False,True,True,Unlimited,False,False,False
+6104968,"Bubonic Vermin",False,True,False,False,False,True,True,Unlimited,False,False,False
+6133894,"Mazera DeVille",False,True,False,True,False,True,True,Unlimited,False,False,False
+6285791,"The Wicked Worm Beast",False,True,False,False,False,True,True,Unlimited,False,False,False
+6297941,"Burglar",True,False,False,False,True,False,True,Unlimited,False,False,False
+6343408,"Miracle Dig",False,True,False,False,False,True,True,Unlimited,False,False,False
+6368038,"Gaia The Fierce Knight",True,False,False,False,True,False,True,Unlimited,False,False,False
+6390406,"Emblem of Dragon Destroyer",False,True,False,False,False,True,True,Unlimited,False,False,False
+6733059,"Skull Lair",False,True,False,False,False,True,True,Unlimited,False,False,False
+6740720,"Seiyaryu",True,False,False,False,True,False,True,Unlimited,False,False,False
+6850209,"A Deal with Dark Ruler",False,True,False,False,False,True,True,Unlimited,False,False,False
+6967870,"Dark Scorpion - Cliff the Trap Remover",False,True,False,False,False,True,True,Unlimited,False,False,False
+6979239,"Woodland Sprite",False,True,False,False,False,True,True,Unlimited,False,False,False
+7019529,"Insect Soldiers of the Sky",False,True,False,False,False,True,True,Unlimited,False,False,False
+7076131,"Next to be Lost",False,True,False,False,False,True,True,Unlimited,False,False,False
+7089711,"Hane-Hane",False,True,False,False,False,True,True,Unlimited,False,False,False
+7165085,"Bait Doll",False,True,False,False,False,True,True,Unlimited,False,False,False
+7180418,"Armor Exe",False,True,False,False,False,True,True,Unlimited,False,False,False
+7359741,"Mechanicalchaser",True,False,False,False,True,False,True,Unlimited,False,False,False
+7369217,"Metallizing Parasite - Lunatite",False,True,False,False,False,True,True,Unlimited,False,False,False
+7489323,"Milus Radiant",False,True,False,False,False,True,True,Unlimited,False,False,False
+7512044,"Gather Your Mind",False,True,False,False,False,True,True,Unlimited,False,False,False
+7562372,"Megasonic Eye",True,False,False,False,True,False,True,Unlimited,False,False,False
+7565547,"Collected Power",False,True,False,False,False,True,True,Unlimited,False,False,False
+7572887,"D.D. Warrior Lady",False,True,False,False,False,True,True,Limited,False,False,False
+7625614,"Raregold Armor",False,True,False,False,False,True,True,Unlimited,False,False,False
+7802006,"Magical Plant Mandragola",False,True,False,False,False,True,True,Unlimited,False,False,False
+7805359,"Niwatori",True,False,False,False,True,False,True,Unlimited,False,False,False
+7892180,"Psychic Kappa",True,False,False,False,True,False,True,Unlimited,False,False,False
+7902349,"Left Arm of the Forbidden One",True,False,False,False,True,False,True,Limited,False,False,False
+8034697,"Magical Marionette",False,True,False,False,False,True,True,Unlimited,False,False,False
+8124921,"Right Leg of the Forbidden One",True,False,False,False,True,False,True,Limited,False,False,False
+8131171,"Sinister Serpent",False,True,True,False,False,True,True,Limited,False,False,False
+8201910,"Star Boy",False,True,False,False,False,True,True,Unlimited,False,False,False
+8251996,"Ojama Delta Hurricane!!",False,True,False,False,False,True,True,Unlimited,False,False,False
+8471389,"Giga-Tech Wolf",True,False,False,False,True,False,True,Unlimited,False,False,False
+8508055,"Chu-Ske the Mouse Fighter",True,False,False,False,True,False,True,Unlimited,False,False,False
+8581705,"Infernalqueen Archfiend",False,True,False,False,False,True,True,Unlimited,False,False,False
+8628798,"D.D. Dynamite",False,True,False,False,False,True,True,Unlimited,False,False,False
+8634636,"Dark Cat with White Tail",False,True,False,False,False,True,True,Unlimited,False,False,False
+8687195,"Dreamsprite",False,True,False,False,False,True,True,Unlimited,False,False,False
+8715625,"Bokoichi the Freightening Car",True,False,False,False,True,False,True,Unlimited,False,False,False
+8794435,"Maju Garzett",False,True,False,False,False,True,True,Unlimited,False,False,False
+8842266,"Poison of the Old Man",False,True,False,False,False,True,True,Unlimited,False,False,False
+8951260,"Respect Play",False,True,False,False,False,True,True,Unlimited,False,False,False
+8964854,"Combination Attack",False,True,False,False,False,True,True,Unlimited,False,False,False
+9074847,"Major Riot",False,True,False,False,False,True,True,Unlimited,False,False,False
+9076207,"Armed Ninja",False,True,False,False,False,True,True,Unlimited,False,False,False
+9156135,"Apprentice Magician",False,True,False,False,False,True,True,Unlimited,False,False,False
+9159938,"Dark Gray",True,False,False,False,True,False,True,Unlimited,False,False,False
+9264485,"Horus' Servant",False,True,False,False,False,True,True,Unlimited,False,False,False
+9293977,"Metal Dragon",False,False,False,True,True,False,True,Unlimited,False,True,False
+9373534,"Fuhma Shuriken",False,True,False,False,False,True,True,Unlimited,False,False,False
+9596126,"Chaos Sorcerer",False,True,False,True,False,True,True,Unlimited,False,False,False
+9603356,"Shadowknight Archfiend",False,True,False,False,False,True,True,Unlimited,False,False,False
+9633505,"Guardian Kay'est",False,True,False,False,False,True,True,Unlimited,False,False,False
+9637706,"Des Wombat",False,True,False,False,False,True,True,Unlimited,False,False,False
+9653271,"Kaminari Attack",False,False,False,True,True,False,True,Unlimited,False,True,False
+9744376,"Good Goblin Housekeeping",False,True,False,False,False,True,True,SemiLimited,False,False,False
+9786492,"White Dragon Ritual",False,True,False,False,True,True,True,Unlimited,False,False,False
+9817927,"Gyaku-Gire Panda",False,True,False,False,False,True,True,Unlimited,False,False,False
+10012614,"Banner of Courage",False,True,False,False,False,True,True,Unlimited,False,False,False
+10035717,"Weapon Change",False,True,False,False,False,True,True,Unlimited,False,False,False
+10069180,"Spell-Stopping Statute",False,True,False,False,False,True,True,Unlimited,False,False,False
+10071456,"Protector of the Throne",True,False,False,False,True,False,True,Unlimited,False,False,False
+10189126,"Masked Sorcerer",False,True,False,False,False,True,True,Unlimited,False,False,False
+10202894,"Skull Red Bird",True,False,False,False,True,False,True,Unlimited,False,False,False
+10209545,"Decayed Commander",False,True,False,False,False,True,True,Unlimited,False,False,False
+10248192,"Hieroglyph Lithograph",False,True,False,False,False,True,True,Unlimited,False,False,False
+10262698,"The Statue of Easter Island",True,False,False,False,True,False,True,Unlimited,False,False,False
+10352095,"Scroll of Bewitchment",False,True,False,False,False,True,True,Unlimited,False,False,False
+10375182,"Command Knight",False,True,False,False,False,True,True,Unlimited,False,False,False
+10485110,"Ocean Dragon Lord - Neo-Daedalus",False,True,False,True,False,True,True,Unlimited,False,False,False
+10509340,"Ancient Gear Beast",False,True,False,False,False,True,True,Unlimited,False,False,False
+10538007,"Leogun",True,False,False,False,True,False,True,Unlimited,False,False,False
+10755153,"Guardian Ceal",False,True,False,False,False,True,True,Unlimited,False,False,False
+10809984,"Great Phantom Thief",False,True,False,False,False,True,True,Unlimited,False,False,False
+10979723,"Amazoness Tiger",False,True,False,False,False,True,True,Unlimited,False,False,False
+10992251,"Gradius",True,False,False,False,True,False,True,Unlimited,False,False,False
+11021521,"Neko Mane King",False,True,False,False,False,True,True,Unlimited,False,False,False
+11091375,"Luster Dragon",True,False,False,False,True,False,True,Unlimited,False,False,False
+11224103,"Horus the Black Flame Dragon LV6",False,True,False,False,False,True,True,Unlimited,False,False,False
+11321183,"Dark Blade",True,False,False,False,True,False,True,Unlimited,False,False,False
+11324436,"Electric Snake",False,True,False,False,False,True,True,Unlimited,False,False,False
+11384280,"Cannon Soldier",False,True,False,False,False,True,True,Unlimited,False,False,False
+11448373,"Grave Protector",False,True,False,False,False,True,True,Unlimited,False,False,False
+11548522,"Outstanding Dog Marron",False,True,False,False,False,True,True,Unlimited,False,False,False
+11549357,"Gamma The Magnet Warrior",True,False,False,False,True,False,True,Unlimited,False,False,False
+11743119,"Union Rider",False,True,False,False,False,True,True,Unlimited,False,False,False
+11760174,"Sasuke Samurai #2",False,True,False,False,False,True,True,Unlimited,False,False,False
+11761845,"Beast of Talwar",True,False,False,False,True,False,True,Unlimited,False,False,False
+11813953,"Great Angus",True,False,False,False,True,False,True,Unlimited,False,False,False
+11868825,"Goblin's Secret Remedy",False,True,True,False,False,True,True,Unlimited,False,False,False
+11901678,"Black Skull Dragon",False,False,False,True,True,False,True,Unlimited,False,True,False
+11961740,"Different Dimension Capsule",False,True,False,False,False,True,True,Unlimited,False,False,False
+11987744,"Nin-Ken Dog",True,False,False,False,True,False,True,Unlimited,False,False,False
+12057781,"Goblin Calligrapher",True,False,False,False,True,False,True,Unlimited,False,False,False
+12143771,"People Running About",True,False,False,False,True,False,True,Unlimited,False,False,False
+12160911,"Elephant Statue of Disaster",False,True,False,False,False,True,True,Unlimited,False,False,False
+12181376,"Triangle Ecstasy Spark",False,True,False,False,False,True,True,Unlimited,False,False,False
+12183332,"Card Shuffle",False,True,False,False,False,True,True,Unlimited,False,False,False
+12206212,"Harpie Lady Sisters",False,True,False,True,False,True,True,Unlimited,False,False,False
+12253117,"World Suppression",False,True,False,False,False,True,True,Unlimited,False,False,False
+12470447,"Curse of Fiend",False,True,False,False,False,True,True,Unlimited,False,False,False
+12472242,"Leghul",False,True,False,False,False,True,True,Unlimited,False,False,False
+12482652,"Ojama Green",True,False,False,False,True,False,True,Unlimited,False,False,False
+12503902,"Rare Metalmorph",False,True,False,False,False,True,True,Unlimited,False,False,False
+12580477,"Raigeki",False,True,True,False,False,True,False,Forbidden,False,False,False
+12600382,"Exodia Necross",False,True,False,True,False,True,True,Unlimited,False,False,False
+12607053,"Waboku",False,True,False,False,False,True,True,Unlimited,False,False,False
+12800777,"Garuda the Wind Spirit",False,True,False,True,False,True,True,Unlimited,False,False,False
+12883044,"Flame Dancer",True,False,False,False,True,False,True,Unlimited,False,False,False
+12923641,"Swords of Concealing Light",False,True,False,False,False,True,True,Unlimited,False,False,False
+12953226,"Nuvia the Wicked",False,True,False,False,False,True,True,Unlimited,False,False,False
+12965761,"Des Dendle",False,True,False,False,False,True,True,Unlimited,False,False,False
+13026402,"A-Team: Trap Disposal Unit",False,True,False,False,False,True,True,Unlimited,False,False,False
+13039848,"Giant Soldier of Stone",True,False,False,False,True,False,True,Unlimited,False,False,False
+13179332,"Charcoal Inpachi",True,False,False,False,True,False,True,Unlimited,False,False,False
+13215230,"Dream Clown",False,True,False,False,False,True,True,Unlimited,False,False,False
+13386503,"Ghost Knight of Jackal",False,True,False,False,False,True,True,Unlimited,False,False,False
+13409151,"Desertapir",False,True,False,False,False,True,True,Unlimited,False,False,False
+13429800,"Great White",True,False,False,False,True,False,True,Unlimited,False,False,False
+13522325,"Spirit of Flames",False,True,False,True,False,True,True,Unlimited,False,False,False
+13532663,"Dummy Golem",False,True,False,False,False,True,True,Unlimited,False,False,False
+13599884,"Steel Scorpion",False,True,False,False,False,True,True,Unlimited,False,False,False
+13604200,"Sage's Stone",False,True,False,False,False,True,True,Unlimited,False,False,False
+13626450,"Malice Dispersion",False,True,False,False,False,True,True,Unlimited,False,False,False
+13676474,"Grand Tiki Elder",True,False,False,False,True,False,True,Unlimited,False,False,False
+13722870,"Dark Flare Knight",False,True,False,True,True,True,True,Unlimited,False,True,False
+13723605,"Man-Eating Treasure Chest",True,False,False,False,True,False,True,Unlimited,False,False,False
+13756293,"King Dragun",False,True,False,True,True,True,True,Unlimited,False,True,False
+13803864,"Mokey Mokey King",False,True,False,True,True,True,True,Unlimited,False,True,False
+13944422,"Granadora",False,True,False,False,False,True,True,Unlimited,False,False,False
+13945283,"Wall of Illusion",False,True,False,False,False,True,True,Unlimited,False,False,False
+14015067,"Ancient One of the Deep Forest",True,False,False,False,True,False,True,Unlimited,False,False,False
+14037717,"Spirit of the Books",True,False,False,False,True,False,True,Unlimited,False,False,False
+14087893,"Book of Moon",False,True,True,False,False,True,True,Unlimited,False,False,False
+14141448,"Great Moth",False,True,False,True,False,True,True,Unlimited,False,False,False
+14148099,"B.E.S. Big Core",False,True,False,False,False,True,True,Unlimited,False,False,False
+14261867,"8-Claws Scorpion",False,True,False,False,False,True,True,Unlimited,False,False,False
+14291024,"Gradius' Option",False,True,False,True,False,True,True,Unlimited,False,False,False
+14315573,"Negate Attack",False,True,True,False,False,True,True,Unlimited,False,False,False
+14318794,"Life Absorbing Machine",False,True,False,False,False,True,True,Unlimited,False,False,False
+14391920,"Inferno Tempest",False,True,False,False,False,True,True,Unlimited,False,False,False
+14531242,"Opticlops",True,False,False,False,True,False,True,Unlimited,False,False,False
+14618326,"Crimson Ninja",False,True,False,False,False,True,True,Unlimited,False,False,False
+14644902,"Summoner of Illusions",False,True,False,False,False,True,True,Unlimited,False,False,False
+14851496,"Jellyfish",True,False,False,False,True,False,True,Unlimited,False,False,False
+14878871,"Rescue Cat",False,True,False,False,False,True,True,Unlimited,False,False,False
+14977074,"Garoozis",True,False,False,False,True,False,True,Unlimited,False,False,False
+15013468,"Andro Sphinx",False,True,False,False,False,True,True,Unlimited,False,False,False
+15023985,"Stone Ogre Grotto",True,False,False,False,True,False,True,Unlimited,False,False,False
+15025844,"Mystical Elf",True,False,False,False,True,False,True,Unlimited,False,False,False
+15052462,"Violet Crystal",False,True,False,False,False,True,True,Unlimited,False,False,False
+15083728,"House of Adhesive Tape",False,True,False,False,False,True,True,Unlimited,False,False,False
+15090429,"Whirlwind Prodigy",False,True,False,False,False,True,True,Unlimited,False,False,False
+15150365,"White Magical Hat",False,True,False,False,False,True,True,Unlimited,False,False,False
+15237615,"Empress Judge",False,False,False,True,True,False,True,Unlimited,False,True,False
+15259703,"Toon World",False,True,False,False,False,True,True,Unlimited,False,False,False
+15270885,"Toon Goblin Attack Force",False,True,False,False,False,True,True,Unlimited,False,False,False
+15303296,"Ryu-Kishin",True,False,False,False,True,False,True,Unlimited,False,False,False
+15383415,"Swarm of Scarabs",False,True,False,False,False,True,True,Unlimited,False,False,False
+15401633,"Kagemusha of the Blue Flame",True,False,False,False,True,False,True,Unlimited,False,False,False
+15480588,"Armored Lizard",True,False,False,False,True,False,True,Unlimited,False,False,False
+15653824,"Skull Knight #2",False,True,False,False,False,True,True,Unlimited,False,False,False
+15717011,"The Light - Hex-Sealed Fusion",False,True,False,False,True,True,True,Unlimited,False,False,True
+15734813,"Soul Tiger",True,False,False,False,True,False,True,Unlimited,False,False,False
+15800838,"Mind Crush",False,True,False,False,False,True,True,Unlimited,False,False,False
+15866454,"Spiritualism",False,True,False,False,False,True,True,Unlimited,False,False,False
+15960641,"Mirage Dragon",False,True,False,False,False,True,True,Unlimited,False,False,False
+16135253,"Agido",False,True,False,False,False,True,True,Unlimited,False,False,False
+16222645,"Sasuke Samurai",False,True,False,False,False,True,True,Unlimited,False,False,False
+16226786,"Night Assailant",False,True,False,False,False,True,True,SemiLimited,False,False,False
+16227556,"Inspection",False,True,False,False,False,True,True,Unlimited,False,False,False
+16255442,"Beckoning Light",False,True,False,False,False,True,True,Unlimited,False,False,False
+16268841,"Zolga",False,True,False,False,False,True,True,Unlimited,False,False,False
+16353197,"Drooling Lizard",True,False,False,False,True,False,True,Unlimited,False,False,False
+16392422,"Toon Masked Sorcerer",False,True,False,False,False,True,True,Unlimited,False,False,False
+16430187,"The Reliable Guardian",False,True,False,False,False,True,True,Unlimited,False,False,False
+16435215,"Dragged Down into the Grave",False,True,False,False,False,True,True,Unlimited,False,False,False
+16469012,"Teva",False,True,False,False,False,True,True,Unlimited,False,False,False
+16475472,"Lesser Fiend",False,True,False,False,False,True,True,Unlimited,False,False,False
+16509093,"Royal Keeper",False,True,False,False,False,True,True,Unlimited,False,False,False
+16556849,"Freed the Brave Wanderer",False,True,False,False,False,True,True,Unlimited,False,False,False
+16587243,"Neo Bug",True,False,False,False,True,False,True,Unlimited,False,False,False
+16589042,"Swift Gaia the Fierce Knight",False,True,False,False,False,True,True,Unlimited,False,False,False
+16762927,"Gravekeeper's Servant",False,True,False,False,False,True,True,Unlimited,False,False,False
+16768387,"Big Eye",False,True,False,False,False,True,True,Unlimited,False,False,False
+16899564,"Beautiful Headhuntress",True,False,False,False,True,False,True,Unlimited,False,False,False
+16956455,"Chiron the Mage",False,True,False,False,True,True,True,Unlimited,False,False,False
+16970158,"Call of the Grave",False,True,False,False,False,True,True,Unlimited,False,False,False
+16972957,"Doma The Angel of Silence",True,False,False,False,True,False,True,Unlimited,False,False,False
+17078030,"Wall of Revealing Light",False,True,False,False,False,True,True,Unlimited,False,False,False
+17092736,"Ancient Telescope",False,True,False,False,False,True,True,Unlimited,False,False,False
+17185260,"Inferno Hammer",False,True,False,False,False,True,True,Unlimited,False,False,False
+17192817,"Molten Behemoth",True,False,False,False,True,False,True,Unlimited,False,False,False
+17214465,"Maiden of the Aqua",False,True,False,False,False,True,True,Unlimited,False,False,False
+17358176,"Lady of Faith",True,False,False,False,True,False,True,Unlimited,False,False,False
+17375316,"Confiscation",False,True,False,False,False,True,False,Forbidden,False,False,False
+17444133,"Kaiser Sea Horse",False,True,False,False,False,True,True,Unlimited,False,False,False
+17449108,"Nobleman of Extermination",False,True,False,False,False,True,True,Unlimited,False,False,False
+17535588,"Armored Starfish",True,False,False,False,True,False,True,Unlimited,False,False,False
+17597059,"Byser Shock",False,True,False,False,False,True,True,Unlimited,False,False,False
+17653779,"Fairy's Hand Mirror",False,True,False,False,False,True,True,Unlimited,False,False,False
+17655904,"Burst Stream of Destruction",False,True,False,False,False,True,True,Unlimited,False,False,False
+17658803,"Luster Dragon #2",True,False,False,False,True,False,True,Unlimited,False,False,False
+17814387,"Reinforcements",False,True,True,False,False,True,True,Unlimited,False,False,False
+17881964,"Darkfire Dragon",False,False,False,True,True,False,True,Unlimited,False,True,False
+17985575,"Lord of D.",False,True,False,False,False,True,True,Unlimited,False,False,False
+18036057,"Airknight Parshath",False,True,True,False,False,True,True,Unlimited,False,False,False
+18144506,"Harpie's Feather Duster",False,True,True,False,False,True,False,Forbidden,False,False,False
+18161786,"Mystic Plasma Zone",False,True,False,False,False,True,True,Unlimited,False,False,False
+18190572,"Micro Ray",False,True,False,False,False,True,True,Unlimited,False,False,False
+18246479,"Battle Steer",True,False,False,False,True,False,True,Unlimited,False,False,False
+18318842,"Abyss Soldier",False,True,False,False,False,True,True,SemiLimited,False,False,False
+18378582,"Archlord Zerato",False,True,False,True,False,True,True,Unlimited,False,False,False
+18590133,"Goblin King",False,True,False,False,False,True,True,Unlimited,False,False,False
+18591904,"Final Destiny",False,True,False,False,False,True,True,Unlimited,False,False,False
+18605135,"Tornado Wall",False,True,False,False,False,True,True,Unlimited,False,False,False
+18654201,"Criosphinx",False,True,False,False,False,True,True,Unlimited,False,False,False
+18710707,"The Furious Sea King",True,False,False,False,True,False,True,Unlimited,False,False,False
+18807108,"Spellbinding Circle",False,True,False,False,False,True,True,Unlimited,False,False,False
+18891691,"Perfect Machine King",False,True,False,False,False,True,True,Unlimited,False,False,False
+18937875,"Burning Spear",False,True,False,False,False,True,True,Unlimited,False,False,False
+19066538,"Roaring Ocean Snake",False,False,False,True,True,False,True,Unlimited,False,True,False
+19086954,"Second Goblin",False,True,False,False,False,True,True,Unlimited,False,False,False
+19153634,"Patrician of Darkness",False,True,False,False,False,True,True,Unlimited,False,False,False
+19159413,"De-Spell",False,True,False,False,False,True,True,Unlimited,False,False,False
+19230407,"Offerings to the Doomed",False,True,False,False,False,True,True,Unlimited,False,False,False
+19252988,"Trap Jammer",False,True,False,False,False,True,True,Unlimited,False,False,False
+19312169,"Talisman of Trap Sealing",False,True,False,False,False,True,True,Unlimited,False,False,False
+19384334,"Molten Destruction",False,True,False,False,False,True,True,Unlimited,False,False,False
+19406822,"Kotodama",False,True,False,False,False,True,True,Unlimited,False,False,False
+19523799,"Ookazi",False,True,True,False,False,True,True,Unlimited,False,False,False
+19612721,"Disc Fighter",False,True,False,False,False,True,True,Unlimited,False,False,False
+19613556,"Heavy Storm",False,True,True,False,False,True,True,Limited,False,False,False
+19827717,"Return of the Doomed",False,True,False,False,False,True,True,Unlimited,False,False,False
+19847532,"Infernal Flame Emperor",False,True,False,False,False,True,True,Unlimited,False,False,False
+19877898,"Ultimate Insect LV7",False,True,False,False,False,True,True,Unlimited,False,False,False
+20060230,"Hard Armor",True,False,False,False,True,False,True,Unlimited,False,False,False
+20065549,"Non-Spellcasting Area",False,True,False,False,False,True,True,Unlimited,False,False,False
+20188127,"Fairy of the Spring",False,True,False,False,False,True,True,Unlimited,False,False,False
+20228463,"Ceremonial Bell",False,True,False,False,False,True,True,Unlimited,False,False,False
+20277860,"Armored Zombie",True,False,False,False,True,False,True,Unlimited,False,False,False
+20374520,"Begone, Knave!",False,True,False,False,False,True,True,Unlimited,False,False,False
+20394040,"Lava Battleguard",False,True,False,False,False,True,True,Unlimited,False,False,False
+20436034,"Ring of Magnetism",False,True,False,False,False,True,True,Unlimited,False,False,False
+20522190,"Dark Mirror Force",False,True,False,False,False,True,True,Unlimited,False,False,False
+20624263,"Peacock",True,False,False,False,True,False,True,Unlimited,False,False,False
+20644748,"Spatial Collapse",False,True,False,False,False,True,True,Unlimited,False,False,False
+20721928,"Elemental HERO Sparkman",True,False,False,False,True,False,True,Unlimited,False,False,False
+20727787,"Disarmament",False,True,False,False,False,True,True,Unlimited,False,False,False
+20765952,"Mask of Dispel",False,True,False,False,False,True,True,Unlimited,False,False,False
+20781762,"Rock Bombardment",False,True,False,False,False,True,True,Unlimited,False,False,False
+20831168,"Lizard Soldier",True,False,False,False,True,False,True,Unlimited,False,False,False
+20858318,"Dark Scorpion Combination",False,True,False,False,False,True,True,Unlimited,False,False,False
+20871001,"Blue Medicine",False,True,True,False,False,True,True,Unlimited,False,False,False
+20939559,"Shadowslayer",False,True,False,False,False,True,True,Unlimited,False,False,False
+21015833,"Hayabusa Knight",False,True,False,False,False,True,True,Unlimited,False,False,False
+21051146,"Blast Magician",False,True,False,False,False,True,True,Unlimited,False,False,False
+21070956,"Altar for Tribute",False,True,False,False,False,True,True,Unlimited,False,False,False
+21175632,"St. Joan",False,False,False,True,True,False,True,Unlimited,False,True,False
+21219755,"Destruction Ring",False,True,False,False,False,True,True,Unlimited,False,False,False
+21237481,"Type Zero Magic Crusher",False,True,False,False,False,True,True,Unlimited,False,False,False
+21263083,"Pale Beast",True,False,False,False,True,False,True,Unlimited,False,False,False
+21297224,"Hysteric Fairy",False,True,False,False,False,True,True,Unlimited,False,False,False
+21323861,"Acid Rain",False,True,False,False,False,True,True,Unlimited,False,False,False
+21340051,"Boar Soldier",False,True,False,False,False,True,True,Unlimited,False,False,False
+21347810,"Rainbow Flower",False,True,False,False,False,True,True,Unlimited,False,False,False
+21417692,"Dark Elf",False,True,False,False,False,True,True,Unlimited,False,False,False
+21466326,"Blasting the Ruins",False,True,False,False,False,True,True,Unlimited,False,False,False
+21558682,"Jam Defender",False,True,False,False,False,True,True,Unlimited,False,False,False
+21593977,"Makyura the Destructor",False,True,False,False,False,True,False,Forbidden,False,False,False
+21597117,"A Hero Emerges",False,True,False,False,False,True,True,Unlimited,False,False,False
+21598948,"Fairy Box",False,True,False,False,False,True,True,Unlimited,False,False,False
+21770260,"Jam Breeding Machine",False,True,False,False,False,True,True,Unlimited,False,False,False
+21817254,"Mega Thunderball",True,False,False,False,True,False,True,Unlimited,False,False,False
+21840375,"Hidden Spellbook",False,True,False,False,False,True,True,Unlimited,False,False,False
+21844576,"Elemental HERO Avian",True,False,False,False,True,False,True,Unlimited,False,False,False
+21887179,"Getsu Fuhma",False,True,False,False,False,True,True,Unlimited,False,False,False
+21888494,"Chosen One",False,True,False,False,False,True,True,Unlimited,False,False,False
+21900719,"Twin Swords of Flashing Light - Tryce",False,True,False,False,False,True,True,Unlimited,False,False,False
+21908319,"Kozaky's Self-Destruct Button",False,True,False,False,False,True,True,Unlimited,False,False,False
+22020907,"Hero Signal",False,True,False,False,False,True,True,Unlimited,False,False,False
+22046459,"Megamorph",False,True,False,False,False,True,True,Unlimited,False,False,False
+22056710,"Vampire Genesis",False,True,False,True,False,True,True,Unlimited,False,False,False
+22359980,"Mirror Wall",False,True,False,False,False,True,True,Unlimited,False,False,False
+22419772,"Fairy Guardian",False,True,False,False,False,True,True,Unlimited,False,False,False
+22431243,"Ultra Evolution Pill",False,True,False,False,False,True,True,Unlimited,False,False,False
+22493811,"Multiplication of Ants",False,True,False,False,False,True,True,Unlimited,False,False,False
+22537443,"Sebek's Blessing",False,True,False,False,False,True,True,Unlimited,False,False,False
+22567609,"Nimble Momonga",False,True,False,False,False,True,True,Unlimited,False,False,False
+22589918,"Reload",False,True,False,False,False,True,True,Unlimited,False,False,False
+22609617,"Mataza the Zapper",False,True,False,False,False,True,True,Unlimited,False,False,False
+22702055,"Umi",False,True,False,False,False,True,True,Unlimited,False,False,False
+22796548,"Archfiend's Oath",False,True,False,False,False,True,True,Unlimited,False,False,False
+22873798,"Hyena",False,True,False,False,False,True,True,Unlimited,False,False,False
+22910685,"Green Phantom King",True,False,False,False,True,False,True,Unlimited,False,False,False
+22959079,"Dimensionhole",False,True,False,False,False,True,True,Unlimited,False,False,False
+22996376,"Behemoth the King of All Animals",False,True,False,False,False,True,True,Unlimited,False,False,False
+23118924,"Element Doom",False,True,False,False,False,True,True,Unlimited,False,False,False
+23171610,"Limiter Removal",False,True,False,False,False,True,True,Unlimited,False,False,False
+23205979,"Spirit Reaper",False,True,True,False,False,True,True,Unlimited,False,False,False
+23265313,"Cost Down",False,True,False,False,False,True,True,Unlimited,False,False,False
+23265594,"Heavy Mech Support Platform",False,True,False,False,False,True,True,Unlimited,False,False,False
+23289281,"Karate Man",False,True,False,False,False,True,True,Unlimited,False,False,False
+23401839,"Senju of the Thousand Hands",False,True,False,False,False,True,True,Unlimited,False,False,False
+23424603,"Wasteland",False,True,False,False,False,True,True,Unlimited,False,False,False
+23471572,"Solomon's Lawbook",False,True,False,False,False,True,True,Unlimited,False,False,False
+23557835,"Dimension Fusion",False,True,False,False,False,True,True,Unlimited,False,False,False
+23615409,"Insect Barrier",False,True,False,False,False,True,True,Unlimited,False,False,False
+23701465,"Primal Seed",False,True,False,False,False,True,True,Unlimited,False,False,False
+23771716,"7 Colored Fish",True,False,False,False,True,False,True,Unlimited,False,False,False
+23842445,"Nitro Unit",False,True,False,False,False,True,True,Unlimited,False,False,False
+23927567,"An Owl of Luck",False,True,False,False,False,True,True,Unlimited,False,False,False
+23965037,"Doriado's Blessing",False,True,False,False,True,True,True,Unlimited,False,False,False
+24068492,"Just Desserts",False,True,False,False,False,True,True,Unlimited,False,False,False
+24094653,"Polymerization",False,True,False,False,True,True,True,Unlimited,False,False,False
+24096228,"Double Spell",False,True,False,False,False,True,True,Unlimited,False,False,False
+24128274,"Deepsea Warrior",False,True,False,False,False,True,True,Unlimited,False,False,False
+24140059,"A Cat of Ill Omen",False,True,False,False,False,True,True,Unlimited,False,False,False
+24221739,"Protector of the Sanctuary",False,True,False,False,False,True,True,Limited,False,False,False
+24294108,"Burning Land",False,True,False,False,False,True,True,Unlimited,False,False,False
+24311372,"Zoa",True,False,False,False,True,False,True,Unlimited,False,False,False
+24317029,"Gravekeeper's Spy",False,True,False,False,True,True,True,Unlimited,False,False,False
+24435369,"Mermaid Knight",False,True,False,False,False,True,True,Unlimited,False,False,False
+24530661,"Master Kyonshee",True,False,False,False,True,False,True,Unlimited,False,False,False
+24611934,"Ryu-Kishin Powered",True,False,False,False,True,False,True,Unlimited,False,False,False
+24623598,"Disappear",False,True,False,False,False,True,True,Unlimited,False,False,False
+24668830,"Germ Infection",False,True,False,False,False,True,True,Unlimited,False,False,False
+25109950,"The Little Swordsman of Aile",False,True,False,False,False,True,True,Unlimited,False,False,False
+25119460,"YZ-Tank Dragon",False,True,False,True,False,True,True,Unlimited,False,False,False
+25236056,"Rare Metal Dragon",False,True,False,True,False,True,True,Unlimited,False,False,False
+25262697,"Gravekeeper's Assailant",False,True,False,False,False,True,True,Unlimited,False,False,False
+25290459,"Level Up!",False,True,False,False,False,True,True,Unlimited,False,False,False
+25343280,"Spirit of the Pharaoh",False,True,False,True,False,True,True,Unlimited,False,False,False
+25345186,"After the Struggle",False,True,False,False,False,True,True,Unlimited,False,False,False
+25551951,"Blowback Dragon",False,True,False,False,False,True,True,Unlimited,False,False,False
+25578802,"Two-Man Cell Battle",False,True,False,False,False,True,True,Unlimited,False,False,False
+25655502,"Bickuribox",False,False,False,True,True,False,True,Unlimited,False,True,False
+25769732,"Machine Conversion Factory",False,True,False,False,False,True,True,Unlimited,False,False,False
+25773409,"Legendary Jujitsu Master",False,True,False,False,False,True,True,Unlimited,False,False,False
+25833572,"Gate Guardian",False,True,False,True,False,True,True,Unlimited,False,False,False
+25880422,"Block Attack",False,True,False,False,True,True,True,Unlimited,False,False,False
+25955164,"Sanga of the Thunder",False,True,False,False,False,True,True,Unlimited,False,False,False
+26022485,"Enervating Mist",False,True,False,False,False,True,True,Unlimited,False,False,False
+26082229,"Invasion of Flames",False,True,False,False,False,True,True,Unlimited,False,False,False
+26084285,"Gravekeeper's Watcher",False,True,False,False,False,True,True,Unlimited,False,False,False
+26185991,"Pinch Hopper",False,True,False,False,False,True,True,Unlimited,False,False,False
+26202165,"Sangan",False,True,True,False,False,True,True,Limited,False,False,False
+26205777,"Thestalos the Firestorm Monarch",False,True,False,False,False,True,True,Unlimited,False,False,False
+26378150,"Rude Kaiser",True,False,False,False,True,False,True,Unlimited,False,False,False
+26412047,"Hammer Shot",False,True,False,False,False,True,True,Unlimited,False,False,False
+26495087,"Vampire Lady",False,True,False,False,False,True,True,Unlimited,False,False,False
+26566878,"Fiend Scorpion",True,False,False,False,True,False,True,Unlimited,False,False,False
+26725158,"Exile of the Wicked",False,True,False,False,False,True,True,Unlimited,False,False,False
+26902560,"Fusion Sage",False,True,False,False,False,True,True,Unlimited,False,False,False
+26931058,"Formation Union",False,True,False,False,False,True,True,Unlimited,False,False,False
+27053506,"Secret Barrel",False,True,False,False,False,True,True,Unlimited,False,False,False
+27125110,"Thousand-Eyes Idol",True,False,False,False,True,False,True,Unlimited,False,False,False
+27132350,"Fire Sorcerer",False,True,False,False,False,True,True,Unlimited,False,False,False
+27134689,"Master of Oz",False,False,False,True,True,False,True,Unlimited,False,True,False
+27174286,"Return from the Different Dimension",False,True,False,False,False,True,True,Unlimited,False,False,False
+27288416,"Mokey Mokey",True,False,False,False,True,False,True,Unlimited,False,False,False
+27324313,"Wattkid",True,False,False,False,True,False,True,Unlimited,False,False,False
+27618634,"The Unhappy Girl",False,True,False,False,False,True,True,Unlimited,False,False,False
+27671321,"Lightning Conger",True,False,False,False,True,False,True,Unlimited,False,False,False
+27744077,"Absolute End",False,True,False,False,False,True,True,Unlimited,False,False,False
+27770341,"Super Rejuvenation",False,True,False,False,False,True,True,Unlimited,False,False,False
+27911549,"Parasite Paracide",False,True,False,False,False,True,True,Unlimited,False,False,False
+27927359,"Harpie Lady 2",False,True,False,False,False,True,True,Unlimited,False,False,False
+27967615,"Fusion Weapon",False,True,False,False,False,True,True,Unlimited,False,False,False
+28003512,"The Judgement Hand",True,False,False,False,True,False,True,Unlimited,False,False,False
+28106077,"Cestus of Dagla",False,True,False,False,False,True,True,Unlimited,False,False,False
+28121403,"Really Eternal Rest",False,True,False,False,False,True,True,Unlimited,False,False,False
+28143906,"Roc from the Valley of Haze",False,True,False,False,False,True,True,Unlimited,False,False,False
+28279543,"Curse of Dragon",True,False,False,False,True,False,True,Unlimited,False,False,False
+28357177,"Hade-Hane",False,True,False,False,False,True,True,Unlimited,False,False,False
+28358902,"Crimson Sentry",False,True,False,False,False,True,True,Unlimited,False,False,False
+28470714,"Bladefly",False,True,False,False,False,True,True,Unlimited,False,False,False
+28546905,"Illusionist Faceless Mage",True,False,False,False,True,False,True,Unlimited,False,False,False
+28563545,"Dragon Seeker",False,True,False,False,False,True,True,Unlimited,False,False,False
+28566710,"Last Turn",False,True,False,False,False,True,True,SemiLimited,False,False,False
+28593363,"Deepsea Shark",False,False,False,True,True,False,True,Unlimited,False,True,False
+28596933,"A Wingbeat of Giant Dragon",False,True,False,False,False,True,True,Unlimited,False,False,False
+28649820,"Embodiment of Apophis",False,True,False,False,False,True,True,Unlimited,False,False,False
+28725004,"Tainted Wisdom",False,True,False,False,False,True,True,Unlimited,False,False,False
+28933734,"Mask of Darkness",False,True,False,False,False,True,True,Unlimited,False,False,False
+29155212,"Pumpking the King of Ghosts",False,True,False,False,False,True,True,Unlimited,False,False,False
+29172562,"Steel Ogre Grotto #1",True,False,False,False,True,False,True,Unlimited,False,False,False
+29228529,"Spell Reproduction",False,True,False,False,False,True,True,Unlimited,False,False,False
+29267084,"Shadow Spell",False,True,False,False,False,True,True,Unlimited,False,False,False
+29380133,"Yado Karu",False,True,False,False,False,True,True,Unlimited,False,False,False
+29389368,"Nutrient Z",False,True,False,False,False,True,True,Unlimited,False,False,False
+29401950,"Bottomless Trap Hole",False,True,True,False,False,True,True,Unlimited,False,False,False
+29549364,"Mask of Restrict",False,True,False,False,False,True,True,Unlimited,False,False,False
+29618570,"Gray Wing",False,True,False,False,False,True,True,Unlimited,False,False,False
+29654737,"Amazoness Chain Master",False,True,False,False,False,True,True,Unlimited,False,False,False
+29692206,"Twin Long Rods #2",True,False,False,False,True,False,True,Unlimited,False,False,False
+29735721,"Spell Vanishing",False,True,False,False,False,True,True,Unlimited,False,False,False
+29843091,"Ojama Trio",False,True,False,False,False,True,True,Unlimited,False,False,False
+30113682,"Judge Man",True,False,False,False,True,False,True,Unlimited,False,False,False
+30170981,"Spirit Message ""L""",False,True,False,False,False,True,True,Unlimited,False,False,False
+30190809,"Gear Golem the Moving Fortress",False,True,False,False,False,True,True,Unlimited,False,False,False
+30243636,"Hungry Burger",False,False,False,True,True,False,True,Unlimited,True,False,False
+30314994,"Element Dragon",False,True,False,False,False,True,True,Unlimited,False,False,False
+30325729,"Dokuroyaiba",True,False,False,False,True,False,True,Unlimited,False,False,False
+30353551,"Human-Wave Tactics",False,True,False,False,False,True,True,Unlimited,False,False,False
+30450531,"Rite of Spirit",False,True,False,False,False,True,True,Unlimited,False,False,False
+30451366,"Mystical Sheep #1",False,True,False,False,True,True,True,Unlimited,False,False,True
+30531525,"Enchanting Fitting Room",False,True,False,False,False,True,True,Unlimited,False,False,False
+30532390,"Sky Scout",True,False,False,False,True,False,True,Unlimited,False,False,False
+30606547,"The Dark Door",False,True,False,False,False,True,True,Unlimited,False,False,False
+30653113,"Blessings of the Nile",False,True,False,False,False,True,True,Unlimited,False,False,False
+30655537,"Cyber Falcon",True,False,False,False,True,False,True,Unlimited,False,False,False
+30778711,"Shadow Ghoul",False,True,False,False,False,True,True,Unlimited,False,False,False
+30914564,"Sacred Crane",False,True,False,False,False,True,True,Unlimited,False,False,False
+31036355,"Creature Swap",False,True,False,False,False,True,True,SemiLimited,False,False,False
+31066283,"Revival of Dokurorider",False,True,False,False,True,True,True,Unlimited,False,False,False
+31076103,"The First Sarcophagus",False,True,False,False,False,True,True,Unlimited,False,False,False
+31122090,"Gyakutenno Megami",True,False,False,False,True,False,True,Unlimited,False,False,False
+31242786,"Souleater",True,False,False,False,True,False,True,Unlimited,False,False,False
+31440542,"Rafflesia Seduction",False,True,False,False,True,True,True,Unlimited,False,False,False
+31447217,"Wingweaver",True,False,False,False,True,False,True,Unlimited,False,False,False
+31476755,"Dust Barrier",False,True,False,False,False,True,True,Unlimited,False,False,False
+31477025,"Mr. Volcano",True,False,False,False,True,False,True,Unlimited,False,False,False
+31553716,"Spear Dragon",False,True,False,False,False,True,True,Unlimited,False,False,False
+31557782,"Ancient Gear",False,True,False,False,False,True,True,Unlimited,False,False,False
+31560081,"Magician of Faith",False,True,True,False,False,True,True,Unlimited,False,False,False
+31709826,"Revival Jam",False,True,False,False,False,True,True,Unlimited,False,False,False
+31785398,"Ready for Intercepting",False,True,False,False,False,True,True,Unlimited,False,False,False
+31786629,"Thunder Dragon",False,True,False,False,False,True,True,Unlimited,False,False,False
+31812496,"Stone Statue of the Aztecs",False,True,False,False,False,True,True,Unlimited,False,False,False
+31829185,"Dark Necrofear",False,True,False,True,False,True,True,Unlimited,False,False,False
+31893528,"Spirit Message ""I""",False,True,False,False,False,True,True,Unlimited,False,False,False
+31987274,"Flying Fish",True,False,False,False,True,False,True,Unlimited,False,False,False
+32012841,"Millennium Shield",True,False,False,False,True,False,True,Unlimited,False,False,False
+32015116,"Blind Destruction",False,True,False,False,False,True,True,Unlimited,False,False,False
+32022366,"Gravity Axe - Grarl",False,True,False,False,False,True,True,Unlimited,False,False,False
+32062913,"Mega Ton Magical Cannon",False,True,False,False,False,True,True,Unlimited,False,False,False
+32240937,"Ultimate Obedient Fiend",False,True,False,False,False,True,True,Unlimited,False,False,False
+32268901,"Salamandra",False,True,False,False,False,True,True,Unlimited,False,False,False
+32269855,"The All-Seeing White Tiger",True,False,False,False,True,False,True,Unlimited,False,False,False
+32274490,"Skull Servant",True,False,False,False,True,False,True,Unlimited,False,False,False
+32298781,"Triangle Power",False,True,False,False,False,True,True,Unlimited,False,False,False
+32362575,"Magical Merchant",False,True,False,False,False,True,True,Unlimited,False,False,False
+32437102,"Dragonic Attack",False,True,False,False,False,True,True,Unlimited,False,False,False
+32452818,"Beaver Warrior",True,False,False,False,True,False,True,Unlimited,False,False,False
+32539892,"Minar",False,True,False,False,False,True,True,Unlimited,False,False,False
+32541773,"The Portrait's Secret",True,False,False,False,True,False,True,Unlimited,False,False,False
+32807846,"Reinforcement of the Army",False,True,False,False,False,True,True,SemiLimited,False,False,False
+32809211,"Jinzo #7",False,True,False,False,False,True,True,Unlimited,False,False,False
+32919136,"Falling Down",False,True,False,False,False,True,True,Unlimited,False,False,False
+33031674,"Incandescent Ordeal",False,True,False,False,True,True,True,Unlimited,False,False,False
+33064647,"One-Eyed Shield Dragon",True,False,False,False,True,False,True,Unlimited,False,False,False
+33066139,"Reaper of the Cards",False,True,False,False,False,True,True,Unlimited,False,False,False
+33114323,"Metalsilver Armor",False,True,False,False,False,True,True,Unlimited,False,False,False
+33178416,"Misairuzame",True,False,False,False,True,False,True,Unlimited,False,False,False
+33184167,"Tribe-Infecting Virus",False,True,False,False,False,True,True,Limited,False,False,False
+33244944,"Contract with Exodia",False,True,False,False,False,True,True,Unlimited,False,False,False
+33396948,"Exodia the Forbidden One",False,True,False,False,False,True,True,Limited,False,False,False
+33413638,"Cockroach Knight",False,True,False,False,False,True,True,Unlimited,False,False,False
+33423043,"D.D. Designator",False,True,False,False,False,True,True,Unlimited,False,False,False
+33508719,"Morphing Jar",False,True,True,False,False,True,True,Limited,False,False,False
+33550694,"Fusion Gate",False,True,False,False,False,True,True,Unlimited,False,False,False
+33734439,"Three-Legged Zombies",True,False,False,False,True,False,True,Unlimited,False,False,False
+33737664,"Graverobber's Retribution",False,True,False,False,False,True,True,Unlimited,False,False,False
+33767325,"Meteor of Destruction",False,True,False,False,False,True,True,Unlimited,False,False,False
+33784505,"Jar Robber",False,True,False,False,False,True,True,Unlimited,False,False,False
+33950246,"Royal Command",False,True,False,False,False,True,True,Unlimited,False,False,False
+33977496,"Thousand Needles",False,True,False,False,False,True,True,Unlimited,False,False,False
+34016756,"Riryoku",False,True,False,False,False,True,True,Unlimited,False,False,False
+34029630,"Pitch-Black Power Stone",False,True,False,False,False,True,True,Unlimited,False,False,False
+34088136,"Ultimate Insect LV3",False,True,False,False,False,True,True,Unlimited,False,False,False
+34100324,"Harpie Girl",True,False,False,False,True,False,True,Unlimited,False,False,False
+34124316,"Cyber Jar",False,True,False,False,False,True,True,Limited,False,False,False
+34187685,"Double Attack",False,True,False,False,False,True,True,Unlimited,False,False,False
+34193084,"Fear from the Dark",False,True,False,False,False,True,True,Unlimited,False,False,False
+34206604,"Magical Scientist",False,True,False,False,False,True,False,Forbidden,False,False,False
+34236961,"Ante",False,True,False,False,False,True,True,Unlimited,False,False,False
+34290067,"Corroding Shark",True,False,False,False,True,False,True,Unlimited,False,False,False
+34370473,"Gryphon's Feather Duster",False,True,False,False,False,True,True,Unlimited,False,False,False
+34442949,"Mechanical Snail",True,False,False,False,True,False,True,Unlimited,False,False,False
+34460239,"Generation Shift",False,True,False,False,False,True,True,Unlimited,False,False,False
+34460851,"Flame Manipulator",True,False,False,False,True,False,True,Unlimited,False,False,False
+34627841,"Kaibaman",False,True,False,False,False,True,True,Unlimited,False,False,False
+34646691,"Stumbling",False,True,False,False,False,True,True,Unlimited,False,False,False
+34694160,"The Eye of Truth",False,True,False,False,False,True,True,Unlimited,False,False,False
+34830502,"Ultimate Insect LV5",False,True,False,False,False,True,True,Unlimited,False,False,False
+34853266,"Tsukuyomi",False,True,True,False,False,True,True,Unlimited,False,False,False
+34906152,"Mass Driver",False,True,False,False,False,True,True,Unlimited,False,False,False
+35027493,"Deck Devastation Virus",False,True,False,False,False,True,True,Limited,False,False,False
+35052053,"Insect Knight",True,False,False,False,True,False,True,Unlimited,False,False,False
+35059553,"Kaiser Colosseum",False,True,False,False,False,True,True,Unlimited,False,False,False
+35149085,"Beast Soul Swap",False,True,False,False,False,True,True,Unlimited,False,False,False
+35215622,"Blindly Loyal Goblin",False,True,False,False,False,True,True,Unlimited,False,False,False
+35316708,"Time Seal",False,True,False,False,False,True,True,Unlimited,False,False,False
+35322812,"Woodborg Inpachi",True,False,False,False,True,False,True,Unlimited,False,False,False
+35346968,"Solemn Wishes",False,True,False,False,False,True,True,Unlimited,False,False,False
+35429292,"Pixie Knight",False,True,False,False,False,True,True,Unlimited,False,False,False
+35565537,"Dark Witch",True,False,False,False,True,False,True,Unlimited,False,False,False
+35686187,"Tragedy",False,True,False,False,False,True,True,Unlimited,False,False,False
+35762283,"Heart of the Underdog",False,True,False,False,False,True,True,Unlimited,False,False,False
+35798491,"Darkbishop Archfiend",False,True,False,False,False,True,True,Unlimited,False,False,False
+35809262,"Elemental HERO Flame Wingman",False,True,False,True,True,True,True,Unlimited,False,True,False
+35975813,"Terrorking Archfiend",False,True,False,False,False,True,True,Unlimited,False,False,False
+36021814,"King of the Skull Servants",False,True,False,False,False,True,True,Unlimited,False,False,False
+36039163,"Penguin Knight",False,True,False,False,False,True,True,Unlimited,False,False,False
+36119641,"Space Mambo",True,False,False,False,True,False,True,Unlimited,False,False,False
+36121917,"Monster Egg",True,False,False,False,True,False,True,Unlimited,False,False,False
+36261276,"Interdimensional Matter Transporter",False,True,False,False,False,True,True,Unlimited,False,False,False
+36262024,"Black Dragon's Chick",False,True,False,False,False,True,True,Unlimited,False,False,False
+36280194,"Backup Soldier",False,True,False,False,False,True,True,Unlimited,False,False,False
+36304921,"Witty Phantom",True,False,False,False,True,False,True,Unlimited,False,False,False
+36361633,"Threatening Roar",False,True,False,False,False,True,True,Unlimited,False,False,False
+36468556,"Ceasefire",False,True,False,False,False,True,True,Limited,False,False,False
+36562627,"Second Coin Toss",False,True,False,False,False,True,True,Unlimited,False,False,False
+36584821,"Gren Maju Da Eiza",False,True,False,False,False,True,True,Unlimited,False,False,False
+36607978,"Mystical Moon",False,True,False,False,False,True,True,Unlimited,False,False,False
+36868108,"Armored Glass",False,True,False,False,False,True,True,Unlimited,False,False,False
+37053871,"Astral Barrier",False,True,False,False,False,True,True,Unlimited,False,False,False
+37083210,"Cross Counter",False,True,False,False,False,True,True,Unlimited,False,False,False
+37101832,"Gravekeeper's Guard",False,True,False,False,False,True,True,Unlimited,False,False,False
+37120512,"Sword of Dark Destruction",False,True,False,False,False,True,True,Unlimited,False,False,False
+37231841,"Lighten the Load",False,True,False,False,False,True,True,Unlimited,False,False,False
+37267041,"Silent Swordsman LV7",False,True,False,True,False,True,True,Unlimited,False,False,False
+37313348,"Turtle Tiger",True,False,False,False,True,False,True,Unlimited,False,False,False
+37313786,"Gamble",False,True,False,False,False,True,True,Unlimited,False,False,False
+37406863,"Fengsheng Mirror",False,True,False,False,False,True,True,Unlimited,False,False,False
+37421579,"Charubin the Fire Knight",False,False,False,True,True,False,True,Unlimited,False,True,False
+37520316,"Mind Control",False,True,False,False,False,True,True,Unlimited,False,False,False
+37576645,"Reckless Greed",False,True,False,False,False,True,True,Limited,False,False,False
+37580756,"Michizure",False,True,False,False,False,True,True,Unlimited,False,False,False
+37620434,"Shadow Tamer",False,True,False,False,False,True,True,Unlimited,False,False,False
+37684215,"Fusion Sword Murasame Blade",False,True,False,False,False,True,True,Unlimited,False,False,False
+37721209,"Levia-Dragon - Daedalus",False,True,False,False,False,True,True,Unlimited,False,False,False
+37744402,"Wynn the Wind Charmer",False,True,False,False,False,True,True,Unlimited,False,False,False
+37820550,"Electro-Whip",False,True,False,False,False,True,True,Unlimited,False,False,False
+37957847,"Insect Princess",False,True,False,False,False,True,True,Unlimited,False,False,False
+37970940,"Aussa the Earth Charmer",False,True,False,False,False,True,True,Unlimited,False,False,False
+38033121,"Dark Magician Girl",False,True,False,False,False,True,True,Unlimited,False,False,False
+38142739,"Petit Angel",True,False,False,False,True,False,True,Unlimited,False,False,False
+38199696,"Red Medicine",False,True,True,False,False,True,True,Unlimited,False,False,False
+38275183,"Spell Shield Type-8",False,True,False,False,False,True,True,Unlimited,False,False,False
+38277918,"Mikazukinoyaiba",True,False,False,False,True,False,True,Unlimited,False,False,False
+38289717,"Crawling Dragon #2",True,False,False,False,True,False,True,Unlimited,False,False,False
+38299233,"Needle Wall",False,True,False,False,False,True,True,Unlimited,False,False,False
+38369349,"Manga Ryu-Ran",False,True,False,True,False,True,True,Unlimited,False,False,False
+38411870,"Needle Ceiling",False,True,False,False,False,True,True,Unlimited,False,False,False
+38479725,"The Trojan Horse",False,True,False,False,False,True,True,Unlimited,False,False,False
+38480590,"Lady Panther",False,True,False,False,False,True,True,Unlimited,False,False,False
+38538445,"Fushi No Tori",False,True,False,False,False,True,True,Unlimited,False,False,False
+38552107,"Horn of Light",False,True,False,False,False,True,True,Unlimited,False,False,False
+38670435,"Black Tyranno",False,True,False,False,False,True,True,Unlimited,False,False,False
+38699854,"Book of Taiyou",False,True,False,False,False,True,True,Unlimited,False,False,False
+38723936,"Question",False,True,False,False,False,True,True,Unlimited,False,False,False
+38730226,"The Agent of Wisdom - Mercury",False,True,False,False,False,True,True,Unlimited,False,False,False
+38742075,"Frontier Wiseman",False,True,False,False,False,True,True,Unlimited,False,False,False
+38916461,"Roboyarou",True,False,False,False,True,False,True,Unlimited,False,False,False
+38942059,"Sonic Maid",True,False,False,False,True,False,True,Unlimited,False,False,False
+38992735,"Wave-Motion Cannon",False,True,False,False,False,True,True,Unlimited,False,False,False
+38999506,"Cosmo Queen",True,False,False,False,True,False,True,Unlimited,False,False,False
+39004808,"Root Water",True,False,False,False,True,False,True,Unlimited,False,False,False
+39019325,"Order to Smash",False,True,False,False,False,True,True,Unlimited,False,False,False
+39111158,"Tri-Horned Dragon",True,False,False,False,True,False,True,Unlimited,False,False,False
+39131963,"Des Counterblow",False,True,False,False,False,True,True,Unlimited,False,False,False
+39168895,"Berserk Gorilla",False,True,False,False,False,True,True,Unlimited,False,False,False
+39191307,"Masked Dragon",False,True,False,False,False,True,True,Unlimited,False,False,False
+39256679,"Beta The Magnet Warrior",True,False,False,False,True,False,True,Unlimited,False,False,False
+39507162,"Blade Knight",False,True,False,False,False,True,True,Unlimited,False,False,False
+39537362,"Ordeal of a Traveler",False,True,False,False,False,True,True,Unlimited,False,False,False
+39552864,"Mystical Shine Ball",True,False,False,False,True,False,True,Unlimited,False,False,False
+39674352,"Gogiga Gagagigo",True,False,False,False,True,False,True,Unlimited,False,False,False
+39711336,"Fushioh Richie",False,True,False,True,False,True,True,Unlimited,False,False,False
+39719977,"Delta Attacker",False,True,False,False,False,True,True,Unlimited,False,False,False
+39751093,"Otohime",False,True,False,False,False,True,True,Unlimited,False,False,False
+39774685,"Vile Germs",False,True,False,False,False,True,True,Unlimited,False,False,False
+39892082,"Balloon Lizard",False,True,False,False,False,True,True,Unlimited,False,False,False
+39897277,"Elf's Light",False,True,False,False,False,True,True,Unlimited,False,False,False
+39978267,"Cyber Raider",False,True,False,False,False,True,True,Unlimited,False,False,False
+40133511,"Bazoo the Soul-Eater",False,True,False,False,False,True,True,Unlimited,False,False,False
+40172183,"Narrow Pass",False,True,False,False,False,True,True,Unlimited,False,False,False
+40200834,"Sleeping Lion",True,False,False,False,True,False,True,Unlimited,False,False,False
+40240595,"Cocoon of Evolution",False,True,False,False,False,True,True,Unlimited,False,False,False
+40267580,"Brain Jacker",False,True,False,False,False,True,True,Unlimited,False,False,False
+40320754,"Lord Poison",False,True,False,False,False,True,True,Unlimited,False,False,False
+40350910,"Timidity",False,True,False,False,False,True,True,Unlimited,False,False,False
+40374923,"Mammoth Graveyard",True,False,False,False,True,False,True,Unlimited,False,False,False
+40410110,"Homunculus the Alchemic Being",False,True,False,False,False,True,True,Unlimited,False,False,False
+40453765,"Swamp Battleguard",False,True,False,False,False,True,True,Unlimited,False,False,False
+40473581,"Susa Soldier",False,True,False,False,False,True,True,Unlimited,False,False,False
+40619825,"Axe of Despair",False,True,False,False,False,True,True,Unlimited,False,False,False
+40633297,"Bad Reaction to Simochi",False,True,False,False,False,True,True,Unlimited,False,False,False
+40640057,"Kuriboh",False,True,False,False,False,True,True,Unlimited,False,False,False
+40659562,"Guardian Sphinx",False,True,False,False,False,True,True,Unlimited,False,False,False
+40695128,"Maharaghi",False,True,False,False,False,True,True,Unlimited,False,False,False
+40703393,"The Puppet Magic of Dark Ruler",False,True,False,False,False,True,True,Unlimited,False,False,False
+40737112,"Dark Magician of Chaos",False,True,False,False,False,True,True,Limited,False,False,False
+40826495,"Dissolverock",True,False,False,False,True,False,True,Unlimited,False,False,False
+40884383,"Chopman the Desperate Outlaw",False,True,False,False,False,True,True,Unlimited,False,False,False
+40916023,"Aqua Spirit",False,True,False,True,False,True,True,Unlimited,False,False,False
+40933924,"Dark Scorpion Burglars",False,True,False,False,False,True,True,Unlimited,False,False,False
+40937767,"Grave Ohja",False,True,False,False,False,True,True,Unlimited,False,False,False
+41006930,"Strike Ninja",False,True,False,False,False,True,True,Unlimited,False,False,False
+41089128,"Flame Ruler",False,True,False,False,False,True,True,Unlimited,False,False,False
+41142615,"The Cheerful Coffin",False,True,False,False,False,True,True,Unlimited,False,False,False
+41218256,"Claw Reacher",True,False,False,False,True,False,True,Unlimited,False,False,False
+41356845,"Acid Trap Hole",False,True,False,False,False,True,True,Unlimited,False,False,False
+41392891,"Feral Imp",True,False,False,False,True,False,True,Unlimited,False,False,False
+41396436,"Blue-Winged Crown",True,False,False,False,True,False,True,Unlimited,False,False,False
+41398771,"Curse of Aging",False,True,False,False,False,True,True,Unlimited,False,False,False
+41420027,"Solemn Judgment",False,True,True,False,True,True,True,Unlimited,False,False,False
+41426869,"Black Illusion Ritual",False,True,False,False,True,True,True,Unlimited,False,False,False
+41462083,"Thousand Dragon",False,False,False,True,True,False,True,Unlimited,False,True,False
+41482598,"Mirage of Nightmare",False,True,False,False,False,True,False,Forbidden,False,False,False
+41762634,"Giant Flea",True,False,False,False,True,False,True,Unlimited,False,False,False
+41855169,"Jowgen the Spiritualist",False,True,False,False,False,True,True,Unlimited,False,False,False
+41859700,"Burning Algae",False,True,False,False,False,True,True,Unlimited,False,False,False
+41872150,"Swarm of Locusts",False,True,False,False,False,True,True,Unlimited,False,False,False
+41925941,"Bark of Dark Ruler",False,True,False,False,False,True,True,Unlimited,False,False,False
+41949033,"Dark Assailant",True,False,False,False,True,False,True,Unlimited,False,False,False
+42071342,"Sea Serpent Warrior of Darkness",True,False,False,False,True,False,True,Unlimited,False,False,False
+42129512,"Big Koala",True,False,False,False,True,False,True,Unlimited,False,False,False
+42364257,"Anti Raigeki",False,True,False,False,False,True,True,Unlimited,False,False,False
+42364374,"Arsenal Bug",False,True,False,False,False,True,True,Unlimited,False,False,False
+42386471,"Toon Gemini Elf",False,True,False,False,False,True,True,Unlimited,False,False,False
+42431843,"Ancient Brain",True,False,False,False,True,False,True,Unlimited,False,False,False
+42541548,"Coach Goblin",False,True,False,False,False,True,True,Unlimited,False,False,False
+42578427,"Eatgaboon",False,True,False,False,False,True,True,Unlimited,False,False,False
+42598242,"Special Hurricane",False,True,False,False,False,True,True,Unlimited,False,False,False
+42599677,"Flame Champion",True,False,False,False,True,False,True,Unlimited,False,False,False
+42647539,"Ryu-Kishin Clown",False,True,False,False,True,True,True,Unlimited,False,False,False
+42664989,"Card of Sanctity",False,True,False,False,False,True,True,Unlimited,False,False,False
+42703248,"Giant Trunade",False,True,False,False,False,True,True,Unlimited,False,False,False
+42829885,"The Forceful Sentry",False,True,False,False,False,True,False,Forbidden,False,False,False
+42868711,"Gora Turtle of Illusion",False,True,False,False,False,True,True,Unlimited,False,False,False
+42883273,"Wodan the Resident of the Forest",False,True,False,False,False,True,True,Unlimited,False,False,False
+42941100,"Ojama Yellow",True,False,False,False,True,False,True,Unlimited,False,False,False
+42994702,"Wandering Mummy",False,True,False,False,False,True,True,Unlimited,False,False,False
+43040603,"Monster Gate",False,True,False,False,False,True,True,Unlimited,False,False,False
+43230671,"Ancient Lizard Warrior",True,False,False,False,True,False,True,Unlimited,False,False,False
+43250041,"Draining Shield",False,True,False,False,False,True,True,Unlimited,False,False,False
+43417563,"Commencement Dance",False,True,False,False,True,True,True,Unlimited,False,False,False
+43434803,"The Shallow Grave",False,True,False,False,False,True,True,Unlimited,False,False,False
+43487744,"White Hole",False,True,False,False,False,True,True,Unlimited,False,False,False
+43500484,"Darkworld Thorns",True,False,False,False,True,False,True,Unlimited,False,False,False
+43509019,"Toon Defense",False,True,False,False,False,True,True,Unlimited,False,False,False
+43580269,"Emes the Infinity",False,True,False,False,False,True,True,Unlimited,False,False,False
+43586926,"Twin-Headed Behemoth",False,True,False,False,False,True,True,Limited,False,False,False
+43641473,"Tailor of the Fickle",False,True,False,False,False,True,True,Unlimited,False,False,False
+43694075,"Novox's Prayer",False,True,False,False,True,True,True,Unlimited,False,False,False
+43711255,"Prohibition",False,True,False,False,False,True,True,Unlimited,False,False,False
+43714890,"Man-Thro' Tro'",False,True,False,False,False,True,True,Unlimited,False,False,False
+43716289,"Poison Mummy",False,True,True,False,False,True,True,Unlimited,False,False,False
+43793530,"Giga Gagagigo",True,False,False,False,True,False,True,Unlimited,False,False,False
+43973174,"The Flute of Summoning Dragon",False,True,False,False,False,True,True,Unlimited,False,False,False
+44072894,"Supply",False,True,False,False,False,True,True,Unlimited,False,False,False
+44073668,"Takriminos",True,False,False,False,True,False,True,Unlimited,False,False,False
+44095762,"Mirror Force",False,True,True,False,False,True,True,Limited,False,False,False
+44203504,"Robotic Knight",True,False,False,False,True,False,True,Unlimited,False,False,False
+44209392,"Castle Walls",False,True,False,False,False,True,True,Unlimited,False,False,False
+44287299,"Masaki the Legendary Swordsman",True,False,False,False,True,False,True,Unlimited,False,False,False
+44436472,"Double Coston",False,True,False,False,False,True,True,Unlimited,False,False,False
+44472639,"Solar Ray",False,True,False,False,False,True,True,Unlimited,False,False,False
+44519536,"Left Leg of the Forbidden One",True,False,False,False,True,False,True,Limited,False,False,False
+44595286,"Light of Judgment",False,True,False,False,False,True,True,Unlimited,False,False,False
+44656491,"Messenger of Peace",False,True,False,False,False,True,True,Unlimited,False,False,False
+44762290,"Opti-Camouflage Armor",False,True,False,False,False,True,True,Unlimited,False,False,False
+44763025,"Delinquent Duo",False,True,False,False,False,True,True,Limited,False,False,False
+44913552,"Timeater",False,True,False,False,False,True,True,Unlimited,False,False,False
+45042329,"Tripwire Beast",True,False,False,False,True,False,True,Unlimited,False,False,False
+45121025,"Ogre of the Black Shadow",True,False,False,False,True,False,True,Unlimited,False,False,False
+45141844,"Old Vindictive Magician",False,True,True,False,False,True,True,Unlimited,False,False,False
+45159319,"Moai Interceptor Cannons",False,True,False,False,False,True,True,Unlimited,False,False,False
+45231177,"Flame Swordsman",False,False,False,True,True,False,True,Unlimited,False,True,False
+45311864,"Goblin Thief",False,True,False,False,False,True,True,Unlimited,False,False,False
+45425051,"Fairy King Truesdale",False,True,False,False,False,True,True,Unlimited,False,False,False
+45547649,"Birdface",False,True,False,False,False,True,True,Unlimited,False,False,False
+45778932,"Rising Air Current",False,True,False,False,False,True,True,Unlimited,False,False,False
+45871897,"Lost Guardian",False,True,False,False,False,True,True,Unlimited,False,False,False
+45894482,"Gilasaurus",False,True,False,False,False,True,True,Unlimited,False,False,False
+45895206,"Dark-Piercing Light",False,True,False,False,False,True,True,Unlimited,False,False,False
+45985838,"Solar Flare Dragon",False,True,False,False,False,True,True,Unlimited,False,False,False
+45986603,"Snatch Steal",False,True,False,False,False,True,True,Limited,False,False,False
+46009906,"Beast Fangs",False,True,False,False,False,True,True,Unlimited,False,False,False
+46037213,"Guardian Tryce",False,True,False,False,False,True,True,Unlimited,False,False,False
+46130346,"Hinotama",False,True,True,False,False,True,True,Unlimited,False,False,False
+46181000,"Frontline Base",False,True,False,False,False,True,True,Unlimited,False,False,False
+46303688,"Roulette Barrel",False,True,False,False,False,True,True,Unlimited,False,False,False
+46363422,"Skilled White Magician",False,True,False,False,False,True,True,Unlimited,False,False,False
+46384672,"Armed Dragon LV5",False,True,False,False,False,True,True,Unlimited,False,False,False
+46411259,"Metamorphosis",False,True,False,False,False,True,True,Unlimited,False,False,False
+46461247,"Trap Master",False,True,False,False,False,True,True,Unlimited,False,False,False
+46474915,"Magical Ghost",True,False,False,False,True,False,True,Unlimited,False,False,False
+46534755,"Fire Kraken",True,False,False,False,True,False,True,Unlimited,False,False,False
+46571052,"Vampiric Orchis",False,True,False,False,False,True,True,Unlimited,False,False,False
+46657337,"Muka Muka",False,True,False,False,False,True,True,Unlimited,False,False,False
+46700124,"Machine King",False,True,False,False,False,True,True,Unlimited,False,False,False
+46820049,"Mefist the Infernal General",False,True,False,False,False,True,True,Unlimited,False,False,False
+46821314,"Humanoid Slime",True,False,False,False,True,False,True,Unlimited,False,False,False
+46918794,"Tremendous Fire",False,True,False,False,False,True,True,Unlimited,False,False,False
+46986414,"Dark Magician",True,False,False,False,True,False,True,Unlimited,False,False,False
+47025270,"Helping Robo for Combat",False,True,False,False,False,True,True,Unlimited,False,False,False
+47060154,"Mystic Clown",True,False,False,False,True,False,True,Unlimited,False,False,False
+47150851,"Guardian Grarl",False,True,False,False,False,True,True,Unlimited,False,False,False
+47233801,"Dark Snake Syndrome",False,True,False,False,False,True,True,Unlimited,False,False,False
+47355498,"Necrovalley",False,True,False,False,False,True,True,Unlimited,False,False,False
+47372349,"Acrobat Monkey",True,False,False,False,True,False,True,Unlimited,False,False,False
+47415292,"Pitch-Dark Dragon",False,True,False,False,False,True,True,Unlimited,False,False,False
+47453433,"Back to Square One",False,True,False,False,False,True,True,Unlimited,False,False,False
+47480070,"Amazoness Paladin",False,True,False,False,False,True,True,Unlimited,False,False,False
+47507260,"Mystic Swordsman LV2",False,True,False,False,False,True,True,Unlimited,False,False,False
+47606319,"Gigantes",False,True,False,True,False,True,True,Unlimited,False,False,False
+47693640,"Zombie Tiger",False,True,False,False,False,True,True,Unlimited,False,False,False
+47829960,"Chaosrider Gustaph",False,True,False,False,False,True,True,Unlimited,False,False,False
+47852924,"Soul of the Pure",False,True,True,False,False,True,True,Unlimited,False,False,False
+47879985,"Guardian of the Throne Room",True,False,False,False,True,False,True,Unlimited,False,False,False
+47942531,"Great Maju Garzett",False,True,False,False,False,True,True,Unlimited,False,False,False
+48092532,"D.D. Survivor",False,True,False,False,False,True,True,Unlimited,False,False,False
+48094997,"Battle Footballer",True,False,False,False,True,False,True,Unlimited,False,False,False
+48148828,"D.D. Crazy Beast",False,True,False,False,False,True,True,Unlimited,False,False,False
+48202661,"Aitsu",True,False,False,False,True,False,True,Unlimited,False,False,False
+48206762,"Fulfillment of the Contract",False,True,False,False,False,True,True,Unlimited,False,False,False
+48229808,"Horus the Black Flame Dragon LV8",False,True,False,True,False,True,True,Unlimited,False,False,False
+48276469,"Chain Burst",False,True,False,False,False,True,True,Unlimited,False,False,False
+48305365,"Axe Raider",True,False,False,False,True,False,True,Unlimited,False,False,False
+48365709,"Ansatsu",True,False,False,False,True,False,True,Unlimited,False,False,False
+48539234,"Appropriate",False,True,False,False,False,True,True,Unlimited,False,False,False
+48576971,"Necklace of Command",False,True,False,False,False,True,True,Unlimited,False,False,False
+48579379,"Perfectly Ultimate Great Moth",False,True,False,True,False,True,True,Unlimited,False,False,False
+48642904,"Mesmeric Control",False,True,False,False,False,True,True,Unlimited,False,False,False
+48649353,"Ushi Oni",True,False,False,False,True,False,True,Unlimited,False,False,False
+48659020,"Spirit Caller",False,True,False,False,False,True,True,Unlimited,False,False,False
+48768179,"Dark Scorpion - Gorg the Strong",False,True,False,False,False,True,True,Unlimited,False,False,False
+49003308,"Gagagigo",True,False,False,False,True,False,True,Unlimited,False,False,False
+49010598,"Divine Wrath",False,True,False,False,False,True,True,Unlimited,False,False,False
+49064413,"The Masked Beast",False,False,False,True,True,False,True,Unlimited,True,False,False
+49140998,"A Feather of the Phoenix",False,True,False,False,False,True,True,Unlimited,False,False,False
+49217579,"Mirage Knight",False,True,False,True,False,True,True,Unlimited,False,False,False
+49218300,"Sorcerer of the Doomed",True,False,False,False,True,False,True,Unlimited,False,False,False
+49251811,"Mystic Probe",False,True,False,False,False,True,True,Unlimited,False,False,False
+49328340,"Spiral Spear Strike",False,True,False,False,False,True,True,Unlimited,False,False,False
+49398568,"Serial Spell",False,True,False,False,False,True,True,Unlimited,False,False,False
+49441499,"Ultimate Insect LV1",False,True,False,False,False,True,True,Unlimited,False,False,False
+49563947,"Neo Aqua Madoor",True,False,False,False,True,False,True,Unlimited,False,False,False
+49587034,"Lightforce Sword",False,True,False,False,False,True,True,Unlimited,False,False,False
+49681811,"Freed the Matchless General",False,True,False,False,False,True,True,Unlimited,False,False,False
+49771608,"Absorbing Kid from the Sky",False,True,False,False,False,True,True,Unlimited,False,False,False
+49791927,"Tiger Axe",True,False,False,False,True,False,True,Unlimited,False,False,False
+49814180,"Master Monk",False,True,False,True,False,True,True,Unlimited,False,False,False
+49868263,"Ryu Senshi",False,True,False,True,True,True,True,Unlimited,False,True,False
+49881766,"Archfiend Soldier",True,False,False,False,True,False,True,Unlimited,False,False,False
+49888191,"Garnecia Elefantis",True,False,False,False,True,False,True,Unlimited,False,False,False
+49998907,"Fruits of Kozaky's Studies",False,True,False,False,False,True,True,Unlimited,False,False,False
+50005633,"Swordstalker",True,False,False,False,True,False,True,Unlimited,False,False,False
+50045299,"Dragon Capture Jar",False,True,False,False,False,True,True,Unlimited,False,False,False
+50122883,"Bite Shoes",False,True,False,False,True,True,True,Unlimited,False,False,False
+50152549,"Paralyzing Potion",False,True,False,False,False,True,True,Unlimited,False,False,False
+50259460,"Versago the Destroyer",False,True,False,False,True,True,True,Unlimited,False,False,True
+50287060,"Archfiend of Gilfer",False,True,False,False,False,True,True,Unlimited,False,False,False
+50412166,"Charm of Shabti",False,True,False,False,False,True,True,Unlimited,False,False,False
+50593156,"Sand Gambler",False,True,False,False,False,True,True,Unlimited,False,False,False
+50705071,"Metalzoa",False,True,False,True,False,True,True,Unlimited,False,False,False
+50712728,"Gravekeeper's Curse",False,True,False,False,False,True,True,Unlimited,False,False,False
+50725996,"Dark Magician Knight",False,True,False,True,False,True,True,Unlimited,False,False,False
+50823978,"Piranha Army",False,True,False,False,False,True,True,Unlimited,False,False,False
+50913601,"Mountain",False,True,False,False,False,True,True,Unlimited,False,False,False
+50930991,"Neo the Magic Swordsman",True,False,False,False,True,False,True,Unlimited,False,False,False
+50939127,"Different Dimension Dragon",False,True,False,False,False,True,True,Unlimited,False,False,False
+51267887,"Raise Body Heat",False,True,False,False,False,True,True,Unlimited,False,False,False
+51275027,"The Unhappy Maiden",False,True,False,False,False,True,True,Unlimited,False,False,False
+51345461,"Sword Hunter",False,True,False,False,False,True,True,Unlimited,False,False,False
+51351302,"A Man with Wdjat",False,True,False,False,False,True,True,Unlimited,False,False,False
+51355346,"Gaia Soul the Combustible Collective",False,True,False,False,False,True,True,Unlimited,False,False,False
+51371017,"Princess of Tsurugi",False,True,False,False,False,True,True,Unlimited,False,False,False
+51394546,"Cemetary Bomb",False,True,False,False,False,True,True,Unlimited,False,False,False
+51402177,"Sphinx Teleia",False,True,False,False,False,True,True,Unlimited,False,False,False
+51452091,"Royal Decree",False,True,False,False,False,True,True,Unlimited,False,False,False
+51481927,"Spell Absorption",False,True,False,False,False,True,True,Unlimited,False,False,False
+51482758,"Remove Trap",False,True,False,False,False,True,True,Unlimited,False,False,False
+51534754,"Yomi Ship",False,True,False,False,False,True,True,Unlimited,False,False,False
+51562916,"Big Wave Small Wave",False,True,False,False,False,True,True,Unlimited,False,False,False
+51616747,"Nubian Guard",False,True,False,False,False,True,True,Unlimited,False,False,False
+51632798,"Fusilier Dragon, the Dual-Mode Beast",False,True,False,False,False,True,True,Unlimited,False,False,False
+51828629,"Giltia the D. Knight",False,False,False,True,True,False,True,Unlimited,False,True,False
+51838385,"Theban Nightmare",False,True,False,False,False,True,True,Unlimited,False,False,False
+51934376,"Kabazauls",True,False,False,False,True,False,True,Unlimited,False,False,False
+51945556,"Zaborg the Thunder Monarch",False,True,False,False,False,True,True,Unlimited,False,False,False
+52040216,"Harpie's Pet Dragon",False,True,False,False,False,True,True,Unlimited,False,False,False
+52077741,"Obnoxious Celtic Guard",False,True,False,False,False,True,True,Unlimited,False,False,False
+52090844,"Bowganian",False,True,False,False,False,True,True,Unlimited,False,False,False
+52097679,"Shield & Sword",False,True,False,False,False,True,True,Unlimited,False,False,False
+52101615,"The Dark - Hex-Sealed Fusion",False,True,False,False,True,True,True,Unlimited,False,False,True
+52121290,"Spherous Lady",True,False,False,False,True,False,True,Unlimited,False,False,False
+52323207,"Golem Sentry",False,True,False,False,False,True,True,Unlimited,False,False,False
+52417194,"Heavy Slump",False,True,False,False,False,True,True,Unlimited,False,False,False
+52503575,"Final Attack Orders",False,True,False,False,False,True,True,Unlimited,False,False,False
+52550973,"Pharaoh's Servant",True,False,False,False,True,False,True,Unlimited,False,False,False
+52571838,"Creeping Doom Manta",False,True,False,False,False,True,True,Unlimited,False,False,False
+52584282,"Hercules Beetle",True,False,False,False,True,False,True,Unlimited,False,False,False
+52624755,"Peten the Dark Clown",False,True,True,False,False,True,True,Unlimited,False,False,False
+52648457,"Gorgon's Eye",False,True,False,False,False,True,True,Unlimited,False,False,False
+52675689,"Invitation to a Dark Sleep",False,True,False,False,False,True,True,Unlimited,False,False,False
+52684508,"Inferno Fire Blast",False,True,False,False,False,True,True,Unlimited,False,False,False
+52768103,"KA-2 Des Scissors",False,True,False,False,False,True,True,Unlimited,False,False,False
+52817046,"Mind Wipe",False,True,False,False,False,True,True,Unlimited,False,False,False
+52824910,"Kaiser Glider",False,True,False,False,False,True,True,Unlimited,False,False,False
+52860176,"Possessed Dark Soul",False,True,False,False,False,True,True,Unlimited,False,False,False
+53046408,"Emergency Provisions",False,True,False,False,False,True,True,SemiLimited,False,False,False
+53112492,"Anti-Spell",False,True,False,False,False,True,True,Unlimited,False,False,False
+53119267,"Magical Thorn",False,True,False,False,False,True,True,Unlimited,False,False,False
+53129443,"Dark Hole",False,True,True,False,False,True,False,Forbidden,False,False,False
+53153481,"Armaill",True,False,False,False,True,False,True,Unlimited,False,False,False
+53183600,"Blue-Eyes Toon Dragon",False,True,False,True,False,True,True,Unlimited,False,False,False
+53239672,"Spirit Barrier",False,True,False,False,False,True,True,Unlimited,False,False,False
+53293545,"Firegrass",True,False,False,False,True,False,True,Unlimited,False,False,False
+53347303,"Blue-Eyes Shining Dragon",False,True,False,True,False,True,True,Unlimited,False,False,False
+53375573,"Dark King of the Abyss",True,False,False,False,True,False,True,Unlimited,False,False,False
+53493204,"Goddess with the Third Eye",False,True,False,False,True,True,True,Unlimited,False,False,True
+53530069,"Spirit of the Breeze",False,True,False,False,False,True,True,Unlimited,False,False,False
+53539634,"Sanwitch",False,False,False,True,True,False,True,Unlimited,False,True,False
+53569894,"Pyramid of Light",False,True,False,False,False,True,True,Unlimited,False,False,False
+53582587,"Torrential Tribute",False,True,True,False,False,True,True,Limited,False,False,False
+53693416,"Eagle Eye",False,True,False,False,False,True,True,Unlimited,False,False,False
+53776525,"Gigobyte",True,False,False,False,True,False,True,Unlimited,False,False,False
+53839837,"Vampire Lord",False,True,False,False,False,True,True,SemiLimited,False,False,False
+53890795,"Rocket Jumper",False,True,False,False,False,True,True,Unlimited,False,False,False
+53982768,"Dark Ruler Ha Des",False,True,False,False,False,True,True,Unlimited,False,False,False
+54098121,"Mysterious Puppeteer",False,True,False,False,False,True,True,Unlimited,False,False,False
+54109233,"Infinite Dismissal",False,True,False,False,False,True,True,Unlimited,False,False,False
+54178050,"Dragon's Rage",False,True,False,False,False,True,True,Unlimited,False,False,False
+54351224,"Ritual Weapon",False,True,False,False,False,True,True,Unlimited,False,False,False
+54415063,"Harpie Lady 3",False,True,False,False,False,True,True,Unlimited,False,False,False
+54541900,"Karbonala Warrior",False,False,False,True,True,False,True,Unlimited,False,True,False
+54579801,"High Tide Gyojin",True,False,False,False,True,False,True,Unlimited,False,False,False
+54652250,"Man-Eater Bug",False,True,True,False,False,True,True,Unlimited,False,False,False
+54704216,"Nightmare Wheel",False,True,False,False,False,True,True,Unlimited,False,False,False
+54752875,"Twin-Headed Thunder Dragon",False,False,False,True,True,False,True,Unlimited,False,True,False
+54878498,"Kelbek",False,True,False,False,False,True,True,Unlimited,False,False,False
+55001420,"Arcane Archer of the Forest",False,True,False,False,False,True,True,Unlimited,False,False,False
+55013285,"Troop Dragon",False,True,False,False,False,True,True,Unlimited,False,False,False
+55144522,"Pot of Greed",False,True,True,False,False,True,True,Limited,False,False,False
+55226821,"Lightning Blade",False,True,False,False,False,True,True,Unlimited,False,False,False
+55256016,"Judgment of Anubis",False,True,False,False,False,True,True,Unlimited,False,False,False
+55291359,"Succubus Knight",True,False,False,False,True,False,True,Unlimited,False,False,False
+55321970,"Gust Fan",False,True,False,False,False,True,True,Unlimited,False,False,False
+55348096,"Arsenal Robber",False,True,False,False,False,True,True,Unlimited,False,False,False
+55444629,"Lesser Dragon",True,False,False,False,True,False,True,Unlimited,False,False,False
+55608151,"Gryphon Wing",False,True,False,False,False,True,True,Unlimited,False,False,False
+55761792,"Black Luster Ritual",False,True,False,False,True,True,True,Unlimited,False,False,False
+55763552,"Dragon Piper",False,True,False,False,False,True,True,Unlimited,False,False,False
+55773067,"Drop Off",False,True,False,False,False,True,True,Unlimited,False,False,False
+55784832,"Morinphen",True,False,False,False,True,False,True,Unlimited,False,False,False
+55821894,"Amazoness Fighter",False,True,False,False,False,True,True,Unlimited,False,False,False
+55875323,"Electric Lizard",False,True,False,False,False,True,True,Unlimited,False,False,False
+55991637,"Dragon's Gunfire",False,True,False,False,False,True,True,Unlimited,False,False,False
+55998462,"Metal Fish",True,False,False,False,True,False,True,Unlimited,False,False,False
+56058888,"Royal Surrender",False,True,False,False,False,True,True,Unlimited,False,False,False
+56094445,"Ancient Gear Soldier",False,True,False,False,False,True,True,Unlimited,False,False,False
+56120475,"Sakuretsu Armor",False,True,True,False,False,True,True,Unlimited,False,False,False
+56246017,"Archfiend's Roar",False,True,False,False,False,True,True,Unlimited,False,False,False
+56260110,"Raimei",False,True,True,False,False,True,True,Unlimited,False,False,False
+56283725,"Kumootoko",True,False,False,False,True,False,True,Unlimited,False,False,False
+56342351,"M-Warrior #1",True,False,False,False,True,False,True,Unlimited,False,False,False
+56369281,"Wolf Axwielder",True,False,False,False,True,False,True,Unlimited,False,False,False
+56387350,"Vampire Baby",False,True,False,False,False,True,True,Unlimited,False,False,False
+56413937,"Warrior of Tradition",False,False,False,True,True,False,True,Unlimited,False,True,False
+56433456,"The Sanctuary in the Sky",False,True,False,False,False,True,True,Unlimited,False,False,False
+56460688,"Different Dimension Gate",False,True,False,False,False,True,True,Unlimited,False,False,False
+56594520,"Gaia Power",False,True,False,False,False,True,True,Unlimited,False,False,False
+56647086,"Invader of Darkness",False,True,False,False,False,True,True,Unlimited,False,False,False
+56747793,"United We Stand",False,True,False,False,False,True,True,Limited,False,False,False
+56769674,"DNA Transplant",False,True,False,False,False,True,True,Unlimited,False,False,False
+56789759,"Tyhone #2",True,False,False,False,True,False,True,Unlimited,False,False,False
+56830749,"Share the Pain",False,True,False,False,False,True,True,Unlimited,False,False,False
+56907389,"Musician King",False,False,False,True,True,False,True,Unlimited,False,True,False
+56916805,"Energy Drain",False,True,False,False,False,True,True,Unlimited,False,False,False
+56948373,"Mask of the Accursed",False,True,False,False,False,True,True,Unlimited,False,False,False
+56995655,"Ominous Fortunetelling",False,True,False,False,False,True,True,Unlimited,False,False,False
+57046845,"Gearfried the Swordmaster",False,True,False,True,False,True,True,Unlimited,False,False,False
+57069605,"Frozen Soul",False,True,False,False,False,True,True,Unlimited,False,False,False
+57116033,"Winged Kuriboh",False,True,False,False,False,True,True,Unlimited,False,False,False
+57139487,"Chain Disappearance",False,True,False,False,False,True,True,Unlimited,False,False,False
+57182235,"Token Thanksgiving",False,True,False,False,False,True,True,Unlimited,False,False,False
+57270476,"Grave Lure",False,True,False,False,False,True,True,Unlimited,False,False,False
+57281778,"Ryu Kokki",False,True,False,False,False,True,True,Unlimited,False,False,False
+57305373,"Two-Mouth Darkruler",True,False,False,False,True,False,True,Unlimited,False,False,False
+57405307,"Winged Dragon, Guardian of the Fortress #2",True,False,False,False,True,False,True,Unlimited,False,False,False
+57409948,"Bombardment Beetle",False,True,False,False,False,True,True,Unlimited,False,False,False
+57482479,"Luminous Soldier",False,True,False,False,False,True,True,Unlimited,False,False,False
+57579381,"Darklord Marie",False,True,False,False,False,True,True,Unlimited,False,False,False
+57585212,"Self-Destruct Button",False,True,False,False,False,True,True,Unlimited,False,False,False
+57617178,"Sonic Bird",False,True,False,False,False,True,True,Unlimited,False,False,False
+57839750,"Mother Grizzly",False,True,False,False,False,True,True,Unlimited,False,False,False
+57882509,"Mask of Weakness",False,True,False,False,False,True,True,Unlimited,False,False,False
+57953380,"Card of Safe Return",False,True,False,False,False,True,True,Unlimited,False,False,False
+58015506,"Pikeru's Second Sight",False,True,False,False,False,True,True,Unlimited,False,False,False
+58192742,"Petit Moth",True,False,False,False,True,False,True,Unlimited,False,False,False
+58268433,"Blade Rabbit",False,True,False,False,False,True,True,Unlimited,False,False,False
+58314394,"Ground Attacker Bugroth",True,False,False,False,True,False,True,Unlimited,False,False,False
+58392024,"Mispolymerization",False,True,False,False,False,True,True,Unlimited,False,False,False
+58528964,"Flame Ghost",False,False,False,True,True,False,True,Unlimited,False,True,False
+58538870,"Oppressed People",True,False,False,False,True,False,True,Unlimited,False,False,False
+58551308,"Spear Cretin",False,True,False,False,False,True,True,Unlimited,False,False,False
+58577036,"Reasoning",False,True,False,False,False,True,True,Unlimited,False,False,False
+58607704,"Fiend's Hand Mirror",False,True,False,False,False,True,True,Unlimited,False,False,False
+58621589,"Shadow of Eyes",False,True,False,False,False,True,True,Unlimited,False,False,False
+58696829,"Bio-Mage",True,False,False,False,True,False,True,Unlimited,False,False,False
+58818411,"Empress Mantis",True,False,False,False,True,False,True,Unlimited,False,False,False
+58831685,"Giant Red Seasnake",True,False,False,False,True,False,True,Unlimited,False,False,False
+58851034,"Cursed Seal of the Forbidden Spell",False,True,False,False,False,True,True,Unlimited,False,False,False
+58861941,"Ooguchi",False,True,False,False,False,True,True,Unlimited,False,False,False
+58921041,"Anti-Spell Fragrance",False,True,False,False,False,True,True,Unlimited,False,False,False
+58932615,"Elemental HERO Burstinatrix",True,False,False,False,True,False,True,Unlimited,False,False,False
+59053232,"Turu-Purun",True,False,False,False,True,False,True,Unlimited,False,False,False
+59197169,"Yami",False,True,False,False,False,True,True,Unlimited,False,False,False
+59237154,"Shifting Shadows",False,True,False,False,False,True,True,Unlimited,False,False,False
+59290628,"Nightmare Horse",False,True,False,False,False,True,True,Unlimited,False,False,False
+59344077,"Magic Drain",False,True,False,False,True,True,True,Unlimited,False,False,False
+59364406,"Burning Beast",False,True,False,False,False,True,True,Unlimited,False,False,False
+59380081,"Big-Tusked Mammoth",False,True,False,False,False,True,True,Unlimited,False,False,False
+59383041,"Toon Alligator",True,False,False,False,True,False,True,Unlimited,False,False,False
+59560625,"Shift",False,True,False,False,False,True,True,Unlimited,False,False,False
+59744639,"Windstorm of Etaqua",False,True,False,False,True,True,True,Unlimited,False,False,False
+59784896,"Dark Zebra",False,True,False,False,False,True,True,Unlimited,False,False,False
+59820352,"Earth Chant",False,True,False,False,True,True,True,Unlimited,False,False,False
+59983499,"Dancing Elf",True,False,False,False,True,False,True,Unlimited,False,False,False
+60082869,"Dust Tornado",False,True,True,False,False,True,True,Unlimited,False,False,False
+60102563,"Maji-Gire Panda",False,True,False,False,False,True,True,Unlimited,False,False,False
+60229110,"Granmarg the Rock Monarch",False,True,False,False,False,True,True,Unlimited,False,False,False
+60258960,"Legendary Flame Lord",False,True,False,True,True,True,True,Unlimited,True,False,False
+60365591,"Shinato's Ark",False,True,False,False,True,True,True,Unlimited,False,False,False
+60369732,"Final Ritual of the Ancients",False,True,False,False,True,True,True,Unlimited,False,False,False
+60391791,"Senri Eye",False,True,False,False,False,True,True,Unlimited,False,False,False
+60482781,"Mystic Swordsman LV6",False,True,False,False,False,True,True,Unlimited,False,False,False
+60519422,"Kishido Spirit",False,True,False,False,False,True,True,Unlimited,False,False,False
+60682203,"Cold Wave",False,True,False,False,False,True,True,Unlimited,False,False,False
+60764581,"Stray Lambs",False,True,False,False,False,True,True,Unlimited,False,False,False
+60802233,"Kuwagata α",True,False,False,False,True,False,True,Unlimited,False,False,False
+60806437,"UFO Turtle",False,True,False,False,False,True,True,Unlimited,False,False,False
+60862676,"Flame Cerebrus",True,False,False,False,True,False,True,Unlimited,False,False,False
+60866277,"Earthshaker",False,True,False,False,False,True,True,Unlimited,False,False,False
+60912752,"D.D. Borderline",False,True,False,False,False,True,True,Unlimited,False,False,False
+61044390,"Chaos End",False,True,False,False,False,True,True,Unlimited,False,False,False
+61127349,"Big Bang Shot",False,True,False,False,False,True,True,Unlimited,False,False,False
+61166988,"Wild Nature's Release",False,True,False,False,False,True,True,Unlimited,False,False,False
+61181383,"Battery Charger",False,True,False,False,False,True,True,Unlimited,False,False,False
+61204971,"Elemental HERO Thunder Giant",False,True,False,True,True,True,True,Unlimited,False,True,False
+61370518,"Skull Archfiend of Lightning",False,True,False,False,False,True,True,Unlimited,False,False,False
+61405855,"Sword of Dragon's Soul",False,True,False,False,False,True,True,Unlimited,False,False,False
+61411502,"Elemental Burst",False,True,False,False,False,True,True,Unlimited,False,False,False
+61441708,"Sacred Phoenix of Nephthys",False,True,False,False,False,True,True,Limited,False,False,False
+61505339,"The Creator",False,True,False,False,False,True,True,Unlimited,False,False,False
+61528025,"Banisher of the Light",False,True,False,False,False,True,True,Unlimited,False,False,False
+61587183,"Dark Scorpion - Chick the Yellow",False,True,False,False,False,True,True,SemiLimited,False,False,False
+61622107,"Bubble Crash",False,True,False,False,False,True,True,Unlimited,False,False,False
+61705417,"Graverobber",False,True,False,False,False,True,True,Unlimited,False,False,False
+61740673,"Imperial Order",False,True,False,False,False,True,False,Forbidden,False,False,False
+61831093,"Greenkappa",False,True,False,False,False,True,True,Unlimited,False,False,False
+61844784,"Magic Reflector",False,True,False,False,False,True,True,Unlimited,False,False,False
+61854111,"Legendary Sword",False,True,False,False,False,True,True,Unlimited,False,False,False
+62113340,"Divine Dragon Ragnarok",True,False,False,False,True,False,True,Unlimited,False,False,False
+62279055,"Magic Cylinder",False,True,True,False,False,True,True,Limited,False,False,False
+62325062,"Adhesion Trap Hole",False,True,False,False,False,True,True,Unlimited,False,False,False
+62327910,"Mighty Guard",True,False,False,False,True,False,True,Unlimited,False,False,False
+62340868,"Kazejin",False,True,False,False,False,True,True,Unlimited,False,False,False
+62397231,"Hyozanryu",True,False,False,False,True,False,True,Unlimited,False,False,False
+62420419,"Reshef the Dark Being",False,True,False,True,True,True,True,Unlimited,True,False,False
+62473983,"Gravekeeper's Chief",False,True,False,False,False,True,True,Unlimited,False,False,False
+62543393,"Lekunga",False,True,False,False,False,True,True,Unlimited,False,False,False
+62633180,"Assault on GHQ",False,True,False,False,False,True,True,Unlimited,False,False,False
+62651957,"X-Head Cannon",True,False,False,False,True,False,True,Unlimited,False,False,False
+62762898,"Parrot Dragon",True,False,False,False,True,False,True,Unlimited,False,False,False
+62867251,"Light of Intervention",False,True,False,False,False,True,True,Unlimited,False,False,False
+62966332,"Convulsion of Nature",False,True,False,False,False,True,True,Unlimited,False,False,False
+63012333,"Soul-Absorbing Bone Tower",False,True,False,False,False,True,True,Unlimited,False,False,False
+63018132,"Dragon Manipulator",False,True,False,False,False,True,True,Unlimited,False,False,False
+63102017,"Stop Defense",False,True,False,False,False,True,True,Unlimited,False,False,False
+63120904,"Orca Mega-Fortress of Darkness",False,True,False,False,False,True,True,Unlimited,False,False,False
+63142001,"Batteryman AA",False,True,False,False,False,True,True,Unlimited,False,False,False
+63162310,"Wall Shadow",False,True,False,True,False,True,True,Unlimited,False,False,False
+63308047,"Terra the Terrible",True,False,False,False,True,False,True,Unlimited,False,False,False
+63356631,"Phoenix Wing Wind Blast",False,True,False,False,False,True,True,Unlimited,False,False,False
+63391643,"Thousand Knives",False,True,False,False,False,True,True,Unlimited,False,False,False
+63442604,"Physical Double",False,True,False,False,False,True,True,Unlimited,False,False,False
+63519819,"Thousand-Eyes Restrict",False,True,False,True,True,True,True,Unlimited,False,True,False
+63571750,"Pharaoh's Treasure",False,True,False,False,False,True,True,Unlimited,False,False,False
+63689843,"Attack and Receive",False,True,False,False,False,True,True,Unlimited,False,False,False
+63695531,"Gravekeeper's Spear Soldier",False,True,False,False,False,True,True,Unlimited,False,False,False
+63749102,"Exarion Universe",False,True,False,False,False,True,True,Unlimited,False,False,False
+63789924,"Smoke Grenade of the Thief",False,True,False,False,False,True,True,Unlimited,False,False,False
+63995093,"Machine Duplication",False,True,False,False,False,True,True,Unlimited,False,False,False
+64047146,"Horn of the Unicorn",False,True,False,False,False,True,True,Unlimited,False,False,False
+64274292,"Meteorain",False,True,False,False,False,True,True,Unlimited,False,False,False
+64306248,"Skull-Mark Ladybug",False,True,False,False,False,True,True,Unlimited,False,False,False
+64335804,"Red-Eyes Black Metal Dragon",False,True,False,True,False,True,True,Unlimited,False,False,False
+64342551,"Amphibious Bugroth MK-3",False,True,False,False,False,True,True,Unlimited,False,False,False
+64389297,"Magical Labyrinth",False,True,False,False,False,True,True,Unlimited,False,False,False
+64500000,"Z-Metal Tank",False,True,False,False,False,True,True,Unlimited,False,False,False
+64501875,"Hibikime",True,False,False,False,True,False,True,Unlimited,False,False,False
+64538655,"Sasuke Samurai #4",False,True,False,False,False,True,True,Unlimited,False,False,False
+64631466,"Relinquished",False,True,False,True,True,True,True,Unlimited,True,False,False
+64697231,"Trap Dustshoot",False,True,False,False,False,True,True,Unlimited,False,False,False
+64734921,"The Agent of Creation - Venus",False,True,False,False,False,True,True,Unlimited,False,False,False
+64751286,"Penumbral Soldier Lady",False,True,False,False,False,True,True,Unlimited,False,False,False
+64752646,"Fire Princess",False,True,False,False,False,True,True,Unlimited,False,False,False
+64801562,"Heart of Clear Water",False,True,False,False,False,True,True,Unlimited,False,False,False
+65064143,"Anti-Aircraft Flower",False,True,False,False,False,True,True,Unlimited,False,False,False
+65169794,"Black Pendant",False,True,False,False,False,True,True,Unlimited,False,False,False
+65240384,"Big Shield Gardna",False,True,False,False,False,True,True,Unlimited,False,False,False
+65260293,"Element Magician",False,True,False,False,False,True,True,Unlimited,False,False,False
+65287621,"Dark Driceratops",False,True,False,False,False,True,True,Unlimited,False,False,False
+65396880,"Huge Revolution",False,True,False,False,False,True,True,Unlimited,False,False,False
+65403020,"The End of Anubis",False,True,False,False,False,True,True,Unlimited,False,False,False
+65458948,"Toon Mermaid",False,True,False,True,False,True,True,Unlimited,False,False,False
+65475294,"The Unfriendly Amazon",False,True,False,False,False,True,True,Unlimited,False,False,False
+65570596,"Red Archery Girl",True,False,False,False,True,False,True,Unlimited,False,False,False
+65622692,"Y-Dragon Head",False,True,False,False,False,True,True,Unlimited,False,False,False
+65810489,"Statue of the Wicked",False,True,False,False,False,True,True,Unlimited,False,False,False
+65830223,"Coffin Seller",False,True,False,False,False,True,True,Unlimited,False,False,False
+65878864,"Nobleman-Eater Bug",False,True,False,False,False,True,True,Unlimited,False,False,False
+65957473,"Metal Armored Bug",True,False,False,False,True,False,True,Unlimited,False,False,False
+66073051,"Warrior of Zera",True,False,False,False,True,False,True,Unlimited,False,False,False
+66235877,"Fiend Skull Dragon",False,True,False,True,True,True,True,Unlimited,False,True,False
+66362965,"The Fiend Megacyber",False,True,False,False,False,True,True,Unlimited,False,False,False
+66516792,"Serpent Night Dragon",True,False,False,False,True,False,True,Unlimited,False,False,False
+66526672,"Labyrinth of Nightmare",False,True,False,False,False,True,True,Unlimited,False,False,False
+66602787,"Saggi the Dark Clown",True,False,False,False,True,False,True,Unlimited,False,False,False
+66672569,"Dragon Zombie",True,False,False,False,True,False,True,Unlimited,False,False,False
+66690411,"Mind on Air",False,True,False,False,False,True,True,Unlimited,False,False,False
+66712593,"Element Soldier",False,True,False,False,False,True,True,Unlimited,False,False,False
+66719324,"Rain of Mercy",False,True,False,False,False,True,True,Unlimited,False,False,False
+66742250,"Curse of Anubis",False,True,False,False,False,True,True,Unlimited,False,False,False
+66788016,"Fissure",False,True,True,False,True,True,True,Unlimited,False,False,False
+66889139,"Gaia the Dragon Champion",False,False,False,True,True,False,True,Unlimited,False,True,False
+66926224,"The Law of the Normal",False,True,False,False,False,True,True,Unlimited,False,False,False
+66927994,"Oni Tank T-34",True,False,False,False,True,False,True,Unlimited,False,False,False
+66989694,"The Earl of Demise",True,False,False,False,True,False,True,Unlimited,False,False,False
+67048711,"7",False,True,False,False,False,True,True,Unlimited,False,False,False
+67049542,"Dark Bat",True,False,False,False,True,False,True,Unlimited,False,False,False
+67105242,"Earthbound Spirit",True,False,False,False,True,False,True,Unlimited,False,False,False
+67284908,"Labyrinth Wall",True,False,False,False,True,False,True,Unlimited,False,False,False
+67287533,"Spirit Message ""N""",False,True,False,False,False,True,True,Unlimited,False,False,False
+67371383,"Amphibian Beast",True,False,False,False,True,False,True,Unlimited,False,False,False
+67464807,"Dora of Fate",False,True,False,False,False,True,True,Unlimited,False,False,False
+67494157,"Crawling Dragon",True,False,False,False,True,False,True,Unlimited,False,False,False
+67532912,"Science Soldier",True,False,False,False,True,False,True,Unlimited,False,False,False
+67629977,"Hoshiningen",False,True,False,False,False,True,True,Unlimited,False,False,False
+67724379,"Koumori Dragon",True,False,False,False,True,False,True,Unlimited,False,False,False
+67934141,"Ultimate Baseball Kid",False,True,False,False,False,True,True,Unlimited,False,False,False
+67957315,"Spirit Ryu",False,True,False,False,False,True,True,Unlimited,False,False,False
+67959180,"Goddess of Whim",False,True,False,False,False,True,True,Unlimited,False,False,False
+67987611,"Amazoness Archers",False,True,False,False,False,True,True,Unlimited,False,False,False
+68005187,"Soul Exchange",False,True,False,False,False,True,True,Unlimited,False,False,False
+68007326,"Guardian Angel Joan",False,True,False,False,False,True,True,Unlimited,False,False,False
+68049471,"The Gross Ghost of Fled Dreams",True,False,False,False,True,False,True,Unlimited,False,False,False
+68057622,"Continuous Destruction Punch",False,True,False,False,False,True,True,Unlimited,False,False,False
+68073522,"Soul Absorption",False,True,False,False,False,True,True,Unlimited,False,False,False
+68170903,"A Feint Plan",False,True,False,False,False,True,True,Unlimited,False,False,False
+68191243,"Mustering of the Dark Scorpions",False,True,False,False,False,True,True,Unlimited,False,False,False
+68304813,"Precious Cards from Beyond",False,True,False,False,False,True,True,Unlimited,False,False,False
+68334074,"Miracle Restoring",False,True,False,False,False,True,True,Unlimited,False,False,False
+68400115,"The Emperor's Holiday",False,True,False,False,False,True,True,Unlimited,False,False,False
+68401546,"Fairy's Gift",True,False,False,False,True,False,True,Unlimited,False,False,False
+68427465,"Wicked-Breaking Flamberge - Baou",False,True,False,False,False,True,True,Unlimited,False,False,False
+68516705,"Mystic Horseman",True,False,False,False,True,False,True,Unlimited,False,False,False
+68540058,"Metalmorph",False,True,False,False,False,True,True,Unlimited,False,False,False
+68638985,"Slime Toad",True,False,False,False,True,False,True,Unlimited,False,False,False
+68658728,"Little Chimera",False,True,False,False,False,True,True,Unlimited,False,False,False
+68846917,"Rock Ogre Grotto #1",True,False,False,False,True,False,True,Unlimited,False,False,False
+69015963,"Cyber-Stein",False,True,False,False,False,True,True,Unlimited,False,False,False
+69035382,"Contract with the Abyss",False,True,False,False,True,True,True,Unlimited,False,False,False
+69122763,"Deal of Phantom",False,True,False,False,False,True,True,Unlimited,False,False,False
+69140098,"Gemini Elf",True,False,False,False,True,False,True,Unlimited,False,False,False
+69162969,"Lightning Vortex",False,True,False,False,False,True,True,Limited,False,False,False
+69196160,"Thunder Crash",False,True,False,False,False,True,True,Unlimited,False,False,False
+69243953,"Butterfly Dagger - Elma",False,True,False,False,False,True,False,Forbidden,False,False,False
+69279219,"My Body as a Shield",False,True,False,False,True,True,True,Unlimited,False,False,False
+69296555,"Array of Revealing Light",False,True,False,False,False,True,True,Unlimited,False,False,False
+69313735,"Checkmate",False,True,False,False,False,True,True,Unlimited,False,False,False
+69455834,"King of Yamimakai",True,False,False,False,True,False,True,Unlimited,False,False,False
+69456283,"Koitsu",False,True,False,False,False,True,True,Unlimited,False,False,False
+69542930,"Dedication through Light and Darkness",False,True,False,False,False,True,True,Unlimited,False,False,False
+69572024,"Tongyo",True,False,False,False,True,False,True,Unlimited,False,False,False
+69579761,"Des Koala",False,True,False,False,False,True,True,Unlimited,False,False,False
+69750536,"Wow Warrior",True,False,False,False,True,False,True,Unlimited,False,False,False
+69832741,"Spirit Elimination",False,True,False,False,False,True,True,Unlimited,False,False,False
+69954399,"Ekibyo Drakmord",False,True,False,False,False,True,True,Unlimited,False,False,False
+70046172,"Rush Recklessly",False,True,True,False,False,True,True,Unlimited,False,False,False
+70074904,"D.D. Assailant",False,True,False,False,False,True,True,Unlimited,False,False,False
+70138455,"Blast Juggler",False,True,False,False,False,True,True,Unlimited,False,False,False
+70231910,"Dark Core",False,True,False,False,False,True,True,Unlimited,False,False,False
+70307656,"Mucus Yolk",False,True,False,False,False,True,True,Unlimited,False,False,False
+70344351,"Riryoku Field",False,True,False,False,False,True,True,Unlimited,False,False,False
+70345785,"Yamadron",True,False,False,False,True,False,True,Unlimited,False,False,False
+70368879,"Upstart Goblin",False,True,True,False,False,True,True,SemiLimited,False,False,False
+70681994,"Dragoness the Wicked Knight",False,False,False,True,True,False,True,Unlimited,False,True,False
+70781052,"Summoned Skull",True,False,False,False,True,False,True,Unlimited,False,False,False
+70791313,"Royal Magical Library",False,True,False,False,False,True,True,Unlimited,False,False,False
+70797118,"Thunder Nyan Nyan",False,True,False,False,False,True,True,Unlimited,False,False,False
+70821187,"Regenerating Mummy",False,True,False,False,False,True,True,Unlimited,False,False,False
+70828912,"Premature Burial",False,True,True,False,False,True,True,Limited,False,False,False
+70861343,"Ninjitsu Art of Transformation",False,True,False,False,False,True,True,Unlimited,False,False,False
+70903634,"Right Arm of the Forbidden One",True,False,False,False,True,False,True,Limited,False,False,False
+71044499,"Nobleman of Crossout",False,True,True,False,False,True,True,SemiLimited,False,False,False
+71068263,"Stuffed Animal",True,False,False,False,True,False,True,Unlimited,False,False,False
+71107816,"The Bistro Butcher",False,True,False,False,False,True,True,Unlimited,False,False,False
+71200730,"Despair from the Dark",False,True,False,False,False,True,True,Unlimited,False,False,False
+71280811,"Yaranzo",True,False,False,False,True,False,True,Unlimited,False,False,False
+71283180,"Tornado Bird",False,True,False,False,False,True,True,Unlimited,False,False,False
+71407486,"Fireyarou",True,False,False,False,True,False,True,Unlimited,False,False,False
+71413901,"Breaker the Magical Warrior",False,True,False,False,False,True,True,Limited,False,False,False
+71453557,"Autonomous Action Unit",False,True,False,False,False,True,True,Unlimited,False,False,False
+71466592,"Maryokutai",False,True,True,False,False,True,True,Unlimited,False,False,False
+71544954,"Megarock Dragon",False,True,False,True,False,True,True,Unlimited,False,False,False
+71625222,"Time Wizard",False,True,False,False,False,True,True,Unlimited,False,False,False
+71829750,"Serpentine Princess",False,True,False,False,False,True,True,Unlimited,False,False,False
+71983925,"Talisman of Spell Sealing",False,True,False,False,False,True,True,Unlimited,False,False,False
+72053645,"Weather Report",False,True,False,False,False,True,True,Unlimited,False,False,False
+72192100,"Desrook Archfiend",False,True,False,False,False,True,True,Unlimited,False,False,False
+72302403,"Swords of Revealing Light",False,True,False,False,False,True,True,Limited,False,False,False
+72405967,"Royal Tribute",False,True,False,False,False,True,True,Unlimited,False,False,False
+72575145,"Demotion",False,True,False,False,False,True,True,Unlimited,False,False,False
+72630549,"Chaos Command Magician",False,True,False,False,False,True,True,Unlimited,False,False,False
+72657739,"Malice Doll of Demise",False,True,False,False,False,True,True,Unlimited,False,False,False
+72842870,"Tyhone",True,False,False,False,True,False,True,Unlimited,False,False,False
+72892473,"Card Destruction",False,True,False,False,False,True,True,Limited,False,False,False
+72929454,"Turtle Bird",True,False,False,False,True,False,True,Unlimited,False,False,False
+72989439,"Black Luster Soldier - Envoy of the Beginning",False,True,False,True,False,True,True,Limited,False,False,False
+73001017,"Silpheed",False,True,False,True,False,True,True,Unlimited,False,False,False
+73051941,"Sand Stone",True,False,False,False,True,False,True,Unlimited,False,False,False
+73079365,"Gust",False,True,False,False,False,True,True,Unlimited,False,False,False
+73081602,"Queen Bird",True,False,False,False,True,False,True,Unlimited,False,False,False
+73134081,"Final Flame",False,True,True,False,False,True,True,Unlimited,False,False,False
+73216412,"Worm Drake",True,False,False,False,True,False,True,Unlimited,False,False,False
+73219648,"Vilepawn Archfiend",False,True,False,False,False,True,True,Unlimited,False,False,False
+73398797,"Paladin of White Dragon",False,True,False,True,True,True,True,Unlimited,True,False,False
+73414375,"Dimension Jar",False,True,False,False,False,True,True,Unlimited,False,False,False
+73431236,"Iron Blacksmith Kotetsu",False,True,False,False,False,True,True,Unlimited,False,False,False
+73481154,"Destroyer Golem",True,False,False,False,True,False,True,Unlimited,False,False,False
+73544866,"Guardian Baou",False,True,False,False,False,True,True,Unlimited,False,False,False
+73574678,"Amazoness Blowpiper",False,True,False,False,False,True,True,Unlimited,False,False,False
+73578229,"Pole Position",False,True,False,False,False,True,True,Unlimited,False,False,False
+73628505,"Terraforming",False,True,False,False,False,True,True,Unlimited,False,False,False
+73698349,"Giant Orc",False,True,False,False,False,True,True,Unlimited,False,False,False
+73752131,"Skilled Dark Magician",False,True,False,False,False,True,True,Unlimited,False,False,False
+73879377,"Armed Dragon LV7",False,True,False,True,False,True,True,Unlimited,False,False,False
+73915051,"Scapegoat",False,True,False,False,False,True,True,Unlimited,False,False,False
+74131780,"Exiled Force",False,True,False,False,False,True,True,Limited,False,False,False
+74137509,"Graceful Dice",False,True,False,False,False,True,True,Unlimited,False,False,False
+74153887,"Dark Scorpion - Meanae the Thorn",False,True,False,False,False,True,True,Unlimited,False,False,False
+74191942,"Painful Choice",False,True,False,False,False,True,False,Forbidden,False,False,False
+74270067,"Pikeru's Circle of Enchantment",False,True,False,False,False,True,True,Unlimited,False,False,False
+74364659,"Eria the Water Charmer",False,True,False,False,False,True,True,Unlimited,False,False,False
+74367458,"Guardian Elma",False,True,False,False,False,True,True,Unlimited,False,False,False
+74388798,"Silent Swordsman LV5",False,True,False,False,False,True,True,Unlimited,False,False,False
+74458486,"Covering Fire",False,True,False,False,False,True,True,Unlimited,False,False,False
+74591968,"Mystic Swordsman LV4",False,True,False,False,False,True,True,Unlimited,False,False,False
+74637266,"Octoberser",True,False,False,False,True,False,True,Unlimited,False,False,False
+74677422,"Red-Eyes Black Dragon",True,False,False,False,True,False,True,Unlimited,False,False,False
+74694807,"Re-Fusion",False,True,False,False,False,True,True,Unlimited,False,False,False
+74701381,"DNA Surgery",False,True,False,False,False,True,True,Unlimited,False,False,False
+74703140,"Punished Eagle",False,False,False,True,True,False,True,Unlimited,False,True,False
+74713516,"Dark Mimic LV1",False,True,False,False,False,True,True,Unlimited,False,False,False
+74823665,"Inferno",False,True,False,True,False,True,True,Unlimited,False,False,False
+74848038,"Monster Reincarnation",False,True,False,False,False,True,True,Unlimited,False,False,False
+74923978,"Forced Requisition",False,True,False,False,False,True,True,Unlimited,False,False,False
+75043725,"Emissary of the Afterlife",False,True,False,False,False,True,True,Unlimited,False,False,False
+75109441,"Cobraman Sakuzy",False,True,False,False,False,True,True,Unlimited,False,False,False
+75209824,"Guardian Statue",False,True,False,False,False,True,True,Unlimited,False,False,False
+75285069,"Moisture Creature",False,True,False,False,False,True,True,Unlimited,False,False,False
+75347539,"Valkyrion the Magna Warrior",False,True,False,True,False,True,True,Unlimited,False,False,False
+75356564,"Petit Dragon",True,False,False,False,True,False,True,Unlimited,False,False,False
+75372290,"Total Defense Shogun",False,True,False,False,False,True,True,Unlimited,False,False,False
+75375465,"Pandemonium Watchbear",False,True,False,False,False,True,True,Unlimited,False,False,False
+75376965,"Enchanting Mermaid",True,False,False,False,True,False,True,Unlimited,False,False,False
+75392615,"Mind Haxorz",False,True,False,False,False,True,True,Unlimited,False,False,False
+75417459,"Release Restraint",False,True,False,False,False,True,True,Unlimited,False,False,False
+75487237,"Mid Shield Gardna",False,True,False,False,False,True,True,Unlimited,False,False,False
+75499502,"Master & Expert",True,False,False,False,True,False,True,Unlimited,False,False,False
+75559356,"Cyber Soldier of Darkworld",True,False,False,False,True,False,True,Unlimited,False,False,False
+75560629,"Flint",False,True,False,False,False,True,True,Unlimited,False,False,False
+75582395,"Faith Bird",True,False,False,False,True,False,True,Unlimited,False,False,False
+75646520,"Metal Detector",False,True,False,False,False,True,True,Unlimited,False,False,False
+75745607,"Hino-Kagu-Tsuchi",False,True,False,False,False,True,True,Unlimited,False,False,False
+75782277,"Harpies' Hunting Ground",False,True,False,False,False,True,True,Unlimited,False,False,False
+75830094,"Horus the Black Flame Dragon LV4",False,True,False,False,False,True,True,Unlimited,False,False,False
+75889523,"Archfiend Marmot of Nefariousness",True,False,False,False,True,False,True,Unlimited,False,False,False
+75923050,"Super Robolady",False,True,False,True,True,True,True,Unlimited,False,True,False
+75946257,"Witch Doctor of Chaos",False,True,False,False,False,True,True,Unlimited,False,False,False
+75953262,"Warrior Dai Grepher",True,False,False,False,True,False,True,Unlimited,False,False,False
+76052811,"Helpoemer",False,True,False,False,False,True,True,Unlimited,False,False,False
+76075810,"Throwstone Unit",False,True,False,False,False,True,True,Unlimited,False,False,False
+76103675,"Sparks",False,True,True,False,False,True,True,Unlimited,False,False,False
+76184692,"Hitotsu-Me Giant",True,False,False,False,True,False,True,Unlimited,False,False,False
+76211194,"Meda Bat",True,False,False,False,True,False,True,Unlimited,False,False,False
+76297408,"Soul Demolition",False,True,False,False,False,True,True,Unlimited,False,False,False
+76305638,"The Rock Spirit",False,True,False,True,False,True,True,Unlimited,False,False,False
+76321376,"Mine Golem",False,True,False,False,False,True,True,Unlimited,False,False,False
+76446915,"Disk Magician",True,False,False,False,True,False,True,Unlimited,False,False,False
+76515293,"Xing Zhen Hu",False,True,False,False,False,True,True,Unlimited,False,False,False
+76532077,"Bottomless Shifting Sand",False,True,False,False,False,True,True,Unlimited,False,False,False
+76539047,"Poison Fangs",False,True,False,False,False,True,True,Unlimited,False,False,False
+76754619,"Pyramid Energy",False,True,False,False,False,True,True,Unlimited,False,False,False
+76775123,"Patrol Robo",False,True,False,False,False,True,True,Unlimited,False,False,False
+76806714,"Turtle Oath",False,True,False,False,True,True,True,Unlimited,False,False,False
+76812113,"Harpie Lady",True,False,False,False,True,False,True,Unlimited,False,False,False
+76848240,"Non Aggression Area",False,True,False,False,False,True,True,Unlimited,False,False,False
+76862289,"Yamata Dragon",False,True,False,False,False,True,True,Unlimited,False,False,False
+76909279,"Enraged Battle Ox",False,True,False,False,False,True,True,Unlimited,False,False,False
+76922029,"Don Zaloog",False,True,False,False,False,True,True,Unlimited,False,False,False
+77007920,"Laser Cannon Armor",False,True,False,False,False,True,True,Unlimited,False,False,False
+77027445,"Power of Kaishin",False,True,False,False,False,True,True,Unlimited,False,False,False
+77044671,"Pyramid Turtle",False,True,False,False,False,True,True,Unlimited,False,False,False
+77084837,"Inaba White Rabbit",False,True,False,False,False,True,True,Unlimited,False,False,False
+77121851,"Manticore of Darkness",False,True,False,False,False,True,True,SemiLimited,False,False,False
+77379481,"Sasuke Samurai #3",False,True,False,False,False,True,True,Unlimited,False,False,False
+77414722,"Magic Jammer",False,True,True,False,False,True,True,Unlimited,False,False,False
+77491079,"Gale Lizard",False,True,False,False,False,True,True,Unlimited,False,False,False
+77527210,"Soul of Purity and Light",False,True,False,True,False,True,True,Unlimited,False,False,False
+77561728,"Disturbance Strategy",False,True,False,False,False,True,True,Unlimited,False,False,False
+77585513,"Jinzo",False,True,False,False,False,True,True,Limited,False,False,False
+77622396,"Reverse Trap",False,True,False,False,False,True,True,Unlimited,False,False,False
+77754944,"Widespread Ruin",False,True,False,False,False,True,True,Unlimited,False,False,False
+77827521,"Trial of Nightmare",True,False,False,False,True,False,True,Unlimited,False,False,False
+77876207,"Secret Pass to the Treasures",False,True,False,False,False,True,True,Unlimited,False,False,False
+77910045,"Fatal Abacus",False,True,False,False,False,True,True,Unlimited,False,False,False
+78010363,"Witch of the Black Forest",False,True,False,False,False,True,False,Forbidden,False,False,False
+78053598,"Dark Designator",False,True,False,False,False,True,True,Unlimited,False,False,False
+78060096,"Terrorking Salmon",True,False,False,False,True,False,True,Unlimited,False,False,False
+78193831,"Buster Blader",False,True,False,False,False,True,True,Unlimited,False,False,False
+78243409,"The Thing in the Crater",False,True,False,False,False,True,True,Unlimited,False,False,False
+78266168,"Giant Axe Mummy",False,True,False,False,False,True,True,Unlimited,False,False,False
+78423643,"Three-Headed Geedo",True,False,False,False,True,False,True,Unlimited,False,False,False
+78613627,"Des Kangaroo",False,True,False,False,False,True,True,Unlimited,False,False,False
+78636495,"Slate Warrior",False,True,False,False,False,True,True,Unlimited,False,False,False
+78658564,"Goblin Attack Force",False,True,False,False,False,True,True,Unlimited,False,False,False
+78697395,"The Third Sarcophagus",False,True,False,False,False,True,True,Unlimited,False,False,False
+78706415,"Fiber Jar",False,True,False,False,False,True,False,Forbidden,False,False,False
+78780140,"Trent",True,False,False,False,True,False,True,Unlimited,False,False,False
+78783370,"Barrel Behind the Door",False,True,False,False,False,True,True,Unlimited,False,False,False
+78861134,"Darkfire Soldier #2",True,False,False,False,True,False,True,Unlimited,False,False,False
+78864369,"Soul Reversal",False,True,False,False,False,True,True,Unlimited,False,False,False
+78984772,"Twin-Headed Fire Dragon",True,False,False,False,True,False,True,Unlimited,False,False,False
+78986941,"Order to Charge",False,True,False,False,False,True,True,Unlimited,False,False,False
+79106360,"Morphing Jar #2",False,True,False,False,False,True,True,Unlimited,False,False,False
+79109599,"King of the Swamp",False,True,False,False,True,True,True,Unlimited,False,False,True
+79182538,"Mad Dog of Darkness",True,False,False,False,True,False,True,Unlimited,False,False,False
+79323590,"Chain Energy",False,True,False,False,False,True,True,Unlimited,False,False,False
+79335209,"Ojama Black",True,False,False,False,True,False,True,Unlimited,False,False,False
+79571449,"Graceful Charity",False,True,False,False,False,True,True,Limited,False,False,False
+79575620,"Injection Fairy Lily",False,True,False,False,False,True,True,Limited,False,False,False
+79629370,"Maiden of the Moonlight",True,False,False,False,True,False,True,Unlimited,False,False,False
+79649195,"Armor Break",False,True,False,False,False,True,True,Unlimited,False,False,False
+79759861,"Tribute to The Doomed",False,True,False,False,False,True,True,Unlimited,False,False,False
+79853073,"Cipher Soldier",False,True,False,False,False,True,True,Unlimited,False,False,False
+79870141,"Mad Sword Beast",False,True,False,False,False,True,True,Unlimited,False,False,False
+79875176,"Toon Cannon Soldier",False,True,False,False,False,True,True,Unlimited,False,False,False
+80071763,"Dark Balter the Terrible",False,True,False,True,True,True,True,Unlimited,False,True,False
+80141480,"Hunter Spider",True,False,False,False,True,False,True,Unlimited,False,False,False
+80161395,"Mystik Wok",False,True,False,False,False,True,True,Unlimited,False,False,False
+80163754,"Burst Breath",False,True,False,False,False,True,True,Unlimited,False,False,False
+80168720,"Darkness Approaches",False,True,False,False,False,True,True,Unlimited,False,False,False
+80193355,"Dramatic Rescue",False,True,False,False,False,True,True,Unlimited,False,False,False
+80233946,"Gora Turtle",False,True,False,False,False,True,True,Unlimited,False,False,False
+80316585,"Cyber Harpie Lady",False,True,False,False,False,True,True,Unlimited,False,False,False
+80441106,"Keldo",False,True,False,False,False,True,True,Unlimited,False,False,False
+80604091,"Ultimate Offering",False,True,False,False,False,True,True,Unlimited,False,False,False
+80741828,"Witch's Apprentice",False,True,False,False,False,True,True,Unlimited,False,False,False
+80770678,"Spirit of the Harp",True,False,False,False,True,False,True,Unlimited,False,False,False
+80811661,"Hamburger Recipe",False,True,False,False,True,True,True,Unlimited,False,False,False
+80863132,"Muko",False,True,False,False,False,True,True,Unlimited,False,False,False
+81057959,"D. Human",True,False,False,False,True,False,True,Unlimited,False,False,False
+81172176,"Fiend Comedian",False,True,False,False,False,True,True,Unlimited,False,False,False
+81210420,"Magical Hats",False,True,False,False,False,True,True,Unlimited,False,False,False
+81306586,"Nightmare Penguin",False,True,False,False,False,True,True,Unlimited,False,False,False
+81325903,"Amazoness Spellcaster",False,True,False,False,False,True,True,Unlimited,False,False,False
+81380218,"Chorus of Sanctuary",False,True,False,False,True,True,True,Unlimited,False,False,False
+81383947,"White Magician Pikeru",False,True,False,False,False,True,True,Unlimited,False,False,False
+81385346,"Stamping Destruction",False,True,False,False,False,True,True,Unlimited,False,False,False
+81386177,"Bottom Dweller",True,False,False,False,True,False,True,Unlimited,False,False,False
+81480460,"Barrel Dragon",False,True,False,False,False,True,True,Unlimited,False,False,False
+81777047,"Luminous Spark",False,True,False,False,False,True,True,Unlimited,False,False,False
+81820689,"The Inexperienced Spy",False,True,False,False,False,True,True,Unlimited,False,False,False
+81843628,"Needle Worm",False,True,False,False,True,True,True,Unlimited,False,False,False
+81863068,"Hiro's Shadow Scout",False,True,False,False,False,True,True,Unlimited,False,False,False
+81985784,"Des Feral Imp",False,True,False,False,False,True,True,Unlimited,False,False,False
+82003859,"Toll",False,True,False,False,False,True,True,Unlimited,False,False,False
+82005435,"Lady Ninja Yae",False,True,False,False,False,True,True,Unlimited,False,False,False
+82035781,"Twinheaded Beast",False,True,False,False,False,True,True,Unlimited,False,False,False
+82065276,"Oscillo Hero",True,False,False,False,True,False,True,Unlimited,False,False,False
+82085619,"Shining Friendship",True,False,False,False,True,False,True,Unlimited,False,False,False
+82108372,"Mudora",False,True,False,False,False,True,True,Unlimited,False,False,False
+82260502,"Hieracosphinx",False,True,False,False,False,True,True,Unlimited,False,False,False
+82301904,"Chaos Emperor Dragon - Envoy of the End",False,True,False,True,False,True,False,Forbidden,False,False,False
+82432018,"Mask of Brutality",False,True,False,False,False,True,True,Unlimited,False,False,False
+82452993,"Lone Wolf",False,True,False,False,False,True,True,Unlimited,False,False,False
+82482194,"Millennium Scorpion",False,True,False,False,False,True,True,Unlimited,False,False,False
+82529174,"Ray of Hope",False,True,False,False,False,True,True,Unlimited,False,False,False
+82542267,"Gravedigger Ghoul",False,True,False,False,False,True,True,Unlimited,False,False,False
+82642348,"Kryuel",False,True,False,False,False,True,True,Unlimited,False,False,False
+82705573,"Backfire",False,True,False,False,False,True,True,Unlimited,False,False,False
+82732705,"Skill Drain",False,True,False,False,False,True,True,Unlimited,False,False,False
+82828051,"Earthquake",False,True,False,False,True,True,True,Unlimited,False,False,False
+82999629,"Umiiruka",False,True,False,False,False,True,True,Unlimited,False,False,False
+83011277,"Mystic Tomato",False,True,True,False,False,True,True,Unlimited,False,False,False
+83104731,"Ancient Gear Golem",False,True,False,False,False,True,True,Unlimited,False,False,False
+83133491,"Zero Gravity",False,True,False,False,False,True,True,Unlimited,False,False,False
+83225447,"Stim-Pack",False,True,False,False,False,True,True,Unlimited,False,False,False
+83228073,"Two Thousand Needles",False,True,False,False,False,True,True,Unlimited,False,False,False
+83241722,"Dice Re-Roll",False,True,False,False,False,True,True,Unlimited,False,False,False
+83258273,"Robbin' Zombie",False,True,False,False,False,True,True,Unlimited,False,False,False
+83464209,"Mystical Sheep #2",True,False,False,False,True,False,True,Unlimited,False,False,False
+83555666,"Ring of Destruction",False,True,True,False,False,True,True,Limited,False,False,False
+83675475,"Token Feastevil",False,True,False,False,False,True,True,Unlimited,False,False,False
+83746708,"Mage Power",False,True,False,False,False,True,True,Limited,False,False,False
+83764718,"Monster Reborn",False,True,True,False,False,True,False,Forbidden,False,False,False
+83764996,"The Illusory Gentleman",True,False,False,False,True,False,True,Unlimited,False,False,False
+83887306,"Two-Pronged Attack",False,True,False,False,False,True,True,Unlimited,False,False,False
+83968380,"Jar of Greed",False,True,True,False,False,True,True,Unlimited,False,False,False
+83986578,"King Tiger Wanghu",False,True,False,False,False,True,True,Unlimited,False,False,False
+83994646,"4-Starred Ladybug of Doom",False,True,False,False,False,True,True,Unlimited,False,False,False
+84080938,"The Forgiving Maiden",False,True,False,False,False,True,True,Unlimited,False,False,False
+84257639,"Dian Keto the Cure Master",False,True,True,False,True,True,True,Unlimited,False,False,False
+84327329,"Elemental HERO Clayman",True,False,False,False,True,False,True,Unlimited,False,False,False
+84397023,"Level Conversion Lab",False,True,False,False,False,True,True,Unlimited,False,False,False
+84430950,"Armed Samurai - Ben Kei",False,True,False,False,False,True,True,Unlimited,False,False,False
+84550200,"Sonic Jammer",False,True,False,False,False,True,True,Unlimited,False,False,False
+84620194,"Girochin Kuwagata",True,False,False,False,True,False,True,Unlimited,False,False,False
+84636823,"Spell Canceller",False,True,False,False,False,True,True,Unlimited,False,False,False
+84686841,"King Fog",True,False,False,False,True,False,True,Unlimited,False,False,False
+84696266,"Sonic Duck",True,False,False,False,True,False,True,Unlimited,False,False,False
+84740193,"Buster Rancher",False,True,False,False,False,True,True,Unlimited,False,False,False
+84814897,"Kiryu",False,True,False,False,False,True,True,Unlimited,False,False,False
+84834865,"Flying Kamakiri #1",False,True,False,False,False,True,True,Unlimited,False,False,False
+84926738,"The Immortal of Thunder",False,True,False,False,False,True,True,Unlimited,False,False,False
+84970821,"Curse of Darkness",False,True,False,False,False,True,True,Unlimited,False,False,False
+84990171,"Bean Soldier",True,False,False,False,True,False,True,Unlimited,False,False,False
+85166216,"Elephant Statue of Blessing",False,True,False,False,False,True,True,Unlimited,False,False,False
+85309439,"Ray & Temperature",True,False,False,False,True,False,True,Unlimited,False,False,False
+85326399,"Spike Seadra",True,False,False,False,True,False,True,Unlimited,False,False,False
+85359414,"Freezing Beast",False,True,False,False,False,True,True,Unlimited,False,False,False
+85489096,"Arsenal Summoner",False,True,False,False,False,True,True,Unlimited,False,False,False
+85519211,"Minefield Eruption",False,True,False,False,False,True,True,Unlimited,False,False,False
+85562745,"Dark Room of Nightmare",False,True,False,False,False,True,True,Unlimited,False,False,False
+85602018,"Last Will",False,True,False,False,False,True,True,Unlimited,False,False,False
+85605684,"Berserk Dragon",False,True,False,True,False,True,True,Unlimited,False,False,False
+85639257,"Aqua Madoor",True,False,False,False,True,False,True,Unlimited,False,False,False
+85684223,"Reaper on the Nightmare",False,True,False,True,True,True,True,Unlimited,False,True,False
+85705804,"Kurama",True,False,False,False,True,False,True,Unlimited,False,False,False
+85742772,"Gravity Bind",False,True,False,False,False,True,True,SemiLimited,False,False,False
+85802526,"Cure Mermaid",False,True,False,False,False,True,True,Unlimited,False,False,False
+85936485,"United Resistance",True,False,False,False,True,False,True,Unlimited,False,False,False
+86088138,"Ocubeam",True,False,False,False,True,False,True,Unlimited,False,False,False
+86099788,"The Last Warrior from Another Planet",False,True,False,True,True,True,True,Unlimited,False,True,False
+86198326,"7 Completed",False,True,False,False,False,True,True,Unlimited,False,False,False
+86281779,"Gadget Soldier",True,False,False,False,True,False,True,Unlimited,False,False,False
+86318356,"Sogen",False,True,False,False,False,True,True,Unlimited,False,False,False
+86325596,"Baron of the Fiend Sword",True,False,False,False,True,False,True,Unlimited,False,False,False
+86327225,"Shinato, King of a Higher Plane",False,True,False,True,True,True,True,Unlimited,True,False,False
+86498013,"D.D. Trainer",True,False,False,False,True,False,True,Unlimited,False,False,False
+86569121,"Melchid the Four-Face Beast",True,False,False,False,True,False,True,Unlimited,False,False,False
+86652646,"Skull Dog Marron",True,False,False,False,True,False,True,Unlimited,False,False,False
+86801871,"Cobra Jar",False,True,False,False,False,True,True,Unlimited,False,False,False
+86805855,"Dark Blade the Dragon Knight",False,True,False,True,True,True,True,Unlimited,False,True,False
+86988864,"3-Hump Lacooda",False,True,False,False,False,True,True,Unlimited,False,False,False
+87010442,"Legacy Hunter",False,True,False,False,True,True,True,Unlimited,False,False,False
+87210505,"Knight's Title",False,True,False,False,False,True,True,Unlimited,False,False,False
+87303357,"Shining Abyss",True,False,False,False,True,False,True,Unlimited,False,False,False
+87322377,"Launcher Spider",True,False,False,False,True,False,True,Unlimited,False,False,False
+87340664,"Atomic Firefly",False,True,False,False,False,True,True,Unlimited,False,False,False
+87430998,"Forest",False,True,False,False,False,True,True,Unlimited,False,False,False
+87473172,"Firebird",False,True,False,False,False,True,True,Unlimited,False,False,False
+87511987,"Spikebot",True,False,False,False,True,False,True,Unlimited,False,False,False
+87523462,"Winged Sage Falcos",False,True,False,False,False,True,True,Unlimited,False,False,False
+87557188,"The Stern Mystic",False,True,False,False,False,True,True,Unlimited,False,False,False
+87564352,"Blackland Fire Dragon",True,False,False,False,True,False,True,Unlimited,False,False,False
+87621407,"Dekoichi the Battlechanted Locomotive",False,True,False,False,False,True,True,Unlimited,False,False,False
+87751584,"Gatling Dragon",False,True,False,True,True,True,True,Unlimited,False,True,False
+87756343,"Larvae Moth",False,True,False,True,False,True,True,Unlimited,False,False,False
+87774234,"Watapon",False,True,False,False,False,True,True,Unlimited,False,False,False
+87796900,"Winged Dragon, Guardian of the Fortress #1",True,False,False,False,True,False,True,Unlimited,False,False,False
+87880531,"Diffusion Wave-Motion",False,True,False,False,False,True,True,Unlimited,False,False,False
+87910978,"Brain Control",False,True,False,False,False,True,True,Unlimited,False,False,False
+87997872,"Theinen the Great Sphinx",False,True,False,True,False,True,True,Unlimited,False,False,False
+88089103,"The Graveyard in the Fourth Dimension",False,True,False,False,False,True,True,Unlimited,False,False,False
+88132637,"Twin-Headed Wolf",False,True,False,False,False,True,True,Unlimited,False,False,False
+88236094,"Aswan Apparition",False,True,False,False,False,True,True,Unlimited,False,False,False
+88240808,"Kycoo the Ghost Destroyer",False,True,False,False,False,True,True,Unlimited,False,False,False
+88279736,"Robbin' Goblin",False,True,False,False,False,True,True,Unlimited,False,False,False
+88472456,"Zombyra the Dark",False,True,False,False,False,True,True,Unlimited,False,False,False
+88619463,"Sorcerer of Dark Magic",False,True,False,True,False,True,True,Unlimited,False,False,False
+88696724,"The Earth - Hex-Sealed Fusion",False,True,False,False,True,True,True,Unlimited,False,False,True
+88733579,"Drill Bug",False,True,False,False,False,True,True,Unlimited,False,False,False
+88753985,"Fox Fire",False,True,False,False,False,True,True,Unlimited,False,False,False
+88789641,"Hallowed Life Barrier",False,True,False,False,False,True,True,Unlimited,False,False,False
+88819587,"Baby Dragon",True,False,False,False,True,False,True,Unlimited,False,False,False
+88975532,"Pitch-Black Warwolf",False,True,False,False,False,True,True,Unlimited,False,False,False
+88979991,"Killer Needle",True,False,False,False,True,False,True,Unlimited,False,False,False
+88989706,"Great Dezard",False,True,False,False,False,True,True,Unlimited,False,False,False
+89041555,"Blast Held by a Tribute",False,True,False,False,False,True,True,Unlimited,False,False,False
+89091579,"Basic Insect",True,False,False,False,True,False,True,Unlimited,False,False,False
+89111398,"Dark Dust Spirit",False,True,False,False,False,True,True,Unlimited,False,False,False
+89112729,"Cyber Saurus",False,False,False,True,True,False,True,Unlimited,False,True,False
+89258225,"Winged Minion",False,True,False,False,False,True,True,Unlimited,False,False,False
+89272878,"Guardian of the Labyrinth",True,False,False,False,True,False,True,Unlimited,False,False,False
+89405199,"Greed",False,True,False,False,False,True,True,Unlimited,False,False,False
+89494469,"Dark Titan of Terror",True,False,False,False,True,False,True,Unlimited,False,False,False
+89628781,"Ninjitsu Art of Decoy",False,True,False,False,False,True,True,Unlimited,False,False,False
+89631139,"Blue-Eyes White Dragon",True,False,False,False,True,False,True,Unlimited,False,False,False
+89698120,"Tactical Espionage Expert",False,True,False,False,False,True,True,Unlimited,False,False,False
+89718302,"Abare Ushioni",False,True,False,False,True,True,True,Unlimited,False,False,False
+89731911,"Familiar Knight",False,True,False,False,False,True,True,Unlimited,False,False,False
+89801755,"Abyssal Designator",False,True,False,False,False,True,True,Unlimited,False,False,False
+89959682,"Pharaonic Protector",True,False,False,False,True,False,True,Unlimited,False,False,False
+89997728,"Toon Table of Contents",False,True,False,False,False,True,True,Unlimited,False,False,False
+90020065,"Jigen Bakudan",False,True,False,False,False,True,True,Unlimited,False,False,False
+90140980,"Ojama King",False,True,False,True,True,True,True,Unlimited,False,True,False
+90147755,"Lady Assailant of Flames",False,True,False,False,False,True,True,Unlimited,False,False,False
+90219263,"Elegant Egotist",False,True,False,False,False,True,True,Unlimited,False,False,False
+90337190,"Torpedo Fish",False,True,False,False,False,True,True,Unlimited,False,False,False
+90357090,"Silver Fang",True,False,False,False,True,False,True,Unlimited,False,False,False
+90407382,"The Kick Man",False,True,False,False,False,True,True,Unlimited,False,False,False
+90502999,"Ground Collapse",False,True,False,False,False,True,True,Unlimited,False,False,False
+90669991,"Pineapple Blast",False,True,False,False,False,True,True,Unlimited,False,False,False
+90740329,"Taunt",False,True,False,False,False,True,True,Unlimited,False,False,False
+90790253,"Little-Winguard",False,True,False,False,False,True,True,Unlimited,False,False,False
+90810762,"Raging Flame Sprite",False,True,False,False,False,True,True,Unlimited,False,False,False
+90846359,"Rivalry of Warlords",False,True,False,False,False,True,True,Unlimited,False,False,False
+90908427,"Steel Ogre Grotto #2",True,False,False,False,True,False,True,Unlimited,False,False,False
+90925163,"Dancing Fairy",False,True,False,False,False,True,True,Unlimited,False,False,False
+90928333,"Dark Factory of Mass Production",False,True,False,False,False,True,True,Unlimited,False,False,False
+90963488,"Nemuriko",True,False,False,False,True,False,True,Unlimited,False,False,False
+90980792,"Dark Jeroid",False,True,False,False,False,True,True,Unlimited,False,False,False
+91123920,"The Agent of Force - Mars",False,True,False,False,False,True,True,Unlimited,False,False,False
+91152256,"Celtic Guardian",True,False,False,False,True,False,True,Unlimited,False,False,False
+91345518,"The Agent of Judgment - Saturn",False,True,False,False,False,True,True,Unlimited,False,False,False
+91512835,"Insect Queen",False,True,False,False,False,True,True,Unlimited,False,False,False
+91559748,"Prickle Fairy",False,True,False,False,False,True,True,Unlimited,False,False,False
+91595718,"Book of Secret Arts",False,True,False,False,False,True,True,Unlimited,False,False,False
+91781589,"Thunder of Ruler",False,True,False,False,False,True,True,Unlimited,False,False,False
+91782219,"Crab Turtle",False,False,False,True,True,False,True,Unlimited,True,False,False
+91842653,"Toon Summoned Skull",False,True,False,True,False,True,True,Unlimited,False,False,False
+91862578,"Enraged Muka Muka",False,True,False,False,False,True,True,Unlimited,False,False,False
+91869203,"Amazoness Archer",False,True,False,False,False,True,True,Unlimited,False,False,False
+91932350,"Harpie Lady 1",False,True,False,False,False,True,True,Unlimited,False,False,False
+91939608,"Rogue Doll",True,False,False,False,True,False,True,Unlimited,False,False,False
+91996584,"Whiptail Crow",True,False,False,False,True,False,True,Unlimited,False,False,False
+91998119,"XYZ-Dragon Cannon",False,True,False,True,False,True,True,Unlimited,False,False,False
+92084010,"Unshaven Angler",False,True,False,False,False,True,True,Unlimited,False,False,False
+92377303,"Dark Sage",False,True,False,True,False,True,True,Unlimited,False,False,False
+92394653,"Spirit's Invitation",False,True,False,False,False,True,True,Unlimited,False,False,False
+92408984,"The Dragon's Bead",False,True,False,False,False,True,True,Unlimited,False,False,False
+92421852,"Robolady",True,False,False,False,True,False,True,Unlimited,False,False,False
+92667214,"Clown Zombie",True,False,False,False,True,False,True,Unlimited,False,False,False
+92731455,"M-Warrior #2",True,False,False,False,True,False,True,Unlimited,False,False,False
+92755808,"Element Saurus",False,True,False,False,False,True,True,Unlimited,False,False,False
+92854392,"Staunch Defender",False,True,False,False,False,True,True,Unlimited,False,False,False
+92924317,"Soul Resurrection",False,True,False,False,False,True,True,Unlimited,False,False,False
+93013676,"Maha Vailo",False,True,False,False,False,True,True,Unlimited,False,False,False
+93016201,"Royal Oppression",False,True,False,False,False,True,True,Unlimited,False,False,False
+93107608,"Howling Insect",False,True,False,False,False,True,True,Unlimited,False,False,False
+93108297,"Liquid Beast",True,False,False,False,True,False,True,Unlimited,False,False,False
+93108433,"Monster Recovery",False,True,False,False,False,True,True,Unlimited,False,False,False
+93220472,"Cave Dragon",False,True,False,False,False,True,True,Unlimited,False,False,False
+93221206,"Ancient Elf",True,False,False,False,True,False,True,Unlimited,False,False,False
+93343894,"Water Magician",True,False,False,False,True,False,True,Unlimited,False,False,False
+93346024,"The Dragon Dwelling in the Cave",True,False,False,False,True,False,True,Unlimited,False,False,False
+93382620,"Rope of Life",False,True,False,False,False,True,True,Unlimited,False,False,False
+93553943,"Man Eater",True,False,False,False,True,False,True,Unlimited,False,False,False
+93599951,"Dark Spirit of the Silent",False,True,False,False,False,True,True,Unlimited,False,False,False
+93671934,"Morale Boost",False,True,False,False,False,True,True,Unlimited,False,False,False
+93747864,"Desert Sunlight",False,True,False,False,True,True,True,Unlimited,False,False,False
+93889755,"Crass Clown",False,True,False,False,False,True,True,Unlimited,False,False,False
+93900406,"Mushroom Man #2",False,True,False,False,True,True,True,Unlimited,False,False,False
+93920745,"Penguin Soldier",False,True,False,False,False,True,True,Unlimited,False,False,False
+94004268,"Amazoness Swords Woman",False,True,False,False,False,True,True,Unlimited,False,False,False
+94119974,"Two-Headed King Rex",True,False,False,False,True,False,True,Unlimited,False,False,False
+94163677,"Infinite Cards",False,True,False,False,False,True,True,Unlimited,False,False,False
+94192409,"Compulsory Evacuation Device",False,True,False,False,False,True,True,Unlimited,False,False,False
+94212438,"Destiny Board",False,True,False,False,False,True,True,Unlimited,False,False,False
+94256039,"Tower of Babel",False,True,False,False,False,True,True,Unlimited,False,False,False
+94377247,"Curse of the Masked Beast",False,True,False,False,True,True,True,Unlimited,False,False,False
+94425169,"Spring of Rebirth",False,True,False,False,False,True,True,Unlimited,False,False,False
+94463200,"Battle-Scarred",False,True,False,False,False,True,True,Unlimited,False,False,False
+94568601,"Tyrant Dragon",False,True,False,False,False,True,True,Unlimited,False,False,False
+94585852,"Pandemonium",False,True,False,False,False,True,True,Unlimited,False,False,False
+94667532,"Mecha-Dog Marron",False,True,False,False,False,True,True,Unlimited,False,False,False
+94675535,"Larvas",True,False,False,False,True,False,True,Unlimited,False,False,False
+94739788,"Remove Brainwashing",False,True,False,False,False,True,True,Unlimited,False,False,False
+94772232,"Spirit Message ""A""",False,True,False,False,False,True,True,Unlimited,False,False,False
+94773007,"Jirai Gumo",False,True,False,False,False,True,True,Unlimited,False,False,False
+94793422,"Rod of the Mind's Eye",False,True,False,False,False,True,True,Unlimited,False,False,False
+94905343,"Rabid Horseman",False,False,False,True,True,False,True,Unlimited,False,True,False
+95051344,"Eternal Rest",False,True,False,False,False,True,True,Unlimited,False,False,False
+95132338,"Aqua Chorus",False,True,False,False,False,True,True,Unlimited,False,False,False
+95144193,"Kwagar Hercules",False,False,False,True,True,False,True,Unlimited,False,True,False
+95174353,"Ameba",False,True,False,False,False,True,True,Unlimited,False,False,False
+95178994,"Giant Germ",False,True,False,False,False,True,True,Unlimited,False,False,False
+95194279,"Dimension Distortion",False,True,False,False,False,True,True,Unlimited,False,False,False
+95214051,"Jade Insect Whistle",False,True,False,False,False,True,True,Unlimited,False,False,False
+95220856,"Vengeful Bog Spirit",False,True,False,False,False,True,True,Unlimited,False,False,False
+95281259,"The Warrior Returning Alive",False,True,False,False,False,True,True,Unlimited,False,False,False
+95286165,"De-Fusion",False,True,False,False,False,True,True,Unlimited,False,False,False
+95288024,"Sky Dragon",True,False,False,False,True,False,True,Unlimited,False,False,False
+95308449,"Final Countdown",False,True,False,False,False,True,True,Unlimited,False,False,False
+95451366,"Exhausting Spell",False,True,False,False,False,True,True,Unlimited,False,False,False
+95472621,"Big Burn",False,True,False,False,False,True,True,Unlimited,False,False,False
+95492061,"Manju of the Ten Thousand Hands",False,True,False,False,False,True,True,Unlimited,False,False,False
+95515060,"Rod of Silence - Kay'est",False,True,False,False,False,True,True,Unlimited,False,False,False
+95614612,"Cannonball Spear Shellfish",False,True,False,False,False,True,True,Unlimited,False,False,False
+95638658,"Shooting Star Bow - Ceal",False,True,False,False,False,True,True,Unlimited,False,False,False
+95727991,"Catapult Turtle",False,True,False,False,False,True,True,Unlimited,False,False,False
+95744531,"Griggle",False,True,False,False,False,True,True,Unlimited,False,False,False
+95789089,"Kangaroo Champ",False,True,False,False,False,True,True,Unlimited,False,False,False
+95841282,"Cat's Ear Tribe",False,True,False,False,False,True,True,Unlimited,False,False,False
+95952802,"Flower Wolf",False,False,False,True,True,False,True,Unlimited,False,True,False
+95956346,"Shining Angel",False,True,False,False,False,True,True,Unlimited,False,False,False
+96316857,"Recycle",False,True,False,False,False,True,True,Unlimited,False,False,False
+96355986,"Enchanted Javelin",False,True,False,False,False,True,True,Unlimited,False,False,False
+96420087,"Contract with the Dark Master",False,True,False,False,True,True,True,Unlimited,False,False,False
+96458440,"Legendary Black Belt",False,True,False,False,False,True,True,Unlimited,False,False,False
+96501677,"Catnipped Kitty",False,True,False,False,False,True,True,Unlimited,False,False,False
+96561011,"Red-Eyes Darkness Dragon",False,True,False,True,False,True,True,Unlimited,False,False,False
+96631852,"Impenetrable Formation",False,True,False,False,False,True,True,Unlimited,False,False,False
+96677818,"Spellbook Organization",False,True,False,False,False,True,True,Unlimited,False,False,False
+96851799,"Hinotama Soul",True,False,False,False,True,False,True,Unlimited,False,False,False
+96890582,"Flash Assailant",False,True,False,False,False,True,True,Unlimited,False,False,False
+96947648,"Salvage",False,True,False,False,False,True,True,Unlimited,False,False,False
+96965364,"Insect Imitation",False,True,False,False,False,True,True,Unlimited,False,False,False
+96967123,"Dharma Cannon",True,False,False,False,True,False,True,Unlimited,False,False,False
+96981563,"Giant Turtle Who Feeds on Flames",True,False,False,False,True,False,True,Unlimited,False,False,False
+97017120,"Giant Rat",False,True,False,False,False,True,True,Unlimited,False,False,False
+97077563,"Call of the Haunted",False,True,True,False,False,True,True,Limited,False,False,False
+97093037,"The Creator Incarnate",False,True,False,False,False,True,True,Unlimited,False,False,False
+97169186,"Smashing Ground",False,True,True,False,False,True,True,Unlimited,False,False,False
+97342942,"Ectoplasmer",False,True,False,False,False,True,True,Unlimited,False,False,False
+97360116,"Unknown Warrior of Fiend",True,False,False,False,True,False,True,Unlimited,False,False,False
+97439308,"Chaos Greed",False,True,False,False,False,True,True,Unlimited,False,False,False
+97570038,"Kaminote Blow",False,True,False,False,False,True,True,Unlimited,False,False,False
+97590747,"La Jinn the Mystical Genie of the Lamp",True,False,False,False,True,False,True,Unlimited,False,False,False
+97623219,"Element Valkyrie",False,True,False,False,False,True,True,Unlimited,False,False,False
+97642679,"Dark Master - Zorc",False,True,False,True,True,True,True,Unlimited,True,False,False
+97687912,"Fairy Meteor Crush",False,True,False,False,False,True,True,Unlimited,False,False,False
+97806240,"Forced Ceasefire",False,True,False,False,False,True,True,Unlimited,False,False,False
+97809599,"Seal of the Ancients",False,True,False,False,False,True,True,Unlimited,False,False,False
+97923414,"Inpachi",True,False,False,False,True,False,True,Unlimited,False,False,False
+98045062,"Enemy Controller",False,True,False,False,True,True,True,Unlimited,False,False,False
+98049915,"Mystic Lamp",False,True,False,False,False,True,True,Unlimited,False,False,False
+98069388,"Horn of Heaven",False,True,False,False,False,True,True,Unlimited,False,False,False
+98139712,"Skull Invitation",False,True,False,False,False,True,True,Unlimited,False,False,False
+98162242,"Needle Burrower",False,True,False,False,False,True,True,Unlimited,False,False,False
+98239899,"Blast with Chain",False,True,False,False,False,True,True,Unlimited,False,False,False
+98252586,"Follow Wind",False,True,False,False,False,True,True,Unlimited,False,False,False
+98299011,"Gift of The Mystical Elf",False,True,False,False,False,True,True,Unlimited,False,False,False
+98374133,"Invigoration",False,True,False,False,False,True,True,Unlimited,False,False,False
+98434877,"Suijin",False,True,False,False,False,True,True,Unlimited,False,False,False
+98446407,"Hand of Nephthys",False,True,False,False,False,True,True,Unlimited,False,False,False
+98456117,"Boneheimer",True,False,False,False,True,False,True,Unlimited,False,False,False
+98495314,"Sword of Deep-Seated",False,True,False,False,False,True,True,Unlimited,False,False,False
+98502113,"Dark Paladin",False,True,False,True,True,True,True,Unlimited,False,True,False
+98745000,"Mystical Knight of Jackal",False,True,False,False,False,True,True,Unlimited,False,False,False
+98792570,"Gift of the Martyr",False,True,False,False,False,True,True,Unlimited,False,False,False
+98818516,"Frenzied Panda",True,False,False,False,True,False,True,Unlimited,False,False,False
+99050989,"Drillago",False,True,False,False,False,True,True,Unlimited,False,False,False
+99171160,"Kozaky",True,False,False,False,True,False,True,Unlimited,False,False,False
+99173029,"Spiritual Energy Settle Machine",False,True,False,False,False,True,True,Unlimited,False,False,False
+99284890,"Avatar of The Pot",False,True,False,False,False,True,True,Unlimited,False,False,False
+99351431,"The Secret of the Bandit",False,True,False,False,False,True,True,Unlimited,False,False,False
+99414168,"Elemental Mistress Doriado",False,True,False,True,True,True,True,Unlimited,True,False,False
+99426834,"Beastking of the Swamps",False,True,False,False,True,True,True,Unlimited,False,False,True
+99510761,"Lord of the Lamp",True,False,False,False,True,False,True,Unlimited,False,False,False
+99517131,"The Spell Absorbing Life",False,True,False,False,False,True,True,Unlimited,False,False,False
+99518961,"Restructer Revolution",False,True,False,False,False,True,True,Unlimited,False,False,False
+99551425,"Labyrinth Tank",False,False,False,True,True,False,True,Unlimited,False,True,False
+99597615,"Malevolent Nuzzler",False,True,False,False,False,True,True,Unlimited,False,False,False
+99690140,"Gravekeeper's Vassal",False,True,False,False,False,True,True,Unlimited,False,False,False
+99721536,"Dokurorider",False,False,False,True,True,False,True,Unlimited,True,False,False
+99724761,"XZ-Tank Cannon",False,True,False,True,False,True,True,Unlimited,False,False,False
+99785935,"Alpha The Magnet Warrior",True,False,False,False,True,False,True,Unlimited,False,False,False
+99877698,"Gravekeeper's Cannonholder",False,True,False,False,False,True,True,Unlimited,False,False,False

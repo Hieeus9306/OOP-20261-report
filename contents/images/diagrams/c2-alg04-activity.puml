@@ -11,22 +11,22 @@ start
 (AIController.RequestCommandAsync);
 switch (Mức AI?)
 case ([Easy])
-  :Loại Surrender và đòn
-  tấn công vào quái mạnh hơn;
-  if (Danh sách rỗng?) then ([rỗng])
-    :Dùng toàn bộ
-    lệnh hợp lệ;
-  else ([còn lệnh])
+  :Loại Surrender và UnpickCard;
+  if (Còn lệnh?) then ([có])
+    :Ưu tiên tránh đánh vào
+    quái ngửa mạnh hơn;
+    :Chọn ngẫu nhiên trong nhóm
+    ưu tiên hoặc nhóm đã lọc;
+  else ([không])
+    :Lấy lệnh hợp lệ đầu tiên;
   endif
-  :Chọn ngẫu nhiên
-  một lệnh;
 case ([Medium])
   :Gộp lệnh chỉ khác ô đặt
   (IgnoringSlot);
   repeat
     :Fork engine, áp lệnh
     (ApplyAndSettle);
-    if (Còn câu hỏi bắt buộc,\nchưa hết giờ, còn độ sâu?) then ([có])
+    if (Còn câu hỏi bắt buộc,\ncòn trong 1 giây và còn độ sâu?) then ([có])
       :Thử tối đa 6 câu
       trả lời, lấy điểm cao nhất;
     else ([không])
@@ -41,20 +41,27 @@ case ([Medium])
   repeat while (Còn lệnh chưa chấm?) is ([còn]) not ([hết])
   :Chọn lệnh điểm cao nhất;
 case ([Hard])
-  :Fork từng lệnh gốc, giữ
-  5 nhánh tốt nhất (Expand);
+  if (Chỉ một lựa chọn sau gộp ô\nvà loại đầu hàng?) then ([có])
+    :Trả ngay lựa chọn đó;
+    stop
+  endif
+  :Khởi tạo độ sâu 1 và lệnh dự phòng;
   repeat
-    :Search nhánh kế tiếp;
-    if (Hết độ sâu 3, 400 nút,\ngiờ hoặc sang lượt khác?) then ([có])
-      :Cho ván trôi hết lượt
-      gốc, chấm lá bằng Evaluate;
-    elseif (Quyết định đang chờ\nlà của AI?) then ([có])
-      :Nút của AI: lấy giá trị\nlớn nhất (max);
-    else ([không])
-      :Nút của đối thủ: lấy giá trị\nnhỏ nhất (min);
+    :Dựng lại nhánh gốc bằng Fork,
+    giữ tối đa 6 nhánh sau xếp hạng;
+    :Search từng nhánh tới độ sâu hiện tại,
+    hết quyết định hoặc sang lượt mới;
+    :MAX khi AI quyết định, MIN khi đối thủ
+    quyết định. Mô phỏng tiếp ở nút lá;
+    if (Hết 12.000 nút hoặc chạm\nhạn mềm 4 giây?) then ([có])
+      :Giữ kết quả vòng đã xong
+      hoặc lệnh dự phòng;
+      break
+    else ([chưa])
+      :Ghi lệnh tốt nhất của vòng,
+      tăng độ sâu thêm 1;
     endif
-  repeat while (Còn nhánh beam?) is ([còn]) not ([hết])
-  :Chọn lệnh gốc điểm cao nhất;
+  repeat while (Độ sâu còn ≤ 7?) is ([có]) not ([không])
 endswitch
 :Trả IDuelCommand
 cho DuelSession;

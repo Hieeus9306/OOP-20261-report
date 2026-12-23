@@ -1,0 +1,14 @@
+﻿sheet_index,cell,text
+2,A37,"1. Ô Điểm chữ để trống = chưa chấm (không tự tính 0); ô E28 cảnh báo số mục còn thiếu.
+2. Cổng Sản phẩm (G_Product): PASS (≥80% khối lượng) = trần 10.0 | WARN_SCOPE (thiếu >20% / lỗi nặng) = trần 6.0 | FAIL_RUN (không chạy được) = trần 3.5 (F ĐHBK).
+3. Cổng Hiểu sâu (G_Epistemic): tự kích hoạt khi chấm đủ 12 mục Trục II; nếu Trục II <1.80/6.0 (<30%) → trần 3.5 (F); nếu <3.00/6.0 (<50%) → trần 6.5.
+4. Chi tiết Rubric 5 mức A–F, quy đổi phân nhánh đề tài K69 & ngân hàng câu hỏi kiểm định sống xem tại Sheet 3: 'Rubric A-F & Vấn đáp'."
+3,C7,"Đạt ≥100% định mức khối lượng thực chất (0 bloat/clone); chạy End-to-End mượt kể cả biên & ngoại lệ (0 crash/freeze/NaN); UX, bảo mật/ổn định số & hiệu năng chuẩn mực; đóng gói Clean-room ≤3 phút, config ngoài, Clean Code & Git thực chất rải ≥3 tuần."
+3,E7,"Đạt ≥100% định mức & 5/5 Test Quality Gates (truy vết A↔TC↔B, chuẩn AAA/F.I.R.S.T., Assertion thực chất, 100% PASS cô lập qua Fake/Stub/Mock, diệt đột biến); vượt Live Fault-Injection (tự bắt lỗi hoặc viết Regression Test 3–5p) & Debug đúng Root Cause qua Call Stack/Watch."
+3,D9,[Trần cho sản phẩm đẹp nhưng hiểu nông] Hồ sơ UML & code đủ hình thức nhưng chỉ diễn giải mức mô tả bề mặt; lệch nhẹ bản vẽ ↔ code hoặc còn Anemic Model/lạm dụng is-as nhẹ; không qua được câu hỏi Δ/W hoặc phải sửa lớp cũ khi làm Live OCP.
+3,C15,"Chạy thông suốt End-to-End (Clean-room ≤3 phút), đạt ≥80% định mức khối lượng thực chất, không vi phạm gian lận khối lượng hay bọc thư viện thay lõi."
+3,B35,"Thổi phồng lớp & Anemic Model (Class Bloat): tạo 15–20 lớp rỗng chỉ có get/set trần trụi, tính cả file sinh tự động (*.Designer.cs, Program.cs) hay Enum 2 giá trị để đủ chỉ tiêu UML."
+3,F35,"Gạch lớp rỗng khỏi định mức; nếu >50% lớp Domain là Anemic Model → giới hạn tối đa mức C ở các tiêu chí 3.2, 3.3, 4.1, 4.4 và áp WARN_SCOPE (trần 6.0) nếu tụt <80% khối lượng."
+3,B38,"Unit Test hình thức (Vanity / Tautology Tests): test getter/setter, test không Assert hay chỉ Assert.IsNotNull, lặp Happy Path, chép công thức sản phẩm vào expected, dùng == so sánh số thực, hoặc [Ignore]/catch {} nuốt lỗi."
+3,D38,"Soi nhanh file test theo 5 Test Quality Gates và chạy Mutation Check 30 giây: cố ý sửa sai 1 toán tử, điều kiện biên hoặc hệ số trong code lõi rồi chạy lại Test Runner."
+3,C54,"Kiểm chứng bộ test tự động (5.1–5.3), Mutation Check 30 giây, đồng bộ 1–1 UML–Code (4.1–4.3) và chứng minh không có Dead Code/Fake Pattern."

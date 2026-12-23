@@ -118,7 +118,7 @@ Luật tập trung trong Duel nên phần lớn thay đổi không ảnh hưởn
 \clearpage
 \subsection{Class Diagram tổng}\label{sec:c3-class}
 
-Dấu \texttt{\textasciitilde} trước tên lớp trong sơ đồ đánh dấu lớp \texttt{internal} của C\#.
+Hình~\ref{fig:c3-class-tong} trình bày một sơ đồ tổng qua bốn phần. Sau khi gộp các tên lặp, sơ đồ có 21 lớp khai báo bằng \texttt{class} (gồm một lớp trừu tượng), một \texttt{record class} là \texttt{DecisionRequest} và tám interface. Dấu \texttt{\textasciitilde} trước tên lớp trong sơ đồ đánh dấu lớp \texttt{internal} của C\#.
 
 \begin{figure}[H]
   \centering
@@ -131,8 +131,8 @@ Dấu \texttt{\textasciitilde} trước tên lớp trong sơ đồ đánh dấu 
 \begin{figure}[H]
   \ContinuedFloat
   \centering
-  \includegraphics[width=.72\textwidth]{images/diagrams/c3-class-tong-c}\par\vspace{8pt}
-  \includegraphics[width=.72\textwidth]{images/diagrams/c3-class-tong-d}
+  \includegraphics[width=.665\textwidth]{images/diagrams/c3-class-tong-c}\par\vspace{8pt}
+  \includegraphics[width=.665\textwidth]{images/diagrams/c3-class-tong-d}
   \caption[]{Sơ đồ lớp tổng của hệ thống (tiếp)}
   \par\smallskip{\footnotesize Tên lớp lặp lại ở các nhóm chỉ cùng một lớp; giữ nguyên ký hiệu quan hệ UML.}
 \end{figure}
@@ -173,8 +173,12 @@ Dấu \texttt{\textasciitilde} trước tên lớp trong sơ đồ đánh dấu 
 Inheritance & \texttt{Pass\allowbreak{}Priority\allowbreak{}Command} $\to$ \texttt{Duel\allowbreak{}Command\allowbreak{}Base}; \texttt{IExecutable\allowbreak{}Command} $\to$ \texttt{IDuelCommand} & Command cụ thể dùng chung \texttt{Key}, \texttt{Player}; interface nội bộ mở rộng interface công khai & ---\\
 Realization & \texttt{DuelEngine} $\to$ \texttt{IDuelEngine}; \texttt{Draw\allowbreak{}Phase\allowbreak{}State} $\to$ \texttt{IPhaseState}; \texttt{Duel\allowbreak{}Command\allowbreak{}Base} $\to$ \texttt{IExecutable\allowbreak{}Command} & Lớp cụ thể thực hiện hợp đồng & ---\\
 Realization & \texttt{AIController} $\to$ \texttt{IPlayer\allowbreak{}Controller}; \texttt{Greedy\allowbreak{}Utility\allowbreak{}Strategy} $\to$ \texttt{IAIStrategy}; \texttt{CardCatalog} $\to$ \texttt{ICardCatalog} & Lớp của module card/AI/Online thực hiện interface Domain & ---\\
+Realization & \texttt{Lookahead\allowbreak{}Strategy} $\to$ \texttt{IAIStrategy} & Chiến thuật Khó chọn lệnh qua cùng hợp đồng với mức Vừa & ---\\
 Realization & \texttt{TcpTransport} $\to$ \texttt{ITransport} & Lớp của Infrastructure thực hiện interface Domain & ---\\
 Composition & \texttt{DuelState} $\blacklozenge$ \texttt{Chain} & \texttt{Chain} do \texttt{DuelState} tạo và hủy cùng nó & 1 -- 1\\
+Composition & \texttt{DuelState} $\blacklozenge$ \texttt{Player}, \texttt{CardInstance} & Ván tạo hai người chơi và quản lý từng bản thể lá bài qua các vùng & 1 -- 2 và 1 -- 0..*\\
+Composition & \texttt{Player} $\blacklozenge$ \texttt{Zone} & Mỗi người chơi sở hữu một vùng cho mỗi giá trị \texttt{ZoneType}. Khi sao chép, các vùng cũng được sao chép & 1 -- 9\\
+Association & \texttt{Chain} $\to$ \texttt{ChainLink} & \texttt{PopLast} tách mắt xích cuối để xử lý tiếp sau khi rời chuỗi & ---\\
 Composition & \texttt{DuelEngine} $\blacklozenge$ \texttt{DuelContext}; \texttt{DuelContext} $\blacklozenge$ \texttt{ChainResolver}, \texttt{TurnManager} & Thành phần luật do \texttt{DuelContext} dựng, không dùng ngoài ván & 1 -- 1\\
 Composition & \texttt{TurnManager} $\blacklozenge$ \texttt{IPhaseState} & Sáu trạng thái phase dựng trong constructor & 1 -- 6\\
 Aggregation & \texttt{DuelSession} $\lozenge$ \texttt{IPlayer\allowbreak{}Controller} & Hai controller tạo ngoài phiên, truyền vào constructor & 1 -- 2\\

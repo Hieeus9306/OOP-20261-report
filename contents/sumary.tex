@@ -9,11 +9,11 @@ Nhóm chúng em đã xây dựng Goat Duel Simulator với engine luật dùng c
 \item \textbf{Phân tích:} Xác định luật lượt, chain, năm chế độ, 12 Use Case và các bất biến của duel.
 \item \textbf{Thiết kế:} Tách giao diện khỏi logic qua Domain; áp dụng bảy mẫu GoF và mô hình hóa hành động, chain, phiên Online.
 \item \textbf{Cài đặt:} Ghép module bằng constructor injection; dùng nhật ký command để dựng lại ván và kiểm hash khi Continue.
-\item \textbf{Kiểm thử:} Unit và Integration Test chạy độc lập giao diện; các ca tiêm lỗi kiểm tra thứ tự chain, Spell Speed và biên deck. Tập đo 81 trận cung cấp số liệu so sánh ba mức AI.
-\item \textbf{Phối hợp:} Git ghi nhận nhánh, merge và một PR xác định được. Thống kê ở Phụ lục~A; phân công cá nhân được chốt trong ma trận ở đầu báo cáo.
+\item \textbf{Kiểm thử.} Tại \texttt{7e9fb20}, cả 800 lượt kiểm thử mặc định đều đạt. Lần chạy riêng để xuất CSV thất bại do phép kiểm tra kỳ vọng 1700 dòng trong khi tệp có 1703 dòng dữ liệu và một dòng tiêu đề.
+\item \textbf{Quản lý phiên bản.} Phụ lục~A trình bày lịch sử Git, các nhánh và các lần hợp nhất mã.
 \end{itemize}
 
-Composition và Strategy cho phép thay controller hoặc chiến thuật ngoài giao diện. Các hợp đồng chung giúp module luật, card, AI và Online phối hợp, đồng thời hỗ trợ mở rộng hành vi của hệ thống.
+Các giới hạn còn lại gồm việc bảo toàn tập lá khi sắp xếp, khả năng sửa một số danh sách qua giao diện đọc trạng thái và sự khác nhau giữa cách đếm bản sao trong Deck Builder với bộ kiểm tra deck.
 
 
 Qua đề tài, nhóm củng cố kỹ năng phân tích yêu cầu, mô hình hóa đối tượng, áp dụng mẫu thiết kế, kiểm thử và quản lý mã nguồn. Kiến trúc cùng dữ liệu kiểm chứng là cơ sở để tiếp tục phát triển các chiến thuật AI, nội dung card và trải nghiệm chơi.

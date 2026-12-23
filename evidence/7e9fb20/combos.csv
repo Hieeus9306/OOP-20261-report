@@ -1,0 +1,9 @@
+﻿combo,named_cards,method,file,line
+CB-01,Card Destruction | Jar of Greed | Exodia the Forbidden One | Right Arm of the Forbidden One | Left Arm of the Forbidden One | Right Leg of the Forbidden One | Left Leg of the Forbidden One,Exodia_WinsAfterJarOfGreedBeforeCardDestructionResolves,tests/GoatDuel.Tests/Integration/ExodiaChainTimingIntegrationTests.cs,15
+CB-02,Graceful Charity | Exodia the Forbidden One | Right Arm of the Forbidden One | Left Arm of the Forbidden One | Right Leg of the Forbidden One | Left Leg of the Forbidden One,Exodia_DoesNotWinMidwayThroughGracefulCharity,tests/GoatDuel.Tests/Integration/ExodiaChainTimingIntegrationTests.cs,48
+CB-03,Polymerization | Petit Angel | Mystical Sheep #2 | Fusionist | Goddess with the Third Eye,Fusionist_RequiresNamedMaterialsOrOneSubstitute,tests/GoatDuel.Tests/Integration/FusionIntegrationTests.cs,23
+CB-04,Soul Resurrection | Mystical Space Typhoon | Fissure,SoulResurrection_RevivesANormalMonster_AndDestroysTheOtherCardInTheLink,tests/GoatDuel.Tests/Integration/CounterCardIntegrationTests.cs,361
+CB-05,Black Luster Ritual | Black Luster Soldier,StandardRitual_RequiresEnoughTributeLevelsAndCommitsProperSummon,tests/GoatDuel.Tests/Integration/RitualIntegrationTests.cs,24
+CB-06,Spell Absorption | Dian Keto the Cure Master,SpellAbsorption_GainsLifeForAnotherSpell_ButNotForItsOwnActivation,tests/GoatDuel.Tests/Integration/ChainEventHandlerIntegrationTests.cs,89
+CB-07,Chain Burst | Jar of Greed,ChainBurst_DamagesThePlayerWhoActivatedATrap_ButNotForItsOwnActivation,tests/GoatDuel.Tests/Integration/ChainEventHandlerIntegrationTests.cs,126
+CB-08,Ninjitsu Art of Transformation | Ninja Grandmaster Sasuke | Heavy Storm,NinjitsuArtOfTransformation_SummonsABeast_ThatIsDestroyedWhenTheTrapLeavesTheField,tests/GoatDuel.Tests/Integration/ChainEventHandlerIntegrationTests.cs,379

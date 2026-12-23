@@ -1,0 +1,16 @@
+﻿48 11 10
+168 14 12
+tests Counter({('Integration', 'Fact'): 324, ('Integration', 'Theory'): 102, ('TV2', 'Fact'): 58, ('TV1', 'Fact'): 30, ('TV2', 'Theory'): 14, ('TV1', 'Theory'): 6})
+dependencies 15
+decks 66 65 Counter({40: 40, 41: 19, 42: 7}) 2673 Counter({0: 57, 2: 9}) 333 334
+cards 1703 1703 1320 {'forbidden': 17, 'limited': 41, 'semiLimited': 15}
+effects {'effects': 53, 'continuous': 9} 54 59 11 3 {'Shrink'}
+datas (14794,)
+alias [(295517, 22702055), (22702055, 0)]
+coverage 1703 1703 0 {'CardId': '32864', 'Name': 'The 13th Grave', 'NoOwnEffect': 'True', 'ScriptMapped': 'False', 'DslEffect': 'False', 'ProcedureRequired': 'False', 'DuelVerified': 'True', 'LuaEnabled': 'False', 'DeckAdmitted': 'True', 'Banlist': 'Unlimited', 'StandardRitual': 'False', 'StandardFusion': 'False', 'FusionSubstitute': 'False'}
+{'NoOwnEffect': {'True': 345, 'False': 1358}, 'ScriptMapped': {'False': 383, 'True': 1320}, 'DslEffect': {'False': 1651, 'True': 52}, 'ProcedureRequired': {'False': 1587, 'True': 116}, 'DuelVerified': {'True': 455, 'False': 1248}, 'LuaEnabled': {'False': 383, 'True': 1320}, 'DeckAdmitted': {'True': 1686, 'False': 17}, 'Banlist': {'Unlimited': 1630, 'SemiLimited': 15, 'Limited': 41, 'Forbidden': 17}, 'StandardRitual': {'False': 1689, 'True': 14}, 'StandardFusion': {'False': 1655, 'True': 48}, 'FusionSubstitute': {'False': 1695, 'True': 8}}
+types Counter({1: 1045, 2: 383, 4: 275})
+subset Counter({('False', 'True'): 1231, ('True', 'True'): 455, ('False', 'False'): 17})
+sha256 3aab211ae722881dad79fe25fb5d5c9636d3e5d03e8e3ca3e52078ca79666fa7 5024efb870376c12a1eb454705dbf20ab143fe11d1663eae92ba8c1e286a1a54
+scripts Counter({'scripts/official': 1059, 'scripts/goat': 162, 'script_overrides': 82, 'scripts/pre-errata': 17})
+combos 24 set() set()
