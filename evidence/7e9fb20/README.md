@@ -10,6 +10,8 @@
 | Hồi quy | [Tên lịch sử](bug-log.csv), [danh sách phương thức](test-methods.csv) | Tên cũ không được coi là PASS khi không tìm thấy trong bản chốt |
 | Phép thử riêng | [Xuất CSV](coverage.trx), [dữ liệu](CardIdCoverage.csv), [API miền](probe.log) | Xuất CSV lỗi sau khi ghi tệp. Bất biến miền đã thử độc lập trên dữ liệu giả lập |
 | Khôi phục | [Ghi](write.log), [đọc](read.log), [deck](sample.json), [checkpoint](checkpoint.json), [kết quả](end.json) | Hồ sơ tạm, hai tiến trình. Không xác nhận thay cho thao tác giao diện |
+| Kiểm chứng bổ sung | [Trọng số AI, chuyển màn và bảng điểm](verification/README.md) | Đo riêng trên bản thử. Không cộng vào kết quả bộ kiểm thử mặc định. |
+| Playtest | [16 kịch bản](playtest/playtest.csv), [cách đối chiếu](playtest/README.md) | 16/16 ca đạt trong phạm vi thử. Số đo PT-16 và trạng thái đối chiếu ở Phụ lục B.4, tách khỏi 800 lượt tự động. |
 | Cân bằng | [Từng trận](matches.csv), sáu tệp log theo tên cặp | Mỗi hàng trỏ đến tệp p1-p2.log và seed tương ứng. Không gộp với 81 trận cũ |
 | Lịch sử | [Commit](git-commits.csv), [theo tuần](git-weeks.csv), [mẫu diff](git-sample.csv), [blame](git-blame-files.csv) | Thời gian tác giả. Chỉ tính các dòng không trống cho blame |
 | Kiểm tra PDF | [Biên bản](report-audit.json) | Kiểm tra đường dẫn mã theo tệp cục bộ, đích tham chiếu, tràn lề và các mã phân công trong phần văn bản |

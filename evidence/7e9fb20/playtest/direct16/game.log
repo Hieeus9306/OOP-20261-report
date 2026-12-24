@@ -1,0 +1,99 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+WARNING: Your video card drivers are known to have low quality OpenGL 3.3 support, switching to ANGLE.
+   at: DisplayServerWindows (platform/windows/display_server_windows.cpp:8229)
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Intel) - ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11-30.0.101.1338)
+
+PT16 2026-12-24T13:15:17 4.7.2-stable (official)
+Capture view01-77548992.png
+PT16 MENU ready
+79395664 You shuffles Deck card 40/40 / Opponent shuffles Deck card 41/41 / Starting hand setup (before Turn 1) / You: a card Deck → Hand / You draws a card / You: a card Deck → Hand / You draws a card / You: a card Deck → Hand
+79521097 You draws a card
+79569218 You: a card Deck → Hand
+79681721 You draws a card
+79718122 You: a card Deck → Hand
+79851249 You draws a card
+79889829 Opponent: a card Deck → Hand
+80013909 Opponent draws a card
+80042391 Opponent: a card Deck → Hand
+80189512 Opponent draws a card
+80227198 Opponent: a card Deck → Hand
+80383258 Opponent draws a card
+80417971 Opponent: a card Deck → Hand
+80580673 Opponent draws a card
+80613724 Opponent: a card Deck → Hand
+80766450 Opponent draws a card
+80813640 ──────────────── / === Turn 1: You ===
+81486725 You enters Draw Phase
+81658825 You: a card Deck → Hand
+81808148 You draws a card
+81836196 You enters Standby Phase
+82003292 You enters Main Phase 1
+Capture view02-84312451.png
+94666511 You attempts to Normal Summon Opticlops
+95653216 You Normal Summons Opticlops in Attack Position
+Capture view03-97980306.png
+111760211 You enters End Phase
+111907228 ──────────────── / === Turn 2: Opponent ===
+112228864 Opponent enters Draw Phase
+112378478 Opponent: a card Deck → Hand
+112544545 Opponent draws a card
+112566960 Opponent enters Standby Phase
+112715845 Opponent enters Main Phase 1
+114698011 Opponent Sets a monster in face-down Defense Position
+118234904 Opponent: Pot of Greed Hand → Spell & Trap Zone
+118985878 Chain 1: Opponent activates Pot of Greed (SS1)
+120647357 Opponent: a card Deck → Hand
+120822121 Opponent draws a card
+120862337 Opponent: a card Deck → Hand
+121032594 Opponent draws a card
+121086867 Chain 1 (Pot of Greed) resolves
+121328113 Opponent: Pot of Greed Spell & Trap Zone → Graveyard
+123905047 Opponent: Graceful Charity Hand → Spell & Trap Zone
+124661713 Chain 1: Opponent activates Graceful Charity (SS1)
+Capture view04-127886585.png
+132343769 Opponent: a card Deck → Hand
+132504485 Opponent draws a card
+132539449 Opponent: a card Deck → Hand
+132709428 Opponent draws a card
+132742945 Opponent: a card Deck → Hand
+132877988 Opponent draws a card
+132960442 Opponent shuffles Hand card 8/8 / Opponent: Spirit Reaper Hand → Graveyard
+133081455 Opponent: Tribe-Infecting Virus Hand → Graveyard
+133230179 Chain 1 (Graceful Charity) resolves
+133478765 Opponent: Graceful Charity Spell & Trap Zone → Graveyard
+135492903 Opponent: Creature Swap Hand → Spell & Trap Zone
+136225725 Chain 1: Opponent activates Creature Swap (SS1)
+Capture view05-138811443.png
+161411379 Card 46 control: Opponent → You
+161626933 Card 20 control: You → Opponent
+161870827 Chain 1 (Creature Swap) resolves
+162124854 Opponent: Creature Swap Spell & Trap Zone → Graveyard
+163479345 Opponent: a card Hand → Spell & Trap Zone
+165646484 Opponent enters Battle Phase
+166978437 Opticlops attacks face-down monster
+167970780 Giant Rat changes to Defense Position
+168150363 Giant Rat is flipped face-up
+168311285 Giant Rat of Opponent was destroyed by battle
+168500200 Opticlops destroys a monster by battle
+170545778 Chain 1: Opponent activates Giant Rat (SS1)
+Capture view06-173046343.png
+174294214 Opponent Special Summons Giant Rat in Attack Position
+175079272 Opponent shuffles Deck card 29/29 / Chain 1 (Giant Rat) resolves
+175908414 Giant Rat attacks directly
+176971698 You takes 1400 battle damage
+177074990 You LP 8000 → 6600
+178145761 Opponent enters Main Phase 2
+179924768 Opponent enters End Phase
+180067959 ──────────────── / === Turn 3: You ===
+180766202 You enters Draw Phase
+180947881 You: a card Deck → Hand
+181105666 You draws a card
+181143293 You enters Standby Phase
+181294624 You enters Main Phase 1
+Capture view07-183611696.png
+Capture view08-201337669.png
+201505240 You attempts to Normal Summon Battle Ox
+202465407 You Normal Summons Battle Ox in Attack Position
+Capture view09-204773157.png
+Capture view10-227956188.png
+Capture view11-237748804.png

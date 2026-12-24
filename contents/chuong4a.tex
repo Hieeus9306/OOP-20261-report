@@ -52,7 +52,7 @@ Console & \texttt{GoatDuel.\allowbreak Console} & \texttt{GoatDuel.\allowbreak C
 \end{longtable}
 \endgroup
 
-\texttt{Project\allowbreak{}Reference} giữ đồ thị phụ thuộc không chu trình: Domain độc lập; Duel, Cards, AI, Online, Infrastructure chỉ tham chiếu Domain; Scripting thêm KeraLua. Composition nối các project này; Godot/Console tham chiếu Composition. Thư viện ngoài nằm ở Infrastructure (SQLite), Scripting (KeraLua) và Godot (Godot .NET SDK). Test tham chiếu Domain, Duel, Cards, AI, Online, Infrastructure và Composition.
+Đối chiếu \path{dependencies.csv} với 10 tệp dự án trong \path{src/} cho thấy 15 tham chiếu nội bộ, không có chu trình. Domain độc lập. Duel, Cards, AI, Online, Infrastructure và Scripting chỉ tham chiếu Domain. Composition kết nối cả bảy dự án này. Godot và Console chỉ tham chiếu Composition. Thư viện ngoài gồm SQLite ở Infrastructure, KeraLua ở Scripting và Godot .NET SDK ở Godot.
 
 \begingroup\small\setlength{\tabcolsep}{4pt}
 \FloatBarrier
@@ -216,7 +216,7 @@ Tệp & Tên tệp là tên lớp; một số tệp gom nhóm lớp cùng vai & 
 \end{longtable}
 \endgroup
 
-\texttt{Atomic\allowbreak{}File\allowbreak{}Writer} dùng chung cho Save, deck và cài đặt; \texttt{Json\allowbreak{}Defaults.\allowbreak{}Options} dùng chung cấu hình JSON của Infrastructure. Godot/Console dùng Core và các interface Domain, không chép logic duel.
+Tệp \path{.editorconfig} quy định thụt lề bốn dấu cách và gợi ý đặt tên trường riêng theo dạng \texttt{\_camelCase}. Tệp \path{Directory.Build.props} bật kiểm tra tham chiếu có thể nhận giá trị null và coi cảnh báo biên dịch là lỗi. Save, bộ bài và cài đặt dùng chung \texttt{Atomic\allowbreak{}File\allowbreak{}Writer} và cấu hình JSON của Infrastructure.
 
 \begingroup\small\setlength{\tabcolsep}{4pt}
 \FloatBarrier
@@ -280,7 +280,7 @@ Tệp & Tên tệp là tên lớp; một số tệp gom nhóm lớp cùng vai & 
 
 \texttt{Zone}/\texttt{Player} giấu thao tác sửa dữ liệu; chuyển zone qua \texttt{DuelState}, command qua \texttt{Submit}. Các module đọc trạng thái thông qua hợp đồng \texttt{IDuel\allowbreak{}State\allowbreak{}View}.
 
-\textbf{Giới hạn của cơ chế đóng gói.} Khi thử trực tiếp \texttt{ReorderHand} và \texttt{ReorderDeck} trên vùng bài có hai mã thực thể \([0,1]\), cả hai hàm đều nhận \([0,0]\). Nếu đầu vào chính là \texttt{zone.Cards}, danh sách bị xóa trước khi chép lại. Ngoài ra, năm danh sách trong giao diện đọc trạng thái vẫn cho phép ghi qua \texttt{IList}. Ví dụ, thêm một phần tử vào \texttt{Pending\allowbreak{}Summon\allowbreak{}Attempts} làm thay đổi trạng thái mà không qua lệnh. Các tình huống trên được tái hiện ở API miền, chưa xác định được thao tác tương ứng trên giao diện.
+\phantomsection\label{ev:invariant}\textbf{Giới hạn của cơ chế đóng gói.} Khi thử trực tiếp \texttt{ReorderHand} và \texttt{ReorderDeck} trên vùng bài có hai mã thực thể \([0,1]\), cả hai hàm đều nhận \([0,0]\). Nếu đầu vào chính là \texttt{zone.Cards}, danh sách bị xóa trước khi chép lại. Ngoài ra, năm danh sách trong giao diện đọc trạng thái vẫn cho phép ghi qua \texttt{IList}. Ví dụ, thêm một phần tử vào \texttt{Pending\allowbreak{}Summon\allowbreak{}Attempts} làm thay đổi trạng thái mà không qua lệnh. Các tình huống trên được tái hiện ở API miền, chưa xác định được thao tác tương ứng trên giao diện.
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}
 \FloatBarrier

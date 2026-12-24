@@ -254,11 +254,10 @@
   "internal_labels_checked": 217,
   "introduction_rewritten": true,
   "supervisor_reference": "thầy <tên GVHD>",
-  "latest_edit_note": "Reassessed all 20 group criteria against the source XLSX rubric and documented evidence: 6A/11B/3C, raw7.875/10. Evidence cells unchanged; final gates, live probes and individual multipliers remain unconfirmed. No underlying test/playtest/Git data changed.",
+  "latest_edit_note": "Đây là hồ sơ kiểm tra phiên bản trước. Điểm tự đánh giá hiện tại nằm trong checklist-regrading-final-check.json.",
   "caption_audit": "evidence/captions-final-check.json",
   "section_heading_audit": "agent-work/reviews/section-headings/check.json",
   "checklist_audit": "evidence/checklist-final-check.json",
   "team_assignment_audit": "evidence/team-assignment-final-check.json",
-  "checklist_regrading_audit": "evidence/checklist-regrading-final-check.json",
-  "group_self_assessment_raw": 7.875
+  "checklist_regrading_audit": "evidence/checklist-regrading-final-check.json"
 }

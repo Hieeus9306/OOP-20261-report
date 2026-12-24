@@ -1,25 +1,245 @@
 {
-  "pages": 132,
-  "pdf_sha256": "ddc407e2e20259d252d57fd5592791be9a057a7fd95516b1bf5e4beb7d913474",
-  "criteria_regraded": 20,
-  "before_raw_score": 6.375,
-  "after_raw_score": 7.875,
-  "grade_counts": {
-    "B": 11,
-    "C": 3,
-    "A": 6
-  },
-  "evidence_cells_unchanged": true,
-  "grading_scope": "Provisional group self-assessment before gates/individual multipliers; no unperformed live check or test result marked PASS.",
-  "rationale": "agent-work/reviews/checklist-regrading.md",
-  "rubric_cells": "agent-work/reviews/rubric-source.json",
+  "pages": 136,
+  "pdf_sha256": "5c35dbc830c86f50041a9a21466cf457f169a4bfdcd55b90e3b3708f9e21f20f",
+  "criteria": 20,
   "checklist_printed_pages": [
     2,
     3
   ],
-  "additional_artifact": {
-    "path": "../Slides/HUST-Beamer-Theme (1)/test_deck.pdf",
-    "pages": 53,
-    "verified": "Opened PDF and verified project title, group 76 and both member names; not a claim that every slide is synchronized with the final report."
-  }
+  "source": "Requirements/Checklist_BTL_Game_v2026.xlsx",
+  "workbook": "Checklist-Nhom-76.xlsx",
+  "workbook_sha256": "50a755cb784bce14d0b3833e3ad6eb78ab71fb3cb75c6a457f498ffd09f600be",
+  "criteria_regraded": 20,
+  "rounded_if_uncapped": 9.0,
+  "grade_counts": {
+    "A": 12,
+    "C": 1,
+    "B": 7
+  },
+  "details": [
+    {
+      "id": "1.1",
+      "grade": "A",
+      "pages": [
+        19,
+        23,
+        38,
+        84,
+        124
+      ],
+      "reason": "5 chế độ, 12 UC, 8 combo với 24 tên lá."
+    },
+    {
+      "id": "1.2",
+      "grade": "A",
+      "pages": [
+        72,
+        100,
+        101,
+        104,
+        125
+      ],
+      "reason": "Tải lại đúng trạng thái, lệnh kế tiếp của AI và lịch sử trận."
+    },
+    {
+      "id": "1.3",
+      "grade": "A",
+      "pages": [
+        37,
+        38,
+        96,
+        111,
+        112
+      ],
+      "reason": "8 combo, 18 trận đổi ghế. Đã thử thay trọng số và kiểm tra quyết định của AI."
+    },
+    {
+      "id": "1.4",
+      "grade": "C",
+      "pages": [
+        4,
+        114,
+        115
+      ],
+      "reason": "199 commit trong 5 tuần. Chưa xác nhận chạy máy sạch trong 3 phút và video."
+    },
+    {
+      "id": "2.1",
+      "grade": "A",
+      "pages": [
+        78,
+        100,
+        102,
+        104,
+        126
+      ],
+      "reason": "Có đủ vòng chơi, 13 lượt kiểm tra nhịp hiển thị. Lưu và nạp lại được âm lượng."
+    },
+    {
+      "id": "2.2",
+      "grade": "A",
+      "pages": [
+        92,
+        95,
+        104,
+        125
+      ],
+      "reason": "Từ chối lệnh sai, bảo toàn tệp hỏng và xử lý ngắt mạng. PT-04 khớp 90/90 trạng thái."
+    },
+    {
+      "id": "2.3",
+      "grade": "B",
+      "pages": [
+        96,
+        108,
+        126,
+        134
+      ],
+      "reason": "AI bất đồng bộ. Đã đo bộ nhớ. Ngân sách tìm kiếm còn đặt trong mã."
+    },
+    {
+      "id": "2.4",
+      "grade": "B",
+      "pages": [
+        86,
+        87,
+        96
+      ],
+      "reason": "Dùng chung quy ước và tiện ích ghi tệp. Còn lặp kiểm tra giới hạn bộ bài."
+    },
+    {
+      "id": "3.1",
+      "grade": "A",
+      "pages": [
+        15,
+        17,
+        84,
+        96,
+        125
+      ],
+      "reason": "27 luật, 12 UC. Cả hai bộ bài đều qua cùng bộ kiểm tra trước khi vào trận."
+    },
+    {
+      "id": "3.2",
+      "grade": "A",
+      "pages": [
+        34,
+        36,
+        85,
+        128,
+        130
+      ],
+      "reason": "15 kiểu miền, 8 bất biến và lược đồ dữ liệu dùng chung."
+    },
+    {
+      "id": "3.3",
+      "grade": "A",
+      "pages": [
+        39,
+        47,
+        85,
+        108
+      ],
+      "reason": "4 thuật toán có đầu vào, chi phí, ca biên và vị trí gọi."
+    },
+    {
+      "id": "4.1",
+      "grade": "A",
+      "pages": [
+        51,
+        55,
+        87
+      ],
+      "reason": "21 lớp, 1 lớp bản ghi, 8 giao diện và 6 loại quan hệ."
+    },
+    {
+      "id": "4.2",
+      "grade": "B",
+      "pages": [
+        56,
+        58,
+        59,
+        60,
+        134
+      ],
+      "reason": "2 sơ đồ trạng thái và 2 tuần tự. Cần đối chiếu trực tiếp bằng trình gỡ lỗi."
+    },
+    {
+      "id": "4.3",
+      "grade": "A",
+      "pages": [
+        48,
+        83,
+        110
+      ],
+      "reason": "10 dự án, 15 tham chiếu nội bộ, không có chu trình. Lõi chạy độc lập với Godot."
+    },
+    {
+      "id": "4.4",
+      "grade": "B",
+      "pages": [
+        87,
+        88,
+        89,
+        119
+      ],
+      "reason": "Có thay thế qua hợp đồng. Sắp xếp vẫn nhận mã trùng, một số danh sách còn ghi được."
+    },
+    {
+      "id": "4.5",
+      "grade": "A",
+      "pages": [
+        50,
+        90,
+        91,
+        104
+      ],
+      "reason": "Tách vai trò, tiêm phụ thuộc qua hàm tạo. Có kiểm thử với bộ kiểm tra và chiến thuật giả."
+    },
+    {
+      "id": "4.6",
+      "grade": "B",
+      "pages": [
+        62,
+        65,
+        70,
+        91
+      ],
+      "reason": "7 mẫu thuộc 3 nhóm. Command nối các nguồn lệnh. Cần trình diễn 2 biến thể mới."
+    },
+    {
+      "id": "5.1",
+      "grade": "A",
+      "pages": [
+        105,
+        106,
+        107,
+        118
+      ],
+      "reason": "Mẫu logic độc lập có 18 phương thức, đạt 23/23 lượt. Có ca biên, ngoại lệ và đối tượng giả."
+    },
+    {
+      "id": "5.2",
+      "grade": "B",
+      "pages": [
+        109,
+        120,
+        121,
+        122,
+        123
+      ],
+      "reason": "16/16 ca kỹ thuật đạt, 13 lỗi có hồ sơ. Cần xác nhận chơi chéo trực tiếp."
+    },
+    {
+      "id": "5.3",
+      "grade": "B",
+      "pages": [
+        110,
+        130,
+        134
+      ],
+      "reason": "800/800 lượt mặc định đạt. 3 lỗi tiêm ở bản cũ đều bị phát hiện. Cần trình diễn lại."
+    }
+  ],
+  "raw_score": 8.875
 }

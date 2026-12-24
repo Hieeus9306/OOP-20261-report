@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+PT-13 Godot 4.7.2-stable (official) local 2026-12-24T10:55:57
+Starting res://Main.tscn
+load scene = 0
+Waiting for menu, frame 1
+Waiting for menu, frame 1201
+PT-13 missing-Version autosave.json={}
+Menu: Continue Duel visible=true disabled=false
+Dialog visible=true title=Action Failed message=Corrupted save file (D:\StudyMaterials\OOP\FinalTermProject\Report\agent-work\pt-save\profile4\saves\autosave.json): missing required Version.
+After OK: dialog count=0 menu visible=true autosave unchanged=true
+PT-13 truncated-JSON autosave.json={"Version":
+Menu: Continue Duel visible=true disabled=false
+Dialog visible=true title=Action Failed message=Corrupted save file (D:\StudyMaterials\OOP\FinalTermProject\Report\agent-work\pt-save\profile4\saves\autosave.json): malformed JSON.
+After OK: dialog count=0 menu visible=true autosave unchanged=true
+Post-error screen: Statistics
+Post-error screen: No duels yet — play a duel against the AI!

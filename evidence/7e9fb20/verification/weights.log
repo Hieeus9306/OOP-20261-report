@@ -1,0 +1,6 @@
+GoatDuel.AI
+LP=8000/6400 lifePoints=1 threshold=4000 factor=0.3 P1=480 P2=-480
+LP=8000/6400 lifePoints=2 threshold=4000 factor=0.3 P1=960 P2=-960
+LP=8000/6400 lifePoints=1 threshold=4000 factor=0.3 P1=480 P2=-480
+Malformed JSON: ConfigException
+Original unchanged: True

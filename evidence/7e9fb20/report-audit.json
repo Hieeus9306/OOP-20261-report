@@ -1,9 +1,9 @@
 {
   "toc_tail": "Danh sách hình vẽ\n1\nBốcục sân duel Goat Format\n. . . . . . . . . . . . . . ",
-  "pages": 130,
+  "pages": 136,
   "links": {
     "4": 376,
-    "2": 85
+    "2": 94
   },
   "unresolved": [],
   "assignment_tags": [
@@ -14,10 +14,32 @@
   "overflow": [],
   "empty_pages": [],
   "balance": [
-    110
+    3,
+    112,
+    113
+  ],
+  "playtest": [
+    3,
+    4,
+    7,
+    10,
+    12,
+    13,
+    98,
+    108,
+    109,
+    110,
+    114,
+    119,
+    124,
+    125,
+    126,
+    127,
+    128,
+    135
   ],
   "missing_targets": [],
   "missing_files": [],
   "warnings": [],
-  "sha256": "a21074ad167dfd12f0f2f6c5c276990c49574cd7a4d19c687f9438dc71a9528b"
+  "sha256": "5c35dbc830c86f50041a9a21466cf457f169a4bfdcd55b90e3b3708f9e21f20f"
 }

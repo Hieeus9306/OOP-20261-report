@@ -39,7 +39,7 @@ Chi tiết từng mã: Bảng~\ref{tab:app-tcu}; số ca trong bảng không ph�
 
 Có 23 phương thức TC-U được chọn, tương ứng 30 lượt đều đạt sau khi tách các bộ tham số. Riêng TC-U-05 kiểm tra mã lỗi số bản, nhưng 38 bản của một card nền cũng có thể sinh cùng mã lỗi. Phép thử bổ sung ở Phụ lục~B dùng card nền phân biệt để cô lập giới hạn của Reflect Bounder.
 
-Bảng~\ref{tab:c5-nhom-unit} thống kê theo thư mục kiểm thử. Ngoài Integration có 88 Fact và 20 Theory, tương ứng 153 lượt. Nhóm này còn có các kịch bản AI dùng engine. Mẫu kiểm tra riêng logic thuần trong tệp \texttt{test-selection.csv} gồm 18 phương thức, đạt 23/23 lượt. Mẫu này giao với các ca TC-U và được tính trong 800 lượt.
+Bảng~\ref{tab:c5-nhom-unit} thống kê theo thư mục kiểm thử. Ngoài Integration có 88 Fact và 20 Theory, tương ứng 153 lượt. Nhóm này còn có các kịch bản AI dùng engine. Mẫu kiểm tra riêng logic thuần trong tệp \texttt{test-selection.csv} gồm 18 phương thức, đạt 23/23 lượt, gồm 11 lượt kiểm tra giá trị biên, 3 lượt phân vùng tương đương, 7 lượt chuyển trạng thái và 2 lượt kiểm tra ngoại lệ. Mẫu này giao với các ca TC-U và được tính trong 800 lượt.
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}L{4.4cm}L{6.0cm}L{1.3cm}L{3.3cm}@{}}
@@ -133,26 +133,61 @@ Hai ví dụ AAA ở Bảng~\ref{tab:c5-aaa} kiểm nhánh sai Spell Speed (R-23
 \begin{longtable}{@{}L{2.5cm}L{3.1cm}L{7.0cm}L{2.7cm}@{}}
 
 \toprule
-\textbf{Khu vực} & \textbf{Mã PT} & \textbf{Nội dung chính} & \textbf{Số ca dự kiến}\\
+\textbf{Khu vực} & \textbf{Mã PT} & \textbf{Nội dung chính} & \textbf{Số ca đạt}\\
 \midrule
 \endfirsthead
 \toprule
-\textbf{Khu vực} & \textbf{Mã PT} & \textbf{Nội dung chính} & \textbf{Số ca dự kiến}\\
+\textbf{Khu vực} & \textbf{Mã PT} & \textbf{Nội dung chính} & \textbf{Số ca đạt}\\
 \midrule
 \endhead
 \bottomrule
-\caption{Các nhóm trong kế hoạch playtest}\phantomsection\label{tab:c5-playtest}\\
+\caption{Kết quả playtest theo nhóm chức năng}\phantomsection\label{tab:c5-playtest}\\
 \endlastfoot
-Xây deck & PT-01/02/05/09/10 & Tạo/lưu/tải deck, Fusion Deck, biên số card và banlist & 5 ca\\
-Đấu với AI & PT-03/16 & Ba mức AI và nhịp hiển thị event & 2 ca\\
-Luật duel & PT-06/07/08/11/15 & Phase, triệu hồi/tấn công, chain, LP về 0 và thao tác cấm & 5 ca\\
-Online & PT-04/14 & Hai client, action cũ và ngắt kết nối & 2 ca\\
-Save/Replay & PT-12/13 & Phát cùng bản ghi hai lần và Save hỏng & 2 ca\\
+Bộ bài & PT-01, 02, 05, 09, 10 & Lưu và tải lại, tách bài Fusion, kiểm tra kích thước và danh sách cấm & 5 ca\\
+Đấu với AI & PT-03, 16 & Quyết định của ba mức AI và nhịp hiển thị & 2 ca\\
+Luật đấu & PT-06, 07, 08, 11, 15 & Giai đoạn, triệu hồi, tấn công, chuỗi, LP về 0 và lệnh bị từ chối & 5 ca\\
+Đấu mạng & PT-04, 14 & Đồng bộ trạng thái, gửi lại lệnh cũ và ngắt kết nối & 2 ca\\
+Lưu và phát lại & PT-12, 13 & Phát lại hai lần và xử lý tệp lưu hỏng & 2 ca\\
 \end{longtable}
 
 \endgroup
 
-Bảng~\ref{tab:app-playtest} mô tả 16 kịch bản. Một số bước đã được kiểm tra ở mức API. Chưa có biên bản thực hiện đủ các ca chơi chéo trên giao diện.
+\textbf{16/16 ca playtest đạt} trên bản dựng \texttt{7e9fb20} ngày 24/12/2026 (Bảng~\ref{tab:app-playtest}). Kết quả này được thống kê riêng với 800 lượt kiểm thử tự động. Năm ca xây dựng bộ bài và PT-16 chạy trên giao diện Godot. PT-13 kiểm tra hộp thoại trong chế độ không mở cửa sổ. Các ca còn lại dùng bộ luật, bộ điều khiển AI, chức năng phát lại hoặc hai tiến trình kết nối qua TCP. Kết quả chạy bằng kịch bản và hai ván điều khiển bằng chuột chưa thay thế biên bản chơi chéo trực tiếp.
+
+\paragraph{Quyết định của AI (PT-03).}
+Cả ba mức nhận cùng trạng thái \texttt{2e9b7822a80c16cc}, với 52 lựa chọn hợp lệ và hai bộ Goat Beatdown, seed 42. Thời gian trong Bảng~\ref{tab:pt-ai-latency} tính từ lúc gọi \texttt{RequestCommandAsync} đến khi nhận lệnh, không bao gồm việc nạp dữ liệu hay vẽ giao diện. Các chỉ số ô trong bảng bắt đầu từ 0 theo nhật ký. Mỗi cột chỉ có một lần đo cho từng mức. Tải máy khác nhau giữa các lượt nên chưa thể dùng các số này để xếp hạng tốc độ.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}L{1.7cm}L{6.3cm}rr@{}}
+\toprule
+\textbf{Mức AI} & \textbf{Lệnh được chấp nhận ở cả hai lượt} & \textbf{Sandbox (ms)} & \textbf{Ngoài sandbox (ms)}\\
+\midrule
+Dễ & Úp quái vật số 13 vào ô 2 & 1.071,037 & 187,343\\
+Vừa & Triệu hồi thường quái vật số 13 vào ô 0 & 5.501,384 & 2.537,871\\
+Khó & Triệu hồi thường quái vật số 13 vào ô 0 & 4.594,978 & 4.036,238\\
+\bottomrule
+\end{tabular}
+\caption{Thời gian chọn lệnh ở cùng một thế bài (PT-03)}\label{tab:pt-ai-latency}
+\end{table}
+
+\paragraph{Kiểm tra luật và trạng thái trận.}
+Ở lượt 3 của trận dùng bộ Practice40, P1 triệu hồi Beautiful Headhuntress rồi tấn công trực tiếp. LP của P2 giảm từ 8.000 xuống 6.400. Khi P1 thử triệu hồi lần hai hoặc gửi lệnh trong lượt quyết định của P2, bộ luật từ chối và không phát sinh sự kiện. Bảng~\ref{tab:pt-state} đối chiếu mã băm và số lệnh tại từng mốc.
+
+\paragraph{Đồng bộ qua TCP.}
+Ở PT-04, hai tiến trình kết nối qua địa chỉ nội bộ \texttt{127.0.0.1}. Cả hai dùng bộ Goat Beatdown, seed 42. P1 dùng AI Dễ và P2 dùng AI Vừa. Hai bên khớp ở trạng thái ban đầu và sau từng lệnh trong 89 lệnh tiếp theo. P2 thắng ở lượt 8.
+
+PT-14 dùng một ván mới. Sau khi máy chủ xử lý 5 lệnh, bộ thử gửi lại thông điệp có số thứ tự 4. Máy chủ báo \textit{Command is stale} và giữ nguyên trạng thái. Sau hai lệnh hợp lệ tiếp theo, bộ thử ngắt kết nối ở lượt 2. Hai phía cùng báo mất kết nối và không ghi nhận người thắng. Phép thử trên một máy chưa đo được độ trễ hay mất gói giữa hai máy vật lý.
+
+\paragraph{Phát lại và phục hồi sau lỗi.}
+PT-12 nạp cùng một bản ghi hai lần. Mỗi lần, hệ thống tạo lại phiên và hàng đợi lệnh, xử lý hết 434 lệnh và cho cùng kết quả với trận gốc. Ở PT-13, thao tác \textit{Continue Duel} mở hộp thoại \textit{Action Failed} với lý do riêng cho tệp thiếu \texttt{Version} và tệp sai cú pháp JSON. Sau khi đóng hộp thoại, tệp vẫn nguyên vẹn và người chơi mở được màn hình thống kê. Thông báo còn hiển thị đường dẫn tệp.
+
+\paragraph{Nhịp hiển thị (PT-16).}
+Hai ván điều khiển bằng chuột trên Godot 4.7.2 dùng bộ PT-40 đấu với Zombies ở mức Vừa. Cả hai được lưu ở lượt 3. Ván A ghi ảnh sau các thao tác. Ván B ghi thời điểm nhận thao tác và vẽ từng khung, đồng thời tắt chụp ảnh tự động.
+
+Sau khi xáo, bài được chia liên tục. Hai lần AI úp bài ở lượt 2 ván B bắt đầu cách nhau 1.097~ms, đủ để phân biệt từng lá. Khoảng này bao gồm thời gian AI chọn lệnh. Từ lúc thả chuột chọn ô đến khi nhận diện lá trên sân, Battle Ox mất 207~ms và Luster Dragon mất 69~ms (Bảng~\ref{tab:pt-timing}).
+
+\textbf{PT-16 đạt.} Trong cả hai ván, người chơi theo dõi được thứ tự chia bài, úp bài và triệu hồi. Với thao tác triệu hồi ngửa, phép thử tại dòng 116 của \path{EventPacingTests.cs} xác nhận thời gian chờ bổ sung sau hoạt ảnh là 0~ms. Thời gian từ khi chọn ô đến khi thấy lá trên sân còn phụ thuộc vào việc xử lý đầu vào và vẽ từng khung hình.
 
 Bug Log ghi 13 lỗi lịch sử. Kịch bản và nguyên nhân dựa trên thông điệp commit. Những nhận định chỉ suy ra từ phần mã thay đổi được ghi chú riêng.
 
@@ -185,7 +220,7 @@ AI thường chấm trước kết quả hành động: trước chọn target (
 %==================================================================
 \subsection{Integration và Regression Test}\label{sec:c5-integration}
 
-Save/Load dùng thư mục tạm; Online dùng kênh trong bộ nhớ, không dựng UI.
+Trong \path{test-selection.csv}, 10 phương thức tích hợp và hồi quy đều đạt qua 16 lượt chạy. Bốn lượt kiểm tra khôi phục ván đấu và từ chối tệp lỗi, chín lượt kiểm tra CB-01, CB-04, CB-05 và ba lượt kiểm tra BUG-01, BUG-03, BUG-05. Các lượt này thuộc nhóm Integration trong Bảng~\ref{tab:c5-ketqua}.
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}L{2.5cm}L{2.7cm}L{6.6cm}L{3.5cm}@{}}
@@ -212,7 +247,7 @@ Bảng~\ref{tab:app-tci} và Bảng~\ref{tab:app-regression} nối từng mã v�
 
 Save/Load kiểm vòng ghi/đọc và khôi phục cùng hash/log. Ba ca từ chối log/hash/fingerprint sai đi qua nhánh BUG-12 sửa nhưng không phải test của commit đó. Save sai JSON, thiếu \texttt{Version} hoặc không tồn tại phải báo \texttt{Save\allowbreak{}Corrupted\allowbreak{}Exception}.
 
-Online kiểm tra bắt tay, mã phòng và dấu vân tay, kết nối im lặng, thông điệp cũ và rời phiên. TC-I-18 dùng \texttt{ChannelTransport} trong bộ nhớ với nhịp ping 20~ms và hạn chờ 300~ms. \texttt{LinkClock} chỉ tăng thời gian im lặng khi kịch bản yêu cầu. Phép thử chưa xác nhận kết quả trên hai máy qua TCP.
+Online kiểm tra bắt tay, mã phòng và dấu vân tay, kết nối im lặng, thông điệp cũ và rời phiên. TC-I-18 dùng \texttt{ChannelTransport} trong bộ nhớ với nhịp ping 20~ms và hạn chờ 300~ms. \texttt{LinkClock} chỉ tăng thời gian im lặng khi kịch bản yêu cầu. PT-04 và PT-14 bổ sung phép thử qua TCP giữa hai tiến trình trên cùng một máy (Bảng~\ref{tab:pt-state}).
 
 \texttt{Duel\allowbreak{}State.\allowbreak{}Clone} được kiểm độc lập với bản gốc; hủy đăng ký chỉ gỡ đúng handler, kể cả khi đang phát event. Bốn test Fork kiểm chuyển Battle--Main2--End, Normal Summon, ô đích đặt Monster và ô Special Summon sau preparation; so bản sao với engine gốc (Mục~III.\ref{sec:c3-pat}).
 

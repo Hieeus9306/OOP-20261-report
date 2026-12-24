@@ -130,7 +130,7 @@ TC-I-15 & \texttt{Lockstep\allowbreak{}Sequencer\_\allowbreak{}Rejects\allowbrea
 TC-I-16 & \texttt{Peer\allowbreak{}Link\_\allowbreak{}When\allowbreak{}The\allowbreak{}Peer\allowbreak{}Sends\allowbreak{}Nothing\_\allowbreak{}Reports\allowbreak{}The\allowbreak{}Connection\allowbreak{}Lost\allowbreak{}After\allowbreak{}The\allowbreak{}Timeout} & Đối phương không gửi gì: báo mất kết nối sau hạn chờ; UC-04 & PASS\\
 TC-I-17 & \texttt{Guest\allowbreak{}Session\_\allowbreak{}When\allowbreak{}The\allowbreak{}Host\allowbreak{}Leaves\allowbreak{}While\allowbreak{}The\allowbreak{}Guest\allowbreak{}Is\allowbreak{}Thinking\_\allowbreak{}Ends\allowbreak{}With\allowbreak{}The\allowbreak{}Guest\allowbreak{}Winning\allowbreak{}By\allowbreak{}Surrender} & Host rời phòng khi guest đang nghĩ: guest thắng do đối phương đầu hàng; UC-09 & PASS\\
 TC-I-18 & \texttt{Host\allowbreak{}Session\_\allowbreak{}When\allowbreak{}The\allowbreak{}Local\allowbreak{}Player\allowbreak{}Quits\_\allowbreak{}Tells\allowbreak{}The\allowbreak{}Guest\allowbreak{}It\allowbreak{}Left} & Host thoát: guest nhận tín hiệu đối phương đã rời; UC-09 & PASS\\
-TC-I-19 & \texttt{AIStrategy\_\allowbreak{}Receives\allowbreak{}Decision\allowbreak{}Request\allowbreak{}From\allowbreak{}Engine\_\allowbreak{}Without\allowbreak{}Cast} & Chiến lược AI nhận DecisionRequest từ engine giả, chọn lệnh qua interface; UC-07, PAT-04 & PASS\\
+\phantomsection\label{ev:tci}TC-I-19 & \texttt{AIStrategy\_\allowbreak{}Receives\allowbreak{}Decision\allowbreak{}Request\allowbreak{}From\allowbreak{}Engine\_\allowbreak{}Without\allowbreak{}Cast} & Chiến lược AI nhận DecisionRequest từ engine giả, chọn lệnh qua interface; UC-07, PAT-04 & PASS\\
 TC-I-20 & \texttt{Submit\_\allowbreak{}Other\allowbreak{}Players\allowbreak{}Action\_\allowbreak{}Rejects\allowbreak{}Without\allowbreak{}Changing\allowbreak{}State} & Lệnh của người không có quyền quyết định bị từ chối, hash trạng thái không đổi; INV-02, UC-06 & PASS\\
 TC-I-21 & \texttt{Chain\allowbreak{}Owner\_\allowbreak{}Can\allowbreak{}Add\allowbreak{}Second\allowbreak{}Link\allowbreak{}After\allowbreak{}Opponent\allowbreak{}Passes} & Chủ chain thêm mắt xích thứ hai sau khi đối thủ nhường quyền; UC-07, R-21 & PASS\\
 TC-I-22 & \texttt{Exodia\_\allowbreak{}Wins\allowbreak{}After\allowbreak{}Jar\allowbreak{}Of\allowbreak{}Greed\allowbreak{}Before\allowbreak{}Card\allowbreak{}Destruction\allowbreak{}Resolves} & Chain của Card Destruction và Jar of Greed; thắng Exodia trước khi resolve; bản fork cùng hash; UC-08, R-20 & PASS\\
@@ -223,41 +223,146 @@ BUG-11 & \texttt{31a98f1} & \texttt{Medium\_\allowbreak{}Does\allowbreak{}Not\al
 BUG-12 & \texttt{f7e5802} & đã xóa ở a25fe16 (DuelRestorerTests, ForkTests, ScriptedSaveLoadTests / RejectedCommandTests) & Hành vi đối chiếu từ diff của commit.\\
 BUG-13 & \texttt{bce3dc9} & đã xóa ở a25fe16 (DuelRestorerTests, ForkTests, ScriptedSaveLoadTests / RejectedCommandTests) & Hành vi đối chiếu từ diff của commit.\\
 \end{longtable}\endgroup
-\textbf{B.4. Kế hoạch playtest chéo.} Cả 16 kịch bản đều chờ biên bản chơi chéo. Cột cuối chỉ ghi nhận kiểm tra kỹ thuật liên quan. Kết quả ở API không xác nhận thao tác, thời gian phản hồi hay âm thanh trên giao diện Godot.
+\clearpage
+\textbf{B.4. Kết quả playtest.} 16/16 ca đạt trong phạm vi thử nêu ở Mục~V.\ref{sec:c5-playtest}. Các đường dẫn dưới đây tính từ \path{evidence/7e9fb20/playtest/}. Tệp \path{playtest.csv} liệt kê minh chứng theo mã ca.
 
-\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{longtable}{@{}L{1.3cm}L{2.4cm}L{4.4cm}L{4.6cm}L{2.6cm}@{}}
+\begingroup\footnotesize\renewcommand{\arraystretch}{1.04}\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{1.3cm}L{2.0cm}L{3.5cm}L{3.4cm}L{5.1cm}@{}}
 
 \toprule
-\textbf{Mã} & \textbf{Khu vực/loại} & \textbf{Kịch bản} & \textbf{Mong đợi} & \textbf{Kiểm tra kỹ thuật}\\
+\textbf{Mã} & \textbf{Khu vực} & \textbf{Kịch bản} & \textbf{Mong đợi} & \textbf{Quan sát và kết luận}\\
 \midrule
 \endfirsthead
 \toprule
-\textbf{Mã} & \textbf{Khu vực/loại} & \textbf{Kịch bản} & \textbf{Mong đợi} & \textbf{Kiểm tra kỹ thuật}\\
+\textbf{Mã} & \textbf{Khu vực} & \textbf{Kịch bản} & \textbf{Mong đợi} & \textbf{Quan sát và kết luận}\\
 \midrule
 \endhead
 \bottomrule
-\caption{Playtest: kịch bản, kỳ vọng và thực tế}\phantomsection\label{tab:app-playtest}\\
+\caption{Kết quả 16 ca playtest trên bản dựng 7e9fb20}\phantomsection\label{tab:app-playtest}\\
 \endlastfoot
-PT-01 & Xây deck; Chuẩn & Tạo deck Main 40 card hợp lệ rồi lưu & Deck Builder lưu và Validator chấp nhận & API nhận 40 card\\
-PT-02 & Xây deck; Chuẩn & Thêm Monster Fusion hợp lệ vào Fusion Deck & Không đưa Fusion vào Main & Chỉ nhận ở Extra\\
-PT-05 & Xây deck; Chuẩn & Lưu rồi tải lại deck & Đúng tên, Main và Fusion Deck & Đọc lại đúng\\
-PT-09 & Xây deck; Biên & Deck 39, 40, 60 và 61 card & Chỉ 40 và 60 đạt giới hạn kích thước & Chỉ nhận 40, 60\\
-PT-10 & Xây deck; Biên & Card Limited một và hai bản, card Forbidden & Lý do banlist đúng; card vẫn có trong catalog & Đúng ba trường hợp\\
-PT-03 & Đấu với AI; Chuẩn & AI Dễ, Vừa, Khó cùng thế bài; ghi nước đi và thời gian đáp ứng & Ghi nước đi và thời gian đáp ứng từng mức & Ba lệnh hợp lệ\\
-PT-16 & Đấu với AI; Chuẩn & Đấu với AI sau thay đổi nhịp hiển thị event (16/12/2026): xáo deck, đối thủ úp Spell/Trap, Normal Summon ngửa & Xáo deck không khựng; card úp của đối thủ có nhịp dừng thấy được; Normal Summon của mình không trễ & 13 lượt thử logic nhịp\\
-PT-06 & Luật trong duel; Chuẩn & Đi qua sáu phase của một lượt & Thứ tự Draw đến End đúng luật & Đã thử giới hạn lượt đầu\\
-PT-07 & Luật trong duel; Chuẩn & Normal Summon rồi tấn công trong lượt hợp lệ & Zone, sát thương và LP đúng & Có ca triệu hồi và battle\\
-PT-08 & Luật trong duel; Chuẩn & Kích hoạt hai effect trong một chain & Resolve ngược, state và log khớp & Có ca kiểm tra LIFO\\
-PT-11 & Luật trong duel; Biên & LP giảm đúng về 0 & Duel kết thúc đúng người thắng & Đã thử trừ quá LP\\
-PT-15 & Luật trong duel; Lỗi & Normal Summon lần hai và hành động sai lượt & Guard từ chối, state không đổi & Có ca từ chối lệnh\\
-PT-04 & Online; Chuẩn & Hai client tạo và tham gia phòng & Cùng setup, lượt và kết quả & Đã thử kênh bộ nhớ\\
-PT-14 & Online; Lỗi & Gửi lại action cũ và ngắt kết nối giữa ván & Không áp dụng lặp; hai client không lệch kết quả & Nhận biết thứ tự cũ\\
-PT-12 & Save và Replay; Biên & Replay cùng một duel hai lần & Hash/state cuối giống nhau, không sót state & Hai hash khớp\\
-PT-13 & Save và Replay; Lỗi & Save thiếu Version hoặc sai cú pháp JSON & Báo lỗi thân thiện, không crash & Báo ngoại lệ cả hai tệp\\
+PT-01 & Xây deck & Tạo và lưu PT-40 với 40 lá chính. & Lưu được bộ bài hợp lệ. & Đạt. Tệp PT-40 chứa đủ 40 lá chính hợp lệ.\\
+\addlinespace[0.6pt]
+PT-02 & Xây deck & Thêm Thousand-Eyes Restrict. & Chỉ Fusion Deck tăng một lá. & Đạt. Main giữ 40 lá, Fusion tăng từ 0 lên 1.\\
+\addlinespace[0.6pt]
+PT-05 & Xây deck & Mở bộ bài mới, chọn lại PT-40 rồi lưu bản đối chiếu. & Tên và thứ tự lá ở cả hai khu vực được giữ nguyên. & Đạt. Tên tải lại là PT-40. Cả hai danh sách trùng tệp ban đầu.\\
+\addlinespace[0.6pt]
+PT-09 & Biên deck & Thử 39, 40, 60 lá và thêm lá thứ 61. & Trong bốn mốc, chỉ 40 và 60 hợp lệ. & Đạt. 39 lá bị báo thiếu. 40 và 60 hợp lệ. Lần thêm tiếp theo bị chặn ở 60.\\
+\addlinespace[0.6pt]
+PT-10 & Banlist & Thêm Pot of Greed hai lần rồi thử Dark Hole. & Cho phép một bản Limited, chặn bản thứ hai và lá Forbidden. & Đạt. Tìm thấy cả hai lá. Giao diện báo giới hạn một bản và nêu rõ lá bị cấm.\\
+\addlinespace[0.6pt]
+PT-03 & AI & Cho ba mức AI chọn lệnh ở cùng trạng thái, seed 42. & Ghi lệnh hợp lệ và thời gian của mỗi mức. & Đạt. Dễ úp quái vật. Vừa và Khó triệu hồi ngửa. Xem Bảng~\ref{tab:pt-ai-latency}.\\
+\addlinespace[0.6pt]
+PT-16 & Hiển thị & Theo dõi xáo bài, đối thủ úp phép hoặc bẫy và triệu hồi ngửa. & Xáo liên tục, có nhịp dừng khi úp, triệu hồi không trễ thêm. & Đạt. Ván B phản hồi sau 207 và 69~ms, không thêm nhịp chờ khi xác nhận.\\
+\addlinespace[0.6pt]
+PT-06 & Lượt đấu & Theo dõi lượt 3 của trận seed 42. & Đủ sáu giai đoạn theo luật. & Đạt. Draw, Standby, Main 1, Battle, Main 2 và End xuất hiện đúng thứ tự.\\
+\addlinespace[0.6pt]
+PT-07 & Chiến đấu & Triệu hồi Beautiful Headhuntress rồi tấn công trực tiếp. & Đúng quái vật, đúng ô và sát thương. & Đạt. Quái ở ô đầu tiên gây 1.600 sát thương. LP của P2 từ 8.000 còn 6.400.\\
+\addlinespace[0.6pt]
+PT-08 & Chuỗi & Kích hoạt Dian Keto rồi nối Jar of Greed, seed 51. & Giải mắt xích 2 trước 1. & Đạt. Rút một lá rồi tăng LP từ 8.000 lên 9.000. Hai lá đã dùng về nghĩa địa.\\
+\addlinespace[0.6pt]
+PT-11 & Biên LP & Đánh trực tiếp 5 lần, mỗi lần 1.600. & Dừng khi LP bằng 0, xác định đúng bên thắng. & Đạt. P2 còn 0 LP, P1 thắng ở lượt 11 sau 54 lệnh.\\
+\addlinespace[0.6pt]
+PT-15 & Lệnh sai & Triệu hồi thường lần hai và gửi lệnh trái lượt. & Từ chối cả hai, giữ trạng thái. & Đạt. Không có sự kiện mới. Mã băm và độ dài nhật ký giữ nguyên ở từng lần thử (7 và 13 lệnh).\\
+\addlinespace[0.6pt]
+PT-04 & Online & Hai tiến trình vào phòng DUEL42 qua TCP nội bộ. & Khớp thiết lập, lượt và kết quả. & Đạt. Khớp 90/90 trạng thái. P2 thắng ở lượt 8 sau 89 lệnh.\\
+\addlinespace[0.6pt]
+PT-14 & Lỗi mạng & Gửi lại thông điệp cũ rồi ngắt kết nối sau lệnh thứ 7. & Không lặp lệnh, hai phía nhất quán. & Đạt. Máy chủ từ chối lệnh cũ. Hai phía cùng báo mất kết nối, cùng mã băm và không ghi thắng.\\
+\addlinespace[0.6pt]
+PT-12 & Replay & Phát lại hai lần từ cùng một tệp. & Cùng trạng thái cuối, không còn lệnh thừa. & Đạt. Mỗi lần xử lý hết 434 lệnh. P2 thắng ở lượt 63, mã băm trùng trận gốc.\\
+\addlinespace[0.6pt]
+PT-13 & Lỗi tệp & Mở tệp thiếu Version và tệp JSON bị cắt. & Nêu nguyên nhân, giữ tệp và tiếp tục sử dụng được. & Đạt. Hộp thoại phân biệt hai lỗi. Tệp không đổi và vẫn mở được Statistics. Thông báo còn hiện đường dẫn kỹ thuật.\\
+\addlinespace[0.6pt]
 \end{longtable}\endgroup
 
-Hai tiến trình riêng ghi và đọc dữ liệu trong thư mục tạm. Ở PT-09, 61 mã card nền có mã luật phân biệt. Main Deck 39 và 61 card lần lượt bị từ chối vì thiếu và thừa card. Ở PT-10, mỗi deck có 40 card. Một Reflect Bounder hợp lệ, hai bản vượt giới hạn và Yata-Garasu bị cấm. Super Roboyarou hợp lệ trong Fusion Deck và bị từ chối trong Main Deck. Deck đã lưu giữ đúng tên và thành phần khi đọc lại.
+
+\clearpage
+\textbf{Kiểm tra bộ bài trong Deck Builder (PT-01, 02, 05, 09, 10).}
+Bản Pot of Greed đầu tiên nâng số lá chính từ 39 lên 40. Giao diện từ chối bản thứ hai. Khi thêm Thousand-Eyes Restrict, Fusion Deck tăng từ 0 lên 1 lá, còn Main Deck vẫn có 40 lá.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{evidence/7e9fb20/playtest/ui/PT05-reload.png}
+\caption{Bộ PT-40 sau khi tải lại với 40 lá chính và một lá Fusion (PT-05)}\label{fig:pt-reload}
+\end{figure}
+
+Khi lưu lại PT-40 dưới tên PT-40-reloaded, cả 14 mục của \texttt{Main} giữ nguyên thứ tự, mã lá và số bản, tổng cộng 40 lá. Trường \texttt{Extra} vẫn chứa một bản Thousand-Eyes Restrict. Ở biên trên, bộ bài dừng ở 60 lá khi người chơi thử thêm lá thứ 61.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{evidence/7e9fb20/playtest/ui/PT09-61.png}
+\caption{Deck Builder giữ 60 lá chính khi thử thêm Jar of Greed (PT-09)}\label{fig:playtest0}
+\end{figure}
+
+\clearpage
+\textbf{Đối chiếu trạng thái trận đấu.}
+Bộ thử ghi số lệnh đã được chấp nhận và mã băm của trạng thái tại từng mốc. Khi một lệnh bị từ chối, cả hai giá trị phải giữ nguyên. Khi đấu mạng hoặc phát lại, mã băm ở cùng một mốc phải trùng nhau.
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{1.6cm}L{5.0cm}L{4.2cm}L{4.9cm}@{}}
+\toprule
+\textbf{Mã ca} & \textbf{Mốc đối chiếu} & \textbf{Mã băm trạng thái} & \textbf{Kết quả kiểm tra}\\
+\midrule
+PT-15 & Triệu hồi thường lần hai & \texttt{90e62f042ff1e2fe} & Giữ nguyên 7 lệnh.\\
+PT-15 & P1 gửi lệnh khi đến lượt P2 quyết định & \texttt{a6424e95e512b5d4} & Giữ nguyên 13 lệnh.\\
+\addlinespace[4pt]
+PT-11 & Sau đòn trực tiếp thứ năm & \texttt{6572e59408ce0f3f} & P1 thắng ở lượt 11, sau 54 lệnh.\\
+PT-08 & Sau khi giải cả hai mắt xích & \texttt{5cd9db9a3e788f9a} & Lệnh thứ 17 kết thúc chuỗi ở lượt 3.\\
+\addlinespace[4pt]
+PT-04 & Chủ phòng và khách kết thúc trận & \texttt{8a46739bb26dfaf1} & Khớp 90/90 trạng thái, kể cả khi khởi tạo.\\
+PT-14 & Máy chủ từ chối thông điệp cũ & \texttt{d608806f31a712fa} & Giữ nguyên 5 lệnh.\\
+PT-14 & Hai bên mất kết nối ở lượt 2 & \texttt{fd9162a1a8907580} & Khớp 8/8 trạng thái, gồm 7 lệnh và lúc khởi tạo.\\
+\addlinespace[4pt]
+PT-12 & Trận gốc và hai lần phát lại & \texttt{1a0bc74566ce47d3} & P2 thắng ở lượt 63. Cả hai lần đều dùng hết 434 lệnh.\\
+\bottomrule
+\end{tabular}
+\caption{Trạng thái khi từ chối lệnh, kết thúc, ngắt kết nối và phát lại}\label{tab:pt-state}
+\end{table}
+
+\textbf{Luật đấu.} Hai tệp \path{duel/duels.log} và \path{duel/duels-repeat.log} trùng từng dòng sau khi loại dòng đầu chứa thời điểm chạy. Trận Practice40 với seed 42 kiểm tra sáu giai đoạn của lượt 3, hai lệnh bị từ chối và năm đòn đánh trực tiếp, mỗi đòn trừ 1.600 LP. Ở PT-15, cả hai lệnh bị từ chối đều không phát sinh sự kiện.
+
+Trong trận Combo40 gặp Practice40 với seed 51, P1 úp Jar of Greed ở lượt 1. Đến lượt 3, P1 kích hoạt Dian Keto the Cure Master rồi nối Jar of Greed. Nhật ký ghi mắt xích thứ hai được giải trước. P1 rút một lá rồi hồi 1.000 LP. Cả hai lá đã kích hoạt chuyển vào nghĩa địa.
+
+\textbf{Mạng.} Tệp \path{online/summary.json} tổng hợp hai phiên. Ở PT-14, dòng \texttt{REPLAY} trong \path{online/PT-14-link.log} cho biết thông điệp \texttt{P2:act:65:1} mang số thứ tự 4 được gửi lại khi phiên đã tới mốc 5. Hai bên tiếp tục nhận lệnh hợp lệ trước khi kết nối bị ngắt. Cả hai ghi nhận \texttt{ConnectionLostException}.
+
+\textbf{Lưu và phát lại.} Hai lượt PT-12 nạp cùng tệp \path{save/last_replay.json}. PT-13 thử riêng một đối tượng JSON rỗng và một tệp bị cắt ngay sau tên trường phiên bản. Nhật ký \path{save/PT13.log} ghi thông báo \textit{missing required Version} và \textit{malformed JSON}. Cả hai lần, người chơi đóng được hộp thoại và tệp lỗi vẫn giữ nguyên.
+
+\clearpage
+\textbf{Nhịp hiển thị trong hai ván điều khiển bằng chuột (PT-16).}
+Cả hai ván chạy trên Windows với Godot 4.7.2, giới hạn 60 khung hình mỗi giây và cấu hình chờ AI 700~ms. Người chơi đi trước với PT-40, đối thủ dùng Zombies gồm 41 lá chính. Hai ván dừng ở lượt 3 và được lưu riêng trong \path{direct16/} và \path{direct16b/}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{evidence/7e9fb20/playtest/direct16/view09-204773157.png}
+\caption{Battle Ox và lá úp của đối thủ ở lượt 3, ván A (PT-16)}\label{fig:playtest1}
+\end{figure}
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{6.1cm}rrL{5.1cm}@{}}
+\toprule
+\textbf{Khoảng đo} & \textbf{Ván A (ms)} & \textbf{Ván B (ms)} & \textbf{Phạm vi quan sát}\\
+\midrule
+Thả nút Start đến lúc ghi nhận xáo xong & --- & 1.055,192 & Gồm khởi tạo trận.\\
+Xáo xong đến đầu lượt 1 & 1.417,976 & 1.592,894 & Lần lượt 51 và 87 khoảng giữa hai lần vẽ.\\
+Khoảng vẽ dài nhất khi chia bài & 48,121 & 45,368 & Tính trong đoạn trên.\\
+\addlinespace[3pt]
+Lá úp đầu tiên di chuyển & 172,716 & 176,063 & Mỗi ván ghi 10 vị trí.\\
+Lá úp thứ hai di chuyển & --- & 169,529 & Ván B ghi 8 vị trí.\\
+Hai lần bắt đầu úp bài & --- & 1.096,535 & Tính cả thời gian AI chọn lệnh.\\
+\addlinespace[3pt]
+Thả chuột đến khi thấy Battle Ox & --- & 206,515 & Hai vị trí trên sân.\\
+Thả chuột đến khi thấy Luster Dragon & --- & 69,208 & Sáu vị trí trên sân.\\
+\bottomrule
+\end{tabular}
+\caption{Thời gian quan sát trên giao diện Godot (PT-16)}\label{tab:pt-timing}
+\end{table}
+
+Dấu gạch ngang chỉ mốc không có số đo tương ứng. Ván B dùng thời điểm thả chuột trong \path{direct16b/events.tsv} và khung vẽ đầu tiên nhận diện được lá trong \path{direct16b/frames.tsv}. Sau khi lá xuất hiện, nhật ký xác nhận triệu hồi Battle Ox sau 973,136~ms và Luster Dragon sau 1.145,821~ms. Mức chờ bổ sung 0~ms của \texttt{EventPacing} áp dụng sau khi xác nhận triệu hồi.
+
+\textbf{Đối chiếu với lần chạy bằng kịch bản.} Với đối thủ dùng Goat Control, \path{ui/screen.log} ghi hai lần úp bài cách nhau 1.200~ms. Ở một ván khác, sau khi chọn ô, Opticlops xuất hiện sau 57~ms, nhật ký xác nhận triệu hồi sau 899~ms và nút kết thúc lượt khả dụng sau 1.739~ms. Cả ba mốc đều tính từ lúc chọn ô. Các ván này được ghi riêng với hai ván A và B.
+
+\paragraph{Đối chiếu với phép thử API trước đó.} Các số liệu sau được lấy từ \texttt{write.log} và \texttt{read.log} trong thư mục minh chứng gốc. Phép thử này dùng bộ bài và trận khác với lần chạy trong Bảng~\ref{tab:app-playtest}. Hai tiến trình riêng ghi và đọc dữ liệu trong thư mục tạm. Ở PT-09, 61 mã card nền có mã luật phân biệt. Main Deck 39 và 61 card lần lượt bị từ chối vì thiếu và thừa card. Ở PT-10, mỗi deck có 40 card. Một Reflect Bounder hợp lệ, hai bản vượt giới hạn và Yata-Garasu bị cấm. Super Roboyarou hợp lệ trong Fusion Deck và bị từ chối trong Main Deck. Deck đã lưu giữ đúng tên và thành phần khi đọc lại.
 
 Ở PT-03, hai bên dùng Goat Control với seed 42. Cùng trạng thái \texttt{38cabb0f0fd157ae}, Easy chọn triệu hồi thực thể 3 vào ô 2 sau 5,9~ms. Medium và Hard cùng chọn thực thể 1 vào ô 0 sau 787,1 và 4\,127,5~ms. Đây là một lần gọi cho mỗi mức, chưa tách chi phí khởi tạo và tải máy.
 
@@ -444,7 +549,7 @@ Sau lệnh đầu tiên, Save phiên bản 7 được khôi phục ở Main 1 l�
 \texttt{deck.\allowbreak{}name}; \texttt{main/\allowbreak{}extra} & Tên; danh sách mã và số bản & Mô tả Main Deck và Fusion Deck. & Validator kiểm kích thước, loại card và banlist.\\
 \texttt{Save\allowbreak{}Game} cho Replay & Cùng DTO với Save & Setup, seed và Commands được phát lại. & Kiểm tra command trong quá trình phát lại; xem Mục~III.\ref{sec:c3-dulieu}.\\
 \end{longtable}\endgroup
-\textbf{B.6. Tổng hợp toàn bộ kết quả test.} Có 534 phương thức thuộc 95 lớp, thực thi 800 lượt. Nhãn Unit trong bảng chỉ các lớp ngoài thư mục Integration. Tệp \texttt{full.trx} và \texttt{test-runs.csv} trong \texttt{evidence/7e9fb20} ghi chi tiết từng lượt. Tệp \texttt{test-selection.csv} ghi mẫu 18 phương thức logic và 10 phương thức tích hợp, tương ứng 23 và 16 lượt đều đạt.
+\phantomsection\label{ev:all}\textbf{B.6. Tổng hợp toàn bộ kết quả test.} Có 534 phương thức thuộc 95 lớp, thực thi 800 lượt. Nhãn Unit trong bảng chỉ các lớp ngoài thư mục Integration. Tệp \texttt{full.trx} và \texttt{test-runs.csv} trong \texttt{evidence/7e9fb20} ghi chi tiết từng lượt. Tệp \texttt{test-selection.csv} ghi mẫu 18 phương thức logic và 10 phương thức tích hợp, tương ứng 23 và 16 lượt đều đạt.
 
 Khi đặt biến môi trường xuất CSV, ca kiểm tra danh mục ghi 1\,703 ID và một dòng tiêu đề. Hàm \texttt{WriteCoverage} đòi đúng 1\,700 dòng nên phép thử riêng thất bại ở dòng 349 của \texttt{CardPoolAcceptanceTests.cs}. Lượt này được lưu ở \texttt{coverage.trx}. Khi không đặt biến, hàm trả về trước phép so sánh số dòng.
 
@@ -555,5 +660,49 @@ Integration & \texttt{Token\allowbreak{}Integration\allowbreak{}Tests} & 2 & 0\\
 Integration & \texttt{User\allowbreak{}Settings\allowbreak{}Appearance\allowbreak{}Tests} & 16 & 0\\
 \midrule\textbf{Tổng} & \textbf{800 lượt, 0 bỏ qua} & \textbf{800} & \textbf{0}\\
 \end{longtable}\endgroup
+
+
+\clearpage
+\phantomsection\label{ev:flow}\textbf{B.7. Đối chiếu sơ đồ với hành vi khi chạy.}
+Bảng dưới đây liên kết từng nhánh trên sơ đồ với điểm kiểm tra trong mã nguồn tại \texttt{7e9fb20}. Các kết quả dựa trên kiểm thử tự động và nhật ký chơi thử. Khi vấn đáp, cần đối chiếu thêm ngăn xếp gọi và giá trị biến tại các điểm dừng.
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{1.5cm}L{4.5cm}L{5.6cm}L{3.95cm}@{}}
+\toprule
+\textbf{Sơ đồ} & \textbf{Điểm kiểm tra} & \textbf{Điều kiện và kết quả} & \textbf{Ca đối chiếu}\\
+\midrule
+SD-01 & \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/src/GoatDuel.Duel/Phases/TurnManager.cs\#L173}{\texttt{Turn\allowbreak{}Manager}~(d.~173)}. Xét lượt và cờ cho phép tấn công. & Ở Main 1, lượt đầu không có lệnh vào Battle. Sau khi kết thúc lượt, P2 có lựa chọn này ở lượt 2. & \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/tests/GoatDuel.Tests/Integration/DuelRuleFlowTests.cs\#L58}{\texttt{Duel\allowbreak{}Rule\allowbreak{}Flow\allowbreak{}Tests}~(d.~58)}\\
+\addlinespace[4pt]
+SD-02 & \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/src/GoatDuel.Duel/Chaining/ChainResolver.cs\#L219}{\texttt{Chain\allowbreak{}Resolver}~(d.~219)}. Theo dõi số lần bỏ qua liên tiếp. & Sau một lần bỏ qua, quyền phản hồi chuyển về bên kia. Chủ chuỗi có thể nối thêm mắt xích. & TC-I-21, \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/tests/GoatDuel.Tests/Integration/PriorityWindowIntegrationTests.cs\#L61}{\texttt{Priority\allowbreak{}Window\allowbreak{}Integration\allowbreak{}Tests}~(d.~61)}\\
+\addlinespace[4pt]
+SD-03 & \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/src/GoatDuel.Duel/Chaining/ChainResolver.cs\#L238}{\texttt{Chain\allowbreak{}Resolver}~(d.~238)}. Theo dõi mắt xích cuối và LP. & Hai bên liên tiếp bỏ qua. Jar of Greed được giải trước Dian Keto. P1 rút một lá rồi hồi 1.000 LP. & TC-U-15, PT-08 và Bảng~\ref{tab:pt-state}\\
+\addlinespace[4pt]
+SD-04 & \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/src/GoatDuel.Online/Sessions/OnlineSessions.cs\#L51}{\texttt{Online\allowbreak{}Sessions}~(d.~51)}. So mã phòng khi bắt tay. & Phòng từ chối khách gửi sai mã và tiếp tục chờ. Khách tiếp theo dùng mã đúng có thể kết nối. & TC-I-13, \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/tests/GoatDuel.Tests/Integration/OnlineAiBehaviorTests.cs\#L172}{\texttt{Online\allowbreak{}Ai\allowbreak{}Behavior\allowbreak{}Tests}~(d.~172)}\\
+\bottomrule
+\end{tabular}
+\caption{Điều kiện chuyển trạng thái và kết quả kiểm tra theo từng sơ đồ}\label{tab:decision-flow}
+\end{table}
+
+\textbf{Truy vết khi lệnh bị từ chối.}
+Trong phiên đấu, \texttt{DuelSession} yêu cầu lệnh ở dòng 71 và chuyển lệnh tới \texttt{Submit} ở dòng 78. Với lệnh thông thường, \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/src/GoatDuel.Duel/Engine/DuelEngine.cs\#L210}{\texttt{Duel\allowbreak{}Engine}~(d.~210)} kiểm tra người gửi trước khi tra khóa lệnh. TC-I-20 gửi lệnh của đối thủ và xác nhận mã băm không đổi. PT-15 kiểm tra thêm số lệnh cùng số sự kiện phát sinh (Bảng~\ref{tab:pt-state}). Đây là hai phép thử riêng cho cùng điều kiện.
+
+\phantomsection\label{ev:ram}\textbf{B.8. Tài nguyên khi chuyển màn hình.}
+Mỗi lần chạy dùng một hồ sơ mới và một bản phát lại của PT-12. Mỗi vòng mở Watch AI Duel, bắt đầu ván, thoát về Menu, mở Watch Last Replay rồi thoát về Menu. Bộ đo lấy mẫu tại Menu trước vòng đầu và sau từng vòng. Godot 4.7.2 chạy ở chế độ không mở cửa sổ. Hai mức giới hạn khung hình là tham số khởi chạy, không phải tốc độ vẽ đo được.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Giới hạn} & \textbf{Ban đầu} & \textbf{Vòng 5} & \textbf{Vòng 10} & \textbf{Vòng 15} & \textbf{Vòng 20}\\
+\midrule
+30 FPS & 197,3 & 221,9 & 228,3 & 228,5 & 228,1\\
+60 FPS & 199,3 & 218,9 & 223,0 & 230,9 & 229,8\\
+\bottomrule
+\end{tabular}
+\caption{Bộ nhớ thường trú của tiến trình tại Menu, đơn vị MiB}\label{tab:ram-scenes}
+\end{table}
+
+Cả 42 mẫu đều có 34 nút trong cây cảnh và 0 nút mồ côi. Bộ nhớ thường trú ở cuối hai lần chạy cao hơn lúc khởi động. Hai mươi vòng chưa đủ để kết luận về rò rỉ dài hạn. Ba ca tại \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/tests/GoatDuel.Tests/Integration/DuelEngineFlowTests.cs\#L110}{\texttt{Duel\allowbreak{}Engine\allowbreak{}Flow\allowbreak{}Tests}~(d.~110)} và các dòng 132, 160 xác nhận việc gỡ bộ xử lý sự kiện, kể cả khi đang phát sự kiện. Tệp đo chi tiết nằm trong \path{evidence/7e9fb20/verification/}.
 
 \endgroup\end{document}

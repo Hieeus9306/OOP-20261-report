@@ -1,0 +1,13 @@
+{
+  "PlayerName": "Player",
+  "AiDelayMs": 700,
+  "FrameLimit": 60,
+  "Fullscreen": false,
+  "MasterVolume": 0.7,
+  "CardBackId": "default",
+  "BackgroundId": "default",
+  "CardImageFolder": "",
+  "LastDeck": "PT-40",
+  "OnlinePort": 7777,
+  "ChainMode": "On"
+}

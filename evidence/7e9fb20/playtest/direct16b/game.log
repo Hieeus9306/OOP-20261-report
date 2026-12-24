@@ -1,0 +1,62 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+WARNING: Your video card drivers are known to have low quality OpenGL 3.3 support, switching to ANGLE.
+   at: DisplayServerWindows (platform/windows/display_server_windows.cpp:8229)
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Intel) - ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11-30.0.101.1338)
+
+PT16 2026-12-24T13:19:30 4.7.2-stable (official)
+PT16 MENU ready
+43654305 You shuffles Deck card 40/40 / Opponent shuffles Deck card 41/41 / Starting hand setup (before Turn 1) / You: a card Deck → Hand
+43722119 You draws a card
+43748899 You: a card Deck → Hand
+43884239 You draws a card
+43911325 You: a card Deck → Hand
+44065476 You draws a card
+44094370 You: a card Deck → Hand
+44217102 You draws a card
+44255952 You: a card Deck → Hand
+44400264 You draws a card
+44419981 Opponent: a card Deck → Hand
+44550443 Opponent draws a card
+44574933 Opponent: a card Deck → Hand
+44717926 Opponent draws a card
+44745613 Opponent: a card Deck → Hand
+44884680 Opponent draws a card
+44907667 Opponent: a card Deck → Hand
+45052499 Opponent draws a card
+45076290 Opponent: a card Deck → Hand
+45221497 Opponent draws a card
+45247199 ──────────────── / === Turn 1: You ===
+45939643 You enters Draw Phase
+46110295 You: a card Deck → Hand
+46251543 You draws a card
+46271863 You enters Standby Phase
+46447698 You enters Main Phase 1
+60089873 You attempts to Normal Summon Battle Ox
+61063009 You Normal Summons Battle Ox in Attack Position
+66598803 You enters End Phase
+66751621 ──────────────── / === Turn 2: Opponent ===
+67082504 Opponent enters Draw Phase
+67241214 Opponent: a card Deck → Hand
+67383602 Opponent draws a card
+67410678 Opponent enters Standby Phase
+67573255 Opponent enters Main Phase 1
+69515711 Opponent Sets a monster in face-down Defense Position
+71765483 Opponent: Lightning Vortex Hand → Spell & Trap Zone
+72860988 Opponent: Heavy Storm Hand → Graveyard
+73051464 Chain 1: Opponent activates Lightning Vortex (SS1)
+74981389 Battle Ox of You was destroyed
+75162307 Chain 1 (Lightning Vortex) resolves
+75427614 Opponent: Lightning Vortex Spell & Trap Zone → Graveyard
+76143825 Opponent: a card Hand → Spell & Trap Zone
+77240360 Opponent: a card Hand → Spell & Trap Zone
+78424197 Opponent enters Battle Phase
+79394863 Opponent enters Main Phase 2
+80333932 Opponent enters End Phase
+80496018 ──────────────── / === Turn 3: You ===
+81217231 You enters Draw Phase
+81373609 You: a card Deck → Hand
+81532402 You draws a card
+81968068 You enters Standby Phase
+83129477 You enters Main Phase 1
+111626169 You attempts to Normal Summon Luster Dragon
+112771990 You Normal Summons Luster Dragon in Attack Position

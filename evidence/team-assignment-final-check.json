@@ -1,6 +1,11 @@
 {
-  "pages": 132,
-  "pdf_sha256": "a9480dd10d60a99bd568d02e3d6c67f1e0e5887d9aea9b1d6b5eedb20338092f",
+  "pages": 136,
+  "pdf_sha256": "5c35dbc830c86f50041a9a21466cf457f169a4bfdcd55b90e3b3708f9e21f20f",
+  "source_requirement": "Requirements/Checklist_BTL_Game_v2026.xlsx",
+  "sheets": [
+    "Nhóm 02 người",
+    "Rubric A-F & Vấn đáp"
+  ],
   "members": {
     "tv1": "Đỗ Trung Hiếu",
     "tv2": "Tống Mạnh Hùng"
@@ -27,63 +32,80 @@
     "5.2",
     "5.3"
   ],
-  "work_groups": 19,
   "columns": 4,
-  "position_column_removed": true,
+  "work_groups": 28,
   "balanced_counts": {
     "UC": [
       6,
       6
     ],
-    "ALG": [
-      2,
-      2
-    ],
     "CB": [
       4,
       4
     ],
+    "R": [
+      13,
+      13
+    ],
     "INV": [
       4,
       4
-    ],
-    "SD": [
-      2,
-      2
-    ],
-    "PAT": [
-      4,
-      3
-    ],
-    "TC-U": [
-      11,
-      12
     ],
     "PT": [
       8,
       8
     ],
     "BUG": [
-      6,
-      7
+      7,
+      6
+    ],
+    "TC-U": [
+      12,
+      11
     ],
     "TC-I": [
       17,
       18
     ],
-    "Domain": [
-      7,
-      8
+    "ALG": [
+      2,
+      2
+    ],
+    "SD": [
+      2,
+      2
+    ],
+    "PAT": [
+      3,
+      3
     ]
   },
+  "shared": [
+    "R-21",
+    "DuelSetup",
+    "CD-05",
+    "PAT-03"
+  ],
+  "assignment_pdf_pages": [
+    5,
+    6,
+    7
+  ],
   "assignment_printed_pages": [
     4,
+    5,
     6
   ],
-  "checklist_evidence_citations_only": true,
-  "checklist_assignment_ranges": 18,
-  "existing_assignment_row_names_preserved": true,
-  "missing_work_not_claimed_completed": true,
-  "source_requirement": "D:\\StudyMaterials\\OOP\\FinalTermProject\\Requirements\\TongHopYeuCau_BTL_Nhom2.md",
-  "review_note": "Requirement allocation baseline independently checked; final matrix checked by the primary agent with set/coverage assertions and PDF inspection."
+  "unit_methods_and_passed_runs_by_declaration_author": {
+    "Hieeus31205": [
+      9,
+      14
+    ],
+    "Tong Manh Hung": [
+      9,
+      9
+    ]
+  },
+  "source_version": "7e9fb20",
+  "note": "Phân công rà soát và trình diễn. Tác giả bản sửa căn cứ vào Git. Chơi chéo trực tiếp và các phần vấn đáp cần xác nhận riêng."
 }

@@ -1,0 +1,20 @@
+{
+  "PT-04": {
+    "setupEqual": true,
+    "statesEqual": 90,
+    "last": "STATE seq=89 turn=8 player=P2 phase=Battle hash=8a46739bb26dfaf1 key=P1:pass",
+    "host": "RESULT winner=P2 reason=LifePointsZero turn=8 seq=89 hash=8a46739bb26dfaf1",
+    "guest": "RESULT winner=P2 reason=LifePointsZero turn=8 seq=89 hash=8a46739bb26dfaf1",
+    "rejections": []
+  },
+  "PT-14": {
+    "setupEqual": true,
+    "statesEqual": 8,
+    "last": "STATE seq=7 turn=2 player=P2 phase=Draw hash=fd9162a1a8907580 key=P1:pass",
+    "host": "OFFLINE ConnectionLostException Disconnected noResult=True turn=2 seq=7 hash=fd9162a1a8907580 details=Opponent disconnected.",
+    "guest": "OFFLINE ConnectionLostException Disconnected noResult=True turn=2 seq=7 hash=fd9162a1a8907580 details=Opponent disconnected.",
+    "rejections": [
+      "REJECT Command is stale. seq=5 hash=d608806f31a712fa"
+    ]
+  }
+}

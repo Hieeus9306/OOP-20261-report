@@ -1,13 +1,21 @@
 {
-  "pages": 130,
-  "pdf_sha256": "e5fab74135b0f3dc144596966c2f1967a40613184cf8a1604510ca88f96adc5f",
+  "pages": 136,
+  "pdf_sha256": "5c35dbc830c86f50041a9a21466cf457f169a4bfdcd55b90e3b3708f9e21f20f",
   "criteria": 20,
-  "assignment_references": 18,
-  "tv_placeholders": 0,
-  "evidence_format": "Citations only; no feature, result or quota descriptions.",
-  "verified_git_links": 35,
-  "assignment_table_number": "3",
-  "assignment_printed_page": 4,
-  "pdf_audit": "agent-work/reviews/concise/audit.json",
-  "independent_review": "agent-work/reviews/checklist-evidence-final.md"
+  "checklist_printed_pages": [
+    2,
+    3
+  ],
+  "source": "Requirements/Checklist_BTL_Game_v2026.xlsx",
+  "workbook": "Checklist-Nhom-76.xlsx",
+  "workbook_sha256": "50a755cb784bce14d0b3833e3ad6eb78ab71fb3cb75c6a457f498ffd09f600be",
+  "verified_source_links": 50,
+  "source_unchanged": 370,
+  "matrix_only": [
+    5,
+    6,
+    7
+  ],
+  "missing_targets": [],
+  "distinct_evidence_pages": 62
 }

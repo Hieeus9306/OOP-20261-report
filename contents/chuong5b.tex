@@ -24,7 +24,9 @@ Integration & 647 & 647 & 0 & 426 phương thức, gồm cả ca chủ phòng r�
 Xuất CSV riêng & 1 & 0 & 1 & Chạy lại một ca khi bật ghi bảng độ phủ, tách khỏi tổng 800 lượt.\\
 \end{longtable}\endgroup
 
-Ở lượt chạy mặc định, \texttt{WriteCoverage} trả về ngay khi chưa đặt thư mục xuất. Khi bật xuất, phép kiểm tra tại dòng 349 của \texttt{CardPoolAcceptanceTests.cs} yêu cầu 1.700 dòng. Tệp thực tế gồm 1.703 ID phân biệt và một tiêu đề, tức 1.704 dòng. Tập tên trùng với danh mục. Lỗi đếm dòng xảy ra sau khi ghi tệp và khiến các kiểm tra tiếp theo trong hàm chưa được thực hiện.
+Ở lượt chạy mặc định, \texttt{WriteCoverage} trả về ngay khi chưa đặt thư mục xuất. Khi bật xuất, phép kiểm tra tại dòng 349 của \texttt{CardPoolAcceptanceTests.cs} yêu cầu 1.700 dòng. Tệp thực tế gồm 1.703 ID phân biệt và một tiêu đề, tức 1.704 dòng. Đối chiếu tên tệp JPG và PNG trong \path{data/pics} với cột \texttt{CardId} cho thấy cả 1.703 mã đều có ảnh tương ứng. Lỗi đếm dòng xảy ra sau khi ghi tệp, trước bước xuất \path{LuaApiGaps.csv}.
+
+Trước khi xuất tệp, bộ kiểm thử đã xác minh 21 cặp triệu hồi Ritual, 48 quái vật Fusion và 8 lá thay thế nguyên liệu trong các ván mô phỏng (\path{coverage.log}).
 
 \textbf{Thử nghiệm lịch sử.} Ngày 18/12/2026, ba lỗi được tiêm bằng công cụ trên bản sao tạm. Trước khi tiêm, cả 44 lượt đều đạt. Bảng~\ref{tab:c5-fault} ghi lại phản ứng của các phép kiểm tra ở lần thử đó. Cần kiểm chứng trực tiếp trên phiên bản hiện tại khi vấn đáp.
 
@@ -113,5 +115,20 @@ Medium/Hard dùng chung đánh giá bàn đấu và heuristic, chọn nước th
 81/81 trận hoàn thành, không mã thoát lỗi: 57 do LP về 0, 24 do hết bài (đều Easy--Easy). Kết quả phản ánh các trận Console trên tập deck/seed đã đo. Các kết quả này thuộc bản cũ, trước khi hạn mềm của Hard tăng lên 4 giây.
 
 
+
+
+\phantomsection\label{ev:weights}\textbf{Phân biệt mức AI qua quyết định trên bản \texttt{7e9fb20}.}
+Trong 18 trận ở Bảng~\ref{tab:c5-doighe}, cả ba mức đều có trận thua. Khi Vừa đi trước gặp Khó, mức Khó thắng ở lượt 16 với seed 42, còn mức Vừa thắng ở lượt 9 với seed 44. Kết quả 3--3 của cặp này chưa cho phép kết luận mức Khó có tỷ lệ thắng cao hơn. Hai ca trong \texttt{OnlineAiBehaviorTests} cho thấy sự khác biệt ở cách chọn lệnh.
+
+\begin{itemize}[leftmargin=*,nosep]
+\item Với cùng tập lệnh, mức Dễ bỏ qua còn mức Vừa triệu hồi quái vật (\href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/tests/GoatDuel.Tests/Integration/OnlineAiBehaviorTests.cs\#L318}{\texttt{Online\allowbreak{}Ai\allowbreak{}Behavior\allowbreak{}Tests}~(d.~318)}).
+\item Trong hai nhánh mô phỏng, mức Vừa chọn lợi thế tức thời 1.000 LP. Mức Khó xét thêm phản ứng của đối thủ và chọn nhánh chỉ lợi 500 LP ở bước đầu để tránh thế bất lợi ở bước sau (dòng 349).
+\end{itemize}
+
+\textbf{Ảnh hưởng của cấu hình.}
+Trên bàn trống với LP bằng 8.000 và 6.400, phần chênh lệch trên ngưỡng 4.000 được nhân với 0,3. Với bản sao của \path{ai_profiles.json}, thay trọng số \texttt{lifePoints} từ 1 lên 2 rồi trả về 1 làm điểm của P1 lần lượt bằng 480, 960 và 480. P2 nhận số đối tương ứng. Cả ba lần dùng cùng \texttt{BoardEvaluator} và nạp lại cấu hình trong một tiến trình. Tệp JSON bị cắt gây \texttt{ConfigException}. Nhật ký nằm trong \path{evidence/7e9fb20/verification/weights.log}.
+
+\textbf{Phạm vi kiểm tra bộ bài.}
+Hai bộ Mystery của mức Khó có thành phần khác nhau, mỗi bộ có 40 lá hợp lệ (\href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/tests/GoatDuel.Tests/Integration/AmbushDeckTests.cs\#L31}{\texttt{Ambush\allowbreak{}Deck\allowbreak{}Tests}~(d.~31)}). Ngoài mẫu cân bằng, 13 trận hồi quy dùng 20 bộ bài khác nhau với hai AI Dễ. Cả 13 trận đều kết thúc mà không có lệnh bị từ chối, lỗi kiểm tra kích hoạt hay đầu hàng (\href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/tests/GoatDuel.Tests/Integration/DeckMatchRegressionTests.cs\#L30}{\texttt{Deck\allowbreak{}Match\allowbreak{}Regression\allowbreak{}Tests}~(d.~30)}). Các trận này chỉ kiểm tra khả năng vận hành.
 
 \endgroup\end{document}

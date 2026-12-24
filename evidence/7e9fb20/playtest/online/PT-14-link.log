@@ -1,0 +1,16 @@
+guest hello 0 None None None
+host welcome 0 None None None
+host sequenced 1 P1:setm:13::slot2 ce1e8880dfe79b99 None
+host sequenced 2 P1:setst:34:slot4 db77e7c5de8cf2b5 None
+host sequenced 3 P1:setst:32:slot0 c989dee262fdc8c8 None
+host sequenced 4 P1:phase:End 475d1efc182f88ba None
+guest command 4 P2:act:65:1 None None
+host sequenced 5 P2:act:65:1 d608806f31a712fa None
+guest command 5 P2:pick:32 None None
+PT14 REPLAY same bytes from guest seq 4 P2:act:65:1 instead of current seq 5
+host reject 5 P2:act:65:1 None Command is stale.
+guest command 5 P2:pick:34 None None
+host sequenced 6 P2:pick:34 298f8ffdf27195b2 None
+host sequenced 7 P1:pass fd9162a1a8907580 None
+guest command 7 P2:pass None None
+PT14 cut both TCP legs at confirmed seq 7 before forwarding the next command.

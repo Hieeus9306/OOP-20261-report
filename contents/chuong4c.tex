@@ -24,7 +24,7 @@ Menu và New Duel tương ứng UC-03 (Mục~II.\ref{sec:c2-uc-chuanbi}); UI tá
 \begin{figure}[H]\centering\includegraphics[width=\textwidth]{images/screens/pause}
 \caption{Menu tạm dừng trong chế độ đấu với AI}\label{fig:screen-pause}\end{figure}
 
-\textbf{Kiểm Save/Continue.} Sau khi Normal Summon Sangan vào ô Monster đầu, trợ lý chọn Save and Quit. Autosave có 3 command, hash \texttt{9ff9a992b3e80f5d}. Tiến trình mới dùng cùng thư mục người dùng nạp được ván sau khi tiến trình cũ thoát: lượt 1, Main 1, LP 8000/8000, Sangan trên sân, tay 5 card, deck 35 card. Autosave sao lưu trước/sau cùng SHA-256, khớp với trạng thái quan sát trên giao diện.
+\textbf{Lưu và tiếp tục ván đấu.} Sau khi triệu hồi Sangan vào ô đầu tiên, người chơi chọn Save and Quit rồi khởi động lại trò chơi và chọn Continue. Ván đấu tiếp tục ở Main 1 của lượt 1. Hai bên còn 8.000 LP, Sangan vẫn ở ô cũ, người chơi có 5 lá trên tay và 35 lá trong bộ bài. Hai bản sao của tệp lưu có cùng mã SHA-256. Tệp chứa ba lệnh và mã băm trạng thái \texttt{9ff9a992b3e80f5d}.
 
 \begin{figure}[H]\centering\includegraphics[width=\textwidth]{images/screens/summon-before-save}
 \caption{Trạng thái quan sát trước khi lưu: Sangan trong Monster Zone}\label{fig:screen-summon-before-save}\end{figure}
@@ -56,8 +56,15 @@ Deck Builder hiển thị 1703 card với bộ lọc rỗng. Biểu mẫu Online
 \begin{figure}[H]\centering\includegraphics[width=\textwidth]{images/screens/statistics}
 \caption{Statistics của thư mục người dùng thử nghiệm}\label{fig:screen-statistics}\end{figure}
 
-\textbf{Lưu và phát lại.} Continue dựng engine từ autosave rồi kiểm hash qua \texttt{DuelRestorer}. Replay có các điều khiển Pause, Step và tốc độ phát.
+\phantomsection\label{ev:save}\textbf{Khôi phục trận và quyết định của AI.}
+Ở bản \texttt{7e9fb20}, sáu lượt kiểm thử trong \texttt{AiContinuationTests} đều đạt. Với AI Dễ và seed 2000, trò chơi lưu sau lệnh đầu tiên. AI đã chọn nước tiếp theo nhưng chưa gửi lệnh. Khi tải lại, mã băm, danh sách lệnh hợp lệ, lựa chọn tiếp theo và trạng thái bộ sinh số ngẫu nhiên đều khớp với ván chạy liên tục. Khi ghi tự động thất bại, phiên đấu vẫn cho phép lưu lại từ lệnh đã được chấp nhận gần nhất. Phép thử thống kê ghi hai kết quả và đọc lại đúng cả hai theo thứ tự ban đầu (\href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/tests/GoatDuel.Tests/Integration/PersistenceReplayTests.cs\#L264}{\texttt{Persistence\allowbreak{}Replay\allowbreak{}Tests}~(d.~264)}).
 
-\textbf{Âm thanh và ngoại hình.} Nhạc nền và hiệu ứng dùng chung mức âm lượng. Settings cho phép nghe thử, lưu lựa chọn hoặc thoát để trở về mức cũ. Ở bản \texttt{7e9fb20}, Appearance Shop trong Settings đọc lịch sử thắng AI Khó để mở mặt lưng Crescent và nền sân Tide theo UC-02. Hai lựa chọn được lưu độc lập.
+\phantomsection\label{ev:volume}\textbf{Âm lượng và ngoại hình.}
+Nhạc nền và hiệu ứng dùng chung mức âm lượng. Settings cho phép nghe thử, lưu lựa chọn hoặc thoát để trở về mức cũ. Trong 16 lượt đạt của \texttt{UserSettingsAppearanceTests}, các ca về âm lượng kiểm tra giữ nguyên mức 0,25 khi đọc thiết lập cũ và nạp lại mức 0 sau khi lưu. Nếu tệp bị hỏng, thao tác tự động giữ nguyên tệp. Khi người chơi chủ động lưu, hệ thống sao lưu bản hỏng trước khi ghi. Các ca này kiểm tra dữ liệu cấu hình. Chất lượng âm thanh cần được kiểm tra trên thiết bị phát.
+
+Appearance Shop trong Settings mở mặt lưng Crescent sau một trận thắng AI Khó và nền sân Tide sau ba trận thắng. Hai lựa chọn được lưu độc lập.
+
+\phantomsection\label{ev:di}\textbf{Kiểm chứng việc thay phụ thuộc.}
+Hai ca trong \texttt{DuelEngineFactoryTests} truyền bộ kiểm tra bài giả qua hàm khởi tạo. Khi bộ bài thứ hai vi phạm, quá trình tạo trận dừng trước khi đọc danh mục. Khi cả hai hợp lệ, mỗi bộ được kiểm tra đúng một lần với cấu hình của ván. Hai ca trong \texttt{AiControllerTests} thay chiến thuật bằng đối tượng luôn chọn lệnh đầu tiên. Bộ điều khiển tránh chọn lại lá vừa chọn nếu còn phương án khác và vẫn trả về lá đó khi đây là lựa chọn duy nhất. Cả bốn ca đều thuộc 800 lượt kiểm thử mặc định.
 
 \endgroup\end{document}

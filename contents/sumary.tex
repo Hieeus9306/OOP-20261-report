@@ -3,19 +3,18 @@
 \begin{document}\begingroup\sloppy\emergencystretch=4em
 \clearpage\section*{Kết luận}\phantomsection\label{sec:ketluan}\addcontentsline{toc}{section}{Kết luận}
 
-Nhóm chúng em đã xây dựng Goat Duel Simulator với engine luật dùng chung cho người chơi, AI, Replay và Online. Sản phẩm thể hiện việc tách trách nhiệm và phối hợp qua hợp đồng module trong một ứng dụng hướng đối tượng.
+Goat Duel Simulator dùng chung một bộ luật cho người chơi, AI, chế độ phát lại và đấu mạng. Mỗi nguồn điều khiển gửi lệnh qua cùng một hợp đồng. Bộ luật quyết định lệnh nào được phép thực hiện và ghi lại những thay đổi của trận đấu.
 
 \begin{itemize}[leftmargin=*]
-\item \textbf{Phân tích:} Xác định luật lượt, chain, năm chế độ, 12 Use Case và các bất biến của duel.
-\item \textbf{Thiết kế:} Tách giao diện khỏi logic qua Domain; áp dụng bảy mẫu GoF và mô hình hóa hành động, chain, phiên Online.
-\item \textbf{Cài đặt:} Ghép module bằng constructor injection; dùng nhật ký command để dựng lại ván và kiểm hash khi Continue.
-\item \textbf{Kiểm thử.} Tại \texttt{7e9fb20}, cả 800 lượt kiểm thử mặc định đều đạt. Lần chạy riêng để xuất CSV thất bại do phép kiểm tra kỳ vọng 1700 dòng trong khi tệp có 1703 dòng dữ liệu và một dòng tiêu đề.
+\item \textbf{Phân tích và thiết kế.} Năm chế độ chơi được mô tả bằng 12 ca sử dụng. Các sơ đồ lớp, trạng thái và tuần tự thể hiện cách hệ thống quản lý lượt, chuỗi hiệu ứng và phiên đấu mạng. Bảy mẫu thiết kế GoF được sử dụng để tổ chức các thành phần này.
+\item \textbf{Cài đặt.} Các dịch vụ nhận phụ thuộc qua hàm khởi tạo. Khi tiếp tục hoặc phát lại một ván, hệ thống dựng lại trạng thái từ nhật ký lệnh rồi đối chiếu mã băm.
+\item \textbf{Kiểm thử tự động.} Trên bản \texttt{7e9fb20}, 800 lượt kiểm thử mặc định đều đạt. Lần xuất CSV riêng thất bại do phép kiểm tra yêu cầu 1.700 dòng trong khi tệp có 1.703 dòng dữ liệu và một dòng tiêu đề.
+\item \textbf{Thử nghiệm trên bản dựng.} Cả 16 ca playtest đều đạt trong phạm vi đã thử (Bảng~\ref{tab:app-playtest}). Hai tiến trình đấu mạng khớp cả 90 trạng thái ở PT-04. Hai lần phát lại ở PT-12 đều dùng hết 434 lệnh và kết thúc với mã băm trùng trận gốc. Các phép đo trên giao diện được trình bày ở Bảng~\ref{tab:pt-timing}.
 \item \textbf{Quản lý phiên bản.} Phụ lục~A trình bày lịch sử Git, các nhánh và các lần hợp nhất mã.
 \end{itemize}
 
-Các giới hạn còn lại gồm việc bảo toàn tập lá khi sắp xếp, khả năng sửa một số danh sách qua giao diện đọc trạng thái và sự khác nhau giữa cách đếm bản sao trong Deck Builder với bộ kiểm tra deck.
+Kết quả mạng được ghi trên cùng một máy. Cần kiểm tra thêm trên hai máy vật lý để đánh giá ảnh hưởng của đường truyền. Các giới hạn khác gồm việc bảo toàn tập lá khi sắp xếp, khả năng sửa một số danh sách qua giao diện đọc trạng thái và sự khác nhau giữa cách đếm bản sao trong Deck Builder với bộ kiểm tra bộ bài.
 
-
-Qua đề tài, nhóm củng cố kỹ năng phân tích yêu cầu, mô hình hóa đối tượng, áp dụng mẫu thiết kế, kiểm thử và quản lý mã nguồn. Kiến trúc cùng dữ liệu kiểm chứng là cơ sở để tiếp tục phát triển các chiến thuật AI, nội dung card và trải nghiệm chơi.
+Qua đề tài, nhóm đã thực hành phân tích luật, mô hình hóa đối tượng và kiểm chứng hành vi của từng thành phần trong một ván đấu. Nhật ký lệnh và các bản lưu giúp tái hiện tình huống cụ thể khi đánh giá thay đổi về luật, chiến thuật AI và giao diện.
 
 \endgroup\end{document}

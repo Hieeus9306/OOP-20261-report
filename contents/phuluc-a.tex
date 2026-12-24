@@ -51,7 +51,7 @@ Git blame với các tùy chọn \texttt{-w -M -C} quy dòng theo lịch sử th
 \item Chạy \texttt{tests/GoatDuel.Tests/GoatDuel.Tests.csproj}, giữ log/TRX và kiểm tổng PASS/FAIL.
 \end{enumerate}
 
-Bản dựng Release của solution ngày 23/12/2026 có 0 lỗi và 0 cảnh báo. Solution ánh xạ riêng dự án Godot sang Debug. Thời gian biên dịch cục bộ không dùng để đánh giá khởi động trên máy sạch.
+Bản dựng Release của solution ngày 23/12/2026 có 0 lỗi và 0 cảnh báo. Solution ánh xạ riêng dự án Godot sang Debug. Trong phép thử nâng cấp, bộ mẫu còn thiếu được bổ sung đủ 40 lá và tệp đã tùy chỉnh được giữ nguyên (\href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/tests/GoatDuel.Tests/Integration/AmbushDeckTests.cs\#L12}{\texttt{Ambush\allowbreak{}Deck\allowbreak{}Tests}~(d.~12)}). Thời gian dựng cục bộ không dùng để đánh giá khởi động trên máy sạch.
 
 Chuột trái chọn; chuột phải hủy target hoặc gỡ một bản card trong Deck Builder. Space nhường priority/chuyển phase; Esc tạm dừng hoặc quay lại. Continue nạp autosave của ván đấu AI; Replay phát ván gần nhất. Dữ liệu người dùng tách khỏi dữ liệu cài sẵn.
 
@@ -76,7 +76,7 @@ Hướng dẫn sản phẩm & \texttt{README.\allowbreak{}md} trong repo game & 
 Sơ đồ lớp, package, sơ đồ động & \texttt{contents/\allowbreak{}images/\allowbreak{}diagrams/\allowbreak{}} & Có nguồn .puml và bản xuất PDF/SVG.\\
 Cân bằng & \path{evidence/7e9fb20/} và \path{evidence/balance/} & Nhật ký theo cặp AI và bộ 81 trận lịch sử.\\
 Test và truy vết & \path{evidence/7e9fb20/} và Phụ lục~B & Kết quả TRX mặc định, xuất CSV riêng và kiểm chứng qua hai tiến trình.\\
-Bug Log và playtest & Mục~V.\ref{sec:c5-playtest}; Phụ lục~B & 13 mục Bug Log; kế hoạch 16 ca playtest.\\
+Bug Log và playtest & \path{evidence/7e9fb20/playtest/} và Phụ lục~B.4 & 16/16 ca đạt. Tệp \path{playtest.csv} chỉ tới ảnh, nhật ký và bản lưu của từng ca. Bảng~\ref{tab:app-bug-test} đối chiếu 13 lỗi lịch sử.\\
 Thông tin phiên bản & \path{evidence/7e9fb20/build.log} & Commit và phiên bản SDK của lần dựng.\\
 
 Slide trình bày & \path{Slides/HUST-Beamer-Theme (1)/test_deck.pdf} trong thư mục dự án & Bản PDF trình chiếu.\\

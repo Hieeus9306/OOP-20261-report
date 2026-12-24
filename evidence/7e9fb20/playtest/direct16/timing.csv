@@ -1,0 +1,12 @@
+﻿Phiên,Sự kiện,Bắt đầu (µs),Kết thúc (µs),Chênh lệch (ms),Ghi chú
+A,Kết thúc xáo đến lượt 1,79395664,80813640,1417.976,"Số khoảng vẽ 51, trung vị 26.850 ms, dài nhất 48.121 ms"
+B,Kết thúc xáo đến lượt 1,43654305,45247199,1592.894,"Số khoảng vẽ 87, trung vị 16.862 ms, dài nhất 45.368 ms"
+A,Úp 1,163479345,163652061,172.716,10 vị trí quan sát được cho tới khi lá úp nằm yên
+B,Úp 1,76143825,76319888,176.063,10 vị trí quan sát được cho tới khi lá úp nằm yên
+B,Úp 2,77240360,77409889,169.529,8 vị trí quan sát được cho tới khi lá úp nằm yên
+B,Start đến lúc ghi nhận xáo và chia,42599113,43654305,1055.192,Từ lúc thả chuột
+B,Hai lần úp liên tiếp,76143825,77240360,1096.535,Tính cả thời gian chọn nước của AI
+B,Battle Ox xuất hiện,59883358,60089873,206.515,Từ lúc thả chuột
+B,Luster Dragon xuất hiện,111556961,111626169,69.208,Từ lúc thả chuột
+B,Battle Ox từ lúc xuất hiện đến xác nhận,60089873,61063009,973.136,"2 vị trí, 59 mốc xử lý, khoảng xử lý lớn nhất 29.536 ms"
+B,Luster Dragon từ lúc xuất hiện đến xác nhận,111626169,112771990,1145.821,"6 vị trí, 68 mốc xử lý, khoảng xử lý lớn nhất 24.434 ms"
