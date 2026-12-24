@@ -1,0 +1,7 @@
+Commit 7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b
+Frozen baseline checked against all blobs tracked under src at HEAD with Git line-ending normalization. Current working tree not used for restoration.
+Relative paths (src/..., slash separated), sorted by Unicode code point. For each file: SHA256(raw bytes) + two spaces + path + LF. Aggregate SHA256 of the UTF-8 list. Excluded bin, obj and .godot.
+Tree | files | SHA256
+baseline | 275 | d91f361c2c60f05bb4993ec0c108095c38ce6dad347d28e4a4d86582b6300754
+deck-restored | 275 | d91f361c2c60f05bb4993ec0c108095c38ce6dad347d28e4a4d86582b6300754
+attack-restored | 275 | d91f361c2c60f05bb4993ec0c108095c38ce6dad347d28e4a4d86582b6300754

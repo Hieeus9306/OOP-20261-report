@@ -1,0 +1,109 @@
+Start 2026-12-24T18:24:20.3837761+07:00
+WATCH DuelState.cs@529 TC-U-11;before active=P1,turn=1,usedP1=False
+STACK DuelState.StartTurn:529 <- TurnManager.BeginTurn:136 <- TurnManager.StartDuel:128 <- DuelEngine.Start:191 <- DuelRuleFlowTests.FirstTurn_BattleIsUnavailable_AndEndAdvancesToOpponentMainPhase:61 <- <<Main>$>d__0.MoveNext:6 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH DuelState.cs@530 TC-U-11;after active=P1,turn=1,usedP1=False
+STACK DuelState.StartTurn:530 <- TurnManager.BeginTurn:136 <- TurnManager.StartDuel:128 <- DuelEngine.Start:191 <- DuelRuleFlowTests.FirstTurn_BattleIsUnavailable_AndEndAdvancesToOpponentMainPhase:61 <- <<Main>$>d__0.MoveNext:6 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@221 SD-02;pass=P1,links=0,priorPasses=0
+STACK ChainResolver.Pass:221 <- DuelEngine.RefreshDecision:482 <- DuelEngine.Start:192 <- DuelRuleFlowTests.FirstTurn_BattleIsUnavailable_AndEndAdvancesToOpponentMainPhase:61 <- <<Main>$>d__0.MoveNext:6 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@224 SD-02;next=P2,links=0,passes=1
+STACK ChainResolver.Pass:224 <- DuelEngine.RefreshDecision:482 <- DuelEngine.Start:192 <- DuelRuleFlowTests.FirstTurn_BattleIsUnavailable_AndEndAdvancesToOpponentMainPhase:61 <- <<Main>$>d__0.MoveNext:6 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@221 SD-02;pass=P2,links=0,priorPasses=1
+STACK ChainResolver.Pass:221 <- DuelEngine.RefreshDecision:482 <- DuelEngine.Start:192 <- DuelRuleFlowTests.FirstTurn_BattleIsUnavailable_AndEndAdvancesToOpponentMainPhase:61 <- <<Main>$>d__0.MoveNext:6 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@221 SD-02;pass=P1,links=0,priorPasses=0
+STACK ChainResolver.Pass:221 <- DuelEngine.RefreshDecision:482 <- DuelEngine.Start:192 <- DuelRuleFlowTests.FirstTurn_BattleIsUnavailable_AndEndAdvancesToOpponentMainPhase:61 <- <<Main>$>d__0.MoveNext:6 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@224 SD-02;next=P2,links=0,passes=1
+STACK ChainResolver.Pass:224 <- DuelEngine.RefreshDecision:482 <- DuelEngine.Start:192 <- DuelRuleFlowTests.FirstTurn_BattleIsUnavailable_AndEndAdvancesToOpponentMainPhase:61 <- <<Main>$>d__0.MoveNext:6 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@221 SD-02;pass=P2,links=0,priorPasses=1
+STACK ChainResolver.Pass:221 <- DuelEngine.RefreshDecision:482 <- DuelEngine.Start:192 <- DuelRuleFlowTests.FirstTurn_BattleIsUnavailable_AndEndAdvancesToOpponentMainPhase:61 <- <<Main>$>d__0.MoveNext:6 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH TurnManager.cs@69 SD-01;turn=1,active=P1,phase=Main1,FirstTurnCanAttack=False
+STACK MainPhaseState.NextPhases:69 <- ActionGenerator.Generate:71 <- DuelEngine.RefreshDecision:491 <- DuelEngine.Start:192 <- DuelRuleFlowTests.FirstTurn_BattleIsUnavailable_AndEndAdvancesToOpponentMainPhase:61 <- <<Main>$>d__0.MoveNext:6 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@221 SD-02;pass=P1,links=0,priorPasses=0
+STACK ChainResolver.Pass:221 <- DuelEngine.RefreshDecision:482 <- DuelEngine.Submit:246 <- DuelRuleFlowTests.FirstTurn_BattleIsUnavailable_AndEndAdvancesToOpponentMainPhase:68 <- <<Main>$>d__0.MoveNext:6 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@224 SD-02;next=P2,links=0,passes=1
+STACK ChainResolver.Pass:224 <- DuelEngine.RefreshDecision:482 <- DuelEngine.Submit:246 <- DuelRuleFlowTests.FirstTurn_BattleIsUnavailable_AndEndAdvancesToOpponentMainPhase:68 <- <<Main>$>d__0.MoveNext:6 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@221 SD-02;pass=P2,links=0,priorPasses=1
+STACK ChainResolver.Pass:221 <- DuelEngine.RefreshDecision:482 <- DuelEngine.Submit:246 <- DuelRuleFlowTests.FirstTurn_BattleIsUnavailable_AndEndAdvancesToOpponentMainPhase:68 <- <<Main>$>d__0.MoveNext:6 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH DuelState.cs@529 TC-U-11;before active=P2,turn=2,usedP1=False
+STACK DuelState.StartTurn:529 <- TurnManager.BeginTurn:136 <- TurnManager.TryFinishTurn:218 <- TurnManager.ResumeAfterTriggers:204 <- TriggerWindow.ResumeIfIdle:250 <- TriggerWindow.AfterAction:48 <- DuelEngine.RefreshDecision:483 <- DuelEngine.Submit:246 <- DuelRuleFlowTests.FirstTurn_BattleIsUnavailable_AndEndAdvancesToOpponentMainPhase:68 <- <<Main>$>d__0.MoveNext:6
+WATCH DuelState.cs@530 TC-U-11;after active=P2,turn=2,usedP1=False
+STACK DuelState.StartTurn:530 <- TurnManager.BeginTurn:136 <- TurnManager.TryFinishTurn:218 <- TurnManager.ResumeAfterTriggers:204 <- TriggerWindow.ResumeIfIdle:250 <- TriggerWindow.AfterAction:48 <- DuelEngine.RefreshDecision:483 <- DuelEngine.Submit:246 <- DuelRuleFlowTests.FirstTurn_BattleIsUnavailable_AndEndAdvancesToOpponentMainPhase:68 <- <<Main>$>d__0.MoveNext:6
+WATCH ChainResolver.cs@221 SD-02;pass=P2,links=0,priorPasses=0
+STACK ChainResolver.Pass:221 <- DuelEngine.RefreshDecision:482 <- DuelEngine.Submit:246 <- DuelRuleFlowTests.FirstTurn_BattleIsUnavailable_AndEndAdvancesToOpponentMainPhase:68 <- <<Main>$>d__0.MoveNext:6 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@224 SD-02;next=P1,links=0,passes=1
+STACK ChainResolver.Pass:224 <- DuelEngine.RefreshDecision:482 <- DuelEngine.Submit:246 <- DuelRuleFlowTests.FirstTurn_BattleIsUnavailable_AndEndAdvancesToOpponentMainPhase:68 <- <<Main>$>d__0.MoveNext:6 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@221 SD-02;pass=P1,links=0,priorPasses=1
+STACK ChainResolver.Pass:221 <- DuelEngine.RefreshDecision:482 <- DuelEngine.Submit:246 <- DuelRuleFlowTests.FirstTurn_BattleIsUnavailable_AndEndAdvancesToOpponentMainPhase:68 <- <<Main>$>d__0.MoveNext:6 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@221 SD-02;pass=P2,links=0,priorPasses=0
+STACK ChainResolver.Pass:221 <- DuelEngine.RefreshDecision:482 <- DuelEngine.Submit:246 <- DuelRuleFlowTests.FirstTurn_BattleIsUnavailable_AndEndAdvancesToOpponentMainPhase:68 <- <<Main>$>d__0.MoveNext:6 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@224 SD-02;next=P1,links=0,passes=1
+STACK ChainResolver.Pass:224 <- DuelEngine.RefreshDecision:482 <- DuelEngine.Submit:246 <- DuelRuleFlowTests.FirstTurn_BattleIsUnavailable_AndEndAdvancesToOpponentMainPhase:68 <- <<Main>$>d__0.MoveNext:6 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@221 SD-02;pass=P1,links=0,priorPasses=1
+STACK ChainResolver.Pass:221 <- DuelEngine.RefreshDecision:482 <- DuelEngine.Submit:246 <- DuelRuleFlowTests.FirstTurn_BattleIsUnavailable_AndEndAdvancesToOpponentMainPhase:68 <- <<Main>$>d__0.MoveNext:6 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH TurnManager.cs@69 SD-01;turn=2,active=P2,phase=Main1,FirstTurnCanAttack=False
+STACK MainPhaseState.NextPhases:69 <- ActionGenerator.Generate:71 <- DuelEngine.RefreshDecision:491 <- DuelEngine.Submit:246 <- DuelRuleFlowTests.FirstTurn_BattleIsUnavailable_AndEndAdvancesToOpponentMainPhase:68 <- <<Main>$>d__0.MoveNext:6 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+PASS SD-01 assertions Main1 turn 1 no Battle, turn 2 Battle available
+WATCH DuelState.cs@529 TC-U-11;before active=P1,turn=1,usedP1=False
+STACK DuelState.StartTurn:529 <- TurnManager.BeginTurn:136 <- TurnManager.StartDuel:128 <- DuelEngine.Start:191 <- PriorityWindowIntegrationTests.ChainOwner_CanAddSecondLinkAfterOpponentPasses:64 <- <<Main>$>d__0.MoveNext:8 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH DuelState.cs@530 TC-U-11;after active=P1,turn=1,usedP1=False
+STACK DuelState.StartTurn:530 <- TurnManager.BeginTurn:136 <- TurnManager.StartDuel:128 <- DuelEngine.Start:191 <- PriorityWindowIntegrationTests.ChainOwner_CanAddSecondLinkAfterOpponentPasses:64 <- <<Main>$>d__0.MoveNext:8 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@43 SD-02;links=1,priority=P2,passes=0
+STACK ChainResolver.Activate:43 <- ActivateEffectCommand.Execute:169 <- DuelEngine.Submit:239 <- PriorityWindowIntegrationTests.ChainOwner_CanAddSecondLinkAfterOpponentPasses:66 <- <<Main>$>d__0.MoveNext:8 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@221 SD-02;pass=P2,links=1,priorPasses=0
+STACK ChainResolver.Pass:221 <- PassPriorityCommand.Execute:330 <- DuelEngine.Submit:239 <- PriorityWindowIntegrationTests.Pass:38 <- PriorityWindowIntegrationTests.ChainOwner_CanAddSecondLinkAfterOpponentPasses:70 <- <<Main>$>d__0.MoveNext:8 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@224 SD-02;next=P1,links=1,passes=1
+STACK ChainResolver.Pass:224 <- PassPriorityCommand.Execute:330 <- DuelEngine.Submit:239 <- PriorityWindowIntegrationTests.Pass:38 <- PriorityWindowIntegrationTests.ChainOwner_CanAddSecondLinkAfterOpponentPasses:70 <- <<Main>$>d__0.MoveNext:8 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@43 SD-02;links=2,priority=P2,passes=0
+STACK ChainResolver.Activate:43 <- ActivateEffectCommand.Execute:169 <- DuelEngine.Submit:239 <- PriorityWindowIntegrationTests.ChainOwner_CanAddSecondLinkAfterOpponentPasses:78 <- <<Main>$>d__0.MoveNext:8 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@221 SD-02;pass=P2,links=2,priorPasses=0
+STACK ChainResolver.Pass:221 <- PassPriorityCommand.Execute:330 <- DuelEngine.Submit:239 <- PriorityWindowIntegrationTests.Pass:38 <- PriorityWindowIntegrationTests.ChainOwner_CanAddSecondLinkAfterOpponentPasses:80 <- <<Main>$>d__0.MoveNext:8 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@224 SD-02;next=P1,links=2,passes=1
+STACK ChainResolver.Pass:224 <- PassPriorityCommand.Execute:330 <- DuelEngine.Submit:239 <- PriorityWindowIntegrationTests.Pass:38 <- PriorityWindowIntegrationTests.ChainOwner_CanAddSecondLinkAfterOpponentPasses:80 <- <<Main>$>d__0.MoveNext:8 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@221 SD-02;pass=P1,links=2,priorPasses=1
+STACK ChainResolver.Pass:221 <- PassPriorityCommand.Execute:330 <- DuelEngine.Submit:239 <- PriorityWindowIntegrationTests.Pass:38 <- PriorityWindowIntegrationTests.ChainOwner_CanAddSecondLinkAfterOpponentPasses:82 <- <<Main>$>d__0.MoveNext:8 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@239 SD-03;pop=2,remaining=1,negated=False
+STACK ChainResolver.ResolveChain:239 <- ChainResolver.Pass:227 <- PassPriorityCommand.Execute:330 <- DuelEngine.Submit:239 <- PriorityWindowIntegrationTests.Pass:38 <- PriorityWindowIntegrationTests.ChainOwner_CanAddSecondLinkAfterOpponentPasses:82 <- <<Main>$>d__0.MoveNext:8 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@239 SD-03;pop=1,remaining=0,negated=False
+STACK ChainResolver.ResolveChain:239 <- ChainResolver.Pass:227 <- PassPriorityCommand.Execute:330 <- DuelEngine.Submit:239 <- PriorityWindowIntegrationTests.Pass:38 <- PriorityWindowIntegrationTests.ChainOwner_CanAddSecondLinkAfterOpponentPasses:82 <- <<Main>$>d__0.MoveNext:8 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+PASS SD-02/03 assertions links 0, phase Draw
+WATCH DuelState.cs@529 TC-U-11;before active=P1,turn=1,usedP1=False
+STACK DuelState.StartTurn:529 <- TurnManager.BeginTurn:136 <- TurnManager.StartDuel:128 <- DuelEngine.Start:191 <- DuelEngineFlowTests.Submit_OtherPlayersAction_RejectsWithoutChangingState:98 <- <<Main>$>d__0.MoveNext:10 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH DuelState.cs@530 TC-U-11;after active=P1,turn=1,usedP1=False
+STACK DuelState.StartTurn:530 <- TurnManager.BeginTurn:136 <- TurnManager.StartDuel:128 <- DuelEngine.Start:191 <- DuelEngineFlowTests.Submit_OtherPlayersAction_RejectsWithoutChangingState:98 <- <<Main>$>d__0.MoveNext:10 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@221 SD-02;pass=P1,links=0,priorPasses=0
+STACK ChainResolver.Pass:221 <- DuelEngine.RefreshDecision:482 <- DuelEngine.Start:192 <- DuelEngineFlowTests.Submit_OtherPlayersAction_RejectsWithoutChangingState:98 <- <<Main>$>d__0.MoveNext:10 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@224 SD-02;next=P2,links=0,passes=1
+STACK ChainResolver.Pass:224 <- DuelEngine.RefreshDecision:482 <- DuelEngine.Start:192 <- DuelEngineFlowTests.Submit_OtherPlayersAction_RejectsWithoutChangingState:98 <- <<Main>$>d__0.MoveNext:10 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@221 SD-02;pass=P2,links=0,priorPasses=1
+STACK ChainResolver.Pass:221 <- DuelEngine.RefreshDecision:482 <- DuelEngine.Start:192 <- DuelEngineFlowTests.Submit_OtherPlayersAction_RejectsWithoutChangingState:98 <- <<Main>$>d__0.MoveNext:10 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@221 SD-02;pass=P1,links=0,priorPasses=0
+STACK ChainResolver.Pass:221 <- DuelEngine.RefreshDecision:482 <- DuelEngine.Start:192 <- DuelEngineFlowTests.Submit_OtherPlayersAction_RejectsWithoutChangingState:98 <- <<Main>$>d__0.MoveNext:10 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@224 SD-02;next=P2,links=0,passes=1
+STACK ChainResolver.Pass:224 <- DuelEngine.RefreshDecision:482 <- DuelEngine.Start:192 <- DuelEngineFlowTests.Submit_OtherPlayersAction_RejectsWithoutChangingState:98 <- <<Main>$>d__0.MoveNext:10 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH ChainResolver.cs@221 SD-02;pass=P2,links=0,priorPasses=1
+STACK ChainResolver.Pass:221 <- DuelEngine.RefreshDecision:482 <- DuelEngine.Start:192 <- DuelEngineFlowTests.Submit_OtherPlayersAction_RejectsWithoutChangingState:98 <- <<Main>$>d__0.MoveNext:10 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH TurnManager.cs@69 SD-01;turn=1,active=P1,phase=Main1,FirstTurnCanAttack=False
+STACK MainPhaseState.NextPhases:69 <- ActionGenerator.Generate:71 <- DuelEngine.RefreshDecision:491 <- DuelEngine.Start:192 <- DuelEngineFlowTests.Submit_OtherPlayersAction_RejectsWithoutChangingState:98 <- <<Main>$>d__0.MoveNext:10 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+WATCH DuelEngine.cs@210 guard;actual=P2,required=P1,logCount=0
+STACK DuelEngine.Submit:210 <- DuelEngineFlowTests.Submit_OtherPlayersAction_RejectsWithoutChangingState:103 <- <<Main>$>d__0.MoveNext:10 <- AsyncMethodBuilderCore.Start:0 <- Program.<Main>$:0 <- Program.<Main>:0
+PASS guard Rejected, state hash unchanged
+WATCH OnlineSessions.cs@51 SD-04;guest=ZZZZZZ,host=ABCDEF,fingerprintMatch=True
+STACK <AcceptGuestAsync>d__13.MoveNext:51 <- AsyncStateMachineBox`1.ExecutionContextCallback:0 <- ExecutionContext.RunInternal:0 <- AsyncStateMachineBox`1.MoveNext:0 <- AwaitTaskContinuation.RunOrScheduleAction:0 <- Task.RunContinuations:0 <- Task`1.TrySetResult:0 <- AsyncTaskMethodBuilder`1.SetExistingTaskResult:0 <- <ReceiveAsync>d__19.MoveNext:70 <- AsyncStateMachineBox`1.ExecutionContextCallback:0
+WATCH OnlineSessions.cs@339 SD-04;afterDispose reason=Incorrect room code.
+STACK <WaitForGuestAsync>d__12.MoveNext:339 <- AsyncStateMachineBox`1.ExecutionContextCallback:0 <- ExecutionContext.RunInternal:0 <- AsyncStateMachineBox`1.MoveNext:0 <- AsyncStateMachineBox`1.MoveNext:0 <- AwaitTaskContinuation.RunOrScheduleAction:0 <- Task.RunContinuations:0 <- Task`1.TrySetResult:0 <- AsyncTaskMethodBuilder`1.SetExistingTaskResult:0 <- <DisposeAsync>d__25.MoveNext:172
+WATCH OnlineSessions.cs@51 SD-04;guest=ABCDEF,host=ABCDEF,fingerprintMatch=True
+STACK <AcceptGuestAsync>d__13.MoveNext:51 <- AsyncStateMachineBox`1.ExecutionContextCallback:0 <- ExecutionContext.RunInternal:0 <- AsyncStateMachineBox`1.MoveNext:0 <- AwaitTaskContinuation.RunOrScheduleAction:0 <- Task.RunContinuations:0 <- Task`1.TrySetResult:0 <- AsyncTaskMethodBuilder`1.SetExistingTaskResult:0 <- <ReceiveAsync>d__19.MoveNext:70 <- AsyncStateMachineBox`1.ExecutionContextCallback:0
+WATCH OnlineSessions.cs@323 SD-04;accepted room=ABCDEF
+STACK <WaitForGuestAsync>d__12.MoveNext:323 <- AsyncStateMachineBox`1.ExecutionContextCallback:0 <- ExecutionContext.RunInternal:0 <- AsyncStateMachineBox`1.MoveNext:0 <- AsyncStateMachineBox`1.MoveNext:0 <- AwaitTaskContinuation.RunOrScheduleAction:0 <- Task.RunContinuations:0 <- Task`1.TrySetResult:0 <- AsyncTaskMethodBuilder`1.SetExistingTaskResult:0 <- <AcceptGuestAsync>d__13.MoveNext:87
+PASS SD-04 wrong room rejected, valid guest accepted
+WATCH DeckValidator.cs@32 TC-U-02;actual=39,min=40
+STACK DeckValidator.Validate:32 <- DeckValidator.Validate:26 <- DeckValidatorTests.Validate_DeckWith39Cards_ReturnsDeckTooSmall:116 <- <<Main>$>d__0.MoveNext:14 <- ExecutionContext.RunInternal:0 <- AsyncStateMachineBox`1.MoveNext:0 <- AwaitTaskContinuation.RunOrScheduleAction:0 <- Task.RunContinuations:0 <- Task`1.TrySetResult:0 <- AsyncTaskMethodBuilder`1.SetExistingTaskResult:0
+PASS TC-U-02
+WATCH DuelState.cs@529 TC-U-11;before active=P2,turn=1,usedP1=True
+STACK DuelState.StartTurn:529 <- DuelStateTests.DuelState_StartTurn_ResetsNormalSummonForNewTurnPlayer:344 <- <<Main>$>d__0.MoveNext:15 <- ExecutionContext.RunInternal:0 <- AsyncStateMachineBox`1.MoveNext:0 <- AwaitTaskContinuation.RunOrScheduleAction:0 <- Task.RunContinuations:0 <- Task`1.TrySetResult:0 <- AsyncTaskMethodBuilder`1.SetExistingTaskResult:0 <- <Room_AfterAGuestWithTheWrongCode_StaysOpenAndAcceptsTheNextGuest>d__11.MoveNext:197
+WATCH DuelState.cs@530 TC-U-11;after active=P2,turn=1,usedP1=True
+STACK DuelState.StartTurn:530 <- DuelStateTests.DuelState_StartTurn_ResetsNormalSummonForNewTurnPlayer:344 <- <<Main>$>d__0.MoveNext:15 <- ExecutionContext.RunInternal:0 <- AsyncStateMachineBox`1.MoveNext:0 <- AwaitTaskContinuation.RunOrScheduleAction:0 <- Task.RunContinuations:0 <- Task`1.TrySetResult:0 <- AsyncTaskMethodBuilder`1.SetExistingTaskResult:0 <- <Room_AfterAGuestWithTheWrongCode_StaysOpenAndAcceptsTheNextGuest>d__11.MoveNext:197
+WATCH DuelState.cs@529 TC-U-11;before active=P1,turn=2,usedP1=True
+STACK DuelState.StartTurn:529 <- DuelStateTests.DuelState_StartTurn_ResetsNormalSummonForNewTurnPlayer:346 <- <<Main>$>d__0.MoveNext:15 <- ExecutionContext.RunInternal:0 <- AsyncStateMachineBox`1.MoveNext:0 <- AwaitTaskContinuation.RunOrScheduleAction:0 <- Task.RunContinuations:0 <- Task`1.TrySetResult:0 <- AsyncTaskMethodBuilder`1.SetExistingTaskResult:0 <- <Room_AfterAGuestWithTheWrongCode_StaysOpenAndAcceptsTheNextGuest>d__11.MoveNext:197
+WATCH DuelState.cs@530 TC-U-11;after active=P1,turn=2,usedP1=False
+STACK DuelState.StartTurn:530 <- DuelStateTests.DuelState_StartTurn_ResetsNormalSummonForNewTurnPlayer:346 <- <<Main>$>d__0.MoveNext:15 <- ExecutionContext.RunInternal:0 <- AsyncStateMachineBox`1.MoveNext:0 <- AwaitTaskContinuation.RunOrScheduleAction:0 <- Task.RunContinuations:0 <- Task`1.TrySetResult:0 <- AsyncTaskMethodBuilder`1.SetExistingTaskResult:0 <- <Room_AfterAGuestWithTheWrongCode_StaysOpenAndAcceptsTheNextGuest>d__11.MoveNext:197
+PASS TC-U-11

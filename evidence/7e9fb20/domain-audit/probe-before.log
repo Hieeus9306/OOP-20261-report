@@ -1,0 +1,38 @@
+date=2026-12-24T18:20:17.4292585+07:00 runtime=10.0.11
+GoatDuel.AI.dll SHA256=B7D8CCE3A3A48319747BDDF3EB60182309BC278F63EB651C0019A277A13BD674
+GoatDuel.Cards.dll SHA256=C11772EFBBABBEC281E6CF5643EC33F5978AEE9808A205C7ECE461A041DD51AE
+GoatDuel.Composition.dll SHA256=E86948CC9A77FD662EBAA7508243AE6B68A09E5BB03D27E2FDAD01F7C0B962BB
+GoatDuel.Domain.dll SHA256=269CAF8130451062DBE9036FB648AFE868B172E8D3145AD7CFC965F538098E34
+GoatDuel.Duel.dll SHA256=32EDA4DFDC46BAB873EAC483ADC314E8B8F1867D1577BA128260E55727103F23
+GoatDuel.Godot.dll SHA256=99E4DAE116A18DA205C1B9AA8B799CD4BF086E634CF683660CA3329DB703D09C
+GoatDuel.Infrastructure.dll SHA256=4E16FE8AF600BB4CE6E8A13FB60CD6EA0AD09B9767ED0918E4DA3098F1A7C0F0
+GoatDuel.Online.dll SHA256=C46F8C4BAEB56C6235DBD67C9D1E1059A1586C2021F9AA7C53B0F277C558A498
+GoatDuel.Scripting.dll SHA256=1FBDB4375A07C642ABDDF89C36F19FE0FC9162550F2A3994C633A5A309614859
+Compatibility=ef7aa48335a4fe9a1ec2b83b3c21a312fbdac981bb0f764272f2c89cebd090bf
+Umi: id=22702055 rule=22702055 status=Unlimited
+A Legendary Ocean: id=295517 rule=22702055 status=Unlimited
+Umi=2 Ocean=1 last=Umi add_gate=True validated=True
+Umi=3 Ocean=1 last=A Legendary Ocean add_gate=True validated=False TOO_MANY_COPIES A Legendary Ocean: 4 cards with the same name, allowed 3.
+Umi=1 Ocean=3 last=Umi add_gate=True validated=False TOO_MANY_COPIES A Legendary Ocean: 4 cards with the same name, allowed 3.
+Umi=4 Ocean=0 last=Umi add_gate=False validated=False TOO_MANY_COPIES Umi: 4 cards with the same name, allowed 3.
+Umi=0 Ocean=4 last=A Legendary Ocean add_gate=False validated=False TOO_MANY_COPIES A Legendary Ocean: 4 cards with the same name, allowed 3.
+Hand reverse before=[0,1] order=[1,0] accepted=True after=[1,0] invariant=OK
+Hand same-ref before=[0,1] order=[0,1] accepted=True after=[] invariant=FAIL
+Hand duplicate before=[0,1] order=[0,0] accepted=True after=[0,0] invariant=FAIL
+Hand foreign before=[0,1] order=[0,8] accepted=False after=[0,1] invariant=OK
+Hand short before=[0,1] order=[1] accepted=False after=[0,1] invariant=OK
+Hand long before=[0,1] order=[0,1,0] accepted=False after=[0,1] invariant=OK
+Deck reverse before=[0,1] order=[1,0] accepted=True after=[1,0] invariant=OK
+Deck same-ref before=[0,1] order=[0,1] accepted=True after=[] invariant=FAIL
+Deck duplicate before=[0,1] order=[0,0] accepted=True after=[0,0] invariant=FAIL
+Deck foreign before=[0,1] order=[0,8] accepted=False after=[0,1] invariant=OK
+Deck short before=[0,1] order=[1] accepted=False after=[0,1] invariant=OK
+Deck long before=[0,1] order=[0,1,0] accepted=False after=[0,1] invariant=OK
+DraftOperations view=IList add=1 set=allowed remove=0 priorClone=0
+UnclassifiedEvents view=IList add=1 set=allowed remove=0 priorClone=0
+PendingSummonAttempts view=IList add=1 set=allowed remove=0 priorClone=0
+PendingChainCleanup view=IList add=1 set=allowed remove=0 priorClone=0
+ResponseActivations view=IList add=1 set=allowed remove=0 priorClone=0
+DraftTargets add=blocked after=0
+PendingTriggers add=blocked after=0
+PickedSoFar add=blocked after=0

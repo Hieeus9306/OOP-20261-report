@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="4262520e-7b94-463c-ae22-d16a0e2b8e19" name="hieudt@DESKTOP-K1KP03D 2026-12-24 18:30:05" runUser="DESKTOP-K1KP03D\CodexSandboxOffline" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-24T18:30:05.3467897+07:00" queuing="2026-12-24T18:30:05.3467901+07:00" start="2026-12-24T18:29:47.4350941+07:00" finish="2026-12-24T18:30:05.3776394+07:00" />
+  <TestSettings name="default" id="39c74d54-0a0c-405c-83d0-9d4ac7aa1f4b">
+    <Deployment runDeploymentRoot="hieudt_DESKTOP-K1KP03D_2026-12-24_18_30_05" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="1fff26aa-9754-4d14-9cf5-d04857f44cf3" testId="b786b5ed-01ba-f615-808d-61523ba6325f" testName="GoatDuel.Tests.TV1.DuelStateInvariantTests.Reorder_RequiresTheOriginalInstancesAndPreservesTheZoneOnFailure(type: Deck)" computerName="DESKTOP-K1KP03D" duration="00:00:00.0008480" startTime="2026-12-24T18:30:04.8362113+07:00" endTime="2026-12-24T18:30:04.8362116+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1fff26aa-9754-4d14-9cf5-d04857f44cf3" />
+    <UnitTestResult executionId="084c8818-869c-4b1f-b2f6-c20e0c97c2c9" testId="244188b0-892e-b506-64aa-7e5eb47b1d45" testName="GoatDuel.Tests.TV1.DuelStateInvariantTests.StateView_ProtectsCollectionsAndReflectsOnlyItsOwnDomainChanges" computerName="DESKTOP-K1KP03D" duration="00:00:00.1065293" startTime="2026-12-24T18:30:04.9309339+07:00" endTime="2026-12-24T18:30:04.9309342+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="084c8818-869c-4b1f-b2f6-c20e0c97c2c9" />
+    <UnitTestResult executionId="f89236da-8993-41f0-b048-eb89e8a4f5fb" testId="2ee5cecd-2421-c524-5524-88602c771f5c" testName="GoatDuel.Tests.TV1.DuelStateInvariantTests.Reorder_RequiresTheOriginalInstancesAndPreservesTheZoneOnFailure(type: Hand)" computerName="DESKTOP-K1KP03D" duration="00:00:00.7199070" startTime="2026-12-24T18:30:04.8236543+07:00" endTime="2026-12-24T18:30:04.8237764+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f89236da-8993-41f0-b048-eb89e8a4f5fb" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="GoatDuel.Tests.TV1.DuelStateInvariantTests.Reorder_RequiresTheOriginalInstancesAndPreservesTheZoneOnFailure(type: Hand)" storage="d:\studymaterials\oop\finaltermproject\goat-duel-simulator\tests\goatduel.tests\bin\debug\net10.0\goatduel.tests.dll" id="2ee5cecd-2421-c524-5524-88602c771f5c">
+      <Execution id="f89236da-8993-41f0-b048-eb89e8a4f5fb" />
+      <TestMethod codeBase="D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\bin\Debug\net10.0\GoatDuel.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="GoatDuel.Tests.TV1.DuelStateInvariantTests" name="Reorder_RequiresTheOriginalInstancesAndPreservesTheZoneOnFailure" />
+    </UnitTest>
+    <UnitTest name="GoatDuel.Tests.TV1.DuelStateInvariantTests.StateView_ProtectsCollectionsAndReflectsOnlyItsOwnDomainChanges" storage="d:\studymaterials\oop\finaltermproject\goat-duel-simulator\tests\goatduel.tests\bin\debug\net10.0\goatduel.tests.dll" id="244188b0-892e-b506-64aa-7e5eb47b1d45">
+      <Execution id="084c8818-869c-4b1f-b2f6-c20e0c97c2c9" />
+      <TestMethod codeBase="D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\bin\Debug\net10.0\GoatDuel.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="GoatDuel.Tests.TV1.DuelStateInvariantTests" name="StateView_ProtectsCollectionsAndReflectsOnlyItsOwnDomainChanges" />
+    </UnitTest>
+    <UnitTest name="GoatDuel.Tests.TV1.DuelStateInvariantTests.Reorder_RequiresTheOriginalInstancesAndPreservesTheZoneOnFailure(type: Deck)" storage="d:\studymaterials\oop\finaltermproject\goat-duel-simulator\tests\goatduel.tests\bin\debug\net10.0\goatduel.tests.dll" id="b786b5ed-01ba-f615-808d-61523ba6325f">
+      <Execution id="1fff26aa-9754-4d14-9cf5-d04857f44cf3" />
+      <TestMethod codeBase="D:\StudyMaterials\OOP\FinalTermProject\Goat-Duel-Simulator\tests\GoatDuel.Tests\bin\Debug\net10.0\GoatDuel.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="GoatDuel.Tests.TV1.DuelStateInvariantTests" name="Reorder_RequiresTheOriginalInstancesAndPreservesTheZoneOnFailure" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="b786b5ed-01ba-f615-808d-61523ba6325f" executionId="1fff26aa-9754-4d14-9cf5-d04857f44cf3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="244188b0-892e-b506-64aa-7e5eb47b1d45" executionId="084c8818-869c-4b1f-b2f6-c20e0c97c2c9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2ee5cecd-2421-c524-5524-88602c771f5c" executionId="f89236da-8993-41f0-b048-eb89e8a4f5fb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="3" executed="3" passed="3" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.01] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.11)&#xD;
+[xUnit.net 00:00:02.93]   Discovering: GoatDuel.Tests&#xD;
+[xUnit.net 00:00:04.06]   Discovered:  GoatDuel.Tests&#xD;
+[xUnit.net 00:00:04.10]   Starting:    GoatDuel.Tests&#xD;
+[xUnit.net 00:00:05.22]   Finished:    GoatDuel.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

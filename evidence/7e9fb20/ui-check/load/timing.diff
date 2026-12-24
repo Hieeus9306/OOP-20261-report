@@ -1,0 +1,56 @@
+--- a/src/GoatDuel.AI/AIController.cs
++++ b/src/GoatDuel.AI/AIController.cs
+@@ -23,7 +23,9 @@
+     public Task<IDuelCommand> RequestCommandAsync(DecisionRequest request, CancellationToken cancellationToken) =>
+         Task.Run(() =>
+         {
++            var begin = System.Diagnostics.Stopwatch.GetTimestamp();
+             var choice = _strategy.Choose(WithoutRepeatedPick(request));
++            Console.WriteLine($"PICK {begin} {System.Diagnostics.Stopwatch.GetTimestamp()} {System.Environment.CurrentManagedThreadId} {_strategy.GetType().Name} {choice.Kind}");
+             LastPickKey = choice.Kind == ActionKind.PickCard ? choice.Key : null;
+             return choice;
+         }, cancellationToken);
+--- a/src/GoatDuel.Godot/Screens/Duel/DuelScreen.cs
++++ b/src/GoatDuel.Godot/Screens/Duel/DuelScreen.cs
+@@ -227,6 +227,7 @@
+         _started = true;
+ 
+         var events = _launch.Engine.Events;
++        Console.WriteLine($"OPEN {System.Diagnostics.Stopwatch.GetTimestamp()} {System.Diagnostics.Stopwatch.Frequency} {System.Environment.CurrentManagedThreadId}");
+         events.SubscribeAll(OnEvent);
+         _presentationHandlers = new Dictionary<Type, Delegate>
+         {
+@@ -264,6 +265,8 @@
+         _closed = true;
+         _cts.Cancel();
+         _launch.Engine.Events.UnsubscribeAll(OnEvent);
++        Console.WriteLine($"CLOSE {System.Diagnostics.Stopwatch.GetTimestamp()}");
++        Samples.Add(new WeakReference(this));
+         if (_launch.Playback != null) _launch.Playback.BeforeDecision = null;
+         if (_launch.Human != null) _launch.Human.DecisionRequested -= OnDecisionRequested;
+         if (_launch.Session != null)
+@@ -370,8 +373,10 @@
+                 _request!.LegalActions.FirstOrDefault(a => a.Kind == ActionKind.NextPhase)));
+     }
+ 
++    public static readonly List<WeakReference> Samples = new();
+     public override void _Process(double delta)
+     {
++        Console.WriteLine($"FRAME {System.Diagnostics.Stopwatch.GetTimestamp()}");
+         if (_closed || (_overlay != null && _launch.Playback != null)) return;
+         if (_presentingEvent)
+         {
+--- a/src/GoatDuel.Godot/Screens/Menu/MainMenuScreen.cs
++++ b/src/GoatDuel.Godot/Screens/Menu/MainMenuScreen.cs
+@@ -57,6 +57,11 @@
+ 
+     public override void OnShown()
+     {
++        GC.Collect();
++        GC.WaitForPendingFinalizers();
++        GC.Collect();
++        var samples = GoatDuel.Gui.Screens.Duel.DuelScreen.Samples;
++        Console.WriteLine($"GC_MENU {samples.Count} {samples.Count(w=>w.IsAlive)} {GC.GetTotalMemory(false)}");
+         _continueButton.Disabled = !DuelLauncher.HasUnfinishedAutosave(App);
+         _replayButton.Disabled = !DuelLauncher.HasReplay(App);
+         _playButton.GrabFocus();

@@ -305,10 +305,10 @@ Thao tác effect mới cho card mô tả bằng JSON & Một lớp cài \texttt{
 Chiến thuật AI mới & Một lớp cài \texttt{IAIStrategy} & Nhánh \texttt{switch} theo \texttt{Difficulty} trong \texttt{GameServices.\allowbreak{}Create\allowbreak{}Resumable\allowbreak{}Ai} & \texttt{GameServices}: thêm một nhánh. Với mức độ khó mới còn sửa enum \texttt{Difficulty}, \texttt{GameServices.\allowbreak DifficultyName} và danh sách mức của bộ chọn độ khó trên màn hình tạo duel mới. \texttt{AIController}, \texttt{DuelSession}, \texttt{DuelEngine} giữ nguyên\\
 \bottomrule
 \end{tabular}
-\caption{Hai kịch bản mở rộng: thay đổi, lớp mới, nơi đăng ký và lớp hiện có phải sửa}\label{tab:c3-morong}
+\caption{Các điểm mở rộng của hiệu ứng và chiến thuật AI}\label{tab:c3-morong}
 \end{table}
 
-Effect Lua mới không cần sửa lớp nếu chỉ dùng API đã có. Effect JSON cần đăng ký ở \texttt{Effect\allowbreak{}Operation\allowbreak{}Registry.\allowbreak{}Create\allowbreak{}Default}; AI mới cần sửa \texttt{Game\allowbreak{}Services.\allowbreak{}Create\allowbreak{}Resumable\allowbreak{}Ai}. Việc đăng ký tập trung tại các điểm lắp ráp; registry tra khóa hỗ trợ lựa chọn thao tác effect.
+\phantomsection\label{ev:ocprun}\textbf{Thử thay triển khai.} Mỗi bản thử bổ sung một lớp và đổi một dòng đăng ký ở \texttt{GameServices}. Bộ kiểm tra đúng 40 lá chặn bộ 41 lá, vẫn nhận bộ 40 lá và giữ lỗi lá cấm. Chiến thuật ưu tiên tấn công thay lệnh sang Main 2 bằng lệnh tấn công ở cùng thế bài. Cả hai phép thử đều giữ nguyên engine và lớp gọi (Phụ lục B.11, tr.~\pageref{ev:variants}).
 
 \FloatBarrier
 \end{document}

@@ -1,0 +1,58 @@
+Commit 7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b
+Build and engine check via .NET SDK 10.0.400. Isolated temporary copies. Computer-assisted trial, no in-person assessment.
+
+[baseline]
+0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:22.69
+mode=baseline fingerprint=ef7aa48335a4fe9a1ec2b83b3c21a312fbdac981bb0f764272f2c89cebd090bf validator=DeckValidator
+decks=ambush_power,ambush_removal appended=66788016 banned=83764718
+main=40 forbidden=False Validate(deck)=OK Validate(deck,config)=OK Engine.Create+Start=OK
+main=41 forbidden=False Validate(deck)=OK Validate(deck,config)=OK Engine.Create+Start=OK
+main=40 forbidden=True Validate(deck)=BANNED_CARD Validate(deck,config)=BANNED_CARD Engine.Create+Start=BANNED_CARD
+fixture=High ids=1184620,1784619,2118022,2311603,3134241,5053103,5265750,5388481,5464695,5818798,7359741,10202894,11091375,11321183 violations=OK
+fixture=Low ids=549481,3573512,4920010,6297941,7805359,7892180,8715625,9159938,10071456,12057781,12143771,12482652,12883044,13179332 violations=OK
+seed=42 prior=0 state=764d300dc47826e1 options=62 legal=no attack opening
+firstAttack=none medium=NormalSummon key=P1:summon:32::slot0
+accepted=True after=a871d58bffaed6c9
+seed=42 prior=8 state=d6084a4f2a166abc options=4 legal=P2:atk:44:32,P2:phase:Main2,P2:phase:End,P2:surrender
+prefix=P1:summon:32::slot0,P2:pass,P2:pass,P1:phase:End,P2:summon:44::slot0,P1:pass,P1:pass,P2:phase:Battle
+attacker=500 defender=1850
+firstAttack=P2:atk:44:32 medium=NextPhase key=P2:phase:Main2
+accepted=True after=6d42a735d535ee73
+AI PASS
+
+[deck]
+0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:23.14
+mode=deck fingerprint=ef7aa48335a4fe9a1ec2b83b3c21a312fbdac981bb0f764272f2c89cebd090bf validator=ExactForty
+decks=ambush_power,ambush_removal appended=66788016 banned=83764718
+main=40 forbidden=False Validate(deck)=OK Validate(deck,config)=OK Engine.Create+Start=OK
+main=41 forbidden=False Validate(deck)=EXACT_40 Validate(deck,config)=EXACT_40 Engine.Create+Start=EXACT_40
+main=40 forbidden=True Validate(deck)=BANNED_CARD Validate(deck,config)=BANNED_CARD Engine.Create+Start=BANNED_CARD
+DECK PASS
+
+[attack]
+0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:23.69
+mode=attack fingerprint=ef7aa48335a4fe9a1ec2b83b3c21a312fbdac981bb0f764272f2c89cebd090bf validator=DeckValidator
+decks=ambush_power,ambush_removal appended=66788016 banned=83764718
+main=40 forbidden=False Validate(deck)=OK Validate(deck,config)=OK Engine.Create+Start=OK
+main=41 forbidden=False Validate(deck)=OK Validate(deck,config)=OK Engine.Create+Start=OK
+main=40 forbidden=True Validate(deck)=BANNED_CARD Validate(deck,config)=BANNED_CARD Engine.Create+Start=BANNED_CARD
+fixture=High ids=1184620,1784619,2118022,2311603,3134241,5053103,5265750,5388481,5464695,5818798,7359741,10202894,11091375,11321183 violations=OK
+fixture=Low ids=549481,3573512,4920010,6297941,7805359,7892180,8715625,9159938,10071456,12057781,12143771,12482652,12883044,13179332 violations=OK
+seed=42 prior=0 state=764d300dc47826e1 options=62 legal=no attack opening
+firstAttack=none medium=NormalSummon key=P1:summon:32::slot0
+accepted=True after=a871d58bffaed6c9
+seed=42 prior=8 state=d6084a4f2a166abc options=4 legal=P2:atk:44:32,P2:phase:Main2,P2:phase:End,P2:surrender
+prefix=P1:summon:32::slot0,P2:pass,P2:pass,P1:phase:End,P2:summon:44::slot0,P1:pass,P1:pass,P2:phase:Battle
+attacker=500 defender=1850
+firstAttack=P2:atk:44:32 medium=DeclareAttack key=P2:atk:44:32
+accepted=True after=a837f23a065e38c2
+AI PASS

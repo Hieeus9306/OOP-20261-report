@@ -1,0 +1,26 @@
+diff --git a/src/GoatDuel.Composition/AttackFirst.cs b/src/GoatDuel.Composition/AttackFirst.cs
+new file mode 100644
+--- /dev/null
++++ b/src/GoatDuel.Composition/AttackFirst.cs
+@@ -0,0 +1,11 @@
++using GoatDuel.Domain.Commands;
++using GoatDuel.Domain.Contracts;
++
++namespace GoatDuel.Composition;
++
++public sealed class AttackFirst(IAIStrategy fallback) : IAIStrategy
++{
++    public IDuelCommand Choose(DecisionRequest request) =>
++        request.LegalActions.FirstOrDefault(action => action.Kind == ActionKind.DeclareAttack)
++        ?? fallback.Choose(request);
++}
+diff --git a/src/GoatDuel.Composition/GameServices.cs b/src/GoatDuel.Composition/GameServices.cs
+--- a/src/GoatDuel.Composition/GameServices.cs
++++ b/src/GoatDuel.Composition/GameServices.cs
+@@ -178,5 +178,5 @@
+         {
+             Difficulty.Easy => easy = new RandomFilteredStrategy(new SeededRandom(state?.RandomState ?? (seed ^ 0xA1A1A1A1UL))),
+-            Difficulty.Medium => new GreedyUtilityStrategy(evaluator, CreateAiHeuristics()),
++            Difficulty.Medium => new AttackFirst(new GreedyUtilityStrategy(evaluator, CreateAiHeuristics())),
+             _ => new LookaheadStrategy(evaluator, heuristics: CreateAiHeuristics())
+         };

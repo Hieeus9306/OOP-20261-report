@@ -216,7 +216,7 @@ Tệp & Tên tệp là tên lớp; một số tệp gom nhóm lớp cùng vai & 
 \end{longtable}
 \endgroup
 
-Tệp \path{.editorconfig} quy định thụt lề bốn dấu cách và gợi ý đặt tên trường riêng theo dạng \texttt{\_camelCase}. Tệp \path{Directory.Build.props} bật kiểm tra tham chiếu có thể nhận giá trị null và coi cảnh báo biên dịch là lỗi. Save, bộ bài và cài đặt dùng chung \texttt{Atomic\allowbreak{}File\allowbreak{}Writer} và cấu hình JSON của Infrastructure.
+Tệp \path{.editorconfig} quy định thụt lề bốn dấu cách. Khi rà 222 tệp C\# bằng Roslyn, cả 607 trường riêng của đối tượng đều có dấu gạch dưới và chữ cái thường ở đầu tên. Save, bộ bài và cài đặt dùng chung \texttt{AtomicFileWriter}. Màu khung lá bài và màu trong chuỗi hiệu ứng cùng lấy từ \texttt{CardView.FrameColor} (Phụ lục B.9, tr.~\pageref{ev:review}).
 
 \begingroup\small\setlength{\tabcolsep}{4pt}
 \FloatBarrier
@@ -280,7 +280,7 @@ Tệp \path{.editorconfig} quy định thụt lề bốn dấu cách và gợi �
 
 \texttt{Zone}/\texttt{Player} giấu thao tác sửa dữ liệu; chuyển zone qua \texttt{DuelState}, command qua \texttt{Submit}. Các module đọc trạng thái thông qua hợp đồng \texttt{IDuel\allowbreak{}State\allowbreak{}View}.
 
-\phantomsection\label{ev:invariant}\textbf{Giới hạn của cơ chế đóng gói.} Khi thử trực tiếp \texttt{ReorderHand} và \texttt{ReorderDeck} trên vùng bài có hai mã thực thể \([0,1]\), cả hai hàm đều nhận \([0,0]\). Nếu đầu vào chính là \texttt{zone.Cards}, danh sách bị xóa trước khi chép lại. Ngoài ra, năm danh sách trong giao diện đọc trạng thái vẫn cho phép ghi qua \texttt{IList}. Ví dụ, thêm một phần tử vào \texttt{Pending\allowbreak{}Summon\allowbreak{}Attempts} làm thay đổi trạng thái mà không qua lệnh. Các tình huống trên được tái hiện ở API miền, chưa xác định được thao tác tương ứng trên giao diện.
+\phantomsection\label{ev:invariant}\textbf{Bảo toàn tập lá khi sắp xếp.} \texttt{Zone.Reorder} sao chép đầu vào, kiểm tra độ dài và tập mã thực thể trước khi ghi. Với vùng \([0,1]\), thứ tự \([1,0]\) hợp lệ, còn \([0,0]\) bị từ chối và vùng vẫn là \([0,1]\). Truyền lại chính \texttt{zone.Cards} cũng giữ đủ hai lá. Cả 12 phép thử trên Deck và Hand đều đạt. Năm danh sách trạng thái được bọc bằng \texttt{AsReadOnly}. Phép thêm qua \texttt{IList} bị chặn ở cả năm danh sách và ba đối chứng (Phụ lục B.9, tr.~\pageref{ev:review}).
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}
 \FloatBarrier

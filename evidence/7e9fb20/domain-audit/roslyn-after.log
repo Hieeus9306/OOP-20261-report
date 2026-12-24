@@ -1,0 +1,9 @@
+Roslyn 5.9.0.0 files=222 errors=0 methods=2649
+private nonstatic nonconst fields=607 outside ^_[a-z]=0
+overrides=124 empty_braces=0
+private methods=738 identifier occurs once in src=0
+methods >=50 tokens=1067 groups same token body=0
+Controller path AIController raw is/as/cast=0
+Controller path ReplayController raw is/as/cast=0
+Controller path DuelSession raw is/as/cast=0
+Controller path GuiHumanController raw is/as/cast=0

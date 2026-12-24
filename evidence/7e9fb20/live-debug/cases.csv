@@ -1,0 +1,186 @@
+test,base,deck-red,deck-green,turn-red,turn-green
+GoatDuel.Tests.Integration.DuelEngineFlowTests.Start_DrawsOpeningHand_AndForkPreservesState,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.DuelEngineFlowTests.Start_PublishesOneHiddenShuffleEventPerDeckCard_AndOneMovePerDraw,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.DuelEngineFlowTests.Submit_BeforeStart_RejectsAction,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.DuelEngineFlowTests.Submit_OtherPlayersAction_RejectsWithoutChangingState,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.DuelEngineFlowTests.UnsubscribeAllHandler_CanRemoveTypedHandlerBeforeTheSameEvent,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.DuelEngineFlowTests.Unsubscribe_DuringPublication_DoesNotInterruptOtherHandlers,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.DuelEngineFlowTests.Unsubscribe_RemovesOnlyTheRequestedEventHandlers,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.DuelRuleFlowTests.BattleToEnd_EntersMain2BeforeEnd_AndForkMatches,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.DuelRuleFlowTests.CommandLog_IsReadOnlyAndTracksOnlyThisEnginesAcceptedCommands,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.DuelRuleFlowTests.EndHandLimitDiscard_RecordsRuleAndDiscardReasonsWithoutStartingAChain,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.DuelRuleFlowTests.FirstTurn_BattleIsUnavailable_AndEndAdvancesToOpponentMainPhase,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.DuelRuleFlowTests.MonsterPlacement_ChosenRightmostSlotRemainsEmptyOnLeft_AndForkMatches(kind: NormalSummon),Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.DuelRuleFlowTests.MonsterPlacement_ChosenRightmostSlotRemainsEmptyOnLeft_AndForkMatches(kind: SetMonster),Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.DuelRuleFlowTests.NormalSummon_LeavesHand_UsesOncePerTurn_AndForkMatches,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.DuelRuleFlowTests.SetMonster_UsesNormalSummonAndStartsFaceDown,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.DuelRuleFlowTests.SpecialSummon_OffersOnlyProcedureApprovedSlotsAfterPreparation_AndForkMatches,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.DuelRuleFlowTests.SpellTrapPlacement_ChosenRightmostSlotSurvivesClone_AndOccupiedSlotIsNotOffered,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.DuelRuleFlowTests.UnknownActionKey_IsRejectedWithoutChangingStateOrLog,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.OnlineAiBehaviorTests.EasyAndMedium_SelectDifferentActionsFromSameLegalChoices,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.OnlineAiBehaviorTests.GuestSession_WhenTheHostLeavesWhileTheGuestIsThinking_EndsWithTheGuestWinningBySurrender,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.OnlineAiBehaviorTests.GuestSurrendersWhileHostIsThinking_BothSeatsAgreeAndRecordOneLoss,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.OnlineAiBehaviorTests.Handshake_WithAnOddSeed_SeatsTheGuestAsPlayerOneSoTheGuestGoesFirst,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.OnlineAiBehaviorTests.Hard_AnticipatesOpponentReply_WhileMediumPrefersImmediateGain,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.OnlineAiBehaviorTests.HostAndGuest_ExchangeMatchingSetupThroughTransport,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.OnlineAiBehaviorTests.HostSession_WhenTheLocalPlayerQuits_TellsTheGuestItLeft,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.OnlineAiBehaviorTests.Host_RejectsGuestWithDifferentFingerprint,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.OnlineAiBehaviorTests.PeerLink_WhenThePeerSendsNothing_ReportsTheConnectionLostAfterTheTimeout,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.OnlineAiBehaviorTests.Room_AfterAGuestWithTheWrongCode_StaysOpenAndAcceptsTheNextGuest,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.OnlineAiBehaviorTests.Room_DropsAConnectionThatNeverSaysHello_AndAcceptsTheNextGuest,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.PriorityWindowIntegrationTests.ChainOwner_CanAddSecondLinkAfterOpponentPasses,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.PriorityWindowIntegrationTests.DrawAndStandbyWindows_AutoPassThePlayerWithoutFastActions,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.Integration.PriorityWindowIntegrationTests.EndWindow_CompletesBeforeNextTurnStarts,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.BanlistTests.Banlist_Empty_AlwaysReturnsUnlimited,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.BanlistTests.Banlist_ForbiddenCard_ReturnsZeroCopies,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.BanlistTests.Banlist_LimitedCard_ReturnsOneAllowed,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.BanlistTests.Banlist_UnknownCard_ReturnsUnlimited,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.ChainTests.Chain_AddLinkWithLowerSpeed_ThrowsInvalidChainLinkException,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.ChainTests.Chain_AfterSpeedTwo_MinimumNextSpeedIsTwo,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.ChainTests.Chain_Empty_MinimumSpeedIsOne,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.ChainTests.Chain_NegateByNumber_MarksLinkNegated,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.ChainTests.Chain_PopLastEmpty_ThrowsIllegalActionException,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.ChainTests.Chain_PopLast_ReturnsLastLinkAndRemovesIt,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.DeckListInvariantTests.DeckList_CopiesMainAndExtraWithoutChangingOrderOrCopies,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.DeckListInvariantTests.DeckList_ExposedListsAndWithReplacementCannotMutateItsCards,Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV1.DomainEventVisitorTests.Accept_RoutesEventToItsOwnVisitMethod(domainEvent: CardDestroyed { TrackForRules = True, ChangesBoard = True, TriggerSignals = System.Collections.Generic.List`1[GoatDuel.Domain.Events.TriggerSignal], SimultaneityKey = CardDestroyed, Reason = 0, ChainMember = , ChainKind = SentToGraveyard, ChainEventPlayer = , ChainEventValue = 0, Activity = None, ActivityPlayer = , ActivityCard = , Card = #1, CardName = X, Owner = P1, ByBattle = False, Destination = Graveyard }, expected: ""CardDestroyed"")",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV1.DomainEventVisitorTests.Accept_RoutesEventToItsOwnVisitMethod(domainEvent: CardDrawn { TrackForRules = True, ChangesBoard = False, TriggerSignals = GoatDuel.Domain.Events.TriggerSignal[], SimultaneityKey = CardDrawn, Reason = 0, ChainMember = , ChainKind = Draw, ChainEventPlayer = P1, ChainEventValue = 0, Activity = None, ActivityPlayer = , ActivityCard = , Card = #1, Player = P1 }, expected: ""CardDrawn"")",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV1.DomainEventVisitorTests.Accept_RoutesEventToItsOwnVisitMethod(domainEvent: CardMoved { TrackForRules = True, ChangesBoard = True, TriggerSignals = GoatDuel.Domain.Events.TriggerSignal[], SimultaneityKey = moved:Graveyard, Reason = 0, ChainMember = , ChainKind = SentToGraveyard, ChainEventPlayer = , ChainEventValue = 0, Activity = None, ActivityPlayer = , ActivityCard = , Card = #1, CardName = X, Owner = P1, From = Hand, To = Graveyard, Hidden = False, AfterResolution = False }, expected: ""CardMoved"")",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV1.DomainEventVisitorTests.Accept_RoutesEventToItsOwnVisitMethod(domainEvent: CardShuffled { TrackForRules = False, ChangesBoard = False, TriggerSignals = GoatDuel.Domain.Events.TriggerSignal[], SimultaneityKey = CardShuffled, Reason = 0, ChainMember = , ChainKind = , ChainEventPlayer = , ChainEventValue = 0, Activity = None, ActivityPlayer = , ActivityCard = , Card = #1, Player = P1, Zone = Deck, Number = 1, Total = 1 }, expected: ""CardShuffled"")",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV1.DomainEventVisitorTests.Accept_RoutesEventToItsOwnVisitMethod(domainEvent: MonsterSummonAttempted { TrackForRules = True, ChangesBoard = True, TriggerSignals = GoatDuel.Domain.Events.TriggerSignal[], SimultaneityKey = MonsterSummonAttempted, Reason = 0, ChainMember = , ChainKind = SummonAttempted, ChainEventPlayer = , ChainEventValue = 0, Activity = None, ActivityPlayer = P1, ActivityCard = #1, Card = #1, CardName = X, Player = P1, Position = FaceUpAttack, Kind = Special }, expected: ""MonsterSummonAttempted"")",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV1.DomainEventVisitorTests.Accept_RoutesEventToItsOwnVisitMethod(domainEvent: MonsterSummoned { TrackForRules = True, ChangesBoard = True, TriggerSignals = GoatDuel.Domain.Events.TriggerSignal[], SimultaneityKey = MonsterSummoned, Reason = 0, ChainMember = , ChainKind = NormalSummoned, ChainEventPlayer = , ChainEventValue = 0, Activity = None, ActivityPlayer = P1, ActivityCard = #1, Card = #1, CardName = X, Player = P1, Position = FaceUpAttack, Kind = Normal, IsGroupStep = False, SummoningPlayer =  }, expected: ""MonsterSummoned"")",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV1.DomainEventVisitorTests.Accept_RoutesEventToItsOwnVisitMethod(domainEvent: TurnStarted { TrackForRules = True, ChangesBoard = False, TriggerSignals = GoatDuel.Domain.Events.TriggerSignal[], SimultaneityKey = TurnStarted, Reason = 0, ChainMember = , ChainKind = , ChainEventPlayer = , ChainEventValue = 0, Activity = None, ActivityPlayer = , ActivityCard = , Turn = 1, Player = P1 }, expected: ""Other"")",Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.DuelEngineFactoryTests.Create_BothDecksValid_ValidatesEachDeckAgainstSetupConfigAndBuildsEngineForThatSetup,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.DuelEngineFactoryTests.Create_SecondDeckHasViolation_ThrowsWithThatViolationAndNeverReadsCatalog,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.DuelStateTests.DuelState_CreateCard_PlacesCardInCorrectZone,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.DuelStateTests.DuelState_Created_BothPlayersHaveCorrectLifePoints,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.DuelStateTests.DuelState_MoveCard_RemovesFromOldZoneAndAddsToNew,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.DuelStateTests.DuelState_SetPhase_ExpiresFlagOnlyWhenLeavingEnd,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.DuelStateTests.DuelState_StartTurn_ResetsNormalSummonForNewTurnPlayer,Passed,Passed,Passed,Failed,Passed
+GoatDuel.Tests.TV1.DuelStateTests.DuelState_UseNormalSummonTwice_ThrowsIllegalActionException,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.DuelStateTests.ReadOnlyViews_RejectExternalWritesAndTrackOnlyTheirOwnState,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.ExceptionTreeTests.EngineInvariantException_IsCaughtByGoatDuelExceptionHandler,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.FlagEffectStateTests.CardFlag_StandardMoveReset_ExpiresWhenSentToGraveyard,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.FlagEffectStateTests.CardFlags_CountLabelsAndExplicitReset_AreStatefulAndForkSafe,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.FlagEffectStateTests.ChainFlag_ExpiresWhenResponseWindowCloses,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.FlagEffectStateTests.PlayerPhaseFlag_ExpiresAfterConfiguredPhaseOccurrences,Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV1.SeededRandomTests.SeededRandom_NextInvalidRange_ThrowsArgumentOutOfRange(min: 10, max: 5)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV1.SeededRandomTests.SeededRandom_NextInvalidRange_ThrowsArgumentOutOfRange(min: 5, max: 5)",Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.SeededRandomTests.SeededRandom_SameSeed_ProducesSameSequence,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.SeededRandomTests.Shuffler_Shuffle_OutputIsPermutationOfInput,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.ValueObjectTests.DuelConfig_Validate_ThrowsWhenDeckLimitsInverted,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.ValueObjectTests.DuelConfig_Validate_ThrowsWhenStartingLifePointsNotPositive(lp: -1),Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.ValueObjectTests.DuelConfig_Validate_ThrowsWhenStartingLifePointsNotPositive(lp: -2147483648),Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.ValueObjectTests.DuelConfig_Validate_ThrowsWhenStartingLifePointsNotPositive(lp: 0),Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV1.ValueObjectTests.LifePoints_NegativeInput_ClampsToZero(input: -1, expected: 0)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV1.ValueObjectTests.LifePoints_NegativeInput_ClampsToZero(input: -2147483648, expected: 0)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV1.ValueObjectTests.LifePoints_NegativeInput_ClampsToZero(input: -8000, expected: 0)",Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.ValueObjectTests.LifePoints_SubtractBeyondZero_ClampsToZero,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.ValueObjectTests.PlayerId_OutOfRangeIndex_ThrowsIllegalActionException(badIndex: -1),Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.ValueObjectTests.PlayerId_OutOfRangeIndex_ThrowsIllegalActionException(badIndex: -2147483648),Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.ValueObjectTests.PlayerId_OutOfRangeIndex_ThrowsIllegalActionException(badIndex: 2),Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.ValueObjectTests.PlayerId_OutOfRangeIndex_ThrowsIllegalActionException(badIndex: 2147483647),Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.ValueObjectTests.PlayerId_ValidIndex_CreatesWithCorrectOpponent(index: 0),Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV1.ValueObjectTests.PlayerId_ValidIndex_CreatesWithCorrectOpponent(index: 1),Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiControllerTests.RequestCommand_RightAfterPickingACard_DoesNotPickTheSameCardAgain,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiControllerTests.RequestCommand_WhenTheSameCardIsTheOnlyChoice_StillPicksIt,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_AddsHeuristicAdjustmentsToItsRootScores,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_AnswersItsOwnTargetPromptBeforeScoringAnActivation,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_AnticipatesTrapAfterSummonBeforeChainOpens,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_AvoidsAnAttackThatWouldTriggerAnOpposingTrap,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_DoesNotAttackIntoAStrongerMonster_WhenTheSearchStopsMidBattle,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_DoesNotChangeAPosition_ThatLeavesTheBoardScoreUnchanged,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_DoesNotStallWithAUselessMove_ToKeepTheOpponentsTurnOutOfSight,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_DoesNotStall_ToKeepTheOpponentsFreePriorityWindowOutOfSight,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_DoesNotWasteACardOnTheOpponentsTurn_ToHideTheOpponentsMainPhase,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_OnlyOnePlayableAction_ReturnsItWithoutForking,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_PlaysTheOpponentsVisibleAttacksBeforeScoringTheEndOfItsTurn,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_RanksRootBeamWithHeuristics_SoAPenalizedActionCannotCrowdOutTheRest,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_StillPrefersTheBetterBoard_WhenTheOpponentsNextTurnLooksLethalEitherWay,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiDecisionTests.Hard_TimeoutWhileExpandingRoot_ReleasesForkAndReturnsTriedAction,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiDecisionTests.Medium_AddsHeuristicAdjustmentsToItsScores,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiDecisionTests.Medium_AnswersItsOwnTargetPromptBeforeScoringAnActivation,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiDecisionTests.Medium_DoesNotAttackIntoAStrongerMonster_WhenItsOwnPriorityComesFirst,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiDecisionTests.Medium_DoesNotChangeAPosition_ThatLeavesTheBoardScoreUnchanged,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiDecisionTests.Medium_FinishesALongPromptChainBeforeScoring,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiDecisionTests.Medium_OutOfTime_AnswersItsOwnPromptWithTheFirstOptionOnly,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiDecisionTests.Medium_ScoresEveryBranchAtTheEndOfTheTurn,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiDecisionTests.Medium_WithTimeLeft_TriesEveryAnswerToItsOwnPrompt,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_AnExodiaPieceOnTheField_DoesNotCountTowardTheSet,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_CountsATokenAsAFractionOfACard,Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_ExodiaPiecesInHand_ScoreTheSquareOfTheDistinctPieces(pieces: 1, squared: 1)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_ExodiaPiecesInHand_ScoreTheSquareOfTheDistinctPieces(pieces: 4, squared: 16)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_MyDeckBelowTheThreshold_CostsTheSquareOfTheMissingCards(deck: 0, missing: 8)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_MyDeckBelowTheThreshold_CostsTheSquareOfTheMissingCards(deck: 20, missing: 0)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_MyDeckBelowTheThreshold_CostsTheSquareOfTheMissingCards(deck: 5, missing: 3)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_MyDeckBelowTheThreshold_CostsTheSquareOfTheMissingCards(deck: 8, missing: 0)",Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_MyOwnLifeAboveTheThreshold_AlsoCountsAtTheReducedWeight,Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_OpponentLifeAboveTheThreshold_CountsAtTheReducedWeight(before: 3000, after: 4000, expectedFactor: 1)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_OpponentLifeAboveTheThreshold_CountsAtTheReducedWeight(before: 3500, after: 4500, expectedFactor: 0.65000000000000002)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_OpponentLifeAboveTheThreshold_CountsAtTheReducedWeight(before: 8000, after: 9000, expectedFactor: 0.29999999999999999)",Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheDeckRacePlan_RunsWhileIOwnTheKeyCardAnywhere(keyZone: Deck),Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheDeckRacePlan_RunsWhileIOwnTheKeyCardAnywhere(keyZone: Graveyard),Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheDeckRacePlan_ScoresMyDeckLeadOverTheOpponent(myDeck: 10, opponentDeck: 15, lead: -5)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheDeckRacePlan_ScoresMyDeckLeadOverTheOpponent(myDeck: 15, opponentDeck: 15, lead: 0)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheDeckRacePlan_ScoresMyDeckLeadOverTheOpponent(myDeck: 20, opponentDeck: 15, lead: 5)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheLowLifePlan_IsActiveOnlyWhileMyKeyCardIsUsable(keyZone: Deck, active: False)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheLowLifePlan_IsActiveOnlyWhileMyKeyCardIsUsable(keyZone: Graveyard, active: False)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheLowLifePlan_IsActiveOnlyWhileMyKeyCardIsUsable(keyZone: Hand, active: True)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheLowLifePlan_IsActiveOnlyWhileMyKeyCardIsUsable(keyZone: SpellTrapZone, active: True)",Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheOpponentsExodiaPieces_CountAgainstMe,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheOpponentsKeyCard_DoesNotStartMyPlan,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_TheOpponentsThinDeck_CountsForMe,Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_WithTheLowLifePlansKeyCardInHand_CountsMyLifeAboveTheTargetAgainstMe(myLife: 1000, aboveTarget: 0)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_WithTheLowLifePlansKeyCardInHand_CountsMyLifeAboveTheTargetAgainstMe(myLife: 3000, aboveTarget: 2000)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiEvaluationTests.Evaluate_WithTheLowLifePlansKeyCardInHand_CountsMyLifeAboveTheTargetAgainstMe(myLife: 500, aboveTarget: 0)",Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiHeuristicTests.AttackOrder_IgnoresMyDefensePositionMonsters,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiHeuristicTests.AttackOrder_IntoASetCard_PenalizesTheStrongerAttackerByTheGapToTheWeakest,Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiHeuristicTests.AttackOrder_WeakestAttackerOrNoSetCardOrSingleAttacker_IsNotPenalized(attack: 1400, others: [1400], setCards: 1)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiHeuristicTests.AttackOrder_WeakestAttackerOrNoSetCardOrSingleAttacker_IsNotPenalized(attack: 1400, others: [2500], setCards: 1)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiHeuristicTests.AttackOrder_WeakestAttackerOrNoSetCardOrSingleAttacker_IsNotPenalized(attack: 2500, others: [1400], setCards: 0)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiHeuristicTests.AttackOrder_WeakestAttackerOrNoSetCardOrSingleAttacker_IsNotPenalized(attack: 2500, others: [], setCards: 1)",Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiHeuristicTests.CardHint_AddsTheBonusForTheListedCardAndAction,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiHeuristicTests.CardHint_IgnoresActionsWithoutASourceCard,Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiHeuristicTests.CardHint_IgnoresOtherCardsAndOtherActions(cardId: 12345678, kind: Activate)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiHeuristicTests.CardHint_IgnoresOtherCardsAndOtherActions(cardId: 70368879, kind: SetSpellTrap)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiHeuristicTests.CardHint_WithACompanion_AppliesOnlyWhileTheCompanionIsOnMyField(companion: FaceDownOnMyField, expected: 400)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiHeuristicTests.CardHint_WithACompanion_AppliesOnlyWhileTheCompanionIsOnMyField(companion: FaceUpOnMyField, expected: 400)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiHeuristicTests.CardHint_WithACompanion_AppliesOnlyWhileTheCompanionIsOnMyField(companion: FaceUpOnOpponentsField, expected: 0)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiHeuristicTests.CardHint_WithACompanion_AppliesOnlyWhileTheCompanionIsOnMyField(companion: InHand, expected: 0)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiHeuristicTests.CardHint_WithACompanion_AppliesOnlyWhileTheCompanionIsOnMyField(companion: Missing, expected: 0)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiHeuristicTests.MonsterSummon_AllowsSummoningWhenNoFaceUpAttackerIsStronger(attack: 1900, opponentAttack: 1800)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiHeuristicTests.MonsterSummon_AllowsSummoningWhenNoFaceUpAttackerIsStronger(attack: 1900, opponentAttack: 1900)",Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiHeuristicTests.MonsterSummon_IgnoresOpponentMonstersNotInFaceUpAttack(position: FaceDownDefense),Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiHeuristicTests.MonsterSummon_IgnoresOpponentMonstersNotInFaceUpAttack(position: FaceUpDefense),Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiHeuristicTests.MonsterSummon_PenalizesSummoningIntoAStrongerFaceUpAttacker,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiHeuristicTests.SpellSet_IgnoresActivatingANormalSpell,Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiHeuristicTests.SpellSet_LeavesCardsThatAreMeantToBeSetAlone(type: Spell, subType: QuickPlay)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiHeuristicTests.SpellSet_LeavesCardsThatAreMeantToBeSetAlone(type: Trap, subType: Counter)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.AiHeuristicTests.SpellSet_LeavesCardsThatAreMeantToBeSetAlone(type: Trap, subType: Normal)",Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.AiHeuristicTests.SpellSet_PenalizesSettingANormalSpell,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.BoardEvaluatorTests.ActionBias_Surrender_ReturnsNegativeWinScore,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.BoardEvaluatorTests.Easy_ChoosesForcedLosingAttackOverSurrender,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.BoardEvaluatorTests.Evaluate_HigherLPThanOpponent_ReturnsPositiveScore,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.BoardEvaluatorTests.Evaluate_LossResult_ReturnsNegativeWinScore,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.BoardEvaluatorTests.Evaluate_WinResult_ReturnsWinScore,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.CardCatalogTests.Catalog_Contains_ReturnsFalseForMissingCard,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.CardCatalogTests.Catalog_Contains_ReturnsTrueForLoadedCard,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.CardCatalogTests.Catalog_DuplicateCardId_ThrowsCardDataException,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.CardCatalogTests.Catalog_Get_ThrowsCardDataExceptionForMissingId,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.DeckValidatorTests.Validate_DeckWith39Cards_ReturnsDeckTooSmall,Passed,Failed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.DeckValidatorTests.Validate_DeckWith61Cards_ReturnsDeckTooLarge,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.DeckValidatorTests.Validate_ForbiddenCard_ReturnsBannedViolation,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.DeckValidatorTests.Validate_FusionMonsterInMainDeck_ReturnsFusionInMain,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.DeckValidatorTests.Validate_TwoCopiesOfLimitedCard_ReturnsTooManyCopies,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.DeckValidatorTests.Validate_UnknownCard_ReturnsUnknownCardViolation,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.DeckValidatorTests.Validate_ValidDeck40Cards_ReturnsNoViolations,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.LockstepSequencerTests.LockstepSequencer_IsStale_ReturnsTrueForOutdatedSeq,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.LockstepSequencerTests.LockstepSequencer_Next_IncrementsCurrentByOne,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.OnlineProtocolTests.Deserialize_HelloMissingProtocolVersion_ThrowsProtocolException,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.OnlineProtocolTests.Deserialize_MalformedJson_ThrowsProtocolException,Passed,Passed,Passed,Passed,Passed
+GoatDuel.Tests.TV2.OnlineProtocolTests.NetMessage_SerializeDeserialize_RoundTripPreservesData,Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.OnlineProtocolTests.RoomCode_Parsing_ValidatesAlphabetAndLength(input: ""AB0DEF"", shouldThrow: True)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.OnlineProtocolTests.RoomCode_Parsing_ValidatesAlphabetAndLength(input: ""ABCDE"", shouldThrow: True)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.OnlineProtocolTests.RoomCode_Parsing_ValidatesAlphabetAndLength(input: ""ABCDEF"", shouldThrow: False)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.OnlineProtocolTests.RoomCode_Parsing_ValidatesAlphabetAndLength(input: ""ABCDEFG"", shouldThrow: True)",Passed,Passed,Passed,Passed,Passed
+"GoatDuel.Tests.TV2.OnlineProtocolTests.RoomCode_Parsing_ValidatesAlphabetAndLength(input: ""abcdef"", shouldThrow: False)",Passed,Passed,Passed,Passed,Passed

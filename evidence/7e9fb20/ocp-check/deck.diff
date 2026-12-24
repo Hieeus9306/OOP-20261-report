@@ -1,0 +1,33 @@
+diff --git a/src/GoatDuel.Composition/ExactForty.cs b/src/GoatDuel.Composition/ExactForty.cs
+new file mode 100644
+--- /dev/null
++++ b/src/GoatDuel.Composition/ExactForty.cs
+@@ -0,0 +1,18 @@
++using GoatDuel.Domain.Contracts;
++using GoatDuel.Domain.Decks;
++using GoatDuel.Domain.Setup;
++
++namespace GoatDuel.Composition;
++
++public sealed class ExactForty(IDeckValidator original) : IDeckValidator
++{
++    public IReadOnlyList<DeckViolation> Validate(DeckList deck)
++        => Check(deck, original.Validate(deck));
++
++    public IReadOnlyList<DeckViolation> Validate(DeckList deck, DuelConfig config)
++        => Check(deck, original.Validate(deck, config));
++
++    private static IReadOnlyList<DeckViolation> Check(DeckList deck, IReadOnlyList<DeckViolation> violations) =>
++        deck.Main.Count == 40 ? violations :
++        [.. violations, new DeckViolation("EXACT_40", "The sample requires exactly 40 main cards.")];
++}
+diff --git a/src/GoatDuel.Composition/GameServices.cs b/src/GoatDuel.Composition/GameServices.cs
+--- a/src/GoatDuel.Composition/GameServices.cs
++++ b/src/GoatDuel.Composition/GameServices.cs
+@@ -118,5 +118,5 @@
+             tokens: source.LoadTokens());
+         Effects = new EffectProvider(registry);
+-        Validator = new DeckValidator(Catalog, Banlist, Config);
++        Validator = new ExactForty(new DeckValidator(Catalog, Banlist, Config));
+         EngineFactory = new DuelEngineFactory(Catalog, Effects, Validator, scripts);
+         Restorer = new DuelRestorer(EngineFactory);

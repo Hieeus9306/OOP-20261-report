@@ -1,0 +1,30 @@
+GoatDuel.AI files=9 private=20 referenced=20
+GoatDuel.Cards files=9 private=0 referenced=0
+GoatDuel.Composition files=3 private=1 referenced=1
+GoatDuel.Console files=1 private=7 referenced=6
+UNRESOLVED GoatDuel.Console/Program.cs:12 GoatDuel.Console.Program.Main(string[])
+GoatDuel.Domain files=50 private=31 referenced=31
+GoatDuel.Duel files=20 private=119 referenced=119
+GoatDuel.Godot files=45 private=287 referenced=283
+UNRESOLVED GoatDuel.Godot/Main.cs:128 GoatDuel.Gui.Main.FinishDownload(string)
+UNRESOLVED GoatDuel.Godot/Main.cs:159 GoatDuel.Gui.Main.FinishScriptDownload(string)
+UNRESOLVED GoatDuel.Godot/Screens/Settings/SettingsScreen.cs:288 GoatDuel.Gui.Screens.Settings.SettingsScreen.ShowDownloadResult(string)
+UNRESOLVED GoatDuel.Godot/Screens/Settings/SettingsScreen.cs:318 GoatDuel.Gui.Screens.Settings.SettingsScreen.ShowScriptsResult(string)
+GoatDuel.Infrastructure files=10 private=19 referenced=19
+GoatDuel.Online files=4 private=7 referenced=7
+GoatDuel.Scripting files=71 private=247 referenced=246
+UNRESOLVED GoatDuel.Scripting/Binding/LuaBinder.cs:394 GoatDuel.Scripting.Binding.LuaBinder.ThrowMissingApi(string)
+Roslyn 5.9.0.0 projects=10 private=738 referenced=732 unresolved=6
+
+Manual review of the 6 entries above (source lines)
+GoatDuel.Console/Program.cs:12 private static async Task<int> Main(string[] args)
+GoatDuel.Godot/Main.cs:124 CallDeferred(nameof(FinishDownload), failure);
+GoatDuel.Godot/Main.cs:128 private void FinishDownload(string failure)
+GoatDuel.Godot/Main.cs:155 CallDeferred(nameof(FinishScriptDownload), failure);
+GoatDuel.Godot/Main.cs:159 private void FinishScriptDownload(string failure)
+GoatDuel.Godot/Screens/Settings/SettingsScreen.cs:284 CallDeferred(nameof(ShowDownloadResult), text);
+GoatDuel.Godot/Screens/Settings/SettingsScreen.cs:288 private void ShowDownloadResult(string text)
+GoatDuel.Godot/Screens/Settings/SettingsScreen.cs:314 CallDeferred(nameof(ShowScriptsResult), text);
+GoatDuel.Godot/Screens/Settings/SettingsScreen.cs:318 private void ShowScriptsResult(string text)
+GoatDuel.Scripting/Binding/LuaBinder.cs:78 typeof(LuaBinder).GetMethod(nameof(ThrowMissingApi), BindingFlags.NonPublic | BindingFlags.Static)!, "missing api");
+GoatDuel.Scripting/Binding/LuaBinder.cs:394 private static void ThrowMissingApi(string name) => throw new ScriptApiNotImplementedException(name);

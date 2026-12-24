@@ -551,7 +551,7 @@ Sau lệnh đầu tiên, Save phiên bản 7 được khôi phục ở Main 1 l�
 \end{longtable}\endgroup
 \phantomsection\label{ev:all}\textbf{B.6. Tổng hợp toàn bộ kết quả test.} Có 534 phương thức thuộc 95 lớp, thực thi 800 lượt. Nhãn Unit trong bảng chỉ các lớp ngoài thư mục Integration. Tệp \texttt{full.trx} và \texttt{test-runs.csv} trong \texttt{evidence/7e9fb20} ghi chi tiết từng lượt. Tệp \texttt{test-selection.csv} ghi mẫu 18 phương thức logic và 10 phương thức tích hợp, tương ứng 23 và 16 lượt đều đạt.
 
-Khi đặt biến môi trường xuất CSV, ca kiểm tra danh mục ghi 1\,703 ID và một dòng tiêu đề. Hàm \texttt{WriteCoverage} đòi đúng 1\,700 dòng nên phép thử riêng thất bại ở dòng 349 của \texttt{CardPoolAcceptanceTests.cs}. Lượt này được lưu ở \texttt{coverage.trx}. Khi không đặt biến, hàm trả về trước phép so sánh số dòng.
+Bộ xuất đối chiếu danh sách mã trong \path{CardIdCoverage.csv} với danh mục đã nạp, kiểm tra tiêu đề và phát hiện mã trùng. Khi bật xuất trên bản hiệu chỉnh, tệp có 1.703 mã và một dòng tiêu đề. Kết quả lưu riêng tại \path{review-tests/}. Lần chạy mặc định dưới đây không bật xuất.
 
 Các TC được chọn ở B.2 có ánh xạ R/UC/INV/ALG thủ công; danh mục thực thi ghi từng phương thức và kết quả chạy.
 
@@ -664,7 +664,7 @@ Integration & \texttt{User\allowbreak{}Settings\allowbreak{}Appearance\allowbrea
 
 \clearpage
 \phantomsection\label{ev:flow}\textbf{B.7. Đối chiếu sơ đồ với hành vi khi chạy.}
-Bảng dưới đây liên kết từng nhánh trên sơ đồ với điểm kiểm tra trong mã nguồn tại \texttt{7e9fb20}. Các kết quả dựa trên kiểm thử tự động và nhật ký chơi thử. Khi vấn đáp, cần đối chiếu thêm ngăn xếp gọi và giá trị biến tại các điểm dừng.
+Bộ gỡ lỗi Win32 ghi 51 lần dừng tại 12 vị trí trên bản sao \texttt{7e9fb20}. Mỗi điểm ghi ngăn xếp gọi và giá trị biến ngay trước khi dừng. Sự kiện khởi tạo của Windows được loại khỏi số đếm. Đây là truy vết tự động, phần trình diễn trực tiếp được đánh giá riêng.
 
 \begin{table}[H]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
@@ -672,13 +672,13 @@ Bảng dưới đây liên kết từng nhánh trên sơ đồ với điểm ki�
 \toprule
 \textbf{Sơ đồ} & \textbf{Điểm kiểm tra} & \textbf{Điều kiện và kết quả} & \textbf{Ca đối chiếu}\\
 \midrule
-SD-01 & \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/src/GoatDuel.Duel/Phases/TurnManager.cs\#L173}{\texttt{Turn\allowbreak{}Manager}~(d.~173)}. Xét lượt và cờ cho phép tấn công. & Ở Main 1, lượt đầu không có lệnh vào Battle. Sau khi kết thúc lượt, P2 có lựa chọn này ở lượt 2. & \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/tests/GoatDuel.Tests/Integration/DuelRuleFlowTests.cs\#L58}{\texttt{Duel\allowbreak{}Rule\allowbreak{}Flow\allowbreak{}Tests}~(d.~58)}\\
+SD-01 & \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/src/GoatDuel.Duel/Phases/TurnManager.cs\#L173}{\texttt{Turn\allowbreak{}Manager}~(d.~173)}. Xét lượt và cờ cho phép tấn công. & Ở Main 1, lượt đầu của P1 không có Battle. Với cùng cờ cấm tấn công lượt đầu, P2 có Battle ở lượt 2. & \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/tests/GoatDuel.Tests/Integration/DuelRuleFlowTests.cs\#L58}{\texttt{Duel\allowbreak{}Rule\allowbreak{}Flow\allowbreak{}Tests}~(d.~58)}\\
 \addlinespace[4pt]
-SD-02 & \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/src/GoatDuel.Duel/Chaining/ChainResolver.cs\#L219}{\texttt{Chain\allowbreak{}Resolver}~(d.~219)}. Theo dõi số lần bỏ qua liên tiếp. & Sau một lần bỏ qua, quyền phản hồi chuyển về bên kia. Chủ chuỗi có thể nối thêm mắt xích. & TC-I-21, \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/tests/GoatDuel.Tests/Integration/PriorityWindowIntegrationTests.cs\#L61}{\texttt{Priority\allowbreak{}Window\allowbreak{}Integration\allowbreak{}Tests}~(d.~61)}\\
+SD-02 & \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/src/GoatDuel.Duel/Chaining/ChainResolver.cs\#L219}{\texttt{Chain\allowbreak{}Resolver}~(d.~219)}. Theo dõi số lần bỏ qua liên tiếp. & P2 bỏ qua một lần. Quyền phản hồi chuyển về P1 và P1 nối mắt xích thứ hai. & TC-I-21, \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/tests/GoatDuel.Tests/Integration/PriorityWindowIntegrationTests.cs\#L61}{\texttt{Priority\allowbreak{}Window\allowbreak{}Integration\allowbreak{}Tests}~(d.~61)}\\
 \addlinespace[4pt]
-SD-03 & \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/src/GoatDuel.Duel/Chaining/ChainResolver.cs\#L238}{\texttt{Chain\allowbreak{}Resolver}~(d.~238)}. Theo dõi mắt xích cuối và LP. & Hai bên liên tiếp bỏ qua. Jar of Greed được giải trước Dian Keto. P1 rút một lá rồi hồi 1.000 LP. & TC-U-15, PT-08 và Bảng~\ref{tab:pt-state}\\
+SD-03 & \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/src/GoatDuel.Duel/Chaining/ChainResolver.cs\#L238}{\texttt{Chain\allowbreak{}Resolver}~(d.~238)}. Theo dõi mắt xích cuối và LP. & Sau hai lần bỏ qua, chuỗi lấy mắt xích 2 rồi 1. Số mắt xích còn lại lần lượt là 1 và 0. & TC-I-21, hiệu ứng thử. Đối chiếu riêng PT-08.\\
 \addlinespace[4pt]
-SD-04 & \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/src/GoatDuel.Online/Sessions/OnlineSessions.cs\#L51}{\texttt{Online\allowbreak{}Sessions}~(d.~51)}. So mã phòng khi bắt tay. & Phòng từ chối khách gửi sai mã và tiếp tục chờ. Khách tiếp theo dùng mã đúng có thể kết nối. & TC-I-13, \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/tests/GoatDuel.Tests/Integration/OnlineAiBehaviorTests.cs\#L172}{\texttt{Online\allowbreak{}Ai\allowbreak{}Behavior\allowbreak{}Tests}~(d.~172)}\\
+SD-04 & \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/src/GoatDuel.Online/Sessions/OnlineSessions.cs\#L51}{\texttt{Online\allowbreak{}Sessions}~(d.~51)}. So mã phòng khi bắt tay. & Phòng từ chối mã ZZZZZZ dù dấu vân tay khớp. Kết nối thử với mã ABCDEF được chấp nhận. & TC-I-13, \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/tests/GoatDuel.Tests/Integration/OnlineAiBehaviorTests.cs\#L172}{\texttt{Online\allowbreak{}Ai\allowbreak{}Behavior\allowbreak{}Tests}~(d.~172)}\\
 \bottomrule
 \end{tabular}
 \caption{Điều kiện chuyển trạng thái và kết quả kiểm tra theo từng sơ đồ}\label{tab:decision-flow}
@@ -704,5 +704,88 @@ Mỗi lần chạy dùng một hồ sơ mới và một bản phát lại của 
 \end{table}
 
 Cả 42 mẫu đều có 34 nút trong cây cảnh và 0 nút mồ côi. Bộ nhớ thường trú ở cuối hai lần chạy cao hơn lúc khởi động. Hai mươi vòng chưa đủ để kết luận về rò rỉ dài hạn. Ba ca tại \href{https://github.com/dracognize/Goat-Duel-Simulator/blob/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b/tests/GoatDuel.Tests/Integration/DuelEngineFlowTests.cs\#L110}{\texttt{Duel\allowbreak{}Engine\allowbreak{}Flow\allowbreak{}Tests}~(d.~110)} và các dòng 132, 160 xác nhận việc gỡ bộ xử lý sự kiện, kể cả khi đang phát sự kiện. Tệp đo chi tiết nằm trong \path{evidence/7e9fb20/verification/}.
+
+
+\clearpage
+\phantomsection\label{ev:review}\textbf{B.9. Kiểm tra mã nguồn, bất biến và khả năng thay thế.}
+
+Ngày 24/12/2026, phép kiểm tra dùng bản gốc \texttt{7e9fb20} và bản làm việc đã gia cố thao tác sắp xếp, bảo vệ năm danh sách, dùng chung hàm chọn màu và điều chỉnh phép kiểm tra tệp xuất. Các thay đổi thử nghiệm về luật bộ bài, chiến thuật và lỗi tiêm chỉ được áp dụng trên từng bản sao riêng.
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{3.1cm}L{6.0cm}L{6.3cm}@{}}
+\toprule
+\textbf{Phép kiểm tra} & \textbf{Dữ liệu hoặc thao tác} & \textbf{Kết quả quan sát}\\
+\midrule
+Quy ước và mã dùng chung & Roslyn phân tích 222 tệp C\#. So sánh chuỗi token của 1.067 thân hàm có từ 50 token. & Không còn cặp trùng hoàn toàn sau khi dùng chung hàm chọn màu. Cả 607 trường riêng của đối tượng đều đúng tiền tố.\\
+\addlinespace[4pt]
+Dấu hiệu mã thừa & Kiểm tra 738 phương thức riêng và 124 phương thức ghi đè. & Có 732 phương thức được tham chiếu trực tiếp, một điểm vào, bốn hàm gọi trì hoãn và một hàm gọi qua phản chiếu. Không có thân ghi đè rỗng.\\
+\addlinespace[4pt]
+Hoán vị Deck và Hand & Thử đảo thứ tự, truyền lại cùng danh sách, mã lặp, mã lạ, thiếu và thừa trên từng vùng. & Đạt 12/12. Đầu vào sai giữ nguyên vùng. Hai trường hợp từng làm lặp hoặc mất lá đã được kiểm tra lại trên cả hai vùng.\\
+\addlinespace[4pt]
+Quyền ghi & Thử thêm phần tử qua \texttt{IList} trên năm danh sách đã bọc chỉ đọc và ba danh sách đối chứng. & Cả tám đều chặn. Ca hồi quy còn kiểm tra việc thay, xóa và tính độc lập của bản sao trên danh sách chờ dọn chuỗi.\\
+\addlinespace[4pt]
+Thay bộ điều khiển & Cùng seed 42, so từng khóa lệnh và mã băm qua \texttt{DuelSession} với AI Vừa, bộ điều khiển giao diện được cấp khóa và bộ phát lại. & Ba phiên khớp sau từng bước trong 24 lệnh. Cả 72 lệnh sai người bị từ chối, không thêm nhật ký, không phát sự kiện và không đổi mã băm.\\
+\bottomrule
+\end{tabular}
+\caption{Kiểm chứng trên bản làm việc và các trường hợp đối chứng}\label{tab:review-domain}
+\end{table}
+
+\textbf{Truy vết thực thi.} Trong 29 lượt kiểm thử đều đạt, bộ đo ghi nhận số dòng được thực thi ở \texttt{DeckValidator}, \texttt{ChainResolver}, \texttt{ActionGenerator} và \texttt{BoardEvaluator} lần lượt là 51, 157, 98 và 42. Đây là số dòng phân biệt có lượt chạy, không phải tỉ lệ bao phủ toàn bộ lớp.
+
+\textbf{Phạm vi thay thế.} Trên đường gọi từ phiên đến ba bộ điều khiển, không tìm thấy ép kiểu xuống hoặc kiểm tra kiểu bằng \texttt{is}, \texttt{as}. Để tách ảnh hưởng của phần miền, phép thử phiên chỉ thay thư viện Domain. Cả ba phiên kết thúc đoạn thử với mã băm \texttt{f14d7ac9f4a699b9}.
+
+\textbf{Hai bước kiểm tra bộ bài.} Với Umi và A Legendary Ocean, tỉ lệ \(2+1\) hợp lệ. Ở \(3+1\) và \(1+3\), điều kiện thêm theo mã lá cho qua nhưng kiểm tra theo mã luật báo vượt ba bản. Ở \(4+0\) và \(0+4\), cả hai bước cùng chặn. Bộ thử mô phỏng điều kiện thêm và gọi trực tiếp bộ kiểm tra. Giao diện vẫn cho phép lưu bản nháp.
+
+\textbf{Hồ sơ.} Từ thư mục \path{evidence/7e9fb20/}, xem \path{domain-audit/} để đối chiếu báo cáo Roslyn, nhật ký thử và ba lượt hồi quy trong \path{guard-tests.trx}. Đợt kiểm tra bổ sung đạt 44/44 lượt, gồm ba lượt hồi quy trên. Kết quả lưu tại \path{review-tests/focused.trx}.
+
+\clearpage
+\phantomsection\label{ev:window}\textbf{B.10. Phản hồi giao diện khi AI chọn lệnh.}
+
+Godot 4.7.2 chạy trên Windows với Intel HD Graphics 520, RAM 8 GB, cửa sổ \(1024\times576\), giới hạn 60 FPS và tắt âm thanh. Mỗi đợt mở năm ván AI Khó đấu với AI Khó rồi trở về Menu. Bộ đo ghi mốc bắt đầu và kết thúc chọn lệnh trên luồng nền, đồng thời ghi thời điểm \texttt{\_Process} của màn đấu trên luồng giao diện.
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{7.8cm}rr@{}}
+\toprule
+\textbf{Chỉ số} & \textbf{Bản gốc} & \textbf{Bản làm việc}\\
+\midrule
+Lượt chọn lệnh, trong đó kéo dài trên 100 ms & 20 (10) & 19 (9)\\
+Lượt trên 100 ms có cập nhật giao diện & 10/10 & 9/9\\
+Thời gian chọn lệnh dài nhất (ms) & 4.125,2 & 4.119,1\\
+Khoảng cách giữa hai lần cập nhật, trung vị (ms) & 17,0 & 17,0\\
+Phân vị 95 của khoảng cách cập nhật (ms) & 30,4 & 34,1\\
+Khoảng cách cập nhật lớn nhất (ms) & 445,9 & 724,7\\
+Từ tín hiệu Exit đến khi kết thúc vẽ khung (ms) & 34,2--58,5 & 43,9--63,0\\
+Bộ nhớ thường trú cao nhất của tiến trình (MiB) & 422,8 & 426,0\\
+\bottomrule
+\end{tabular}
+\caption{Hai đợt đo có cửa sổ, mỗi đợt năm phiên ngắn}\label{tab:window-response}
+\end{table}
+
+Mốc 100 ms dùng để tách các lệnh ngắn khi phân tích. Trong lần tính lâu nhất trên bản làm việc, giao diện cập nhật 113 lần. Phép đo Exit bắt đầu khi phát tín hiệu của nút và kết thúc ở \texttt{frame\_post\_draw}. Khoảng cách cập nhật lớn nhất cho thấy có thời điểm khựng. Trong đợt này, trung vị tải CPU toàn máy là 100\%, mức dùng RAM là 96,8\%. Hai đợt không có cùng tải nền nên không dùng để so sánh tốc độ giữa hai phiên bản.
+
+Sau mỗi lần về Menu, cây cảnh có 34 nút và không có nút mồ côi. Tại lần kiểm tra ngay khi đóng, một màn đấu còn được tham chiếu. Sau sáu giây chờ và một lần thu gom bộ nhớ chủ động, cả năm tham chiếu yếu đều không còn đối tượng. Kết quả chỉ áp dụng cho các phiên đã đo. Rà 222 tệp C\# và ba tệp cấu hình JSON không phát hiện đường dẫn tuyệt đối đến máy phát triển. Dữ liệu chi tiết nằm tại \path{evidence/7e9fb20/ui-check/}.
+
+\medskip
+\phantomsection\label{ev:variants}\textbf{B.11. Đối chứng tại điểm mở rộng.}
+
+Hai bản sao độc lập cùng xuất phát từ \texttt{7e9fb20}. Mỗi bản thêm một lớp và thay một dòng đăng ký tại \texttt{GameServices}. Các lớp xử lý ván, hợp đồng và màn hình giữ nguyên.
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{3.6cm}L{5.3cm}L{6.4cm}@{}}
+\toprule
+\textbf{Đầu vào} & \textbf{Cấu hình gốc} & \textbf{Kết quả khi thay triển khai}\\
+\midrule
+Bộ bài 40 và 41 lá & Chấp nhận cả hai bộ. Thay một lá bằng mã 83764718 thì báo lá cấm. & \texttt{ExactForty} chỉ nhận bộ 40 lá hợp lệ. Bộ 41 lá bị chặn ở cả hai hàm \texttt{Validate} và khi tạo ván. Lỗi lá cấm vẫn được giữ.\\
+\addlinespace[4pt]
+AI Vừa, seed 42 & Khi chưa có đòn đánh, AI triệu hồi lá 32 ở ô 0. Sau tám lệnh, AI chọn sang Main 2. & \texttt{AttackFirst} giữ lệnh triệu hồi khi chưa thể đánh. Ở cùng thế bài có bốn lựa chọn, AI dùng lá 44 tấn công lá 32. Engine chấp nhận lệnh.\\
+\bottomrule
+\end{tabular}
+\caption{Ảnh hưởng của hai biến thể trên cùng đầu vào}\label{tab:review-ocp}
+\end{table}
+
+\textbf{Đánh đổi.} Bộ kiểm tra bọc ngoài phải chuyển tiếp cả hai hàm để tránh bỏ sót luật. Ưu tiên tấn công đơn giản hóa lựa chọn nhưng có thể dẫn tới đòn bất lợi, như khi quái vật 500 ATK đánh vào quái vật 1.850 ATK. Phép thử xác nhận khả năng thay thế chiến thuật, chưa đánh giá tỉ lệ thắng. Hai bản sao đã được hoàn nguyên. Đây là phép thử có trợ giúp, không thay thế bài tự thực hiện khi vấn đáp. Nhật ký và phần thay đổi nằm tại \path{evidence/7e9fb20/ocp-check/}.
 
 \endgroup\end{document}

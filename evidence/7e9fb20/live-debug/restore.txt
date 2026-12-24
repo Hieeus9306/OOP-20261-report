@@ -1,0 +1,5 @@
+7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b
+Files compared byte by byte for src and tests (.cs/.csproj), .props, .sln: 318
+Differences: 0
+a96f6c044af6a9470ef698b4979c3eec0d82cbbb134e8ca604d77cd8fb739d00  src/GoatDuel.Cards/Decks/DeckValidator.cs
+d1c01cd4d6f9ba8a8f8a8c1295fc6279faa829e586eb344d0f313f3e09fb20bf  src/GoatDuel.Domain/Duel/DuelState.cs

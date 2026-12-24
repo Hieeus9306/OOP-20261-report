@@ -1,0 +1,74 @@
+using GoatDuel.Composition;
+using GoatDuel.Domain.Commands;
+using GoatDuel.Domain.Contracts;
+using GoatDuel.Domain.Cards;
+using GoatDuel.Domain.Decks;
+using GoatDuel.Domain.Exceptions;
+using GoatDuel.Domain.Setup;
+
+var mode = args[0];
+var s = new GameServices(args[1], args[2], GameServices.CreateCardDatabaseFetcher(), GameServices.CreateScriptLibraryFetcher());
+void Check(bool ok, string message) { if (!ok) throw new Exception(message); }
+string Codes(IReadOnlyList<DeckViolation> list) => list.Count==0 ? "OK" : string.Join("+",list.Select(x=>x.Code));
+Console.WriteLine($"mode={mode} fingerprint={s.CompatibilityFingerprint} validator={s.Validator.GetType().Name}");
+var main = s.Decks.Load("ambush_power");
+var other = s.Decks.Load("ambush_removal");
+var plus = other.Main.Select(i => main with { Main=[..main.Main,i] }).First(v => s.Validator.Validate(v).All(a=>a.Code=="EXACT_40"));
+var forbidden = main with {Main = [new CardId(83764718), .. main.Main.Skip(1)]};
+Console.WriteLine($"decks=ambush_power,ambush_removal appended={plus.Main.Last().Value} banned={forbidden.Main.First().Value}");
+foreach(var deck in new[]{main,plus,forbidden}){
+    string single = Codes(s.Validator.Validate(deck));
+    string config = Codes(s.Validator.Validate(deck,s.Config));
+    string engine;
+    try {
+       using var d=s.EngineFactory.Create(new DuelSetup(deck,other,new DuelSeed(42),s.Config));
+       d.Start(); Check(d.PendingDecision!=null,"No decision after start"); engine="OK";
+    } catch (DeckValidationException ex) {engine=Codes(ex.Violations);}
+    Console.WriteLine($"main={deck.Main.Count} forbidden={deck==forbidden} Validate(deck)={single} Validate(deck,config)={config} Engine.Create+Start={engine}");
+    Check(single==config && single==engine,"validation paths disagree");
+    Check(deck==forbidden? single.Contains("BANNED_CARD") : single==(deck==plus&&mode=="deck"?"EXACT_40":"OK"),"unexpected result");
+}
+if(mode=="deck"){ Console.WriteLine("DECK PASS");return; }
+DeckList Vanilla(bool weak) {
+ var options = s.Catalog.All.Where(c=>c.IsNormalMonsterWithoutOwnEffects && c.Level<=4 && !c.IsFusionMonster && 
+                  (weak ? c.Attack<=1000 : c.Attack>=1500) && (int)s.Banlist.GetStatus(c.Id)==3)
+                  .OrderBy(c=>c.Id.Value).GroupBy(c=>c.RulesCode)
+                  .SelectMany(group=>Enumerable.Repeat(group.First().Id,3)).Take(40).ToList();
+ var deck=new DeckList(weak?"Low":"High",options);
+ var errors=s.Validator.Validate(deck);
+ Console.WriteLine($"fixture={deck.Name} ids={string.Join(",", options.Select(c=>c.Value).Distinct())} violations={Codes(errors)}");
+ Check(errors.Count==0,"invalid controlled deck"); return deck;
+}
+const ulong seed=42;
+var high=Vanilla(false);var low=Vanilla(true);
+using var game=s.EngineFactory.Create(new DuelSetup(high,low,new DuelSeed(seed),s.Config));
+game.Start();
+var controller=s.CreateResumableAi(Difficulty.Medium,seed).Controller;
+var prefix=new List<string>();
+for(int n=0;n<45 && game.PendingDecision is {} req;n++){
+ var opts=req.LegalActions;
+ var attack=opts.FirstOrDefault(x=>x.Kind==ActionKind.DeclareAttack);
+ var move=opts.FirstOrDefault(x=>x.Kind==ActionKind.NormalSummon)
+    ?? opts.FirstOrDefault(x=>x.Kind==ActionKind.NextPhase && x.Key.Contains("Battle"))
+    ?? opts.FirstOrDefault(x=>x.Kind==ActionKind.PassPriority)
+    ?? opts.FirstOrDefault(x=>x.Kind==ActionKind.NextPhase)
+    ?? opts[0];
+ if(n==0||attack!=null) {
+    Console.WriteLine($"seed={seed} prior={n} state={game.ComputeHash().Value} options={opts.Count} legal={(n==0 ? "no attack opening":string.Join(",",opts.Select(a=>a.Key)))}");
+    if(attack!=null) {
+        Console.WriteLine($"prefix={string.Join(",",prefix)}");
+        Console.WriteLine($"attacker={game.ReadAttack(attack.Source!.Value)} defender={game.ReadAttack(attack.Targets.First())}");
+    }
+    move=await controller.RequestCommandAsync(req,CancellationToken.None);
+    Console.WriteLine($"firstAttack={attack?.Key??"none"} medium={move.Kind} key={move.Key}");
+ }
+ var result=game.Submit(move);
+ Check(result.Accepted,"engine rejected "+move.Key);
+ if(n==0||attack!=null) Console.WriteLine($"accepted={result.Accepted} after={game.ComputeHash().Value}");
+ if(attack!=null){
+   Check(mode=="attack"?move.Key==attack.Key:move.Kind!=ActionKind.DeclareAttack,"unexpected priority");
+   Console.WriteLine("AI PASS");return;
+ }
+ prefix.Add(move.Key);
+}
+throw new Exception("No attack reached: "+string.Join(",",prefix));

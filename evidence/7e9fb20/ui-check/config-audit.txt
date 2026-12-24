@@ -1,0 +1,3 @@
+Local absolute path scan: 222 C# files and 3 data/config/*.json; candidates = 0
+[]
+Restored work copy: 222 C# files byte-identical to current working tree after removal of probes.

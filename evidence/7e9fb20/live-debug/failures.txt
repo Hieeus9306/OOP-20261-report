@@ -1,0 +1,34 @@
+deck-red
+GoatDuel.Tests.TV2.DeckValidatorTests.Validate_DeckWith39Cards_ReturnsDeckTooSmall
+Expected violations 
+{
+    GoatDuel.Domain.Decks.DeckViolation
+    {
+        Code = "TOO_MANY_COPIES", 
+        Message = "MonsterA: 39 cards with the same name, allowed 3."
+    }
+} to have an item matching (v.Code == "DECK_TOO_SMALL").
+   at FluentAssertions.Execution.XUnit2TestFramework.Throw(String message)
+   at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+   at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)
+   at FluentAssertions.Collections.GenericCollectionAssertions`3.Contain(Expression`1 predicate, String because, Object[] becauseArgs)
+   at GoatDuel.Tests.TV2.DeckValidatorTests.Validate_DeckWith39Cards_ReturnsDeckTooSmall() in D:\StudyMaterials\OOP\FinalTermProject\Report\agent-work\review53\copy\tests\GoatDuel.Tests\TV2\TV2_Cards_AI_Online_Tests.cs:line 119
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+turn-red
+GoatDuel.Tests.TV1.DuelStateTests.DuelState_StartTurn_ResetsNormalSummonForNewTurnPlayer
+Expected state.NormalSummonUsed(PlayerId.One) to be False, but found True.
+   at FluentAssertions.Execution.XUnit2TestFramework.Throw(String message)
+   at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+   at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)
+   at FluentAssertions.Primitives.BooleanAssertions`1.BeFalse(String because, Object[] becauseArgs)
+   at GoatDuel.Tests.TV1.DuelStateTests.DuelState_StartTurn_ResetsNormalSummonForNewTurnPlayer() in D:\StudyMaterials\OOP\FinalTermProject\Report\agent-work\review53\copy\tests\GoatDuel.Tests\TV1\TV1_Domain_Tests.cs:line 349
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)

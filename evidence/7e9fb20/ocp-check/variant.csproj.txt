@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType></PropertyGroup><ItemGroup><Compile Include="../src/GoatDuel.Composition/*.cs"/>
+    <ProjectReference Include="../../baseline/src/GoatDuel.Domain/GoatDuel.Domain.csproj" />
+    <ProjectReference Include="../../baseline/src/GoatDuel.Duel/GoatDuel.Duel.csproj" />
+    <ProjectReference Include="../../baseline/src/GoatDuel.Cards/GoatDuel.Cards.csproj" />
+    <ProjectReference Include="../../baseline/src/GoatDuel.AI/GoatDuel.AI.csproj" />
+    <ProjectReference Include="../../baseline/src/GoatDuel.Online/GoatDuel.Online.csproj" />
+    <ProjectReference Include="../../baseline/src/GoatDuel.Infrastructure/GoatDuel.Infrastructure.csproj" />
+    <ProjectReference Include="../../baseline/src/GoatDuel.Scripting/GoatDuel.Scripting.csproj" />
+  </ItemGroup></Project>

@@ -8,12 +8,12 @@ Goat Duel Simulator dùng chung một bộ luật cho người chơi, AI, chế 
 \begin{itemize}[leftmargin=*]
 \item \textbf{Phân tích và thiết kế.} Năm chế độ chơi được mô tả bằng 12 ca sử dụng. Các sơ đồ lớp, trạng thái và tuần tự thể hiện cách hệ thống quản lý lượt, chuỗi hiệu ứng và phiên đấu mạng. Bảy mẫu thiết kế GoF được sử dụng để tổ chức các thành phần này.
 \item \textbf{Cài đặt.} Các dịch vụ nhận phụ thuộc qua hàm khởi tạo. Khi tiếp tục hoặc phát lại một ván, hệ thống dựng lại trạng thái từ nhật ký lệnh rồi đối chiếu mã băm.
-\item \textbf{Kiểm thử tự động.} Trên bản \texttt{7e9fb20}, 800 lượt kiểm thử mặc định đều đạt. Lần xuất CSV riêng thất bại do phép kiểm tra yêu cầu 1.700 dòng trong khi tệp có 1.703 dòng dữ liệu và một dòng tiêu đề.
+\item \textbf{Kiểm thử tự động.} Bản \texttt{7e9fb20} đạt 800/800 lượt mặc định. Trên bản sao, mỗi lỗi tiêm làm hỏng đúng một ca dự kiến. Sau mỗi lần khôi phục, cả 185 lượt đều đạt. Bản làm việc xuất đủ 1.703 mã lá khác nhau.
 \item \textbf{Thử nghiệm trên bản dựng.} Cả 16 ca playtest đều đạt trong phạm vi đã thử (Bảng~\ref{tab:app-playtest}). Hai tiến trình đấu mạng khớp cả 90 trạng thái ở PT-04. Hai lần phát lại ở PT-12 đều dùng hết 434 lệnh và kết thúc với mã băm trùng trận gốc. Các phép đo trên giao diện được trình bày ở Bảng~\ref{tab:pt-timing}.
 \item \textbf{Quản lý phiên bản.} Phụ lục~A trình bày lịch sử Git, các nhánh và các lần hợp nhất mã.
 \end{itemize}
 
-Kết quả mạng được ghi trên cùng một máy. Cần kiểm tra thêm trên hai máy vật lý để đánh giá ảnh hưởng của đường truyền. Các giới hạn khác gồm việc bảo toàn tập lá khi sắp xếp, khả năng sửa một số danh sách qua giao diện đọc trạng thái và sự khác nhau giữa cách đếm bản sao trong Deck Builder với bộ kiểm tra bộ bài.
+Ba nguồn lệnh cho cùng trạng thái sau 24 bước. Các phép thử sắp xếp trên tay và bộ bài đều bảo toàn tập lá. Kiểm tra bộ bài phân biệt thao tác soạn bản nháp với điều kiện vào trận. Kết quả mạng mới ghi trên một máy. Cần thử thêm trên hai máy vật lý để đánh giá ảnh hưởng của đường truyền.
 
 Qua đề tài, nhóm đã thực hành phân tích luật, mô hình hóa đối tượng và kiểm chứng hành vi của từng thành phần trong một ván đấu. Nhật ký lệnh và các bản lưu giúp tái hiện tình huống cụ thể khi đánh giá thay đổi về luật, chiến thuật AI và giao diện.
 

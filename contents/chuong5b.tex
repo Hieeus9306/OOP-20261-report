@@ -21,14 +21,14 @@ Bản \texttt{7e9fb20} được dựng bằng .NET SDK 10.0.400 và kiểm thử
 \endlastfoot
 Ngoài Integration & 153 & 153 & 0 & 108 phương thức, trong đó 20 phương thức nhận dữ liệu tham số.\\
 Integration & 647 & 647 & 0 & 426 phương thức, gồm cả ca chủ phòng rời phiên. Hai lớp có tên Regression đóng góp 19 lượt trong số này.\\
-Xuất CSV riêng & 1 & 0 & 1 & Chạy lại một ca khi bật ghi bảng độ phủ, tách khỏi tổng 800 lượt.\\
+Xuất CSV riêng & 1 & 1 & 0 & Kiểm tra lại trên bản hiệu chỉnh. Thống kê riêng, ngoài 800 lượt trên bản gốc.\\
 \end{longtable}\endgroup
 
-Ở lượt chạy mặc định, \texttt{WriteCoverage} trả về ngay khi chưa đặt thư mục xuất. Khi bật xuất, phép kiểm tra tại dòng 349 của \texttt{CardPoolAcceptanceTests.cs} yêu cầu 1.700 dòng. Tệp thực tế gồm 1.703 ID phân biệt và một tiêu đề, tức 1.704 dòng. Đối chiếu tên tệp JPG và PNG trong \path{data/pics} với cột \texttt{CardId} cho thấy cả 1.703 mã đều có ảnh tương ứng. Lỗi đếm dòng xảy ra sau khi ghi tệp, trước bước xuất \path{LuaApiGaps.csv}.
+Khi bật xuất, \texttt{WriteCoverage} đọc lại tiêu đề và đối chiếu từng mã với danh mục đầu vào. Tệp gồm 1.703 mã phân biệt và một tiêu đề. Cách kiểm tra này phát hiện thiếu, thừa hoặc lặp mã, thay cho giả định cố định về số dòng. Bước ghi \path{LuaApiGaps.csv} cũng đã chạy. Mỗi mã có ảnh JPG hoặc PNG tương ứng trong \path{data/pics}.
 
 Trước khi xuất tệp, bộ kiểm thử đã xác minh 21 cặp triệu hồi Ritual, 48 quái vật Fusion và 8 lá thay thế nguyên liệu trong các ván mô phỏng (\path{coverage.log}).
 
-\textbf{Thử nghiệm lịch sử.} Ngày 18/12/2026, ba lỗi được tiêm bằng công cụ trên bản sao tạm. Trước khi tiêm, cả 44 lượt đều đạt. Bảng~\ref{tab:c5-fault} ghi lại phản ứng của các phép kiểm tra ở lần thử đó. Cần kiểm chứng trực tiếp trên phiên bản hiện tại khi vấn đáp.
+\textbf{Độ nhạy của kiểm thử.} Trên bản sao \texttt{7e9fb20}, 139 phương thức sinh 185 lượt. Mỗi lần chỉ thay một điều kiện, chạy lại đúng tập ca rồi khôi phục trước khi thử lỗi tiếp theo. Cả năm lần chạy đều không có ca bị bỏ qua.
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}L{3cm}L{3.3cm}L{5.1cm}L{3.9cm}@{}}
@@ -44,16 +44,15 @@ Trước khi xuất tệp, bộ kiểm thử đã xác minh 21 cặp triệu h�
 \bottomrule
 \caption{Đối chiếu lỗi tiêm và phản ứng của test}\phantomsection\label{tab:c5-fault}\\
 \endlastfoot
-\texttt{Chain.\allowbreak{}Pop\allowbreak{}Last} & Lấy và xóa mắt xích đầu thay cho mắt xích cuối. & \texttt{Chain\_\allowbreak{}Pop\allowbreak{}Last\_\allowbreak{}Returns\allowbreak{}Last\allowbreak{}Link\allowbreak{}And\allowbreak{}Removes\allowbreak{}It} & Source kỳ vọng 1, thực tế 0; đối chiếu theo log assertion.\\
-\texttt{Chain.\allowbreak{}Add\allowbreak{}Link} & Chỉ kiểm Spell Speed từ 1, bỏ ngưỡng của mắt xích kế. & \texttt{Chain\_\allowbreak{}Add\allowbreak{}Link\allowbreak{}With\allowbreak{}Lower\allowbreak{}Speed\_\allowbreak{}Throws\allowbreak{}Invalid\allowbreak{}Chain\allowbreak{}Link\allowbreak{}Exception} & 43 PASS, 1 FAIL trên 44; không ném ngoại lệ mong đợi.\\
-\texttt{Deck\allowbreak{}Validator.\allowbreak{}Validate} & Hạ ngưỡng Main Deck tối thiểu đi 10 card. & \texttt{Validate\_\allowbreak{}Deck\allowbreak{}With39\allowbreak{}Cards\_\allowbreak{}Returns\allowbreak{}Deck\allowbreak{}Too\allowbreak{}Small} & 43 PASS, 1 FAIL trên 44; deck 39 card không còn bị báo quá nhỏ.\\
+Kích thước bộ bài & Hạ cận dưới từ 40 xuống 39. & TC-U-02 mất lỗi \texttt{DECK\_TOO\_SMALL}. Lỗi quá số bản sao vẫn còn. & 184/185 đạt. Sau khôi phục đạt 185/185.\\
+Cờ triệu hồi & Bỏ \texttt{ResetTurn} khi bắt đầu lượt. & TC-U-11 phát hiện cờ đã triệu hồi của P1 vẫn bật khi đến lượt mới của P1. & 184/185 đạt. Sau khôi phục đạt 185/185.\\
 \end{longtable}\endgroup
 
-Ba ca xác nhận độ nhạy với thứ tự chain, Spell Speed và biên deck đã thử. Mốc trước tiêm là 44/44 PASS; Bảng~\ref{tab:c5-fault} trình bày kết quả sau tiêm.
+\textbf{Truy nguyên sai lệch.} Khi kiểm tra bộ 39 lá, cần đối chiếu đúng mã vi phạm. Nếu chỉ kiểm tra bộ bài bị từ chối thì lỗi số bản sao che mất lỗi kích thước. Với cờ triệu hồi, điểm phân biệt là lúc quyền chơi trở lại P1 sau lượt P2. Trên bản đúng, cờ được đặt lại tại đầu lượt của P1.
 
-\textbf{Đối chiếu sơ đồ.} Đổi thứ tự chain tác động bước lấy mắt xích cuối SD-03; hạ ngưỡng Spell Speed kiểm chốt \texttt{Chain}, liên quan nhánh từ chối SD-02 (Mục~III.\ref{sec:c3-sd03}, \ref{sec:c3-sd02}). Các test được đối chiếu với mã lớp miền và bước xử lý trên sơ đồ.
+\textbf{Đối chiếu sơ đồ.} Bộ gỡ lỗi ghi 51 lần dừng tại 12 vị trí trong bản sao có gắn điểm dừng. Ở SD-03, sau hai lần bỏ qua, đường gọi đi từ \texttt{Submit} qua \texttt{Execute} và \texttt{Pass} đến \texttt{ResolveChain}. Mắt xích thứ hai được lấy trước mắt xích thứ nhất. Phụ lục B.7, tr.~\pageref{ev:flow}, trình bày các nhánh còn lại.
 
-Kết quả từng lượt/truy vết ở Phụ lục~B; log/TRX gốc trong hồ sơ bàn giao.
+Sau khi phục hồi, 318 tệp mã và cấu hình trùng từng byte với bản gốc. Kết quả tự động và ngăn xếp gọi nằm trong \path{evidence/7e9fb20/live-debug/}.
 
 \subsection{Đánh giá cân bằng và độ khó}\label{sec:c5-canbang}
 
