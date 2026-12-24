@@ -6,7 +6,6 @@ hide circle
 skinparam classAttributeIconSize 0
 skinparam defaultFontSize 12
 skinparam sequenceMessageAlign center
-skinparam participantPadding 8
 hide footbox
 participant ": DuelSession" as DS
 participant ": IPlayerController" as PC

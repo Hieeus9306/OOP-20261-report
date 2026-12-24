@@ -313,17 +313,19 @@ INV-08 & Constructor của \texttt{LifePoints} & Trừ LP quá số LP hiện c�
 
 Đa hình effect dùng \texttt{IActivatable\allowbreak{}Effect}/\texttt{IEffect\allowbreak{}Provider}: luật gọi kiểm cost, trả cost và resolve mà không chọn theo lớp effect. Effect dữ liệu dùng \texttt{IEffect\allowbreak{}Operation}; script đi qua \texttt{IScript\allowbreak{}Runtime}. Command lộ ra ngoài qua \texttt{IDuelCommand}, thực thi nội bộ qua \texttt{IExecutable\allowbreak{}Command}.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=.95\textwidth,height=.44\textheight,keepaspectratio]{images/diagrams/c4-da-hinh-a}
+  \includegraphics[width=.95\textwidth]{images/diagrams/c4-da-hinh-a}
   \caption{Hợp đồng command: interface, lớp Concrete và nơi nhận}\label{fig:c4-da-hinh-a}
 \end{figure}
 
-\texttt{DuelEngine} tra \texttt{Key} bên ngoài trong tập lệnh nội bộ rồi gọi \texttt{Execute} trên bản của mình. \texttt{IExecutable\allowbreak{}Command} và các command kế thừa \texttt{Duel\allowbreak{}Command\allowbreak{}Base} đều \texttt{internal}. \texttt{DuelSession} nhận hai \texttt{IPlayer\allowbreak{}Controller}; \texttt{AIController} bọc \texttt{IAIStrategy}.
+\begin{samepage}
+\texttt{DuelEngine} tra \texttt{Key} bên ngoài trong tập lệnh nội bộ rồi gọi \texttt{Execute} trên bản của mình. \texttt{IExecutable\allowbreak{}Command} và các command kế thừa \texttt{Duel\allowbreak{}Command\allowbreak{}Base} đều \texttt{internal}. \texttt{DuelSession} nhận hai \texttt{IPlayer\allowbreak{}Controller}; \texttt{AIController} bọc \texttt{IAIStrategy}.\par
+\end{samepage}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=.95\textwidth,height=.43\textheight,keepaspectratio]{images/diagrams/c4-da-hinh-b}
+  \includegraphics[width=.95\textwidth]{images/diagrams/c4-da-hinh-b}
   \caption{Hợp đồng người chơi và chiến thuật AI: interface, lớp Concrete và nơi dùng}\label{fig:c4-da-hinh-b}
 \end{figure}
 

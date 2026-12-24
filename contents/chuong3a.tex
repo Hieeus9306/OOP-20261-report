@@ -301,7 +301,7 @@ Trong Online, \texttt{Online\allowbreak{}Host\allowbreak{}Session} và \texttt{O
 
 \texttt{Pass\allowbreak{}Priority\allowbreak{}Command} gọi \texttt{Chain\allowbreak{}Resolver.\allowbreak{}Pass}: lần Pass đầu chuyển quyền phản hồi; hai lần liên tiếp resolve chain từ cuối về đầu bằng \texttt{Chain.PopLast}. Mắt xích đã bị vô hiệu bỏ qua \texttt{Begin\allowbreak{}Resolution} nhưng vẫn hoàn tất; \texttt{Negated\allowbreak{}On\allowbreak{}Resolution} dành cho vô hiệu phát sinh lúc resolve, như handler script hoặc lá nguồn bị vô hiệu effect. Engine còn kiểm tra lá nguồn rời chỗ kích hoạt trước khi chạy effect. Với ví dụ Heavy Storm--Mystical Space Typhoon--Solemn Judgment, Solemn Judgment resolve trước và vô hiệu Mystical Space Typhoon; Heavy Storm vẫn resolve. Sau lệnh, \texttt{Trigger\allowbreak{}Window.\allowbreak{}After\allowbreak{}Action} xếp Trigger hợp lệ thành chain mới theo SEGOC và loại Trigger lỡ thời điểm.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=1\textwidth,height=.76\textheight,keepaspectratio]{images/diagrams/sd03-resolve-chain}
   \caption{Sơ đồ tuần tự resolve chain (SD-03)}\label{fig:sd03-resolve-chain}

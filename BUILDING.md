@@ -110,8 +110,9 @@ cùng một lớp. Bộ xuất kiểm tra mỗi quan hệ
 gốc được giữ lại. Dùng script thay vì xuất trực tiếp bằng PlantUML để giữ
 bố cục của báo cáo.
 
-Cây ngoại lệ dữ liệu/script `c4-exception-c` dùng bố cục trong
+Ba cây ngoại lệ `c4-exception-a`, `c4-exception-b` và `c4-exception-c` dùng bố cục trong
 `agent-work/tools/render_orthogonal_exceptions.py`, được bộ xuất chung gọi tự động.
-Các nhánh kế thừa đi ngang vào trục dọc chung, đầu tam giác rỗng hướng lên lớp cha.
+Các nhánh cùng cha dùng chung một mũi tên tam giác rỗng hướng lên lớp cha.
+Khung lớp, chữ và mũi tên dùng chung mã vẽ với hai sơ đồ đa hình.
 Bộ xuất đối chiếu đủ lớp/quan hệ với nguồn `.puml`, kiểm tra mọi đoạn nối
 ngang hoặc dọc và không xuyên qua ô lớp.

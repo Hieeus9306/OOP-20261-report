@@ -1,6 +1,6 @@
 \NeedsTeXFormat{LaTeX2e}
 \RequirePackage{geometry}
-\geometry{left=2.5cm, right=2cm, top=2.5cm, bottom=2.5cm, a4paper}
+\geometry{a4paper, inner=2.5cm, outer=2cm, top=2.5cm, bottom=2.5cm, headheight=15pt}
 \RequirePackage{fix-cm}
 \RequirePackage{tikz}
 \RequirePackage{calc}
@@ -65,7 +65,7 @@
 % {\thesubsection.}{5pt}{#1}
 
 \let\oldsection\section
-\renewcommand\section{\cleardoublepage\oldsection}
+\renewcommand\section{\clearpage\oldsection}
 \renewcommand\thesubsection{\arabic{subsection}}
 \titleformat{\subsection}
 {\Large\bfseries\color{SamiBlue}}

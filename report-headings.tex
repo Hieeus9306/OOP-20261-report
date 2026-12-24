@@ -6,17 +6,18 @@
   \begin{tikzpicture}[overlay, remember picture]
     \fill[\@usecolor, fill opacity=0.2]
       (current page.north west) rectangle ++(\paperwidth,-0.1\paperheight);
+    % Match the outer edge of the text block and the page number.
     \ifodd\value{page}
-      \node[xshift=0.075\paperwidth,yshift=-0.1\paperheight,
-        right,rectangle,rounded corners=10pt,fill=\@usecolor,
-        inner sep=10pt] at (current page.north west)
-        {\color{white}#1};
+      \tikzset{banner position/.style={anchor=east,
+        xshift=\dimexpr1in+\hoffset+\oddsidemargin+\textwidth\relax}}
     \else
-      \node[xshift=-0.075\paperwidth,yshift=-0.1\paperheight,
-        left,rectangle,rounded corners=10pt,fill=\@usecolor,
-        inner sep=10pt] at (current page.north east)
-        {\color{white}#1};
+      \tikzset{banner position/.style={anchor=west,
+        xshift=\dimexpr1in+\hoffset+\evensidemargin\relax}}
     \fi
+    \node[banner position,yshift=-0.1\paperheight,
+      rectangle,rounded corners=10pt,fill=\@usecolor,
+      inner sep=10pt,outer sep=0pt] at (current page.north west)
+      {\color{white}#1};
   \end{tikzpicture}%
 }
 \titleformat{\section}

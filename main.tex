@@ -1,7 +1,7 @@
 % !TeX root = main.tex
-\documentclass[11pt]{article}
-\usepackage[left=2cm, right=2cm]{geometry}
+\documentclass[11pt,twoside]{article}
 \usepackage{Layers}
+\raggedbottom
 \usepackage[utf8]{vietnam}
 \usepackage{microtype}
 \usepackage{blindtext}
@@ -23,7 +23,6 @@
 \setlength{\LTcapwidth}{\textwidth}
 \usepackage{indentfirst}
 \usepackage{float}
-\usepackage{fancyhdr}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{subfiles}
@@ -58,21 +57,17 @@
 \setlength{\parindent}{0pt}
 \definecolor{FamiBlue}{RGB}{2,105,171}
 \usepackage{listings}
-\usepackage{fancyhdr}
 \pagestyle{fancy}
-\lhead{Goat Duel Simulator}
-\rhead{Nhóm 76}
-\rfoot{Trang \thepage}
-\cfoot{}
+\fancyhf{}
+\fancyhead[L]{Goat Duel Simulator}
+\fancyhead[R]{Nhóm 76}
+\fancyfoot[LE,RO]{Trang \thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
 
-
-\fancypagestyle{plain}{
-	\fancyhf{} % Xóa hết header và footer mặc định của plain
-	\fancyfoot[R]{Trang \thepage} % Giữ lại footer bên phải
-	\renewcommand{\headrulewidth}{0pt} % Tắt đường kẻ ngang ở header
-	\renewcommand{\footrulewidth}{0.4pt} % Giữ đường kẻ ngang ở footer (nếu muốn)
+\fancypagestyle{plain}[fancy]{
+	\fancyhead{}
+	\renewcommand{\headrulewidth}{0pt}
 }
 
 \input{report-headings.tex}
@@ -91,23 +86,26 @@
 
 
 \begin{document}
-    \setlength{\headheight}{15pt}
-    \addtolength{\topmargin}{-3pt}
     \hypersetup{pageanchor=false}
+	\pagenumbering{roman}
 	\maketitlepage
 	\begin{tikzpicture}[overlay, remember picture, shift=(current page.north west), x={(current page.north east)}, y={(current page.south west)}]
 		\node at (current page.north east)[below right, xshift = -0.4785*0.8\paperwidth, yshift = -0.16\paperheight, align = left, color=FamiBlue, font=\sffamily, scale=1.15*0.8]{\large \textbf{KHOA TOÁN - TIN}\\[1pt]Faculty of Mathematics and Informatics};
 		\node[xshift=-0.52*0.8\paperwidth, yshift=-0.18\paperheight,scale=0.8] at (current page.north east) {\pgfuseimage{fami}};
 	\end{tikzpicture}
 	\thispagestyle{empty}
-	\newpage
-	\setcounter{page}{1}
+	% Để trống mặt sau bìa để trang 1 nằm bên phải khi in hai mặt.
+	% \begingroup
+	% 	\pagestyle{empty}
+	% 	\cleardoublepage
+	% \endgroup
+	\pagenumbering{arabic}
     \hypersetup{pageanchor=true}
 	\subfile{contents/abstract.tex}
 	\subfile{contents/checklist}
 	\subfile{contents/phancong}
 	\newpage
-	\thispagestyle{empty}
+	\thispagestyle{plain}
 	\setcounter{tocdepth}{2}
 	{\small\setlength{\parskip}{0pt}\renewcommand{\baselinestretch}{0.92}\selectfont\tableofcontents}
 	\clearpage\listoffigures

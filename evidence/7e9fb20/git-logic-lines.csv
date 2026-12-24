@@ -1,0 +1,278 @@
+﻿file,account,nonblank,comment,delimiters,directives_namespace,code
+src/GoatDuel.AI/AIController.cs,Hieeus31205,19,0,4,3,12
+src/GoatDuel.AI/AIController.cs,Tong Manh Hung,13,4,3,0,6
+src/GoatDuel.AI/Evaluation/BoardEvaluator.cs,Hieeus31205,54,7,16,4,27
+src/GoatDuel.AI/Evaluation/BoardEvaluator.cs,Tong Manh Hung,102,18,14,1,69
+src/GoatDuel.AI/Heuristics/AttackOrderHeuristic.cs,Hieeus31205,3,0,0,3,0
+src/GoatDuel.AI/Heuristics/AttackOrderHeuristic.cs,Tong Manh Hung,22,4,4,1,13
+src/GoatDuel.AI/Heuristics/CardHintHeuristic.cs,Hieeus31205,3,0,0,3,0
+src/GoatDuel.AI/Heuristics/CardHintHeuristic.cs,Tong Manh Hung,38,6,12,1,19
+src/GoatDuel.AI/Heuristics/IActionHeuristic.cs,Hieeus31205,3,0,0,3,0
+src/GoatDuel.AI/Heuristics/IActionHeuristic.cs,Tong Manh Hung,10,5,2,1,2
+src/GoatDuel.AI/Heuristics/MonsterSummonHeuristic.cs,Tong Manh Hung,21,5,4,4,8
+src/GoatDuel.AI/Heuristics/SpellSetHeuristic.cs,Hieeus31205,3,0,0,3,0
+src/GoatDuel.AI/Heuristics/SpellSetHeuristic.cs,Tong Manh Hung,16,4,4,2,6
+src/GoatDuel.AI/Strategies/ActionGrouping.cs,Hieeus31205,2,1,0,0,1
+src/GoatDuel.AI/Strategies/ActionGrouping.cs,Tong Manh Hung,20,5,4,2,9
+src/GoatDuel.AI/Strategies/Strategies.cs,Hieeus31205,127,11,47,5,64
+src/GoatDuel.AI/Strategies/Strategies.cs,Tong Manh Hung,275,45,49,1,180
+src/GoatDuel.Cards/Catalog/CardCatalog.cs,Hieeus31205,24,0,8,5,11
+src/GoatDuel.Cards/Catalog/CardCatalog.cs,Tong Manh Hung,36,1,4,1,30
+src/GoatDuel.Cards/Continuous/Abilities.cs,Tong Manh Hung,77,4,22,4,47
+src/GoatDuel.Cards/Continuous/ContinuousAbilityRegistry.cs,Hieeus31205,3,0,0,3,0
+src/GoatDuel.Cards/Continuous/ContinuousAbilityRegistry.cs,Tong Manh Hung,35,3,10,1,21
+src/GoatDuel.Cards/Decks/DeckValidator.cs,Hieeus31205,55,4,12,4,35
+src/GoatDuel.Cards/Decks/DeckValidator.cs,Tong Manh Hung,20,0,0,1,19
+src/GoatDuel.Cards/Effects/EffectProvider.cs,Hieeus31205,37,0,16,4,17
+src/GoatDuel.Cards/Effects/EffectProvider.cs,Tong Manh Hung,30,3,8,1,18
+src/GoatDuel.Cards/Operations/EffectOperationRegistry.cs,Hieeus31205,53,3,10,4,36
+src/GoatDuel.Cards/Operations/EffectOperationRegistry.cs,Tong Manh Hung,12,1,0,0,11
+src/GoatDuel.Cards/Operations/ExtendedOperations.cs,Hieeus31205,155,13,56,4,82
+src/GoatDuel.Cards/Operations/ExtendedOperations.cs,Tong Manh Hung,2,1,0,0,1
+src/GoatDuel.Cards/Operations/MonsterOperations.cs,Hieeus31205,20,0,8,4,8
+src/GoatDuel.Cards/Operations/MonsterOperations.cs,Tong Manh Hung,82,12,28,0,42
+src/GoatDuel.Cards/Operations/StandardOperations.cs,Hieeus31205,89,9,32,4,44
+src/GoatDuel.Cards/Operations/StandardOperations.cs,Tong Manh Hung,1,0,0,0,1
+src/GoatDuel.Composition/AppearanceUnlocks.cs,Hieeus31205,24,1,6,4,13
+src/GoatDuel.Composition/GameServices.cs,Hieeus31205,69,7,12,2,48
+src/GoatDuel.Composition/GameServices.cs,Tong Manh Hung,182,14,17,22,129
+src/GoatDuel.Composition/UserSettingsStore.cs,Hieeus31205,66,5,18,6,37
+src/GoatDuel.Composition/UserSettingsStore.cs,Tong Manh Hung,3,2,0,0,1
+src/GoatDuel.Domain/Cards/CardDefinition.cs,Hieeus31205,58,10,6,2,40
+src/GoatDuel.Domain/Cards/CardDefinition.cs,Tong Manh Hung,21,3,0,0,18
+src/GoatDuel.Domain/Cards/CardEnums.cs,Hieeus31205,35,11,4,1,19
+src/GoatDuel.Domain/Cards/CardEnums.cs,Tong Manh Hung,34,9,4,0,21
+src/GoatDuel.Domain/Cards/CardId.cs,Hieeus31205,13,1,4,2,6
+src/GoatDuel.Domain/Cards/ContinuousAbilitySpec.cs,Tong Manh Hung,3,1,0,1,1
+src/GoatDuel.Domain/Cards/EffectDefinition.cs,Hieeus31205,22,2,4,3,13
+src/GoatDuel.Domain/Cards/EffectDefinition.cs,Tong Manh Hung,25,6,0,0,19
+src/GoatDuel.Domain/Cards/MonsterTraits.cs,Tong Manh Hung,38,2,4,1,31
+src/GoatDuel.Domain/Cards/ScriptExclusion.cs,Hieeus31205,6,4,0,1,1
+src/GoatDuel.Domain/Chains/Chain.cs,Hieeus31205,109,8,18,1,82
+src/GoatDuel.Domain/Chains/Chain.cs,Tong Manh Hung,87,9,16,4,58
+src/GoatDuel.Domain/Chains/SpellSpeed.cs,Tong Manh Hung,2,0,0,1,1
+src/GoatDuel.Domain/Commands/Commands.cs,Hieeus31205,7,1,0,0,6
+src/GoatDuel.Domain/Commands/Commands.cs,Tong Manh Hung,33,6,8,4,15
+src/GoatDuel.Domain/Contracts/C3EventEffects.cs,Hieeus31205,27,3,2,0,22
+src/GoatDuel.Domain/Contracts/C3EventEffects.cs,Tong Manh Hung,55,0,6,5,44
+src/GoatDuel.Domain/Contracts/C4ContinuousEffects.cs,Hieeus31205,74,20,4,0,50
+src/GoatDuel.Domain/Contracts/C4ContinuousEffects.cs,Tong Manh Hung,60,2,12,5,41
+src/GoatDuel.Domain/Contracts/C5Summons.cs,Hieeus31205,36,12,2,0,22
+src/GoatDuel.Domain/Contracts/C5Summons.cs,Tong Manh Hung,31,2,6,2,21
+src/GoatDuel.Domain/Contracts/C6CardSupport.cs,Hieeus31205,15,0,4,2,9
+src/GoatDuel.Domain/Contracts/C6CardSupport.cs,Tong Manh Hung,1,0,0,0,1
+src/GoatDuel.Domain/Contracts/CardDataContracts.cs,Tong Manh Hung,22,12,4,1,5
+src/GoatDuel.Domain/Contracts/DuelContracts.cs,Hieeus31205,15,6,0,0,9
+src/GoatDuel.Domain/Contracts/DuelContracts.cs,Tong Manh Hung,61,6,16,7,32
+src/GoatDuel.Domain/Contracts/EffectContracts.cs,Hieeus31205,136,34,14,5,83
+src/GoatDuel.Domain/Contracts/EffectContracts.cs,Tong Manh Hung,32,16,2,0,14
+src/GoatDuel.Domain/Contracts/FlagEffectContracts.cs,Hieeus31205,3,0,0,2,1
+src/GoatDuel.Domain/Contracts/FlagEffectContracts.cs,Tong Manh Hung,15,1,2,0,12
+src/GoatDuel.Domain/Contracts/IDuelStateView.cs,Hieeus31205,46,5,0,0,41
+src/GoatDuel.Domain/Contracts/IDuelStateView.cs,Tong Manh Hung,42,3,2,5,32
+src/GoatDuel.Domain/Contracts/PersistenceContracts.cs,Hieeus31205,45,7,4,2,32
+src/GoatDuel.Domain/Contracts/PersistenceContracts.cs,Tong Manh Hung,32,3,8,3,18
+src/GoatDuel.Domain/Contracts/ScriptLibraryContracts.cs,Hieeus31205,22,12,4,1,5
+src/GoatDuel.Domain/Contracts/ScriptRuntimeContracts.cs,Hieeus31205,157,26,18,4,109
+src/GoatDuel.Domain/Contracts/ScriptRuntimeContracts.cs,Tong Manh Hung,2,0,0,0,2
+src/GoatDuel.Domain/Decks/Banlist.cs,Hieeus31205,19,3,4,2,10
+src/GoatDuel.Domain/Determinism/SeededRandom.cs,Hieeus31205,1,0,0,0,1
+src/GoatDuel.Domain/Determinism/SeededRandom.cs,Tong Manh Hung,46,5,16,2,23
+src/GoatDuel.Domain/Determinism/StateHasher.cs,Hieeus31205,269,4,42,1,222
+src/GoatDuel.Domain/Determinism/StateHasher.cs,Tong Manh Hung,118,5,26,4,83
+src/GoatDuel.Domain/Duel/CardInstance.cs,Hieeus31205,152,7,14,1,130
+src/GoatDuel.Domain/Duel/CardInstance.cs,Tong Manh Hung,93,8,18,2,65
+src/GoatDuel.Domain/Duel/ContinuousRegistrationState.cs,Hieeus31205,22,1,8,2,11
+src/GoatDuel.Domain/Duel/ControlSwapPair.cs,Hieeus31205,2,0,0,1,1
+src/GoatDuel.Domain/Duel/CounterRuleState.cs,Hieeus31205,5,0,2,1,2
+src/GoatDuel.Domain/Duel/DuelState.cs,Hieeus31205,659,11,119,2,527
+src/GoatDuel.Domain/Duel/DuelState.cs,Tong Manh Hung,444,23,89,7,325
+src/GoatDuel.Domain/Duel/EffectUsageKey.cs,Tong Manh Hung,6,1,0,2,3
+src/GoatDuel.Domain/Duel/FlagEffectState.cs,Tong Manh Hung,4,1,0,1,2
+src/GoatDuel.Domain/Duel/MonsterSummonType.cs,Tong Manh Hung,12,1,2,1,8
+src/GoatDuel.Domain/Duel/PendingAttack.cs,Hieeus31205,16,1,0,1,14
+src/GoatDuel.Domain/Duel/PendingAttack.cs,Tong Manh Hung,10,1,2,1,6
+src/GoatDuel.Domain/Duel/PendingTrigger.cs,Hieeus31205,13,1,2,1,9
+src/GoatDuel.Domain/Duel/PendingTrigger.cs,Tong Manh Hung,19,11,2,1,5
+src/GoatDuel.Domain/Duel/Player.cs,Hieeus31205,8,0,2,0,6
+src/GoatDuel.Domain/Duel/Player.cs,Tong Manh Hung,35,2,8,2,23
+src/GoatDuel.Domain/Duel/TemporaryControl.cs,Hieeus31205,2,0,0,0,2
+src/GoatDuel.Domain/Duel/TemporaryControl.cs,Tong Manh Hung,3,1,0,2,0
+src/GoatDuel.Domain/Duel/ValueObjects.cs,Hieeus31205,2,1,0,0,1
+src/GoatDuel.Domain/Duel/ValueObjects.cs,Tong Manh Hung,35,3,10,2,20
+src/GoatDuel.Domain/Duel/Zone.cs,Hieeus31205,3,0,0,0,3
+src/GoatDuel.Domain/Duel/Zone.cs,Tong Manh Hung,37,1,12,2,22
+src/GoatDuel.Domain/Events/DomainEventVisitor.cs,Tong Manh Hung,16,5,2,1,8
+src/GoatDuel.Domain/Events/DomainEvents.cs,Hieeus31205,178,31,35,1,111
+src/GoatDuel.Domain/Events/DomainEvents.cs,Tong Manh Hung,163,12,49,6,96
+src/GoatDuel.Domain/Events/TriggerSignal.cs,Tong Manh Hung,5,1,0,3,1
+src/GoatDuel.Domain/Exceptions/GoatDuelException.cs,Hieeus31205,41,5,14,0,22
+src/GoatDuel.Domain/Exceptions/GoatDuelException.cs,Tong Manh Hung,79,10,32,2,35
+src/GoatDuel.Domain/Results/DuelResult.cs,Hieeus31205,7,1,0,2,4
+src/GoatDuel.Domain/Results/DuelResult.cs,Tong Manh Hung,4,1,0,2,1
+src/GoatDuel.Domain/Scripting/EffectObject.cs,Hieeus31205,33,2,2,2,27
+src/GoatDuel.Domain/Scripting/EffectObject.cs,Tong Manh Hung,4,0,0,0,4
+src/GoatDuel.Domain/Scripting/IScriptFunction.cs,Hieeus31205,3,1,0,1,1
+src/GoatDuel.Domain/Scripting/StandardRitual.cs,Tong Manh Hung,10,0,2,2,6
+src/GoatDuel.Domain/Setup/DuelSetup.cs,Hieeus31205,23,0,8,0,15
+src/GoatDuel.Domain/Setup/DuelSetup.cs,Tong Manh Hung,33,6,6,3,18
+src/GoatDuel.Domain/Setup/DuelSetupDto.cs,Hieeus31205,9,0,2,0,7
+src/GoatDuel.Domain/Setup/DuelSetupDto.cs,Tong Manh Hung,12,1,2,2,7
+src/GoatDuel.Domain/Turn/Phase.cs,Hieeus31205,2,0,0,0,2
+src/GoatDuel.Domain/Turn/Phase.cs,Tong Manh Hung,2,0,0,1,1
+src/GoatDuel.Duel/Battle/BattleResolver.cs,Hieeus31205,501,7,104,1,389
+src/GoatDuel.Duel/Battle/BattleResolver.cs,Tong Manh Hung,97,2,40,6,49
+src/GoatDuel.Duel/Chaining/ChainResolver.cs,Hieeus31205,213,21,28,1,163
+src/GoatDuel.Duel/Chaining/ChainResolver.cs,Tong Manh Hung,161,10,46,7,98
+src/GoatDuel.Duel/Commands/ActivateScriptEffectCommand.cs,Hieeus31205,23,4,4,3,12
+src/GoatDuel.Duel/Commands/ActivateScriptEffectCommand.cs,Tong Manh Hung,2,0,0,2,0
+src/GoatDuel.Duel/Commands/BeginSummonProcedureCommand.cs,Hieeus31205,18,0,4,2,12
+src/GoatDuel.Duel/Commands/BeginSummonProcedureCommand.cs,Tong Manh Hung,3,0,0,3,0
+src/GoatDuel.Duel/Commands/DuelCommands.cs,Hieeus31205,157,2,31,1,123
+src/GoatDuel.Duel/Commands/DuelCommands.cs,Tong Manh Hung,186,6,69,8,103
+src/GoatDuel.Duel/Commands/ScriptAnswerCommands.cs,Hieeus31205,47,3,14,4,26
+src/GoatDuel.Duel/Engine/DuelContext.cs,Hieeus31205,196,8,40,1,147
+src/GoatDuel.Duel/Engine/DuelContext.cs,Tong Manh Hung,101,10,18,11,62
+src/GoatDuel.Duel/Engine/DuelEngine.cs,Hieeus31205,349,29,64,5,251
+src/GoatDuel.Duel/Engine/DuelEngine.cs,Tong Manh Hung,132,7,36,9,80
+src/GoatDuel.Duel/Engine/DuelEngineFactory.cs,Hieeus31205,41,5,8,1,27
+src/GoatDuel.Duel/Engine/DuelEngineFactory.cs,Tong Manh Hung,20,1,6,4,9
+src/GoatDuel.Duel/Engine/DuelMutator.cs,Hieeus31205,475,7,92,2,374
+src/GoatDuel.Duel/Engine/DuelMutator.cs,Tong Manh Hung,163,4,58,5,96
+src/GoatDuel.Duel/Engine/ScriptDuelPort.cs,Hieeus31205,137,2,22,5,108
+src/GoatDuel.Duel/Engine/ScriptDuelPort.cs,Tong Manh Hung,46,0,6,2,38
+src/GoatDuel.Duel/Engine/SummonProcedurePort.cs,Hieeus31205,210,1,42,4,163
+src/GoatDuel.Duel/Engine/SummonProcedurePort.cs,Tong Manh Hung,20,0,4,3,13
+src/GoatDuel.Duel/Phases/TurnManager.cs,Hieeus31205,64,4,13,1,46
+src/GoatDuel.Duel/Phases/TurnManager.cs,Tong Manh Hung,129,10,40,5,74
+src/GoatDuel.Duel/Rules/ActionGenerator.cs,Hieeus31205,354,25,59,3,267
+src/GoatDuel.Duel/Rules/ActionGenerator.cs,Tong Manh Hung,238,19,61,8,150
+src/GoatDuel.Duel/Rules/RuleQuery.cs,Hieeus31205,229,15,36,2,176
+src/GoatDuel.Duel/Rules/RuleQuery.cs,Tong Manh Hung,65,7,18,4,36
+src/GoatDuel.Duel/Rules/WinConditionChecker.cs,Hieeus31205,5,0,1,0,4
+src/GoatDuel.Duel/Rules/WinConditionChecker.cs,Tong Manh Hung,38,4,9,5,20
+src/GoatDuel.Duel/Session/DuelRestorer.cs,Hieeus31205,67,5,12,1,49
+src/GoatDuel.Duel/Session/DuelRestorer.cs,Tong Manh Hung,41,5,14,4,18
+src/GoatDuel.Duel/Session/DuelSession.cs,Hieeus31205,45,8,10,2,25
+src/GoatDuel.Duel/Session/DuelSession.cs,Tong Manh Hung,40,6,8,5,21
+src/GoatDuel.Duel/Triggers/TriggerCollector.cs,Hieeus31205,222,7,49,2,164
+src/GoatDuel.Duel/Triggers/TriggerCollector.cs,Tong Manh Hung,126,12,33,6,75
+src/GoatDuel.Duel/Triggers/TriggerWindow.cs,Hieeus31205,63,1,9,0,53
+src/GoatDuel.Duel/Triggers/TriggerWindow.cs,Tong Manh Hung,167,22,45,7,93
+src/GoatDuel.Infrastructure/Config/JsonConfigProvider.cs,Hieeus31205,25,1,10,5,9
+src/GoatDuel.Infrastructure/Data/BabelCardDatabaseFetcher.cs,Tong Manh Hung,75,5,17,4,49
+src/GoatDuel.Infrastructure/Data/CompatibilityFingerprint.cs,Hieeus31205,25,1,6,4,14
+src/GoatDuel.Infrastructure/Data/JsonDeckRepository.cs,Hieeus31205,67,2,20,7,38
+src/GoatDuel.Infrastructure/Data/JsonDeckRepository.cs,Tong Manh Hung,5,0,0,0,5
+src/GoatDuel.Infrastructure/Data/ScriptExclusionSource.cs,Tong Manh Hung,46,5,10,4,27
+src/GoatDuel.Infrastructure/Data/ScriptLibraryFetcher.cs,Hieeus31205,10,0,5,1,4
+src/GoatDuel.Infrastructure/Data/ScriptLibraryFetcher.cs,Tong Manh Hung,157,9,45,4,99
+src/GoatDuel.Infrastructure/Data/ScriptLibraryHash.cs,Tong Manh Hung,39,4,10,3,22
+src/GoatDuel.Infrastructure/Data/SqliteCardDataSource.cs,Hieeus31205,186,7,53,9,117
+src/GoatDuel.Infrastructure/Data/SqliteCardDataSource.cs,Tong Manh Hung,121,6,16,0,99
+src/GoatDuel.Infrastructure/Network/TcpTransport.cs,Hieeus31205,96,3,34,7,52
+src/GoatDuel.Infrastructure/Network/TcpTransport.cs,Tong Manh Hung,9,2,2,0,5
+src/GoatDuel.Infrastructure/Persistence/JsonSaveStorage.cs,Hieeus31205,147,5,34,7,101
+src/GoatDuel.Infrastructure/Persistence/JsonSaveStorage.cs,Tong Manh Hung,2,0,0,0,2
+src/GoatDuel.Online/Protocol/NetMessage.cs,Hieeus31205,81,5,22,4,50
+src/GoatDuel.Online/Protocol/NetMessage.cs,Tong Manh Hung,21,3,4,0,14
+src/GoatDuel.Online/Rooms/RoomCode.cs,Hieeus31205,28,3,6,3,16
+src/GoatDuel.Online/Sessions/OnlineSessions.cs,Hieeus31205,161,9,41,10,101
+src/GoatDuel.Online/Sessions/OnlineSessions.cs,Tong Manh Hung,154,20,33,0,101
+src/GoatDuel.Online/Sessions/PeerLink.cs,Hieeus31205,11,0,1,2,8
+src/GoatDuel.Online/Sessions/PeerLink.cs,Tong Manh Hung,146,12,53,3,78
+src/GoatDuel.Scripting/Api/AttackCostApi.cs,Tong Manh Hung,10,0,2,3,5
+src/GoatDuel.Scripting/Api/AttackSequenceApi.cs,Tong Manh Hung,47,1,6,4,36
+src/GoatDuel.Scripting/Api/CardDeclarationApi.cs,Tong Manh Hung,136,2,28,5,101
+src/GoatDuel.Scripting/Api/CardFieldHistoryApi.cs,Tong Manh Hung,61,0,8,5,48
+src/GoatDuel.Scripting/Api/CardQueryApi.cs,Hieeus31205,40,0,4,0,36
+src/GoatDuel.Scripting/Api/CardQueryApi.cs,Tong Manh Hung,429,45,54,8,322
+src/GoatDuel.Scripting/Api/CardRegistrationApi.cs,Tong Manh Hung,109,9,14,6,80
+src/GoatDuel.Scripting/Api/CardStateApi.cs,Tong Manh Hung,129,17,12,7,93
+src/GoatDuel.Scripting/Api/CardVisibilityApi.cs,Tong Manh Hung,15,0,4,4,7
+src/GoatDuel.Scripting/Api/ChainApi.cs,Hieeus31205,2,0,0,0,2
+src/GoatDuel.Scripting/Api/ChainApi.cs,Tong Manh Hung,254,13,39,7,195
+src/GoatDuel.Scripting/Api/ControlSwapApi.cs,Tong Manh Hung,51,0,8,5,38
+src/GoatDuel.Scripting/Api/CounterApi.cs,Tong Manh Hung,145,1,34,8,102
+src/GoatDuel.Scripting/Api/DuelActionApi.cs,Hieeus31205,45,2,8,1,34
+src/GoatDuel.Scripting/Api/DuelActionApi.cs,Tong Manh Hung,456,58,69,7,322
+src/GoatDuel.Scripting/Api/DuelQueryApi.cs,Hieeus31205,3,0,0,0,3
+src/GoatDuel.Scripting/Api/DuelQueryApi.cs,Tong Manh Hung,277,27,50,8,192
+src/GoatDuel.Scripting/Api/DuelRegistrationApi.cs,Tong Manh Hung,43,6,10,5,22
+src/GoatDuel.Scripting/Api/DuelStateApi.cs,Tong Manh Hung,86,9,14,5,58
+src/GoatDuel.Scripting/Api/EffectApi.cs,Tong Manh Hung,214,10,36,5,163
+src/GoatDuel.Scripting/Api/FieldAdjustmentApi.cs,Tong Manh Hung,8,0,2,3,3
+src/GoatDuel.Scripting/Api/FlagEffectApi.cs,Tong Manh Hung,58,3,8,4,43
+src/GoatDuel.Scripting/Api/GroupApi.cs,Tong Manh Hung,106,15,24,4,63
+src/GoatDuel.Scripting/Api/RaisedEventApi.cs,Tong Manh Hung,23,0,6,4,13
+src/GoatDuel.Scripting/Api/ScriptCard.cs,Tong Manh Hung,26,9,2,4,11
+src/GoatDuel.Scripting/Api/ScriptGroup.cs,Tong Manh Hung,40,8,10,2,20
+src/GoatDuel.Scripting/Api/SelectionApi.cs,Tong Manh Hung,55,8,12,5,30
+src/GoatDuel.Scripting/Api/StandardFusionApi.cs,Tong Manh Hung,113,0,24,7,82
+src/GoatDuel.Scripting/Api/StandardRitualApi.cs,Tong Manh Hung,53,0,12,7,34
+src/GoatDuel.Scripting/Api/TrapMonsterApi.cs,Tong Manh Hung,44,6,8,4,26
+src/GoatDuel.Scripting/Api/UnionApi.cs,Tong Manh Hung,19,0,4,4,11
+src/GoatDuel.Scripting/Binding/LuaApiAttribute.cs,Tong Manh Hung,7,1,2,1,3
+src/GoatDuel.Scripting/Binding/LuaBinder.cs,Tong Manh Hung,758,51,191,7,509
+src/GoatDuel.Scripting/Binding/LuaFunctionHandle.cs,Tong Manh Hung,7,1,2,2,2
+src/GoatDuel.Scripting/Binding/LuaHandle.cs,Tong Manh Hung,26,8,6,1,11
+src/GoatDuel.Scripting/Binding/LuaTableHandle.cs,Tong Manh Hung,10,3,2,1,4
+src/GoatDuel.Scripting/Coverage/ApiScanner.cs,Tong Manh Hung,123,18,20,2,83
+src/GoatDuel.Scripting/Coverage/CardCoverage.cs,Hieeus31205,1,0,0,0,1
+src/GoatDuel.Scripting/Coverage/CardCoverage.cs,Tong Manh Hung,59,6,20,3,30
+src/GoatDuel.Scripting/Runtime/ScriptProcedure.cs,Hieeus31205,17,8,0,0,9
+src/GoatDuel.Scripting/Runtime/ScriptProcedure.cs,Tong Manh Hung,33,9,2,5,17
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.AttackCosts.cs,Hieeus31205,106,1,26,1,78
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.AttackCosts.cs,Tong Manh Hung,7,0,0,7,0
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.AttackSequences.cs,Hieeus31205,22,0,8,1,13
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.AttackSequences.cs,Tong Manh Hung,2,0,0,2,0
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.AttackTargets.cs,Hieeus31205,36,0,6,0,30
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.AttackTargets.cs,Tong Manh Hung,5,0,0,5,0
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.BattleDisable.cs,Hieeus31205,73,1,12,0,60
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.BattleDisable.cs,Tong Manh Hung,7,0,0,7,0
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.BattleEffects.cs,Hieeus31205,202,1,44,0,157
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.BattleEffects.cs,Tong Manh Hung,6,0,0,6,0
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.BattlePositions.cs,Hieeus31205,84,2,18,0,64
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.BattlePositions.cs,Tong Manh Hung,12,0,0,6,6
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.ChainResponseLimits.cs,Hieeus31205,47,0,14,1,32
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.ChainResponseLimits.cs,Tong Manh Hung,6,0,0,6,0
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.CoinToss.cs,Tong Manh Hung,26,2,6,3,15
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.Control.cs,Tong Manh Hung,24,0,6,4,14
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.DestroyReplace.cs,Hieeus31205,64,3,10,0,51
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.DestroyReplace.cs,Tong Manh Hung,8,1,0,7,0
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.EquipEffects.cs,Tong Manh Hung,203,0,40,7,156
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.FieldAdjustment.cs,Tong Manh Hung,156,3,31,8,114
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.HandPlayCost.cs,Tong Manh Hung,32,2,8,4,18
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.HandVisibility.cs,Tong Manh Hung,38,0,10,5,23
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.Immunity.cs,Tong Manh Hung,153,1,28,7,117
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.LingeringEffects.cs,Tong Manh Hung,235,24,22,9,180
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.Locks.cs,Tong Manh Hung,398,21,64,8,305
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.PhaseTriggers.cs,Hieeus31205,134,1,17,2,114
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.PhaseTriggers.cs,Tong Manh Hung,7,0,1,5,1
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.Piercing.cs,Hieeus31205,44,0,11,0,33
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.Piercing.cs,Tong Manh Hung,8,0,1,6,1
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.PlayerEffects.cs,Hieeus31205,1,0,0,0,1
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.PlayerEffects.cs,Tong Manh Hung,739,35,127,10,567
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.PlayerLocks.cs,Tong Manh Hung,132,14,24,6,88
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.RaisedEvents.cs,Tong Manh Hung,90,0,14,5,71
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.RemainOnField.cs,Tong Manh Hung,65,2,12,7,44
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.TargetProtection.cs,Tong Manh Hung,63,0,12,5,46
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.TokenEvents.cs,Hieeus31205,35,0,9,0,26
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.TokenEvents.cs,Tong Manh Hung,9,0,1,7,1
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.Union.cs,Tong Manh Hung,43,0,10,6,27
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.Zones.cs,Hieeus31205,81,3,20,3,55
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.Zones.cs,Tong Manh Hung,43,4,6,3,30
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.cs,Hieeus31205,1139,18,203,1,917
+src/GoatDuel.Scripting/Runtime/ScriptRuntime.cs,Tong Manh Hung,943,46,220,9,668
+src/GoatDuel.Scripting/Runtime/ScriptRuntimeFactory.cs,Tong Manh Hung,10,2,2,3,3
+src/GoatDuel.Scripting/Runtime/ScriptRuntimeQueries.cs,Tong Manh Hung,91,9,22,8,52
+src/GoatDuel.Scripting/Runtime/ScriptSummonProcedureRuntime.cs,Hieeus31205,275,8,57,1,209
+src/GoatDuel.Scripting/Runtime/ScriptSummonProcedureRuntime.cs,Tong Manh Hung,10,1,0,7,2
+src/GoatDuel.Scripting/Runtime/ScriptSupport.cs,Hieeus31205,7,1,0,0,6
+src/GoatDuel.Scripting/Runtime/ScriptSupport.cs,Tong Manh Hung,514,44,57,9,404
+src/GoatDuel.Scripting/Runtime/StandardFusionRuntime.cs,Hieeus31205,119,0,25,1,93
+src/GoatDuel.Scripting/Runtime/StandardFusionRuntime.cs,Tong Manh Hung,85,0,23,7,55
+src/GoatDuel.Scripting/Runtime/StandardRitualRuntime.cs,Hieeus31205,12,0,0,1,11
+src/GoatDuel.Scripting/Runtime/StandardRitualRuntime.cs,Tong Manh Hung,105,1,20,7,77
+src/GoatDuel.Scripting/ScriptHost.cs,Tong Manh Hung,252,45,48,6,153
+src/GoatDuel.Scripting/ScriptLibrary.cs,Tong Manh Hung,42,3,10,2,27

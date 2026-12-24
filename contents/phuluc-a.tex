@@ -3,7 +3,9 @@
 \begin{document}\begingroup\sloppy\emergencystretch=4em
 \clearpage\section*{Phụ lục A. Hồ sơ bàn giao}\phantomsection\label{app:a}\addcontentsline{toc}{section}{Phụ lục A. Quy trình phát triển và hồ sơ bàn giao}
 
-\textbf{Nguồn và phiên bản.} Mã tại \href{https://github.com/dracognize/Goat-Duel-Simulator/tree/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b}{Goat Duel Simulator, commit \texttt{7e9fb20}} ngày 23/12/2026. Dữ liệu Git được lấy từ nhánh master cục bộ. Bộ minh chứng mới nằm trong \path{evidence/7e9fb20/}.
+\textbf{Link Git Repository:} \url{https://github.com/dracognize/Goat-Duel-Simulator}
+
+\textbf{Nguồn và phiên bản.} Mã tại \href{https://github.com/dracognize/Goat-Duel-Simulator/tree/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b}{Commit \texttt{7e9fb20}} ngày 23/12/2026. Dữ liệu Git được lấy từ nhánh master cục bộ. Danh mục minh chứng nằm tại \texttt{docs/handover/evidences/README.md}.
 
 \textbf{Git.} Lịch sử có các nhánh chức năng và merge, trong đó xác định được PR số 1 đã hợp nhất.
 
@@ -25,7 +27,7 @@ Commit & 199 tổng cộng, 189 không merge và 10 merge & Có 138 commit khôn
 Khoảng phát triển & 23/11--23/12/2026 & Năm tuần ISO có hoạt động, từ W48 đến W52.\\
 48 giờ trước mốc chốt & 10/189 commit thường và 1 merge & Cửa sổ tính từ thời điểm commit cuối, chưa quy đổi sang hạn nộp.\\
 Mẫu đối chiếu & 34 commit & Tệp \path{git-sample.csv} ghi thay đổi và tệp C\# chính để tra cứu.\\
-Blame & 176 tệp logic, 23.878 dòng không trống & Loại Godot, Console và mã kiểm thử. Giữ chú thích và dấu ngoặc.\\
+Blame & 16.597 dòng mã logic trong 176 tệp C\# & Chỉ xét mã trong \texttt{src}, trừ Godot và Console. Không tính mã kiểm thử.\\
 Nhánh cục bộ & Hai nhánh & master tại \texttt{7e9fb20} và nhánh kiểm thử tại \texttt{df26a06}.\\
 PR có thể xác nhận & PR số 1, merge 8b7b7d3 & Theo thông điệp merge; không khẳng định đây là tổng số PR trên GitHub.\\
 \end{longtable}\endgroup
@@ -40,7 +42,7 @@ W52 & 10 & \rule{1.25cm}{1.6ex}\\
 \end{tabular}
 \caption{189 commit không merge theo tuần đến \texttt{7e9fb20}, tính theo ngày tác giả}\label{fig:chart-commit-tuan}\end{figure}
 
-Git blame với các tùy chọn \texttt{-w -M -C} quy dòng theo lịch sử thay đổi. Số dòng còn lại ở mốc chốt không đo thời gian lao động. Các tệp \path{git-weeks.csv} và \path{git-blame-files.csv} ghi chi tiết theo tuần và theo tệp.
+\texttt{git blame -w -M -C} xác định tài khoản cho từng dòng tại mốc chốt. Từ 23.878 dòng không trống, nhóm loại 1.643 dòng chỉ có chú thích, 4.777 dòng chỉ có dấu phân cách và 861 dòng khai báo \texttt{using}, \texttt{namespace} hoặc chỉ thị tiền xử lý. Tệp \path{git-logic-lines.csv} ghi số dòng theo tệp và tài khoản. Tỷ lệ này không đo thời gian lao động.
 
 \textbf{Cài đặt.} Cần .NET SDK 10 và Godot 4.7.2 .NET. Quy trình theo README:
 \begin{enumerate}[leftmargin=*]
@@ -55,33 +57,39 @@ Bản dựng Release của solution ngày 23/12/2026 có 0 lỗi và 0 cảnh b�
 
 Chuột trái chọn; chuột phải hủy target hoặc gỡ một bản card trong Deck Builder. Space nhường priority/chuyển phase; Esc tạm dừng hoặc quay lại. Continue nạp autosave của ván đấu AI; Replay phát ván gần nhất. Dữ liệu người dùng tách khỏi dữ liệu cài sẵn.
 
-\textbf{Hồ sơ bàn giao.} Sơ đồ có nguồn PlantUML và bản xuất cùng tên; log giữ nguyên để đối chiếu số liệu.
+\textbf{Hồ sơ bàn giao.} được lưu trong \texttt{docs/handover} của \texttt{Goat-Duel-Simulator}.
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{longtable}{@{}L{3.6cm}L{6.2cm}L{5.5cm}@{}}
+\begin{longtable}{@{}L{2.85cm}L{\dimexpr\linewidth-7.1cm-4\tabcolsep\relax}L{4.25cm}@{}}
 
 \toprule
-\textbf{Hạng mục} & \textbf{Nơi lưu} & \textbf{Trạng thái}\\
+\textbf{Hạng mục} & \textbf{Đường dẫn tương đối} & \textbf{Trạng thái}\\
 \midrule
 \endfirsthead
 \toprule
-\textbf{Hạng mục} & \textbf{Nơi lưu} & \textbf{Trạng thái}\\
+\textbf{Hạng mục} & \textbf{Đường dẫn tương đối} & \textbf{Trạng thái}\\
 \midrule
 \endhead
 \bottomrule
 \caption{Danh mục hồ sơ và tình trạng bàn giao}\phantomsection\label{tab:app-hoso}\\
 \endlastfoot
-Báo cáo PDF và LaTeX & \texttt{Báo cáo/\allowbreak{}outputs/\allowbreak{}main.\allowbreak{}pdf}; \texttt{Báo cáo/\allowbreak{}main.\allowbreak{}tex}; \texttt{contents/\allowbreak{}} & Có bản PDF biên dịch từ các subfile.\\
-Hướng dẫn sản phẩm & \texttt{README.\allowbreak{}md} trong repo game & Hướng dẫn cài đặt, chạy và kiểm thử.\\
-Sơ đồ lớp, package, sơ đồ động & \texttt{contents/\allowbreak{}images/\allowbreak{}diagrams/\allowbreak{}} & Có nguồn .puml và bản xuất PDF/SVG.\\
-Cân bằng & \path{evidence/7e9fb20/} và \path{evidence/balance/} & Nhật ký theo cặp AI và bộ 81 trận lịch sử.\\
-Test và truy vết & \path{evidence/7e9fb20/} và Phụ lục~B & Kết quả TRX mặc định, xuất CSV riêng và kiểm chứng qua hai tiến trình.\\
-Bug Log và playtest & \path{evidence/7e9fb20/playtest/} và Phụ lục~B.4 & 16/16 ca đạt. Tệp \path{playtest.csv} chỉ tới ảnh, nhật ký và bản lưu của từng ca. Bảng~\ref{tab:app-bug-test} đối chiếu 13 lỗi lịch sử.\\
-Thông tin phiên bản & \path{evidence/7e9fb20/build.log} & Commit và phiên bản SDK của lần dựng.\\
-
-Slide trình bày & \path{Slides/HUST-Beamer-Theme (1)/test_deck.pdf} trong thư mục dự án & Bản PDF trình chiếu.\\
-
-Kiểm tra bàn giao & Bản Windows và video & Cần xác nhận thời gian khởi động trên máy sạch và bổ sung video demo 3--5 phút.\\
+Báo cáo và phiếu tự đánh giá & {\scriptsize \texttt{report/[2026.1] OOP - Report - Team76.pdf}\newline \texttt{checklist/Checklist-Nhom-76.xlsx}} & Báo cáo PDF và phiếu Excel gồm 20 tiêu chí.\\
+\addlinespace[3pt]
+Hướng dẫn & {\scriptsize \texttt{README.md}} & Tệp ở gốc kho mã nguồn, hướng dẫn cài đặt, chạy và kiểm thử.\\
+\addlinespace[3pt]
+Sơ đồ thiết kế & {\scriptsize \texttt{diagrams/}\newline \texttt{diagrams/c3-class-tong/c3-class-tong.svg}\newline \texttt{diagrams/c3-package/c3-package.svg}\newline \texttt{diagrams/sd01-luot-phase/sd01-luot-phase.svg}\newline \texttt{diagrams/sd02-kich-hoat-chain/sd02-kich-hoat-chain.svg}\newline \texttt{diagrams/sd03-resolve-chain/sd03-resolve-chain.svg}\newline \texttt{diagrams/sd04-phong-online/sd04-phong-online.svg}} & Mỗi sơ đồ có tệp nguồn PlantUML và bản vẽ SVG cùng tên.\\
+\addlinespace[3pt]
+Cân bằng AI & {\scriptsize \texttt{evidences/ai-balance/7e9fb20/matches.csv}\newline \texttt{evidences/ai-balance/difficulty-chart.pdf}\newline \texttt{evidences/history/balance/results.csv}} & 18 trận tại \texttt{7e9fb20} và 81 trận của bản trước.\\
+\addlinespace[3pt]
+Kiểm thử và truy vết & {\scriptsize \texttt{evidences/testing/full-suite/full.trx}\newline \texttt{evidences/playtesting/test-runs.csv}\newline \texttt{evidences/testing/full-suite/test-selection.csv}\newline \texttt{evidences/playtesting/playtest/online/summary.json}} & 800/800 lượt mặc định đạt. Phiên mạng chạy trên hai tiến trình.\\
+\addlinespace[3pt]
+Nhật ký lỗi và chơi thử & {\scriptsize \texttt{evidences/testing/bug-log/bug-log.csv}\newline \texttt{evidences/playtesting/playtest/playtest.csv}} & \ifSubfilesClassLoaded{Nhật ký ghi nhận 13 lỗi.}{Bảng~\ref*{tab:app-bug-test} đối chiếu 13 lỗi.} Cả 16 ca chơi thử đều đạt.\\
+\addlinespace[3pt]
+Phiên bản & {\scriptsize \texttt{evidences/testing/build-logs/build.log}\newline \texttt{evidences/versions-and-builds/git/git-commits.csv}} & Mã commit, phiên bản SDK và kết quả dựng Release.\\
+\addlinespace[3pt]
+Trình chiếu & {\scriptsize \texttt{slide/[2026.1] OOP - Slide - Team 76.pdf}} & Bản trình chiếu của nhóm 76.\\
+\addlinespace[3pt]
+Bản Windows và video & Chưa có tệp trong kho GitHub. & Cần đo thời gian khởi động trên máy sạch và bổ sung video demo 3--5 phút.\\
 \end{longtable}\endgroup
 
 \endgroup\end{document}
