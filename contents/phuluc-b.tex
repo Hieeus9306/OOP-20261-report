@@ -224,7 +224,7 @@ BUG-12 & \texttt{f7e5802} & đã xóa ở a25fe16 (DuelRestorerTests, ForkTests,
 BUG-13 & \texttt{bce3dc9} & đã xóa ở a25fe16 (DuelRestorerTests, ForkTests, ScriptedSaveLoadTests / RejectedCommandTests) & Hành vi đối chiếu từ diff của commit.\\
 \end{longtable}\endgroup
 \clearpage
-\textbf{B.4. Kết quả playtest.} 16/16 ca đạt trong phạm vi thử nêu ở Mục~V.\ref{sec:c5-playtest}. Các đường dẫn dưới đây tính từ \path{evidence/7e9fb20/playtest/}. Tệp \path{playtest.csv} liệt kê minh chứng theo mã ca.
+\textbf{B.4. Kết quả playtest.} 16/16 ca đạt trong phạm vi thử nêu ở Mục~V.\ref{sec:c5-playtest}. Các đường dẫn dưới đây tính từ \path{evidences/playtesting/playtest/} trong hồ sơ bàn giao. Tệp \path{playtest.csv} liệt kê minh chứng theo mã ca.
 
 \begingroup\footnotesize\renewcommand{\arraystretch}{1.04}\setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}L{1.3cm}L{2.0cm}L{3.5cm}L{3.4cm}L{5.1cm}@{}}
@@ -326,6 +326,19 @@ Trong trận Combo40 gặp Practice40 với seed 51, P1 úp Jar of Greed ở lư
 \textbf{Mạng.} Tệp \path{online/summary.json} tổng hợp hai phiên. Ở PT-14, dòng \texttt{REPLAY} trong \path{online/PT-14-link.log} cho biết thông điệp \texttt{P2:act:65:1} mang số thứ tự 4 được gửi lại khi phiên đã tới mốc 5. Hai bên tiếp tục nhận lệnh hợp lệ trước khi kết nối bị ngắt. Cả hai ghi nhận \texttt{ConnectionLostException}.
 
 \textbf{Lưu và phát lại.} Hai lượt PT-12 nạp cùng tệp \path{save/last_replay.json}. PT-13 thử riêng một đối tượng JSON rỗng và một tệp bị cắt ngay sau tên trường phiên bản. Nhật ký \path{save/PT13.log} ghi thông báo \textit{missing required Version} và \textit{malformed JSON}. Cả hai lần, người chơi đóng được hộp thoại và tệp lỗi vẫn giữ nguyên.
+
+
+\phantomsection\label{ev:online-gui}\textbf{Play Online trên hai tiến trình Godot (25/12/2026).}
+\begingroup\small
+Hai bên dùng bộ \texttt{horus\_chaos}, cổng 7777 trên cùng máy. Khách để trống địa chỉ và vào phòng bằng mã. Lượt 2, Apprentice Magician của chủ phòng tấn công trực tiếp. Cả hai phía ghi LP của khách giảm từ 8.000 xuống 7.600. Lượt 3, khách úp Mirror Force. Chủ phòng chỉ thấy mặt sau lá bài.\par
+\smallskip
+{\centering
+\includegraphics[width=0.316\linewidth,trim=140bp 166bp 140bp 184bp,clip]{evidence/online-20261225/host-result.jpg}\hspace{1em}%
+\includegraphics[width=0.316\linewidth,trim=234bp 98bp 234bp 114bp,clip]{evidence/online-20261225/guest-result.jpg}\\[-1pt]
+{\footnotesize Chủ phòng đầu hàng (trái), khách thắng (phải). Hai phía cùng ghi 3 lượt và 15 lệnh.}\par}
+\smallskip
+Khi đổi vai và kết nối qua \texttt{127.0.0.1}, khách chọn \textit{Quit to Menu} ở lượt 1. Chủ phòng nhận \textit{Victory -- Surrender}, 0 lệnh, mỗi bên còn 8.000 LP. Khác với PT-14, khách đã báo rời ván. Xem ảnh và bản ghi TCP trong \path{online/gui-20261225/}.\par
+\endgroup
 
 \clearpage
 \textbf{Nhịp hiển thị trong hai ván điều khiển bằng chuột (PT-16).}
@@ -661,6 +674,23 @@ Integration & \texttt{User\allowbreak{}Settings\allowbreak{}Appearance\allowbrea
 \midrule\textbf{Tổng} & \textbf{800 lượt, 0 bỏ qua} & \textbf{800} & \textbf{0}\\
 \end{longtable}\endgroup
 
+
+\phantomsection\label{ev:online-tests}\textbf{Kiểm thử tự động cho Play Online (25/12/2026).}
+Trên mã nguồn \texttt{e8bf404}, mỗi cấu hình chạy cùng 39 ca. Kết quả dưới đây được tính riêng với 800 lượt ở bảng trên và hai phiên qua giao diện tại trang~\pageref{ev:online-gui}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Cấu hình} & \textbf{OnlineLanTests} & \textbf{OnlineAiBehaviorTests} & \textbf{Tổng số ca đạt}\\
+\midrule
+Debug & 27/28 & 11/11 & 38/39\\
+Release & 28/28 & 11/11 & 39/39\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Ca TCP kiểm tra việc từ chối mã phòng sai, sau đó đối chiếu kết quả cuối ván ở hai phía. Thời hạn cho phần giao tiếp là 90~giây. Ở cấu hình Debug, với seed 2001, tác vụ gửi dữ liệu TCP bị hủy (\texttt{TaskCanceledException}). Ở cấu hình Release, cả hai seed 2000 và 2001 đều đạt với cùng thời hạn. Chưa đủ dữ liệu để xác định nguyên nhân. Hai tệp \texttt{online-debug.trx} và \texttt{online-release.trx} nằm trong \path{evidences/playtesting/playtest/online/gui-20261225/}.
 
 \clearpage
 \phantomsection\label{ev:flow}\textbf{B.7. Đối chiếu sơ đồ với hành vi khi chạy.}

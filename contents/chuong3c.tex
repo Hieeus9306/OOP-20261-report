@@ -143,7 +143,7 @@ Khi đấu AI hoặc Online, hệ thống ghi kết quả vào \texttt{MatchReco
 
 \textbf{Mô hình Online.} Hai máy chạy engine từ cùng \texttt{DuelSetup}. Trong duel, hai bên trao đổi \texttt{Key} và hash thay vì truyền toàn trạng thái. Host dùng \texttt{Lockstep\allowbreak{}Sequencer} đánh số command đã chấp nhận; guest chỉ áp dụng command được đánh số (host-authoritative lockstep).
 
-\texttt{TcpTransport} cài \texttt{ITransport}; thông điệp JSON có tiền tố độ dài 4 byte, tối đa 1 MiB, độ dài sai gây \texttt{Protocol\allowbreak{}Exception}. Phòng tối đa hai người; mã gồm 6 ký tự từ bảng 32 ký tự không có I, O, 0, 1. Guest nhập địa chỉ host và mã phòng; cổng mặc định 7777, đổi được trong Settings. Trạng thái phòng ở SD-04 được mô hình hóa từ luồng điều khiển.
+\texttt{TcpTransport} cài \texttt{ITransport}; thông điệp JSON có tiền tố độ dài 4 byte, tối đa 1 MiB, độ dài sai gây \texttt{Protocol\allowbreak{}Exception}. Phòng tối đa hai người; mã gồm 6 ký tự từ bảng 32 ký tự không có I, O, 0, 1. Khách có thể tìm phòng theo mã trên LAN hoặc nhập địa chỉ trực tiếp. Cổng mặc định là 7777. Trạng thái phòng ở SD-04 được mô hình hóa từ luồng điều khiển.
 
 Guest gửi \texttt{hello} gồm mã phòng, Main/Fusion Deck, protocol và dấu vân tay. Host kiểm loại thông điệp, protocol 6, mã, dấu vân tay và tính hợp lệ của cả hai deck; sai thì \texttt{reject}, phòng vẫn mở với mã cũ. Hợp lệ thì host gửi \texttt{welcome} gồm setup, dấu vân tay và ghế guest; seed chẵn cho host ghế One đi trước, seed lẻ cho ghế Two. Guest kiểm lại protocol, dấu vân tay, ghế và deck của mình, tạo engine rồi hai bên \texttt{Start}.
 

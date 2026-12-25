@@ -152,7 +152,7 @@ Lưu và phát lại & PT-12, 13 & Phát lại hai lần và xử lý tệp lưu
 
 \endgroup
 
-\textbf{16/16 ca playtest đạt} trên bản dựng \texttt{7e9fb20} ngày 24/12/2026 (Bảng~\ref{tab:app-playtest}). Kết quả này được thống kê riêng với 800 lượt kiểm thử tự động. Năm ca xây dựng bộ bài và PT-16 chạy trên giao diện Godot. PT-13 kiểm tra hộp thoại trong chế độ không mở cửa sổ. Các ca còn lại dùng bộ luật, bộ điều khiển AI, chức năng phát lại hoặc hai tiến trình kết nối qua TCP. Kết quả chạy bằng kịch bản và hai ván điều khiển bằng chuột chưa thay thế biên bản chơi chéo trực tiếp.
+\textbf{16/16 ca playtest đạt} trên bản dựng \texttt{7e9fb20} ngày 24/12/2026 (Bảng~\ref{tab:app-playtest}). Năm ca xây bộ bài và PT-16 chạy trên giao diện Godot. PT-13 kiểm tra hộp thoại ở chế độ không mở cửa sổ. Các ca còn lại dùng bộ luật, AI, phát lại hoặc TCP. Hai phiên Online bổ sung ngày 25/12 kiểm tra giao diện và không làm tăng số mã PT.
 
 \paragraph{Quyết định của AI (PT-03).}
 Cả ba mức nhận cùng trạng thái \texttt{2e9b7822a80c16cc}, với 52 lựa chọn hợp lệ và hai bộ Goat Beatdown, seed 42. Thời gian trong Bảng~\ref{tab:pt-ai-latency} tính từ lúc gọi \texttt{RequestCommandAsync} đến khi nhận lệnh, không bao gồm việc nạp dữ liệu hay vẽ giao diện. Các chỉ số ô trong bảng bắt đầu từ 0 theo nhật ký. Mỗi cột chỉ có một lần đo cho từng mức. Tải máy khác nhau giữa các lượt nên chưa thể dùng các số này để xếp hạng tốc độ.
@@ -175,9 +175,9 @@ Khó & Triệu hồi thường quái vật số 13 vào ô 0 & 4.594,978 & 4.036
 Ở lượt 3 của trận dùng bộ Practice40, P1 triệu hồi Beautiful Headhuntress rồi tấn công trực tiếp. LP của P2 giảm từ 8.000 xuống 6.400. Khi P1 thử triệu hồi lần hai hoặc gửi lệnh trong lượt quyết định của P2, bộ luật từ chối và không phát sinh sự kiện. Bảng~\ref{tab:pt-state} đối chiếu mã băm và số lệnh tại từng mốc.
 
 \paragraph{Đồng bộ qua TCP.}
-Ở PT-04, hai tiến trình kết nối qua địa chỉ nội bộ \texttt{127.0.0.1}. Cả hai dùng bộ Goat Beatdown, seed 42. P1 dùng AI Dễ và P2 dùng AI Vừa. Hai bên khớp ở trạng thái ban đầu và sau từng lệnh trong 89 lệnh tiếp theo. P2 thắng ở lượt 8.
+Ở PT-04, hai phía khớp 90/90 trạng thái qua \texttt{127.0.0.1} (Goat Beatdown, seed 42). AI Vừa thắng AI Dễ ở lượt 8 sau 89 lệnh. Ở PT-14, máy chủ từ chối lệnh số 4 gửi lại sau lệnh thứ 5. Mất kết nối sau lệnh thứ 7 ở lượt 2 không tạo người thắng.
 
-PT-14 dùng một ván mới. Sau khi máy chủ xử lý 5 lệnh, bộ thử gửi lại thông điệp có số thứ tự 4. Máy chủ báo \textit{Command is stale} và giữ nguyên trạng thái. Sau hai lệnh hợp lệ tiếp theo, bộ thử ngắt kết nối ở lượt 2. Hai phía cùng báo mất kết nối và không ghi nhận người thắng. Phép thử trên một máy chưa đo được độ trễ hay mất gói giữa hai máy vật lý.
+Trên giao diện, hai tiến trình Godot cùng máy tìm phòng theo mã và đồng bộ 15 lệnh. Khi đổi vai, khách kết nối trực tiếp rồi chủ động rời ván. Chủ phòng thắng do đối thủ bỏ cuộc (tr.~\pageref{ev:online-gui}).
 
 \paragraph{Phát lại và phục hồi sau lỗi.}
 PT-12 nạp cùng một bản ghi hai lần. Mỗi lần, hệ thống tạo lại phiên và hàng đợi lệnh, xử lý hết 434 lệnh và cho cùng kết quả với trận gốc. Ở PT-13, thao tác \textit{Continue Duel} mở hộp thoại \textit{Action Failed} với lý do riêng cho tệp thiếu \texttt{Version} và tệp sai cú pháp JSON. Sau khi đóng hộp thoại, tệp vẫn nguyên vẹn và người chơi mở được màn hình thống kê. Thông báo còn hiển thị đường dẫn tệp.

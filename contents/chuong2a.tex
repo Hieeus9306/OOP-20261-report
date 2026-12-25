@@ -243,7 +243,7 @@ Mã và tên & UC-04 --- Tạo hoặc tham gia phòng Online (xuyên module)\\
 \addlinespace[3pt]
 Tác nhân & Người chơi, Đối thủ Online.\\
 \addlinespace[3pt]
-Mô tả & Một người chơi (chủ phòng) tạo phòng; người còn lại nhập địa chỉ máy chủ, cổng và mã phòng để tham gia. Hai máy kiểm tra tính tương thích trước khi duel.\\
+Mô tả & Chủ phòng tạo phòng. Khách tìm phòng theo mã và cổng trên mạng nội bộ hoặc kết nối trực tiếp. Hai bên kiểm tra tính tương thích trước khi đấu.\\
 \addlinespace[3pt]
 Tiền điều kiện & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
   \item Mỗi bên có một deck hợp lệ.
@@ -253,8 +253,8 @@ Tiền điều kiện & \begin{itemize}[leftmargin=1.1em,nosep,topsep=0pt]
 \addlinespace[3pt]
 Luồng chính & \begin{enumerate}[leftmargin=1.3em,nosep,topsep=0pt]
   \item Chủ phòng chọn deck và cổng rồi bấm Create Room; hệ thống sinh mã phòng, mở cổng chờ và hiển thị mã cùng địa chỉ của máy.
-  \item Chủ phòng gửi mã phòng và địa chỉ cho đối thủ ngoài ứng dụng.
-  \item Người tham gia chọn deck, nhập địa chỉ máy chủ, cổng và mã phòng rồi bấm Join Room.
+  \item Chủ phòng gửi mã và cổng hoặc lời mời kết nối trực tiếp cho đối thủ.
+  \item Khách chọn deck, nhập mã và cổng, để trống địa chỉ để tìm trên LAN hoặc nhập địa chỉ trực tiếp rồi bấm Join Room.
   \item Máy chủ phòng kiểm tra yêu cầu tham gia: phiên bản giao thức, mã phòng, độ tương thích dữ liệu và luật, và hai deck.
   \item Máy chủ phòng xác định người đi trước từ hạt giống chung và gửi cấu hình duel; máy tham gia kiểm tra lại cấu hình này.
   \item Hệ thống bắt đầu duel (UC-05).
