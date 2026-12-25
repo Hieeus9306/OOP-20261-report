@@ -5,7 +5,7 @@
 
 \textbf{Link Git Repository:} \url{https://github.com/dracognize/Goat-Duel-Simulator}
 
-\textbf{Nguồn và phiên bản.} Mã tại \href{https://github.com/dracognize/Goat-Duel-Simulator/tree/7e9fb202ed7ff8c6b0f1a66211884bdb0aee1b1b}{Commit \texttt{7e9fb20}} ngày 23/12/2026. Dữ liệu Git được lấy từ nhánh master cục bộ. Danh mục minh chứng nằm tại \texttt{docs/handover/evidences/README.md}.
+\textbf{Nguồn và phiên bản.} Mã tại \href{https://github.com/dracognize/Goat-Duel-Simulator/tree/e8bf404e4b1fbc51c57a14727eea063ffe00756d}{Commit \texttt{e8bf404}} ngày 25/12/2026. Thống kê Git tính đến mốc này. Danh mục minh chứng nằm tại \texttt{docs/handover/evidences/README.md}.
 
 \textbf{Git.} Lịch sử có các nhánh chức năng và merge, trong đó xác định được PR số 1 đã hợp nhất.
 
@@ -23,12 +23,12 @@
 \bottomrule
 \caption{Thống kê Git tại mốc đo}\phantomsection\label{tab:app-git}\\
 \endlastfoot
-Commit & 199 tổng cộng, 189 không merge và 10 merge & Có 138 commit không merge thay đổi mã C\# trong src.\\
-Khoảng phát triển & 23/11--23/12/2026 & Năm tuần ISO có hoạt động, từ W48 đến W52.\\
-48 giờ trước mốc chốt & 10/189 commit thường và 1 merge & Cửa sổ tính từ thời điểm commit cuối, chưa quy đổi sang hạn nộp.\\
+Commit & 206 tổng cộng, 196 không merge và 10 merge & Có 140 commit không merge thay đổi mã C\# trong src.\\
+Khoảng phát triển & 23/11--25/12/2026 & Năm tuần ISO có hoạt động, từ W48 đến W52.\\
+48 giờ trước mốc chốt & 13/196 commit thường và 0 merge & Cửa sổ tính từ thời điểm commit cuối, chưa quy đổi sang hạn nộp.\\
 Mẫu đối chiếu & 34 commit & Tệp \path{git-sample.csv} ghi thay đổi và tệp C\# chính để tra cứu.\\
-Blame & 16.597 dòng mã logic trong 176 tệp C\# & Chỉ xét mã trong \texttt{src}, trừ Godot và Console. Không tính mã kiểm thử.\\
-Nhánh cục bộ & Hai nhánh & master tại \texttt{7e9fb20} và nhánh kiểm thử tại \texttt{df26a06}.\\
+Blame & 16.694 dòng mã logic trong 178 tệp C\# & Chỉ xét mã trong \texttt{src}, trừ Godot và Console. Không tính mã kiểm thử.\\
+Nhánh cục bộ & Hai nhánh & mốc đo trên master là \texttt{e8bf404} và nhánh kiểm thử tại \texttt{df26a06}.\\
 PR có thể xác nhận & PR số 1, merge 8b7b7d3 & Theo thông điệp merge; không khẳng định đây là tổng số PR trên GitHub.\\
 \end{longtable}\endgroup
 
@@ -38,11 +38,11 @@ W48 & 72 & \rule{9cm}{1.6ex}\\
 W49 & 20 & \rule{2.5cm}{1.6ex}\\
 W50 & 56 & \rule{7cm}{1.6ex}\\
 W51 & 31 & \rule{3.875cm}{1.6ex}\\
-W52 & 10 & \rule{1.25cm}{1.6ex}\\
+W52 & 17 & \rule{2.125cm}{1.6ex}\\
 \end{tabular}
-\caption{189 commit không merge theo tuần đến \texttt{7e9fb20}, tính theo ngày tác giả}\label{fig:chart-commit-tuan}\end{figure}
+\caption{196 commit không merge theo tuần đến \texttt{e8bf404}, tính theo ngày tác giả}\label{fig:chart-commit-tuan}\end{figure}
 
-\texttt{git blame -w -M -C} xác định tài khoản cho từng dòng tại mốc chốt. Từ 23.878 dòng không trống, nhóm loại 1.643 dòng chỉ có chú thích, 4.777 dòng chỉ có dấu phân cách và 861 dòng khai báo \texttt{using}, \texttt{namespace} hoặc chỉ thị tiền xử lý. Tệp \path{git-logic-lines.csv} ghi số dòng theo tệp và tài khoản. Tỷ lệ này không đo thời gian lao động.
+\texttt{git blame -w -M -C} xác định tài khoản cho từng dòng tại mốc chốt. Từ 24.048 dòng không trống, nhóm loại 1.653 dòng chỉ có chú thích, 4.831 dòng chỉ có dấu phân cách và 870 dòng khai báo \texttt{using}, \texttt{namespace} hoặc chỉ thị tiền xử lý. Tệp \path{git-logic-lines.csv} ghi số dòng theo tệp và tài khoản. Tỷ lệ này không đo thời gian lao động.
 
 \textbf{Cài đặt.} Cần .NET SDK 10 và Godot 4.7.2 .NET. Quy trình theo README:
 \begin{enumerate}[leftmargin=*]
